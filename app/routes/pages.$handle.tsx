@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Link} from 'react-router';
 import {
@@ -12,11 +12,18 @@ import {
   Clock,
   Mail,
   Sparkles,
-  Layers,
-  Calendar,
   ExternalLink,
   Quote,
-  CheckCircle2,
+  Plus,
+  Minus,
+  Check,
+  PackageCheck,
+  Flame,
+  Droplets,
+  Wind,
+  SunMedium,
+  PenTool,
+  Briefcase,
 } from 'lucide-react';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -100,9 +107,9 @@ export async function loader({params, context}: LoaderFunctionArgs) {
         'Perjalanan otentik Reven Leather sejak 2014 dari bilik warnet di Malang hingga sukses memberdayakan puluhan perajin desa dan ekspor ke mancanegara.',
     };
   } else if (handle === 'keahlian-dan-material') {
-    title = 'Material & Craftsmanship';
+    title = 'Material & Keahlian';
     seo = {
-      title: 'Material & Craftsmanship Kulit Sapi Asli - Reven Leather',
+      title: 'Material & Keahlian Kulit Sapi Asli - Reven Leather',
       description:
         'Kenali karakter material kulit Crazy Horse, Pull-Up, dan Nappa pilihan Reven Leather dengan presisi jahitan nilon dan aksen logam solid anti karat.',
     };
@@ -120,6 +127,34 @@ export async function loader({params, context}: LoaderFunctionArgs) {
       description:
         'Jaminan perlindungan resmi 1 tahun untuk seluruh produk Reven Leather: garansi keaslian 100% kulit sapi alami, perbaikan jahitan, dan resleting gratis.',
     };
+  } else if (handle === 'perawatan-kulit') {
+    title = 'Perawatan Kulit';
+    seo = {
+      title: 'Panduan Cara Merawat Produk Kulit Asli - Reven Leather',
+      description:
+        'Panduan lengkap merawat tas, dompet, dan aksesoris kulit asli Crazy Horse, Pull-Up, dan Nappa agar awet, bebas jamur, dan semakin menawan alami.',
+    };
+  } else if (handle === 'faq') {
+    title = 'Pertanyaan Umum';
+    seo = {
+      title: 'Pertanyaan Umum Seputar Belanja & Garansi - Reven Leather',
+      description:
+        'Temukan jawaban lengkap seputar keaslian 100% kulit sapi, metode pembayaran, kurir pengiriman, layanan grafir nama, hingga klaim garansi resmi.',
+    };
+  } else if (handle === 'layanan-kustom') {
+    title = 'Layanan Kustom';
+    seo = {
+      title: 'Layanan Kustom Grafir & Souvenir Kulit B2B - Reven Leather',
+      description:
+        'Layanan kustom grafir laser nama dan produksi pesanan korporat souvenir kulit asli berkualitas untuk merchandise instansi dengan standar pengrajin Malang.',
+    };
+  } else if (handle === 'pengiriman') {
+    title = 'Pengiriman';
+    seo = {
+      title: 'Informasi Pengiriman & Jadwal Kurir Toko - Reven Leather',
+      description:
+        'Informasi lengkap jadwal pengiriman, ekspedisi rekanan (JNE, SiCepat, J&T), estimasi tiba dari Malang, proteksi paket aman, dan ketentuan COD.',
+    };
   }
 
   return {title, body, handle, seo};
@@ -127,542 +162,634 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 
 export default function PageRoute() {
   const {title, body, handle} = useLoaderData<typeof loader>();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaq(openFaq === idx ? null : idx);
+  };
+
+  const getPageKicker = () => {
+    switch (handle) {
+      case 'tentang-kami':
+        return 'ATELIER BULULAWANG // EST. 2014';
+      case 'kisah-kami':
+        return 'JEJAK LANGKAH // SEBUAH IKHTIAR';
+      case 'keahlian-dan-material':
+        return 'KNOWLEDGE OF LEATHER // ANATOMI MATERIAL';
+      case 'garansi-resmi':
+        return 'KOMITMEN ATELIER // PURNA JUAL';
+      case 'hubungi-kami':
+        return 'ATELIER DIRECT // KONTAK RESMI';
+      case 'perawatan-kulit':
+        return 'LEATHER CARE // PANDUAN MERAWAT';
+      case 'faq':
+        return 'KNOWLEDGE BASE // PERTANYAAN UMUM';
+      case 'layanan-kustom':
+        return 'BESPOKE & CORPORATE // GRAFIR & B2B';
+      case 'pengiriman':
+        return 'LOGISTIK RESMI // EKSPEDISI';
+      default:
+        return 'REVEN LEATHER ATELIER';
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-10 md:py-20 select-none">
-      <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8">
-        {/* Breadcrumb Navigation */}
+    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-12 sm:py-20 select-none">
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Breadcrumb Navigation - Minimalist & Silent */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs text-neutral-500 mb-8 sm:mb-12 font-light"
+          className="flex items-center gap-2 text-[11px] font-mono tracking-wider uppercase text-neutral-400 mb-10 sm:mb-14 font-light"
         >
           <Link to="/" className="hover:text-neutral-900 transition-colors">
             Beranda
           </Link>
           <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-400">Atelier Story</span>
+          <span className="text-neutral-400">Atelier Monograph</span>
           <ChevronRight className="w-3 h-3 text-neutral-400" />
           <span className="text-neutral-900 font-medium">{title}</span>
         </nav>
 
-        {/* Editorial Page Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#C29B4A]/10 text-accent-cognac text-[11px] font-mono font-semibold tracking-[0.22em] uppercase mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Reven Leather Atelier</span>
+        {/* Editorial Page Header - Pure Typography, No Frames */}
+        <header className="mb-14 sm:mb-20 text-center sm:text-left border-b border-[#C29B4A]/25 pb-10 sm:pb-14">
+          <div className="text-[11px] font-mono font-medium tracking-[0.28em] text-[#C29B4A] uppercase mb-4">
+            {getPageKicker()}
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-neutral-900 font-normal tracking-tight leading-tight">
+          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl text-neutral-900 font-normal tracking-tight leading-[1.08]">
             {title}
           </h1>
-          <div className="w-16 h-0.5 bg-[#C29B4A]/40 mx-auto mt-6" />
-        </div>
+          <p className="mt-5 font-serif italic text-lg sm:text-2xl text-neutral-700 leading-relaxed max-w-2xl">
+            {handle === 'tentang-kami' &&
+              'Dedikasi mengolah 100% lembaran kulit sapi asli Nusantara menjadi instrumen harian pria berkarakter.'}
+            {handle === 'kisah-kami' &&
+              'Sebuah perjalanan dari bilik warnet Bululawang 2014 memulangkan puluhan perajin perantau ke desa.'}
+            {handle === 'keahlian-dan-material' &&
+              'Mengenal jiwa tiga karakter kulit sapi alami pilihan: Crazy Horse, Pull-Up, dan Nappa.'}
+            {handle === 'garansi-resmi' &&
+              'Jaminan keaslian 10x lipat dan kartu garansi fisik 1 tahun untuk setiap jahitan dan logam pengerjaan.'}
+            {handle === 'hubungi-kami' &&
+              'Saluran langsung ke workshop kami di Malang untuk konsultasi produk, kustom, dan purna jual.'}
+            {handle === 'perawatan-kulit' &&
+              'Panduan menjaga kelembutan serat, aroma alami, dan kilau patina klasik kulit sapi asli tropis.'}
+            {handle === 'faq' &&
+              'Jawaban transparan seputar keaslian kulit, cara order, garansi, grafir kustom, dan pengiriman.'}
+            {handle === 'layanan-kustom' &&
+              'Personalisasi grafir laser nama dan produksi pesanan souvenir kulit instansi berkualitas tinggi.'}
+            {handle === 'pengiriman' &&
+              'Informasi pengemasan aman, jadwal ekspedisi rekanan, dan perlindungan asuransi paket.'}
+          </p>
+        </header>
 
-        {/* Dynamic Page Editorial Content */}
+        {/* 1. TENTANG KAMI */}
         {handle === 'tentang-kami' && (
-          <div className="space-y-12">
-            {/* Lead Story Card */}
-            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
-              <p className="font-serif text-xl sm:text-2xl text-neutral-900 leading-relaxed font-normal">
-                Di tengah maraknya produk kulit sintetis yang lekas rusak dan mencemari lingkungan,{' '}
-                <span className="text-accent-cognac font-medium">Reven Leather</span> lahir dengan sebuah keyakinan: pria berkarakter layak memiliki instrumen harian yang jujur pada materialnya, kokoh, dan bertambah menawan seiring berjalannya waktu.
+          <article className="space-y-16 sm:space-y-20">
+            {/* Manifesto Paragraph */}
+            <section className="space-y-6">
+              <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
+                Di tengah maraknya produk kulit sintetis yang lekas terkelupas dan mencemari lingkungan,{' '}
+                <strong className="font-medium text-neutral-900">Reven Leather</strong> lahir dari sebuah keyakinan teguh: pria berkarakter layak memiliki instrumen harian yang jujur pada materialnya, kokoh, dan bertambah bernilai seiring berjalannya waktu.
               </p>
-              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-light">
-                Bernaung di bawah <strong>CV Reven Kreatif Industri</strong> di Bululawang, Kabupaten Malang, Jawa Timur, kami mendedikasikan seluruh karya kami untuk mengolah 100% lembaran kulit sapi asli pilihan Nusantara.
+              <p className="text-sm sm:text-base text-neutral-600 font-light leading-relaxed">
+                Bernaung di bawah <strong>CV Reven Kreatif Industri</strong> di Desa Karangrejo, Kecamatan Bululawang, Kabupaten Malang, Jawa Timur, kami mengabdikan seluruh proses pengerjaan untuk mengolah 100% lembaran kulit sapi asli kualitas terbaik tanpa oplosan sintetis.
               </p>
-            </div>
+            </section>
 
-            {/* 3 Value Pillars */}
-            <div>
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 mb-6">
-                Tiga Pilar Nilai Brand
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
-                  <div className="w-10 h-10 rounded-full bg-[#C29B4A]/10 text-accent-cognac flex items-center justify-center font-serif font-bold text-sm">
+            {/* 3 Value Pillars - Flat Editorial Columns */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                TIGA PRINSIP UTAMA // PILAR BRAND
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+                <div className="space-y-3">
+                  <div className="font-serif text-3xl sm:text-4xl text-[#C29B4A]/80 font-light">
                     01
                   </div>
-                  <h4 className="font-serif text-lg font-semibold text-neutral-900">
+                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900">
                     100% Kulit Sapi Asli
-                  </h4>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
-                    Murni lembaran kulit sapi alami tanpa kompromi sintetis PU/PVC: Crazy Horse, Pull-Up, dan Nappa Grade A.
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Murni lembaran kulit sapi alami grade pilihan. Kami menolak penggunaan kulit sintetis PU, PVC, atau imitasi yang mudah getas dan pecah.
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
-                  <div className="w-10 h-10 rounded-full bg-[#C29B4A]/10 text-accent-cognac flex items-center justify-center font-serif font-bold text-sm">
+                <div className="space-y-3">
+                  <div className="font-serif text-3xl sm:text-4xl text-[#C29B4A]/80 font-light">
                     02
                   </div>
-                  <h4 className="font-serif text-lg font-semibold text-neutral-900">
+                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900">
                     Perajin Lokal Berdaya
-                  </h4>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
-                    Dikerjakan dengan presisi tangan oleh artisan lokal di Bululawang dan Dampit, Malang Raya yang mandiri di desa sendiri.
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Diproduksi langsung oleh tangan-tangan terampil artisan lokal Bululawang dan Dampit, Malang Raya, menghidupkan kemandirian ekonomi desa.
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
-                  <div className="w-10 h-10 rounded-full bg-[#C29B4A]/10 text-accent-cognac flex items-center justify-center font-serif font-bold text-sm">
+                <div className="space-y-3">
+                  <div className="font-serif text-3xl sm:text-4xl text-[#C29B4A]/80 font-light">
                     03
                   </div>
-                  <h4 className="font-serif text-lg font-semibold text-neutral-900">
+                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900">
                     Evolusi Patina Alami
-                  </h4>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
-                    <em>More Than Leather, It’s Character</em>. Kulit menyerap minyak alami tangan Anda dan memancarkan kilau patina unik.
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    <em>More Than Leather, It’s Character</em>. Seiring pemakaian, kulit menyerap minyak alami tangan dan menumbuhkan kilau patina antik yang unik bagi pemiliknya.
                   </p>
                 </div>
               </div>
-            </div>
+            </section>
 
-            {/* Dedication Statistics Grid */}
-            <div className="p-8 sm:p-10 rounded-3xl bg-[#0E0C0A] text-white shadow-xl">
-              <div className="text-center mb-8">
-                <span className="text-[10px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                  Jejak Dedikasi Kami
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white mt-1">
-                  Karya Nyata dari Bululawang untuk Dunia
-                </h3>
+            {/* Dedication Statistics - Flat Atelier Registry */}
+            <section className="border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold mb-8">
+                CATATAN JEJAK // DEDIKASI NYATA
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                <div className="space-y-1">
-                  <div className="font-serif text-3xl sm:text-4xl text-[#C29B4A] font-normal">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
+                <div className="space-y-1.5">
+                  <div className="font-serif text-4xl sm:text-5xl text-neutral-900 font-normal">
                     2014
                   </div>
-                  <div className="text-xs text-neutral-300 font-medium">Awal Perjalanan</div>
-                  <div className="text-[11px] text-neutral-500 font-light">Bilik warnet Bululawang</div>
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#C29B4A]">
+                    Tahun Berdiri
+                  </div>
+                  <div className="text-xs text-neutral-500 font-light">
+                    Berawal dari bilik warnet desa Bululawang
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="font-serif text-3xl sm:text-4xl text-[#C29B4A] font-normal">
+
+                <div className="space-y-1.5">
+                  <div className="font-serif text-4xl sm:text-5xl text-neutral-900 font-normal">
                     100%
                   </div>
-                  <div className="text-xs text-neutral-300 font-medium">Kulit Sapi Asli</div>
-                  <div className="text-[11px] text-neutral-500 font-light">Jaminan garansi 10x lipat</div>
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#C29B4A]">
+                    Kulit Sapi Murni
+                  </div>
+                  <div className="text-xs text-neutral-500 font-light">
+                    Jaminan garansi uang kembali 10x lipat
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="font-serif text-3xl sm:text-4xl text-[#C29B4A] font-normal">
+
+                <div className="space-y-1.5">
+                  <div className="font-serif text-4xl sm:text-5xl text-neutral-900 font-normal">
                     1 Tahun
                   </div>
-                  <div className="text-xs text-neutral-300 font-medium">Garansi Servis</div>
-                  <div className="text-[11px] text-neutral-500 font-light">Kartu garansi fisik resmi</div>
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#C29B4A]">
+                    Garansi Servis
+                  </div>
+                  <div className="text-xs text-neutral-500 font-light">
+                    Kartu fisik resmi reparasi gratis
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="font-serif text-3xl sm:text-4xl text-[#C29B4A] font-normal">
+
+                <div className="space-y-1.5">
+                  <div className="font-serif text-4xl sm:text-5xl text-neutral-900 font-normal">
                     6 Negara
                   </div>
-                  <div className="text-xs text-neutral-300 font-medium">Jangkauan Ekspor</div>
-                  <div className="text-[11px] text-neutral-500 font-light">ASEAN &amp; Asia Timur</div>
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#C29B4A]">
+                    Pasar Ekspor
+                  </div>
+                  <div className="text-xs text-neutral-500 font-light">
+                    Karya Nusantara ke Asia Tenggara &amp; Timur
+                  </div>
                 </div>
               </div>
-            </div>
+            </section>
 
             {/* Standar Mutu Detail */}
-            <div className="p-7 sm:p-10 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-4">
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal">
-                Standar Mutu Tanpa Kompromi
-              </h3>
-              <p className="text-sm text-neutral-700 leading-relaxed font-light">
-                Ketahanan struktural menjadi prioritas mutlak kami: benang nilon berpilin lapis lilin anti-putus yang tahan terhadap kelembapan tropis, ritsleting paduan logam kuningan anti-karat standar ekspor, serta tepian potongan kulit yang dihaluskan secara manual menggunakan lilin lebah murni (<em>beeswax</em>).
+            <section className="border-t border-[#E8E2D8] pt-12 sm:pt-16 space-y-4">
+              <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
+                Standar Pengerjaan Tanpa Kompromi
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600 font-light leading-relaxed">
+                Ketahanan konstruksi adalah tolok ukur utama kami. Setiap lembaran dijahit menggunakan benang nilon berpilin lapis lilin (<em>waxed thread</em>) anti-putus yang tahan kelembapan tropis. Ritsleting menggunakan paduan logam kuningan anti-karat berstandar ekspor, dan tepian kulit dihaluskan secara bertahap dengan segel lilin lebah murni (<em>beeswax burnish</em>).
               </p>
-            </div>
-          </div>
+            </section>
+          </article>
         )}
 
+        {/* 2. KISAH KAMI */}
         {handle === 'kisah-kami' && (
-          <div className="space-y-12">
-            {/* Story Card */}
-            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
-              <h3 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
+          <article className="space-y-16 sm:space-y-20">
+            {/* Story Lede */}
+            <section className="space-y-6">
+              <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
                 Sebuah Ikhtiar dari Bululawang
-              </h3>
-              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-light">
-                Tahun 2014, di sebuah sudut gang di Bululawang, Kabupaten Malang, <strong>Galih Tri Pamungkas</strong> (usia 20 tahun) bersama sepupunya <strong>Fajar Teguh Pribadi</strong> mengamati kenyataan pahit: banyak perajin kulit tradisional di kampung mereka kehilangan pesanan dan terpaksa merantau ke luar pulau demi menafkahi keluarga.
+              </h2>
+              <p className="text-base sm:text-lg text-neutral-700 font-light leading-relaxed">
+                Tahun 2014, di sebuah sudut gang kecil di Bululawang, Kabupaten Malang, <strong>Galih Tri Pamungkas</strong> (usia 20 tahun) bersama sepupunya <strong>Fajar Teguh Pribadi</strong> mengamati keprihatinan bersama: banyak perajin kulit tradisional di kampung halaman mereka kehilangan pesanan dan terpaksa merantau ke luar pulau demi menafkahi keluarga.
               </p>
-              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-light">
-                Tanpa modal uang tunai, mereka memulai dari hal paling mendasar: meminjam contoh dompet kulit dari perajin, memotretnya di teras rumah beralas kayu dengan kamera ponsel seadanya, lalu menyewa bilik warnet malam hari untuk mengunggahnya ke forum digital dan marketplace.
+              <p className="text-sm sm:text-base text-neutral-600 font-light leading-relaxed">
+                Tanpa modal uang tunai, mereka memulai dari hal paling mendasar: meminjam contoh dompet kulit dari perajin setempat, memotretnya di teras rumah beralas kayu dengan kamera ponsel seadanya, lalu menyewa bilik warnet malam hari untuk memperkenalkan karya tersebut ke pasar digital Nusantara.
               </p>
+            </section>
 
-              {/* Founder Quote */}
-              <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF8F5] bg-accent-cognac/5 relative mt-8">
-                <Quote className="w-8 h-8 text-[#C29B4A]/30 absolute top-4 right-4" />
-                <p className="font-serif text-base sm:text-lg text-neutral-800 italic leading-relaxed">
-                  “Kami tidak memulai dengan pabrik megah. Kami memulai dengan sepeda motor tua yang mengangkut paket satu per satu ke agen ekspedisi di malam hari, dengan janji pada perajin bahwa karya mereka berharga dan dicari orang.”
-                </p>
-                <div className="mt-4 text-xs font-mono font-medium text-accent-cognac uppercase tracking-wider">
-                  — Galih Tri Pamungkas, Pendiri Reven Leather
-                </div>
+            {/* Founder Quote - Flat Editorial Pull Quote */}
+            <section className="border-y border-[#C29B4A]/30 py-8 sm:py-12 my-10 space-y-4">
+              <Quote className="w-8 h-8 text-[#C29B4A]/50" />
+              <p className="font-serif italic text-xl sm:text-2xl md:text-3xl text-neutral-900 leading-relaxed font-normal">
+                “Kami tidak memulai dengan pabrik megah. Kami memulai dengan sepeda motor tua yang mengangkut paket satu per satu ke agen ekspedisi di malam hari, dengan sebuah janji sederhana pada perajin: bahwa karya tangan mereka berharga dan dicari orang.”
+              </p>
+              <div className="text-xs font-mono font-medium text-[#C29B4A] tracking-[0.2em] uppercase pt-2">
+                — Galih Tri Pamungkas, Pendiri Reven Leather
               </div>
-            </div>
+            </section>
 
-            {/* Timeline Milestones */}
-            <div>
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 mb-6">
-                Tonggak Perjalanan Reven Leather
-              </h3>
-              <div className="space-y-4">
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-start gap-4">
-                  <div className="px-3 py-1.5 rounded-xl bg-[#C29B4A]/10 text-accent-cognac font-mono text-xs font-bold shrink-0">
+            {/* Timeline - Flat Vertical Editorial List */}
+            <section className="space-y-10">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                TONGGAK PERJALANAN // KRONIK ATELIER
+              </div>
+              <div className="space-y-8">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 pb-8 border-b border-[#E8E2D8]">
+                  <div className="md:col-span-3 font-mono text-sm font-semibold text-[#C29B4A] tracking-wider">
                     2014
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-neutral-900">Langkah Pertama</h4>
-                    <p className="text-xs text-neutral-600 font-light mt-1">
-                      Bermodalkan tekad dan kamera ponsel di bilik warnet Bululawang, mempromosikan karya perajin lokal ke seluruh Nusantara.
+                  <div className="md:col-span-9 space-y-1.5">
+                    <h3 className="font-serif text-lg sm:text-xl font-normal text-neutral-900">
+                      Langkah Pertama di Bilik Warnet
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                      Bermodalkan kamera ponsel dan tekad mandiri di Bululawang, mempromosikan hasil karya perajin lokal ke seluruh penjuru Nusantara.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-start gap-4">
-                  <div className="px-3 py-1.5 rounded-xl bg-[#C29B4A]/10 text-accent-cognac font-mono text-xs font-bold shrink-0">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 pb-8 border-b border-[#E8E2D8]">
+                  <div className="md:col-span-3 font-mono text-sm font-semibold text-[#C29B4A] tracking-wider">
                     2016
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-neutral-900">Memulangkan Perajin Perantau</h4>
-                    <p className="text-xs text-neutral-600 font-light mt-1">
-                      Pesanan mulai stabil. Puluhan perajin yang merantau ke luar daerah dipulangkan agar bisa berkarya mandiri dekat keluarga di desa.
+                  <div className="md:col-span-9 space-y-1.5">
+                    <h3 className="font-serif text-lg sm:text-xl font-normal text-neutral-900">
+                      Memulangkan Perajin Perantau
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                      Pesanan mulai stabil. Puluhan perajin yang merantau ke luar daerah dipulangkan agar bisa berkarya secara mandiri di desa sendiri dekat keluarga tercinta.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-start gap-4">
-                  <div className="px-3 py-1.5 rounded-xl bg-[#C29B4A]/10 text-accent-cognac font-mono text-xs font-bold shrink-0">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 pb-8 border-b border-[#E8E2D8]">
+                  <div className="md:col-span-3 font-mono text-sm font-semibold text-[#C29B4A] tracking-wider">
                     2019
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-neutral-900">Badan Hukum &amp; Workshop Mandiri</h4>
-                    <p className="text-xs text-neutral-600 font-light mt-1">
-                      Meresmikan badan hukum CV Reven Kreatif Industri dan mendirikan workshop mandiri di Desa Karangrejo, Bululawang.
+                  <div className="md:col-span-9 space-y-1.5">
+                    <h3 className="font-serif text-lg sm:text-xl font-normal text-neutral-900">
+                      Badan Hukum &amp; Workshop Mandiri
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                      Meresmikan badan hukum CV Reven Kreatif Industri dan mendirikan workshop terpadu di Desa Karangrejo, Bululawang.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-start gap-4">
-                  <div className="px-3 py-1.5 rounded-xl bg-accent-cognac text-white font-mono text-xs font-bold shrink-0">
-                    KINI
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
+                  <div className="md:col-span-3 font-mono text-sm font-semibold text-[#8F4820] tracking-wider">
+                    SEKARANG
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-neutral-900">Menembus Pasar Internasional</h4>
-                    <p className="text-xs text-neutral-600 font-light mt-1">
+                  <div className="md:col-span-9 space-y-1.5">
+                    <h3 className="font-serif text-lg sm:text-xl font-normal text-neutral-900">
+                      Menembus Pasar Internasional
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
                       Memberdayakan puluhan artisan lokal serta melayani pengiriman ekspor ke Malaysia, Singapura, Thailand, Brunei, dan China.
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </section>
+          </article>
         )}
 
+        {/* 3. MATERIAL & KEAHLIAN */}
         {handle === 'keahlian-dan-material' && (
-          <div className="space-y-12">
-            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
-              <p className="font-serif text-xl sm:text-2xl text-neutral-900 leading-relaxed font-normal">
-                Kulit sapi asli adalah material organik yang bernyawa. Setiap lembarannya memiliki sejarah—kerutan alami, pori-pori bernapas, dan kepadatan serat yang tidak akan pernah bisa ditiru oleh pabrik plastik sintetis manapun.
+          <article className="space-y-16 sm:space-y-20">
+            {/* Lede Philosophy */}
+            <section className="space-y-4">
+              <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
+                Kulit sapi asli adalah material organik yang bernyawa. Setiap lembarannya memiliki sidik jari alam—kerutan alami, pori-pori bernapas, dan kepadatan serat yang tidak akan pernah bisa ditiru oleh pabrik plastik sintetis manapun.
               </p>
-            </div>
+            </section>
 
-            {/* 3 Leather Characters */}
-            <div>
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 mb-6">
-                Tiga Karakter Kulit Utama Reven
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-3">
-                  <div className="px-2.5 py-1 rounded-md bg-[#C29B4A]/15 text-accent-cognac font-mono text-[10px] font-bold uppercase tracking-wider inline-block">
-                    Ikonik &amp; Vintage
-                  </div>
-                  <h4 className="font-serif text-lg font-semibold text-neutral-900">
+            {/* 3 Leather Types - Flat Editorial Columns */}
+            <section className="space-y-10 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                TIGA KARAKTER KULIT UTAMA // ATELIER SELECTION
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+                <div className="space-y-3">
+                  <span className="text-[10px] font-mono font-medium text-[#C29B4A] tracking-[0.2em] uppercase block">
+                    IKONIK &amp; VINTAGE
+                  </span>
+                  <h2 className="font-serif text-2xl font-normal text-neutral-900">
                     Crazy Horse Leather
-                  </h4>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
-                    Diresapi lapisan lilin alami (<em>micro-wax</em>) melalui penyamakan panas. Menghasilkan efek goresan vintage dramatis yang memudar saat diusap, serta membentuk lapisan kilau patina antik yang menawan.
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Diresapi lapisan lilin alami (<em>micro-wax</em>) melalui penyamakan panas. Menghasilkan efek goresan vintage dramatis yang memudar saat diusap, serta membentuk lapisan kilau patina antik yang unik seiring waktu.
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-3">
-                  <div className="px-2.5 py-1 rounded-md bg-[#C29B4A]/15 text-accent-cognac font-mono text-[10px] font-bold uppercase tracking-wider inline-block">
-                    Lentur &amp; Dinamis
-                  </div>
-                  <h4 className="font-serif text-lg font-semibold text-neutral-900">
+                <div className="space-y-3">
+                  <span className="text-[10px] font-mono font-medium text-[#C29B4A] tracking-[0.2em] uppercase block">
+                    LENTUR &amp; DINAMIS
+                  </span>
+                  <h2 className="font-serif text-2xl font-normal text-neutral-900">
                     Pull-Up Leather
-                  </h4>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
                     Diolah dengan minyak alami khusus menghasilkan tekstur luar biasa lentur (<em>supple</em>). Ketika ditekuk, warnanya berpendar lebih cerah sebelum kembali ke rona asli, menciptakan kedalaman warna yang hidup.
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-3">
-                  <div className="px-2.5 py-1 rounded-md bg-[#C29B4A]/15 text-accent-cognac font-mono text-[10px] font-bold uppercase tracking-wider inline-block">
-                    Halus &amp; Formal
-                  </div>
-                  <h4 className="font-serif text-lg font-semibold text-neutral-900">
+                <div className="space-y-3">
+                  <span className="text-[10px] font-mono font-medium text-[#C29B4A] tracking-[0.2em] uppercase block">
+                    HALUS &amp; FORMAL
+                  </span>
+                  <h2 className="font-serif text-2xl font-normal text-neutral-900">
                     Nappa &amp; Milled Leather
-                  </h4>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
                     Diproses melalui drum penyamakan berputar untuk menonjolkan tekstur butiran (<em>grain</em>) alami tanpa polesan berlebih. Menghadirkan karakter lembut dan berwibawa untuk gaya formal eksekutif.
                   </p>
                 </div>
               </div>
-            </div>
+            </section>
 
-            {/* Craftsmanship Details */}
-            <div className="p-7 sm:p-10 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal">
-                Presisi Pengerjaan Tangan
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {/* Presisi Konstruksi - Flat Specification List */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                ANATOMI KETAHANAN // STANDAR PRODUKSI
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
                 <div className="space-y-2">
-                  <div className="font-semibold text-sm text-neutral-900">Benang Nilon Tugas Berat</div>
+                  <h3 className="font-serif text-lg text-neutral-900 font-normal">
+                    Benang Nilon Tugas Berat
+                  </h3>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Benang nilon berpilin lapis lilin anti-putus yang tahan terhadap kelembapan tropis dan gesekan harian.
+                    Benang nilon berpilin lapis lilin anti-putus yang tahan terhadap kelembapan tropis, air hujan, dan tarikan harian.
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <div className="font-semibold text-sm text-neutral-900">Logam Anti-Karat</div>
+                  <h3 className="font-serif text-lg text-neutral-900 font-normal">
+                    Logam Kuningan Solid
+                  </h3>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Ritsleting YKK original dan hardware paduan logam solid bersepuh antik yang tidak pudar atau berkarat.
+                    Ritsleting YKK original dan hardware paduan logam kuningan padat bersepuh antik yang tidak luntur atau berkarat.
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <div className="font-semibold text-sm text-neutral-900">Hand-Burnished Edges</div>
+                  <h3 className="font-serif text-lg text-neutral-900 font-normal">
+                    Hand-Burnished Edges
+                  </h3>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
                     Tepian potongan kulit dihaluskan bertahap dengan amplas mikro dan segel lilin lebah murni (<em>beeswax</em>).
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
+            </section>
+          </article>
         )}
 
+        {/* 4. GARANSI RESMI */}
         {handle === 'garansi-resmi' && (
-          <div className="space-y-12">
-            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-4">
-              <p className="font-serif text-xl sm:text-2xl text-neutral-900 leading-relaxed font-normal">
-                Kepercayaan Anda adalah amanah kami. Setiap produk yang diproduksi di workshop kami di Bululawang dilindungi komitmen purna jual yang nyata:
+          <article className="space-y-16 sm:space-y-20">
+            <section className="space-y-4">
+              <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
+                Kepercayaan Anda adalah amanah kehormatan kami. Setiap produk yang diproduksi di workshop kami di Bululawang dilindungi komitmen purna jual yang nyata dan transparan.
               </p>
-            </div>
+            </section>
 
-            {/* 4 Guarantees */}
-            <div>
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 mb-6">
-                4 Jaminan Perlindungan Utama
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
-                  <div className="flex items-center gap-2 text-accent-cognac font-serif font-bold text-base">
-                    <Award className="w-5 h-5 text-[#C29B4A]" />
-                    <span>Garansi Keaslian 10x Lipat</span>
+            {/* 4 Guarantees - Flat Editorial Grid */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                EMPAT JAMINAN PERLINDUNGAN // RESMI REVEN
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-12">
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <Award className="w-4 h-4 text-[#C29B4A]" />
+                    <span>Jaminan Keaslian 10x Lipat</span>
                   </div>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    100% Kulit Sapi Alami Murni
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
                     Jika terbukti produk kami menggunakan bahan sintetis atau bukan kulit sapi asli, kami mengembalikan uang Anda 10x lipat tanpa berbelit.
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
-                  <div className="flex items-center gap-2 text-accent-cognac font-serif font-bold text-base">
-                    <ShieldCheck className="w-5 h-5 text-[#C29B4A]" />
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <ShieldCheck className="w-4 h-4 text-[#C29B4A]" />
                     <span>Kartu Garansi Fisik 1 Tahun</span>
                   </div>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
-                    Perbaikan gratis atas kerusakan resleting, jahitan terlepas, dan kaitan logam selama 12 bulan penuh dari tanggal pembelian.
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    Perbaikan Gratis Komponen Utama
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Perbaikan gratis atas kerusakan resleting, jahitan terlepas, dan kaitan logam selama 12 bulan penuh sejak tanggal pembelian.
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
-                  <div className="flex items-center gap-2 text-accent-cognac font-serif font-bold text-base">
-                    <Sparkles className="w-5 h-5 text-[#C29B4A]" />
-                    <span>Cacat Pabrik Langsung Ganti Baru</span>
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <Sparkles className="w-4 h-4 text-[#C29B4A]" />
+                    <span>Cacat Pabrik Langsung Ganti</span>
                   </div>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    Penggantian Unit Baru
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
                     Bila paket tiba dalam kondisi cacat produksi, langsung kami kirimkan unit pengganti baru tanpa biaya tambahan sepeser pun.
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
-                  <div className="flex items-center gap-2 text-accent-cognac font-serif font-bold text-base">
-                    <Truck className="w-5 h-5 text-[#C29B4A]" />
-                    <span>100% Asuransi Pengiriman</span>
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <Truck className="w-4 h-4 text-[#C29B4A]" />
+                    <span>Proteksi Pengiriman Penuh</span>
                   </div>
-                  <p className="text-xs text-neutral-600 leading-relaxed font-light">
-                    Jaminan penggantian penuh jika pesanan Anda mengalami kendala atau hilang selama proses ekspedisi kurir.
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    Asuransi Pengiriman Aman
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Jaminan penggantian penuh jika pesanan Anda mengalami kendala kerusakan fisik atau hilang selama proses ekspedisi kurir.
                   </p>
                 </div>
               </div>
-            </div>
+            </section>
 
-            {/* 4 Steps Claim */}
-            <div className="p-7 sm:p-10 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal">
-                4 Langkah Mudah Klaim Garansi
-              </h3>
-              <div className="space-y-4">
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#FAF8F5]">
-                  <span className="w-7 h-7 rounded-full bg-accent-cognac text-white font-mono text-xs flex items-center justify-center font-bold shrink-0">
-                    1
-                  </span>
-                  <div>
-                    <div className="text-xs font-semibold text-neutral-900">Hubungi WhatsApp Layanan Garansi</div>
-                    <p className="text-xs text-neutral-600 font-light mt-0.5">
-                      Chat langsung ke nomor resmi:{' '}
-                      <a
-                        href="https://wa.me/6285852289466"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-accent-cognac font-semibold underline"
-                      >
-                        +62 858-5228-9466
-                      </a>
-                    </p>
+            {/* 4 Steps Claim - Flat Sequential Steps */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                PROSEDUR KLAIM // EMPAT TAHAPAN MUDAH
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div className="space-y-2">
+                  <div className="font-mono text-xs text-[#C29B4A] font-semibold">
+                    TAHAP 01
                   </div>
+                  <h4 className="font-serif text-base text-neutral-900 font-medium">
+                    WhatsApp Layanan Garansi
+                  </h4>
+                  <p className="text-xs text-neutral-600 font-light leading-relaxed">
+                    Hubungi nomor resmi:{' '}
+                    <a
+                      href="https://wa.me/6285852289466"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[#8F4820] font-medium underline underline-offset-4"
+                    >
+                      +62 858-5228-9466
+                    </a>
+                  </p>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#FAF8F5]">
-                  <span className="w-7 h-7 rounded-full bg-accent-cognac text-white font-mono text-xs flex items-center justify-center font-bold shrink-0">
-                    2
-                  </span>
-                  <div>
-                    <div className="text-xs font-semibold text-neutral-900">Sertakan Bukti &amp; Kartu Garansi</div>
-                    <p className="text-xs text-neutral-600 font-light mt-0.5">
-                      Kirimkan foto/video bagian yang membutuhkan perbaikan beserta foto Kartu Garansi Fisik Anda.
-                    </p>
+                <div className="space-y-2">
+                  <div className="font-mono text-xs text-[#C29B4A] font-semibold">
+                    TAHAP 02
                   </div>
+                  <h4 className="font-serif text-base text-neutral-900 font-medium">
+                    Sertakan Bukti &amp; Kartu
+                  </h4>
+                  <p className="text-xs text-neutral-600 font-light leading-relaxed">
+                    Kirimkan foto/video bagian yang membutuhkan perbaikan beserta foto Kartu Garansi Fisik Anda.
+                  </p>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#FAF8F5]">
-                  <span className="w-7 h-7 rounded-full bg-accent-cognac text-white font-mono text-xs flex items-center justify-center font-bold shrink-0">
-                    3
-                  </span>
-                  <div>
-                    <div className="text-xs font-semibold text-neutral-900">Kirimkan Produk ke Workshop</div>
-                    <p className="text-xs text-neutral-600 font-light mt-0.5">
-                      Kirim produk ke Workshop Resmi CV Reven Kreatif Industri di Bululawang, Malang.
-                    </p>
+                <div className="space-y-2">
+                  <div className="font-mono text-xs text-[#C29B4A] font-semibold">
+                    TAHAP 03
                   </div>
+                  <h4 className="font-serif text-base text-neutral-900 font-medium">
+                    Kirim ke Workshop
+                  </h4>
+                  <p className="text-xs text-neutral-600 font-light leading-relaxed">
+                    Kirim produk ke Workshop Resmi CV Reven Kreatif Industri di Bululawang, Malang.
+                  </p>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#FAF8F5]">
-                  <span className="w-7 h-7 rounded-full bg-accent-cognac text-white font-mono text-xs flex items-center justify-center font-bold shrink-0">
-                    4
-                  </span>
-                  <div>
-                    <div className="text-xs font-semibold text-neutral-900">Servis Tangan Artisan &amp; Kirim Kembali</div>
-                    <p className="text-xs text-neutral-600 font-light mt-0.5">
-                      Tim artisan kami memperbaiki jahitan/hardware dan mengirimkan kembali produk sempurna ke alamat Anda.
-                    </p>
+                <div className="space-y-2">
+                  <div className="font-mono text-xs text-[#C29B4A] font-semibold">
+                    TAHAP 04
                   </div>
+                  <h4 className="font-serif text-base text-neutral-900 font-medium">
+                    Servis &amp; Kirim Kembali
+                  </h4>
+                  <p className="text-xs text-neutral-600 font-light leading-relaxed">
+                    Artisan kami memperbaiki jahitan/hardware dan mengirimkan kembali produk sempurna ke alamat Anda.
+                  </p>
                 </div>
               </div>
-            </div>
-          </div>
+            </section>
+          </article>
         )}
 
+        {/* 5. HUBUNGI KAMI */}
         {handle === 'hubungi-kami' && (
-          <div className="space-y-12">
-            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-4">
-              <p className="font-serif text-xl sm:text-2xl text-neutral-900 leading-relaxed font-normal">
-                Ada pertanyaan seputar produk, perawatan bahan kulit, klaim garansi, atau pemesanan kustom korporat? Tim resmi kami siap melayani Anda.
+          <article className="space-y-16 sm:space-y-20">
+            <section className="space-y-4">
+              <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
+                Ada pertanyaan seputar produk, perawatan bahan kulit, klaim garansi, atau pemesanan kustom korporat? Tim pengrajin dan konsultan kami siap melayani Anda.
               </p>
-            </div>
+            </section>
 
-            {/* 4 Dedicated WhatsApp Channels */}
-            <div>
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 mb-6">
-                Saluran WhatsApp Layanan Pelanggan
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {/* 4 WhatsApp Channels - Flat List */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                SALURAN WHATSAPP // KONSULTASI LANGSUNG
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
                 <a
                   href="https://wa.me/6281233445636"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-6 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-md transition-all flex items-start justify-between group"
+                  className="group block space-y-1.5 pb-6 border-b border-[#E8E2D8] hover:border-[#C29B4A] transition-colors"
                 >
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-accent-cognac uppercase tracking-wider font-semibold">
-                      Model &amp; Stok
-                    </span>
-                    <h4 className="font-semibold text-sm text-neutral-900 group-hover:text-accent-cognac transition-colors">
+                  <span className="text-[10px] font-mono text-[#C29B4A] uppercase tracking-[0.2em] font-semibold">
+                    MODEL &amp; KETERSEDIAAN
+                  </span>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors">
                       Konsultasi Produk 1
-                    </h4>
-                    <p className="text-xs text-neutral-500 font-light font-mono">
-                      +62 812-3344-5636
-                    </p>
+                    </h3>
+                    <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   </div>
-                  <MessageCircle className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" />
+                  <p className="text-xs font-mono text-neutral-500">
+                    +62 812-3344-5636
+                  </p>
                 </a>
 
                 <a
                   href="https://wa.me/6281360020852"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-6 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-md transition-all flex items-start justify-between group"
+                  className="group block space-y-1.5 pb-6 border-b border-[#E8E2D8] hover:border-[#C29B4A] transition-colors"
                 >
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-accent-cognac uppercase tracking-wider font-semibold">
-                      Spesifikasi &amp; Ukuran
-                    </span>
-                    <h4 className="font-semibold text-sm text-neutral-900 group-hover:text-accent-cognac transition-colors">
+                  <span className="text-[10px] font-mono text-[#C29B4A] uppercase tracking-[0.2em] font-semibold">
+                    SPESIFIKASI &amp; UKURAN
+                  </span>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors">
                       Konsultasi Produk 2
-                    </h4>
-                    <p className="text-xs text-neutral-500 font-light font-mono">
-                      +62 813-6002-0852
-                    </p>
+                    </h3>
+                    <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   </div>
-                  <MessageCircle className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" />
+                  <p className="text-xs font-mono text-neutral-500">
+                    +62 813-6002-0852
+                  </p>
                 </a>
 
                 <a
                   href="https://wa.me/6288295894822"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-6 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-md transition-all flex items-start justify-between group"
+                  className="group block space-y-1.5 pb-6 border-b border-[#E8E2D8] hover:border-[#C29B4A] transition-colors"
                 >
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-accent-cognac uppercase tracking-wider font-semibold">
-                      Korporat &amp; B2B
-                    </span>
-                    <h4 className="font-semibold text-sm text-neutral-900 group-hover:text-accent-cognac transition-colors">
+                  <span className="text-[10px] font-mono text-[#C29B4A] uppercase tracking-[0.2em] font-semibold">
+                    KORPORAT &amp; B2B
+                  </span>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors">
                       Pemesanan Custom / Souvenir
-                    </h4>
-                    <p className="text-xs text-neutral-500 font-light font-mono">
-                      +62 882-9589-4822
-                    </p>
+                    </h3>
+                    <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   </div>
-                  <MessageCircle className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" />
+                  <p className="text-xs font-mono text-neutral-500">
+                    +62 882-9589-4822
+                  </p>
                 </a>
 
                 <a
                   href="https://wa.me/6285852289466"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-6 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-md transition-all flex items-start justify-between group"
+                  className="group block space-y-1.5 pb-6 border-b border-[#E8E2D8] hover:border-[#C29B4A] transition-colors"
                 >
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-accent-cognac uppercase tracking-wider font-semibold">
-                      Klaim &amp; Servis
-                    </span>
-                    <h4 className="font-semibold text-sm text-neutral-900 group-hover:text-accent-cognac transition-colors">
+                  <span className="text-[10px] font-mono text-[#C29B4A] uppercase tracking-[0.2em] font-semibold">
+                    KLAIM &amp; SERVIS
+                  </span>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-serif text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors">
                       Layanan Garansi 1 Tahun
-                    </h4>
-                    <p className="text-xs text-neutral-500 font-light font-mono">
-                      +62 858-5228-9466
-                    </p>
+                    </h3>
+                    <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   </div>
-                  <MessageCircle className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" />
+                  <p className="text-xs font-mono text-neutral-500">
+                    +62 858-5228-9466
+                  </p>
                 </a>
               </div>
-            </div>
+            </section>
 
-            {/* Workshop Address & Operational Hours */}
-            <div className="p-7 sm:p-10 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
-              <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal">
-                Kantor &amp; Workshop Resmi
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-neutral-600 font-light leading-relaxed">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-neutral-900 font-semibold">
-                    <MapPin className="w-4 h-4 text-accent-cognac" />
-                    <span>CV Reven Kreatif Industri</span>
-                  </div>
+            {/* Workshop Address & Operating Hours - Flat Layout */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                KANTOR &amp; WORKSHOP RESMI // BULULAWANG
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                <div className="space-y-3">
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    CV Reven Kreatif Industri
+                  </h3>
                   <p>
                     Jl. Pahlawan I No. 90, Dusun Krajan RT 04 / RW 02, Desa Karangrejo, Kec. Bululawang, Kabupaten Malang, Jawa Timur 65171, Indonesia.
                   </p>
@@ -671,90 +798,391 @@ export default function PageRoute() {
                       href="https://maps.google.com/?q=CV+Reven+Kreatif+Industri+Bululawang+Malang"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#C29B4A]/10 text-accent-cognac font-medium hover:bg-[#C29B4A]/20 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#8F4820] font-medium underline underline-offset-4 hover:text-neutral-900 transition-colors"
                     >
-                      <MapPin className="w-3.5 h-3.5" />
+                      <MapPin className="w-3.5 h-3.5 text-[#C29B4A]" />
                       <span>Petunjuk Arah Google Maps</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
                 </div>
 
-                <div className="space-y-3">
-                  <div className="flex items-start gap-2">
-                    <Clock className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-medium text-neutral-900 block">Jam Operasional:</span>
-                      <span>Senin – Sabtu: 08.00 – 17.00 WIB (Minggu &amp; Libur Nasional Tutup)</span>
+                <div className="space-y-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 text-neutral-900 font-medium">
+                      <Clock className="w-4 h-4 text-[#C29B4A]" />
+                      <span>Jam Operasional Workshop</span>
                     </div>
+                    <p className="pl-6 text-neutral-600">
+                      Senin – Sabtu: 08.00 – 17.00 WIB<br />
+                      <span className="text-neutral-400">Minggu &amp; Libur Nasional Tutup</span>
+                    </p>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <Mail className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-medium text-neutral-900 block">Email Resmi:</span>
-                      <a href="mailto:revenleather@gmail.com" className="underline hover:text-neutral-900">
+
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 text-neutral-900 font-medium">
+                      <Mail className="w-4 h-4 text-[#C29B4A]" />
+                      <span>Email Korespondensi</span>
+                    </div>
+                    <p className="pl-6">
+                      <a href="mailto:revenleather@gmail.com" className="text-[#8F4820] underline underline-offset-4">
                         revenleather@gmail.com
                       </a>
-                    </div>
+                    </p>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </section>
+          </article>
         )}
 
-        {/* Generic Page Fallback */}
-        {body && !['tentang-kami', 'kisah-kami', 'keahlian-dan-material', 'garansi-resmi', 'hubungi-kami'].includes(handle) && (
-          <div className="bg-white p-6 sm:p-10 md:p-12 rounded-3xl shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
-            <div
-              className="prose prose-neutral max-w-none leading-relaxed prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl prose-h3:text-xl prose-p:text-neutral-700"
-              dangerouslySetInnerHTML={{__html: body}}
-            />
-          </div>
+        {/* 6. PERAWATAN KULIT */}
+        {handle === 'perawatan-kulit' && (
+          <article className="space-y-16 sm:space-y-20">
+            <section className="space-y-4">
+              <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
+                Kulit sapi asli adalah material hidup yang akan menua bersama Anda. Dengan perawatan sederhana yang tepat, tas dan dompet Reven Leather Anda tidak hanya awet berpuluh tahun, namun akan memancarkan kilau patina antik yang tak ternilai harganya.
+              </p>
+            </section>
+
+            {/* 4 Care Rules - Flat Editorial Grid */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                EMPAT KAIDAH RAWAT // ATELIER LEATHER CARE
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-12">
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <Droplets className="w-4 h-4 text-[#C29B4A]" />
+                    <span>01 // Pembersihan Debu &amp; Keringat</span>
+                  </div>
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    Gunakan Lap Mikrofiber Kering
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Bersihkan permukaan kulit secara berkala menggunakan kain mikrofiber atau spons kering. Jangan sekali-kali mencuci dengan deterjen, alkohol, atau tisu basah beralkohol yang dapat merusak minyak alami kulit.
+                  </p>
+                </div>
+
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <Sparkles className="w-4 h-4 text-[#C29B4A]" />
+                    <span>02 // Nutrisi Berkala (Balm)</span>
+                  </div>
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    Oleskan Leather Conditioner Alami
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Setiap 3–6 bulan sekali, oleskan tipis balsam kulit (<em>leather balm / mink oil / beeswax</em>) untuk menjaga kelenturan serat dan mencegah kulit menjadi kering atau kaku di ruangan ber-AC.
+                  </p>
+                </div>
+
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <Wind className="w-4 h-4 text-[#C29B4A]" />
+                    <span>03 // Penanganan Terkena Hujan</span>
+                  </div>
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    Keringkan Alami di Suhu Ruang
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Jika terkena air hujan, seka segera dengan kain kering lembut dan angin-anginkan di tempat teduh. Jangan pernah menjemur di bawah matahari terik langsung atau mengeringkannya dengan <em>hair dryer</em> panas.
+                  </p>
+                </div>
+
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <SunMedium className="w-4 h-4 text-[#C29B4A]" />
+                    <span>04 // Penyimpanan Bebas Jamur</span>
+                  </div>
+                  <h3 className="font-serif text-xl text-neutral-900 font-normal">
+                    Simpan dalam Dustbag Bernapas
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Simpan produk di tempat bersirkulasi udara baik menggunakan sarung kain (<em>dustbag</em>). Hindari kantong plastik tertutup rapat dan masukkan gel silika untuk menjaga kelembapan stabil di iklim tropis.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </article>
         )}
 
-        {/* Trust Badges Ribbon */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8  text-center">
-          <div className="p-4 bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
-            <Award className="w-5 h-5 text-[#C29B4A] mx-auto mb-2" />
-            <div className="font-serif text-xs font-semibold text-neutral-900">100% Kulit Asli</div>
-            <div className="text-[11px] text-neutral-500 mt-0.5 font-light">Garansi Keaslian 10x</div>
-          </div>
-          <div className="p-4 bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
-            <ShieldCheck className="w-5 h-5 text-[#C29B4A] mx-auto mb-2" />
-            <div className="font-serif text-xs font-semibold text-neutral-900">Garansi 1 Tahun</div>
-            <div className="text-[11px] text-neutral-500 mt-0.5 font-light">Kartu Fisik Servis Gratis</div>
-          </div>
-          <div className="p-4 bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
-            <Truck className="w-5 h-5 text-[#C29B4A] mx-auto mb-2" />
-            <div className="font-serif text-xs font-semibold text-neutral-900">Kirim Seluruh RI</div>
-            <div className="text-[11px] text-neutral-500 mt-0.5 font-light">Asuransi Pengiriman Aman</div>
-          </div>
-          <div className="p-4 bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
-            <MessageCircle className="w-5 h-5 text-[#C29B4A] mx-auto mb-2" />
-            <div className="font-serif text-xs font-semibold text-neutral-900">Layanan WhatsApp</div>
-            <div className="text-[11px] text-neutral-500 mt-0.5 font-light">Konsultasi Responsif</div>
-          </div>
-        </div>
+        {/* 7. FAQ (PERTANYAAN UMUM) */}
+        {handle === 'faq' && (
+          <article className="space-y-16 sm:space-y-20">
+            <section className="space-y-4">
+              <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
+                Kumpulan informasi dan jawaban transparan seputar produk kulit sapi asli, garansi purna jual, metode pembayaran, hingga pesanan kustom di Reven Leather.
+              </p>
+            </section>
 
-        {/* Bottom CTA to Catalog */}
-        <div className="mt-10 p-7 md:p-10 bg-[#0E0C0A] text-white rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="text-center sm:text-left space-y-1.5">
-            <div className="font-serif text-xl sm:text-2xl font-normal text-[#C29B4A]">
-              Jelajahi Karya Kulit Asli Nusantara
+            {/* Flat FAQ List */}
+            <section className="border-t border-[#E8E2D8] pt-12 sm:pt-16 space-y-8">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                PERTANYAAN TERPILIH // TANYA JAWAB ATELIER
+              </div>
+
+              <div className="space-y-6">
+                {[
+                  {
+                    q: 'Bagaimana cara membuktikan keaslian 100% kulit sapi produk Reven?',
+                    a: 'Kulit sapi asli Reven memiliki aroma khas penyamakan alami, pori-pori yang bernapas dan tidak seragam, serta lapisan serat suede di bagian dalam. Saat ditekuk (khusus pull-up), timbul gradasi warna cerah alami. Uji bakar sekilas juga membuktikan bahwa kulit asli tidak meleleh seperti plastik sintetis.',
+                  },
+                  {
+                    q: 'Apa saja cakupan perlindungan Garansi Resmi 1 Tahun?',
+                    a: 'Garansi resmi 1 tahun mencakup perbaikan gratis untuk jahitan yang terlepas, kerusakan kepala ritsleting (zipper), dan kaitan logam (hardware). Kartu garansi fisik kami sertakan di dalam setiap kotak paket pengiriman.',
+                  },
+                  {
+                    q: 'Apakah bisa memesan grafir nama atau inisial sendiri?',
+                    a: 'Sangat bisa. Kami menyediakan layanan grafir laser nama, inisial, maupun tanggal spesial pada produk dompet, clutch, tas, maupun id card holder untuk sentuhan personal yang eksklusif.',
+                  },
+                  {
+                    q: 'Metode pembayaran apa saja yang diterima dan apakah bisa COD?',
+                    a: 'Kami menerima transfer bank, QRIS, Virtual Account, dan pembayaran di tempat (COD) ke seluruh Indonesia melalui kurir rekanan terpercaya.',
+                  },
+                  {
+                    q: 'Berapa lama estimasi pengiriman pesanan dari workshop Malang?',
+                    a: 'Untuk wilayah Pulau Jawa dan Bali estimasi pengiriman 1–3 hari kerja. Untuk luar Pulau Jawa estimasi 2–5 hari kerja tergantung jangkauan ekspedisi kurir.',
+                  },
+                ].map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={idx} className="border-b border-[#E8E2D8] pb-6">
+                      <button
+                        type="button"
+                        onClick={() => toggleFaq(idx)}
+                        className="w-full flex items-center justify-between text-left py-2 group focus:outline-none"
+                      >
+                        <h3 className="font-serif text-lg sm:text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors pr-4">
+                          {item.q}
+                        </h3>
+                        <span className="text-[#C29B4A] shrink-0">
+                          {isOpen ? (
+                            <Minus className="w-5 h-5 stroke-[1.5]" />
+                          ) : (
+                            <Plus className="w-5 h-5 stroke-[1.5]" />
+                          )}
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <p className="mt-3 text-xs sm:text-sm text-neutral-600 font-light leading-relaxed max-w-3xl">
+                          {item.a}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          </article>
+        )}
+
+        {/* 8. LAYANAN KUSTOM */}
+        {handle === 'layanan-kustom' && (
+          <article className="space-y-16 sm:space-y-20">
+            <section className="space-y-4">
+              <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
+                Selain koleksi instrumen siap pakai, Reven Leather melayani personalisasi nama menggunakan laser presisi tinggi serta produksi massal souvenir kulit asli untuk korporat, BUMN, perbankan, dan instansi kedinasan.
+              </p>
+            </section>
+
+            {/* 2 Custom Services - Flat Editorial Grid */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                DUA LAYANAN KUSTOM // PERSONALISASI &amp; B2B
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <PenTool className="w-4 h-4 text-[#C29B4A]" />
+                    <span>01 // Personalisasi Satuan</span>
+                  </div>
+                  <h2 className="font-serif text-2xl text-neutral-900 font-normal">
+                    Grafir Laser Nama &amp; Inisial
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Sempurnakan hadiah untuk orang terkasih atau jadikan instrumen harian Anda lebih personal. Dikerjakan dengan teknologi sinar laser mikron yang presisi tanpa merusak ketahanan serat kulit.
+                  </p>
+                  <div className="pt-2">
+                    <Link
+                      to="/products/grafir-nama"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#8F4820] font-medium underline underline-offset-4 hover:text-neutral-900"
+                    >
+                      <span>Lihat Produk Grafir Nama</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
+                    <Briefcase className="w-4 h-4 text-[#C29B4A]" />
+                    <span>02 // Pengadaan Korporat B2B</span>
+                  </div>
+                  <h2 className="font-serif text-2xl text-neutral-900 font-normal">
+                    Souvenir &amp; Merchandise Instansi
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
+                    Melayani pembuatan clutch eksekutif, id card holder, pouch seminar, dan binder agenda 100% kulit asli berlogo perusahaan dengan legalitas faktur pajak resmi (CV Reven Kreatif Industri).
+                  </p>
+                  <div className="pt-2">
+                    <a
+                      href="https://wa.me/6288295894822"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#8F4820] font-medium underline underline-offset-4 hover:text-neutral-900"
+                    >
+                      <span>Hubungi Tim Spesialis B2B</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </article>
+        )}
+
+        {/* 9. PENGIRIMAN */}
+        {handle === 'pengiriman' && (
+          <article className="space-y-16 sm:space-y-20">
+            <section className="space-y-4">
+              <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
+                Setiap karya yang keluar dari workshop kami dikemas dengan standar perlindungan ketat, dilapisi pelindung benturan, serta dikirim menggunakan ekspedisi terpercaya bergaransi aman.
+              </p>
+            </section>
+
+            {/* Logistics Specs - Flat Editorial List */}
+            <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
+                PROTOKOL PENGIRIMAN // LOGISTIK WORKSHOP
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-neutral-900 font-medium">
+                    <Clock className="w-4 h-4 text-[#C29B4A]" />
+                    <span className="font-serif text-lg">Jadwal Kirim Harian</span>
+                  </div>
+                  <p className="text-xs text-neutral-600 font-light leading-relaxed">
+                    Pesanan yang terkonfirmasi sebelum pukul 15.00 WIB dikirim pada hari yang sama (Senin–Sabtu). Hari Minggu &amp; libur nasional libur.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-neutral-900 font-medium">
+                    <Truck className="w-4 h-4 text-[#C29B4A]" />
+                    <span className="font-serif text-lg">Ekspedisi Rekanan</span>
+                  </div>
+                  <p className="text-xs text-neutral-600 font-light leading-relaxed">
+                    Bekerja sama dengan ekspedisi resmi JNE, SiCepat, dan J&amp;T dengan nomor resi otomatis yang dapat dipantau 24/7.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-neutral-900 font-medium">
+                    <PackageCheck className="w-4 h-4 text-[#C29B4A]" />
+                    <span className="font-serif text-lg">Kemasan Eksklusif</span>
+                  </div>
+                  <p className="text-xs text-neutral-600 font-light leading-relaxed">
+                    Setiap unit dilindungi kain pembungkus (<em>dustbag</em>), kotak kardus kokoh bersegel garansi resmi, dan lapisan luar tahan cuaca.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </article>
+        )}
+
+        {/* 10. CMS Generic Fallback Page */}
+        {body &&
+          ![
+            'tentang-kami',
+            'kisah-kami',
+            'keahlian-dan-material',
+            'garansi-resmi',
+            'hubungi-kami',
+            'perawatan-kulit',
+            'faq',
+            'layanan-kustom',
+            'pengiriman',
+          ].includes(handle) && (
+            <div className="border-t border-[#E8E2D8] pt-10">
+              <div
+                className="prose prose-neutral max-w-none leading-relaxed prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl prose-h3:text-xl prose-p:text-neutral-700 prose-p:font-light"
+                dangerouslySetInnerHTML={{__html: body}}
+              />
             </div>
-            <div className="text-xs text-neutral-400 font-light max-w-md">
-              Temukan tas selempang, clutch, dompet, ransel, dan aksesoris kulit berkarakter tangguh bergaransi resmi 1 tahun.
+          )}
+
+        {/* Editorial Trust Hallmarks - Flat Horizontal Line, No Cards */}
+        <section className="mt-20 sm:mt-24 pt-10 sm:pt-14 border-t border-[#C29B4A]/25">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center sm:text-left">
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
+                JAMINAN KEASLIAN
+              </div>
+              <div className="font-serif text-base text-neutral-900 font-normal">
+                100% Kulit Sapi Alami
+              </div>
+              <div className="text-xs text-neutral-500 font-light">
+                Garansi uang kembali 10x
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
+                PURNA JUAL RESMI
+              </div>
+              <div className="font-serif text-base text-neutral-900 font-normal">
+                Garansi Servis 1 Tahun
+              </div>
+              <div className="text-xs text-neutral-500 font-light">
+                Kartu fisik reparasi gratis
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
+                PENGIRIMAN AMAN
+              </div>
+              <div className="font-serif text-base text-neutral-900 font-normal">
+                Kirim Seluruh Nusantara
+              </div>
+              <div className="text-xs text-neutral-500 font-light">
+                Proteksi asuransi penuh
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
+                LAYANAN ATELIER
+              </div>
+              <div className="font-serif text-base text-neutral-900 font-normal">
+                WhatsApp Responsif
+              </div>
+              <div className="text-xs text-neutral-500 font-light">
+                Konsultasi &amp; bantuan ramah
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom Editorial Catalog Invitation - Flat Minimalist Luxury, No AI Box */}
+        <section className="mt-16 sm:mt-20 pt-10 border-t border-[#E8E2D8] flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="text-center sm:text-left space-y-1">
+            <div className="font-serif italic text-xl sm:text-2xl text-neutral-900 font-normal">
+              Dibuat dengan tangan, diwariskan dengan rasa.
+            </div>
+            <div className="text-xs text-neutral-500 font-light">
+              Jelajahi seluruh karya kulit asli pilihan dari atelier Bululawang.
             </div>
           </div>
           <Link
             to="/collections/all"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-accent-cognac hover:bg-[#783915] text-white rounded-full text-xs font-medium tracking-wider uppercase transition-colors shrink-0 shadow-lg"
+            className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-neutral-900 hover:text-[#8F4820] font-semibold border-b border-neutral-900 hover:border-[#8F4820] pb-1 transition-colors shrink-0"
           >
-            <span>Katalog Produk</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Buka Katalog Koleksi</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
-        </div>
+        </section>
       </div>
     </div>
   );

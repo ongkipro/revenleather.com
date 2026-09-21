@@ -1,18 +1,106 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Link} from 'react-router';
 import {
   MapPin,
   Clock,
   ExternalLink,
   MessageCircle,
+  Plus,
+  Minus,
+  ArrowRight,
 } from 'lucide-react';
 
+const COLLECTION_LINKS = [
+  {
+    to: '/collections/all',
+    label: 'Semua Koleksi Atelier',
+    isHighlight: true,
+  },
+  {
+    to: '/collections/handbag-clutch',
+    label: 'Clutch & Handbag Pria',
+  },
+  {
+    to: '/collections/sling-bag',
+    label: 'Tas Selempang / Sling Bag',
+  },
+  {
+    to: '/collections/dompet-wallet',
+    label: 'Dompet Kulit Asli',
+  },
+  {
+    to: '/collections/ikat-pinggang-belt',
+    label: 'Ikat Pinggang / Gesper',
+  },
+  {
+    to: '/collections/backpack-tas-ransel',
+    label: 'Tas Ransel / Backpack',
+  },
+  {
+    to: '/collections/laptop-sleeve',
+    label: 'Tas Laptop & Aksesoris',
+  },
+];
+
+const SERVICE_LINKS = [
+  {
+    to: '/pages/tentang-kami',
+    label: 'Tentang Kami (Profil)',
+  },
+  {
+    to: '/pages/kisah-kami',
+    label: 'Kisah Kami (Our Story)',
+  },
+  {
+    to: '/pages/keahlian-dan-material',
+    label: 'Material & Craftsmanship',
+  },
+  {
+    to: '/pages/garansi-resmi',
+    label: 'Garansi Resmi 1 Tahun',
+  },
+  {
+    to: '/pages/hubungi-kami',
+    label: 'Hubungi Kami & Workshop',
+  },
+  {
+    to: '/products/grafir-nama',
+    label: 'Layanan Grafir Laser Custom',
+    isHighlight: true,
+  },
+];
+
 export const Footer: React.FC = () => {
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
+    collections: false,
+    services: false,
+  });
+
+  const toggleSection = (id: 'collections' | 'services') => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
+
   return (
-    <footer className="bg-[#0A0908] text-neutral-300 pt-20 pb-16 mt-auto select-none">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <footer className="relative bg-[#0A0908] text-neutral-300 pt-20 pb-16 mt-auto select-none overflow-hidden">
+      {/* Ambient Luxury Background Watermark (Center Top: REVEN + Latin Leather, Full Width Precision) */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0 flex flex-col items-center justify-start text-center w-full overflow-hidden pt-1 sm:pt-2"
+      >
+        <span className="font-display font-black uppercase tracking-[0.14em] sm:tracking-[0.18em] md:tracking-[0.22em] text-[18vw] sm:text-[16vw] lg:text-[14vw] leading-none text-white/[0.035] select-none whitespace-nowrap">
+          REVEN
+        </span>
+        <span className="font-serif italic font-normal text-[9vw] sm:text-[8vw] lg:text-[7vw] leading-none text-[#C29B4A]/[0.08] tracking-wider select-none whitespace-nowrap -mt-[5vw] sm:-mt-[4.5vw] lg:-mt-[4vw]">
+          Leather
+        </span>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Main Footer: Frameless, Borderless Pure Atelier Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-12">
           {/* 1. Large Brand Logo Graphic on the Left (No Frame, No Box, No Border) */}
           <div className="md:col-span-4 lg:col-span-3 flex flex-col items-start space-y-5">
             <Link
@@ -28,27 +116,27 @@ export const Footer: React.FC = () => {
                 className="h-28 sm:h-36 lg:h-44 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
               />
             </Link>
-            <p className="text-xs text-neutral-400 font-serif italic tracking-wide">
+            <p className="text-sm md:text-xs text-[#C29B4A]/90 font-serif italic tracking-wide">
               More Than Leather, It’s Character.
             </p>
-            <p className="text-xs text-neutral-400 font-light leading-relaxed max-w-xs">
+            <p className="text-sm md:text-xs text-neutral-400 font-light leading-relaxed max-w-xs">
               Instrumen kulit sapi asli Nusantara. Dibuat presisi oleh tangan artisan Bululawang, Malang.
             </p>
           </div>
 
           {/* 2. Brand & Workshop Details: Pure Typography, Pin Location & Socials (No Frame, No Lines) */}
-          <div className="md:col-span-4 lg:col-span-4 space-y-6 text-xs font-light">
+          <div className="md:col-span-4 lg:col-span-4 space-y-6 text-sm md:text-xs font-light">
             <div className="space-y-1.5">
-              <h4 className="font-serif text-base text-white font-medium tracking-wide">
+              <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
                 CV Reven Kreatif Industri
               </h4>
-              <p className="text-neutral-300 leading-relaxed">
+              <p className="text-neutral-300 leading-relaxed text-sm md:text-xs">
                 Pusat kerajinan 100% kulit sapi asli pilihan Nusantara (Crazy Horse, Pull-Up, dan Nappa) bergaransi resmi 1 tahun.
               </p>
             </div>
 
             {/* Address & Pin Location Google Maps */}
-            <div className="space-y-2 text-neutral-300">
+            <div className="space-y-2 text-neutral-300 text-sm md:text-xs">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C29B4A] shrink-0 mt-0.5" />
                 <div className="space-y-1">
@@ -59,7 +147,7 @@ export const Footer: React.FC = () => {
                     href="https://maps.google.com/?q=CV+Reven+Kreatif+Industri+Bululawang+Malang"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 text-sm md:text-xs text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium underline underline-offset-4"
                   >
                     <span>Petunjuk Arah Google Maps</span>
                     <ExternalLink className="w-3 h-3" />
@@ -76,10 +164,10 @@ export const Footer: React.FC = () => {
 
             {/* Social Media Links (Pure Text/Icon Touchpoints, No Framed Pills) */}
             <div className="space-y-2 pt-1">
-              <span className="text-[11px] font-mono tracking-wider uppercase text-neutral-400 block">
+              <span className="text-xs md:text-[11px] font-mono tracking-wider uppercase text-neutral-400 block font-medium">
                 Saluran Resmi:
               </span>
-              <div className="flex flex-wrap items-center gap-5 text-neutral-300">
+              <div className="flex flex-wrap items-center gap-5 text-neutral-300 text-sm md:text-xs">
                 <a
                   href="https://instagram.com/revenleather"
                   target="_blank"
@@ -127,155 +215,117 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* 3. Navigation Menus on the Right (Pure Typography Rhythm) */}
+          {/* 3. Navigation Menus on the Right (Collapsible on Mobile, Single Line on Desktop) */}
           <div className="md:col-span-4 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:pl-4">
             {/* Menu 1: Koleksi Pilihan */}
-            <div>
-              <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
-                Koleksi Pilihan
-              </h4>
-              <ul className="space-y-3 text-xs text-neutral-400 font-light">
-                <li>
-                  <Link
-                    to="/collections/all"
-                    className="text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium"
-                  >
-                    Semua Koleksi Atelier →
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/collections/handbag-clutch" className="hover:text-white transition-colors">
-                    Clutch &amp; Handbag Pria
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/collections/sling-bag" className="hover:text-white transition-colors">
-                    Tas Selempang / Sling Bag
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/collections/dompet-wallet" className="hover:text-white transition-colors">
-                    Dompet Kulit Asli
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/collections/ikat-pinggang-belt" className="hover:text-white transition-colors">
-                    Ikat Pinggang / Gesper
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/collections/backpack-tas-ransel" className="hover:text-white transition-colors">
-                    Tas Ransel / Backpack
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/collections/laptop-sleeve" className="hover:text-white transition-colors">
-                    Tas Laptop &amp; Aksesoris
-                  </Link>
-                </li>
-              </ul>
+            <div className="py-2 md:py-0">
+              <button
+                type="button"
+                onClick={() => toggleSection('collections')}
+                className="w-full flex items-center justify-between text-left group cursor-pointer md:cursor-default py-2 md:py-0 focus:outline-none md:pointer-events-none md:mb-4"
+                aria-expanded={openSections.collections}
+              >
+                <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
+                  Koleksi Pilihan
+                </h4>
+                <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
+                  {openSections.collections ? (
+                    <Minus className="w-5 h-5 stroke-[1.5]" />
+                  ) : (
+                    <Plus className="w-5 h-5 stroke-[1.5]" />
+                  )}
+                </span>
+              </button>
+
+              <div className={`${openSections.collections ? 'block' : 'hidden'} md:block pt-2 md:pt-0`}>
+                <ul className="space-y-2 md:space-y-2.5 text-base md:text-xs text-neutral-300 font-light">
+                  {COLLECTION_LINKS.map((item) => (
+                    <li key={item.to} className="md:whitespace-nowrap leading-snug">
+                      <Link
+                        to={item.to}
+                        className={`group/link inline-flex items-center gap-1.5 py-0.5 md:py-0 transition-all duration-200 ${
+                          item.isHighlight
+                            ? 'text-[#C29B4A] hover:text-[#E5BA82] font-medium'
+                            : 'hover:text-white'
+                        }`}
+                      >
+                        <span className="tracking-wide group-hover/link:translate-x-1 transition-transform duration-200">
+                          {item.label}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 md:w-3 md:h-3 text-[#C29B4A] opacity-0 -translate-x-1.5 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200 shrink-0" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Menu 2: Tentang & Layanan */}
-            <div>
-              <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
-                Tentang &amp; Layanan
-              </h4>
-              <ul className="space-y-3 text-xs text-neutral-400 font-light">
-                <li>
-                  <Link to="/pages/tentang-kami" className="hover:text-white transition-colors">
-                    Tentang Kami (Profil)
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/pages/kisah-kami" className="hover:text-white transition-colors">
-                    Kisah Kami (Our Story)
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/pages/keahlian-dan-material" className="hover:text-white transition-colors">
-                    Material &amp; Craftsmanship
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/pages/garansi-resmi" className="hover:text-white transition-colors">
-                    Garansi Resmi 1 Tahun
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/pages/hubungi-kami" className="hover:text-white transition-colors">
-                    Hubungi Kami &amp; Workshop
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/products/grafir-nama"
-                    className="text-[#E5BA82] hover:text-[#C29B4A] transition-colors font-medium"
-                  >
-                    Layanan Grafir Laser Custom
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+            <div className="py-2 md:py-0">
+              <button
+                type="button"
+                onClick={() => toggleSection('services')}
+                className="w-full flex items-center justify-between text-left group cursor-pointer md:cursor-default py-2 md:py-0 focus:outline-none md:pointer-events-none md:mb-4"
+                aria-expanded={openSections.services}
+              >
+                <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
+                  Tentang &amp; Layanan
+                </h4>
+                <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
+                  {openSections.services ? (
+                    <Minus className="w-5 h-5 stroke-[1.5]" />
+                  ) : (
+                    <Plus className="w-5 h-5 stroke-[1.5]" />
+                  )}
+                </span>
+              </button>
 
-        {/* Courier & Payment Monochromatic Touchpoints (Frameless, Borderless) */}
-        <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-6 text-neutral-400">
-          {/* Couriers */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left text-xs">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-              Ekspedisi Pengiriman:
-            </span>
-            <div className="flex items-center gap-3 font-mono font-medium text-neutral-300">
-              <span>JNE</span>
-              <span>•</span>
-              <span>SICEPAT</span>
-              <span>•</span>
-              <span>J&amp;T</span>
-            </div>
-          </div>
-
-          {/* Payment Badges */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-right text-xs">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-              Metode Pembayaran:
-            </span>
-            <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-neutral-300">
-              <span>QRIS</span>
-              <span>•</span>
-              <span>BCA</span>
-              <span>•</span>
-              <span>MANDIRI</span>
-              <span>•</span>
-              <span>BRI</span>
-              <span>•</span>
-              <span>BNI</span>
-              <span>•</span>
-              <span>VISA</span>
-              <span>•</span>
-              <span>COD</span>
+              <div className={`${openSections.services ? 'block' : 'hidden'} md:block pt-2 md:pt-0`}>
+                <ul className="space-y-2 md:space-y-2.5 text-base md:text-xs text-neutral-300 font-light">
+                  {SERVICE_LINKS.map((item) => (
+                    <li key={item.to} className="md:whitespace-nowrap leading-snug">
+                      <Link
+                        to={item.to}
+                        className={`group/link inline-flex items-center gap-1.5 py-0.5 md:py-0 transition-all duration-200 ${
+                          item.isHighlight
+                            ? 'text-[#E5BA82] hover:text-[#C29B4A] font-medium'
+                            : 'hover:text-white'
+                        }`}
+                      >
+                        <span className="tracking-wide group-hover/link:translate-x-1 transition-transform duration-200">
+                          {item.label}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 md:w-3 md:h-3 text-[#C29B4A] opacity-0 -translate-x-1.5 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200 shrink-0" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Bottom Legal Policies & Copyright (Frameless, Clean Spacing) */}
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-light">
-          <p>© 2026 Reven Leather. CV Reven Kreatif Industri.</p>
-          <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-neutral-400">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs md:text-xs text-neutral-400 font-light">
+          <p>© 2026 REVEN LEATHER. CV REVEN KREATIF INDUSTRI.</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs md:text-[11px] text-neutral-400">
             <Link to="/policies/privacy-policy" className="hover:text-white transition-colors">
               Kebijakan Privasi
             </Link>
-            <span>•</span>
+            <span className="text-neutral-600">•</span>
             <Link to="/policies/terms-of-service" className="hover:text-white transition-colors">
               Syarat &amp; Ketentuan
             </Link>
-            <span>•</span>
+            <span className="text-neutral-600">•</span>
             <Link to="/policies/refund-policy" className="hover:text-white transition-colors">
               Kebijakan Pengembalian &amp; Garansi
             </Link>
+            <span className="text-neutral-600">•</span>
+            <Link to="/policies/shipping-policy" className="hover:text-white transition-colors">
+              Kebijakan Pengiriman
+            </Link>
           </div>
-          <p className="font-mono text-[11px] text-neutral-500">
+          <p className="font-mono text-xs md:text-[11px] text-neutral-500 uppercase tracking-wider">
             Handcrafted Genuine Leather Goods
           </p>
         </div>
