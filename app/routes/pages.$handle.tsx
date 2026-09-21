@@ -161,7 +161,7 @@ export default function PageRoute() {
         {handle === 'tentang-kami' && (
           <div className="space-y-12">
             {/* Lead Story Card */}
-            <div className="p-7 sm:p-12 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-6">
+            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
               <p className="font-serif text-xl sm:text-2xl text-neutral-900 leading-relaxed font-normal">
                 Di tengah maraknya produk kulit sintetis yang lekas rusak dan mencemari lingkungan,{' '}
                 <span className="text-accent-cognac font-medium">Reven Leather</span> lahir dengan sebuah keyakinan: pria berkarakter layak memiliki instrumen harian yang jujur pada materialnya, kokoh, dan bertambah menawan seiring berjalannya waktu.
@@ -177,7 +177,7 @@ export default function PageRoute() {
                 Tiga Pilar Nilai Brand
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-2">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
                   <div className="w-10 h-10 rounded-full bg-[#C29B4A]/10 text-accent-cognac flex items-center justify-center font-serif font-bold text-sm">
                     01
                   </div>
@@ -189,7 +189,7 @@ export default function PageRoute() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-2">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
                   <div className="w-10 h-10 rounded-full bg-[#C29B4A]/10 text-accent-cognac flex items-center justify-center font-serif font-bold text-sm">
                     02
                   </div>
@@ -201,7 +201,7 @@ export default function PageRoute() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-2">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
                   <div className="w-10 h-10 rounded-full bg-[#C29B4A]/10 text-accent-cognac flex items-center justify-center font-serif font-bold text-sm">
                     03
                   </div>
@@ -258,7 +258,7 @@ export default function PageRoute() {
             </div>
 
             {/* Standar Mutu Detail */}
-            <div className="p-7 sm:p-10 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-4">
+            <div className="p-7 sm:p-10 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-4">
               <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal">
                 Standar Mutu Tanpa Kompromi
               </h3>
@@ -272,7 +272,7 @@ export default function PageRoute() {
         {handle === 'kisah-kami' && (
           <div className="space-y-12">
             {/* Story Card */}
-            <div className="p-7 sm:p-12 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-6">
+            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
               <h3 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
                 Sebuah Ikhtiar dari Bululawang
               </h3>
@@ -284,7 +284,7 @@ export default function PageRoute() {
               </p>
 
               {/* Founder Quote */}
-              <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF8F5] border-l-4 border-accent-cognac relative mt-8">
+              <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF8F5] bg-accent-cognac/5 relative mt-8">
                 <Quote className="w-8 h-8 text-[#C29B4A]/30 absolute top-4 right-4" />
                 <p className="font-serif text-base sm:text-lg text-neutral-800 italic leading-relaxed">
                   “Kami tidak memulai dengan pabrik megah. Kami memulai dengan sepeda motor tua yang mengangkut paket satu per satu ke agen ekspedisi di malam hari, dengan janji pada perajin bahwa karya mereka berharga dan dicari orang.”
@@ -301,7 +301,7 @@ export default function PageRoute() {
                 Tonggak Perjalanan Reven Leather
               </h3>
               <div className="space-y-4">
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs flex items-start gap-4">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-start gap-4">
                   <div className="px-3 py-1.5 rounded-xl bg-[#C29B4A]/10 text-accent-cognac font-mono text-xs font-bold shrink-0">
                     2014
                   </div>
@@ -313,7 +313,7 @@ export default function PageRoute() {
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs flex items-start gap-4">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-start gap-4">
                   <div className="px-3 py-1.5 rounded-xl bg-[#C29B4A]/10 text-accent-cognac font-mono text-xs font-bold shrink-0">
                     2016
                   </div>
@@ -325,7 +325,7 @@ export default function PageRoute() {
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs flex items-start gap-4">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-start gap-4">
                   <div className="px-3 py-1.5 rounded-xl bg-[#C29B4A]/10 text-accent-cognac font-mono text-xs font-bold shrink-0">
                     2019
                   </div>
@@ -337,7 +337,7 @@ export default function PageRoute() {
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs flex items-start gap-4">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-start gap-4">
                   <div className="px-3 py-1.5 rounded-xl bg-accent-cognac text-white font-mono text-xs font-bold shrink-0">
                     KINI
                   </div>
@@ -355,7 +355,7 @@ export default function PageRoute() {
 
         {handle === 'keahlian-dan-material' && (
           <div className="space-y-12">
-            <div className="p-7 sm:p-12 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-6">
+            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
               <p className="font-serif text-xl sm:text-2xl text-neutral-900 leading-relaxed font-normal">
                 Kulit sapi asli adalah material organik yang bernyawa. Setiap lembarannya memiliki sejarah—kerutan alami, pori-pori bernapas, dan kepadatan serat yang tidak akan pernah bisa ditiru oleh pabrik plastik sintetis manapun.
               </p>
@@ -367,7 +367,7 @@ export default function PageRoute() {
                 Tiga Karakter Kulit Utama Reven
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-3">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-3">
                   <div className="px-2.5 py-1 rounded-md bg-[#C29B4A]/15 text-accent-cognac font-mono text-[10px] font-bold uppercase tracking-wider inline-block">
                     Ikonik &amp; Vintage
                   </div>
@@ -379,7 +379,7 @@ export default function PageRoute() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-3">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-3">
                   <div className="px-2.5 py-1 rounded-md bg-[#C29B4A]/15 text-accent-cognac font-mono text-[10px] font-bold uppercase tracking-wider inline-block">
                     Lentur &amp; Dinamis
                   </div>
@@ -391,7 +391,7 @@ export default function PageRoute() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-3">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-3">
                   <div className="px-2.5 py-1 rounded-md bg-[#C29B4A]/15 text-accent-cognac font-mono text-[10px] font-bold uppercase tracking-wider inline-block">
                     Halus &amp; Formal
                   </div>
@@ -406,7 +406,7 @@ export default function PageRoute() {
             </div>
 
             {/* Craftsmanship Details */}
-            <div className="p-7 sm:p-10 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-6">
+            <div className="p-7 sm:p-10 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
               <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal">
                 Presisi Pengerjaan Tangan
               </h3>
@@ -436,7 +436,7 @@ export default function PageRoute() {
 
         {handle === 'garansi-resmi' && (
           <div className="space-y-12">
-            <div className="p-7 sm:p-12 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-4">
+            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-4">
               <p className="font-serif text-xl sm:text-2xl text-neutral-900 leading-relaxed font-normal">
                 Kepercayaan Anda adalah amanah kami. Setiap produk yang diproduksi di workshop kami di Bululawang dilindungi komitmen purna jual yang nyata:
               </p>
@@ -448,7 +448,7 @@ export default function PageRoute() {
                 4 Jaminan Perlindungan Utama
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-2">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
                   <div className="flex items-center gap-2 text-accent-cognac font-serif font-bold text-base">
                     <Award className="w-5 h-5 text-[#C29B4A]" />
                     <span>Garansi Keaslian 10x Lipat</span>
@@ -458,7 +458,7 @@ export default function PageRoute() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-2">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
                   <div className="flex items-center gap-2 text-accent-cognac font-serif font-bold text-base">
                     <ShieldCheck className="w-5 h-5 text-[#C29B4A]" />
                     <span>Kartu Garansi Fisik 1 Tahun</span>
@@ -468,7 +468,7 @@ export default function PageRoute() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-2">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
                   <div className="flex items-center gap-2 text-accent-cognac font-serif font-bold text-base">
                     <Sparkles className="w-5 h-5 text-[#C29B4A]" />
                     <span>Cacat Pabrik Langsung Ganti Baru</span>
@@ -478,7 +478,7 @@ export default function PageRoute() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-black/[0.06] shadow-xs space-y-2">
+                <div className="p-6 rounded-2xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-2">
                   <div className="flex items-center gap-2 text-accent-cognac font-serif font-bold text-base">
                     <Truck className="w-5 h-5 text-[#C29B4A]" />
                     <span>100% Asuransi Pengiriman</span>
@@ -491,7 +491,7 @@ export default function PageRoute() {
             </div>
 
             {/* 4 Steps Claim */}
-            <div className="p-7 sm:p-10 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-6">
+            <div className="p-7 sm:p-10 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
               <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal">
                 4 Langkah Mudah Klaim Garansi
               </h3>
@@ -558,7 +558,7 @@ export default function PageRoute() {
 
         {handle === 'hubungi-kami' && (
           <div className="space-y-12">
-            <div className="p-7 sm:p-12 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-4">
+            <div className="p-7 sm:p-12 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-4">
               <p className="font-serif text-xl sm:text-2xl text-neutral-900 leading-relaxed font-normal">
                 Ada pertanyaan seputar produk, perawatan bahan kulit, klaim garansi, atau pemesanan kustom korporat? Tim resmi kami siap melayani Anda.
               </p>
@@ -574,7 +574,7 @@ export default function PageRoute() {
                   href="https://wa.me/6281233445636"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-6 rounded-2xl bg-white border border-black/[0.06] hover:border-accent-cognac shadow-xs transition-all flex items-start justify-between group"
+                  className="p-6 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-md transition-all flex items-start justify-between group"
                 >
                   <div className="space-y-1">
                     <span className="text-[10px] font-mono text-accent-cognac uppercase tracking-wider font-semibold">
@@ -594,7 +594,7 @@ export default function PageRoute() {
                   href="https://wa.me/6281360020852"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-6 rounded-2xl bg-white border border-black/[0.06] hover:border-accent-cognac shadow-xs transition-all flex items-start justify-between group"
+                  className="p-6 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-md transition-all flex items-start justify-between group"
                 >
                   <div className="space-y-1">
                     <span className="text-[10px] font-mono text-accent-cognac uppercase tracking-wider font-semibold">
@@ -614,7 +614,7 @@ export default function PageRoute() {
                   href="https://wa.me/6288295894822"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-6 rounded-2xl bg-white border border-black/[0.06] hover:border-accent-cognac shadow-xs transition-all flex items-start justify-between group"
+                  className="p-6 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-md transition-all flex items-start justify-between group"
                 >
                   <div className="space-y-1">
                     <span className="text-[10px] font-mono text-accent-cognac uppercase tracking-wider font-semibold">
@@ -634,7 +634,7 @@ export default function PageRoute() {
                   href="https://wa.me/6285852289466"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-6 rounded-2xl bg-white border border-black/[0.06] hover:border-accent-cognac shadow-xs transition-all flex items-start justify-between group"
+                  className="p-6 rounded-2xl bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)] hover:shadow-md transition-all flex items-start justify-between group"
                 >
                   <div className="space-y-1">
                     <span className="text-[10px] font-mono text-accent-cognac uppercase tracking-wider font-semibold">
@@ -653,7 +653,7 @@ export default function PageRoute() {
             </div>
 
             {/* Workshop Address & Operational Hours */}
-            <div className="p-7 sm:p-10 rounded-3xl bg-white border border-black/[0.06] shadow-xs space-y-6">
+            <div className="p-7 sm:p-10 rounded-3xl bg-white shadow-[0_4px_30px_rgba(0,0,0,0.02)] space-y-6">
               <h3 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal">
                 Kantor &amp; Workshop Resmi
               </h3>
@@ -705,7 +705,7 @@ export default function PageRoute() {
 
         {/* Generic Page Fallback */}
         {body && !['tentang-kami', 'kisah-kami', 'keahlian-dan-material', 'garansi-resmi', 'hubungi-kami'].includes(handle) && (
-          <div className="bg-white p-6 sm:p-10 md:p-12 rounded-3xl border border-black/[0.06] shadow-xs">
+          <div className="bg-white p-6 sm:p-10 md:p-12 rounded-3xl shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
             <div
               className="prose prose-neutral max-w-none leading-relaxed prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl prose-h3:text-xl prose-p:text-neutral-700"
               dangerouslySetInnerHTML={{__html: body}}
@@ -714,23 +714,23 @@ export default function PageRoute() {
         )}
 
         {/* Trust Badges Ribbon */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-black/[0.06] text-center">
-          <div className="p-4 bg-white rounded-2xl border border-black/[0.05] shadow-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8  text-center">
+          <div className="p-4 bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
             <Award className="w-5 h-5 text-[#C29B4A] mx-auto mb-2" />
             <div className="font-serif text-xs font-semibold text-neutral-900">100% Kulit Asli</div>
             <div className="text-[11px] text-neutral-500 mt-0.5 font-light">Garansi Keaslian 10x</div>
           </div>
-          <div className="p-4 bg-white rounded-2xl border border-black/[0.05] shadow-xs">
+          <div className="p-4 bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
             <ShieldCheck className="w-5 h-5 text-[#C29B4A] mx-auto mb-2" />
             <div className="font-serif text-xs font-semibold text-neutral-900">Garansi 1 Tahun</div>
             <div className="text-[11px] text-neutral-500 mt-0.5 font-light">Kartu Fisik Servis Gratis</div>
           </div>
-          <div className="p-4 bg-white rounded-2xl border border-black/[0.05] shadow-xs">
+          <div className="p-4 bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
             <Truck className="w-5 h-5 text-[#C29B4A] mx-auto mb-2" />
             <div className="font-serif text-xs font-semibold text-neutral-900">Kirim Seluruh RI</div>
             <div className="text-[11px] text-neutral-500 mt-0.5 font-light">Asuransi Pengiriman Aman</div>
           </div>
-          <div className="p-4 bg-white rounded-2xl border border-black/[0.05] shadow-xs">
+          <div className="p-4 bg-white rounded-2xl shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
             <MessageCircle className="w-5 h-5 text-[#C29B4A] mx-auto mb-2" />
             <div className="font-serif text-xs font-semibold text-neutral-900">Layanan WhatsApp</div>
             <div className="text-[11px] text-neutral-500 mt-0.5 font-light">Konsultasi Responsif</div>

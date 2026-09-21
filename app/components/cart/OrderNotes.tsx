@@ -31,7 +31,7 @@ export function OrderNotes({
   };
 
   return (
-    <div className={`pt-3 pb-2 border-t ${isDark ? 'border-white/10' : 'border-border-subtle'}`}>
+    <div className="pt-3 pb-2">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -58,10 +58,10 @@ export function OrderNotes({
             onBlur={handleBlur}
             rows={3}
             placeholder="Tuliskan instruksi pengiriman khusus atau pesan ucapan kado untuk penerima..."
-            className={`w-full text-xs p-3 rounded-xl resize-none transition-colors focus:outline-none ${
+            className={`w-full text-xs p-3 rounded-xl resize-none transition-colors border-none focus:outline-none ${
               isDark
-                ? 'border border-white/15 bg-white/5 text-white placeholder:text-neutral-500 focus:ring-1 focus:ring-[#C29B4A]'
-                : 'border border-border-strong bg-canvas text-text-primary placeholder:text-text-tertiary focus:ring-1 focus:ring-accent-cognac'
+                ? 'bg-white/5 text-white placeholder:text-neutral-500 focus:ring-1 focus:ring-[#C29B4A]'
+                : 'bg-black/[0.04] text-text-primary placeholder:text-text-tertiary focus:ring-1 focus:ring-accent-cognac'
             }`}
           />
 

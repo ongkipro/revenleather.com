@@ -34,10 +34,10 @@ export function CartLineItem({
   );
 
   return (
-    <div className={`flex gap-3 sm:gap-4 py-4 group transition-colors ${isDark ? 'border-b border-white/10' : 'border-b border-border-subtle'}`}>
-      {/* 3:4 Aspect Ratio Thumbnail */}
-      <div className={`w-20 h-24 rounded-xl overflow-hidden shrink-0 border ${
-        isDark ? 'bg-white/5 border-white/10' : 'bg-surface-elevated border-border-subtle'
+    <div className="flex gap-3 sm:gap-4 py-3 group transition-colors">
+      {/* 3:4 Aspect Ratio Thumbnail (Frameless) */}
+      <div className={`w-20 h-24 rounded-xl overflow-hidden shrink-0 ${
+        isDark ? 'bg-white/5' : 'bg-black/[0.03]'
       }`}>
         {image ? (
           <Image
@@ -83,12 +83,12 @@ export function CartLineItem({
             </p>
           )}
 
-          {/* Laser Engraving Attribute Pill */}
+          {/* Laser Engraving Attribute Pill (Frameless) */}
           {engravingAttr?.value && (
-            <div className={`mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono border ${
+            <div className={`mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono ${
               isDark
-                ? 'bg-[#C29B4A]/15 border-[#C29B4A]/30 text-[#E5BA82]'
-                : 'bg-accent-cognac/10 border-accent-cognac/20 text-accent-cognac'
+                ? 'bg-[#C29B4A]/15 text-[#E5BA82]'
+                : 'bg-accent-cognac/10 text-accent-cognac'
             }`}>
               <span>Grafir: {engravingAttr.value}</span>
             </div>
@@ -97,9 +97,9 @@ export function CartLineItem({
 
         {/* Stepper & Line Price */}
         <div className="flex items-center justify-between mt-3">
-          {/* Quantity Stepper */}
-          <div className={`flex items-center rounded-full border ${
-            isDark ? 'border-white/20 bg-white/5' : 'border-border-strong bg-surface'
+          {/* Quantity Stepper (Frameless Capsule) */}
+          <div className={`flex items-center rounded-full ${
+            isDark ? 'bg-white/10' : 'bg-black/[0.05]'
           }`}>
             <button
               type="button"

@@ -96,32 +96,30 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
     );
   };
 
-  // Dynamic Theme: Obsidian Dark Glass for Homepage, Pure Silk Glass for Non-Homepage
+  // Dynamic Theme: Obsidian Dark Glass for Homepage, Pure Silk Glass for Non-Homepage (Frameless, Borderless)
   const theme = isHome
     ? {
         bg: 'bg-[#0E0C0A]/96 backdrop-blur-2xl text-white',
-        headerBg: 'bg-[#0E0C0A]/90 border-b border-white/10',
+        headerBg: 'bg-[#0E0C0A]/90 shadow-[0_4px_20px_rgba(0,0,0,0.4)]',
         closeBtn:
           'text-neutral-300 hover:text-white bg-white/10 hover:bg-white/15',
         iconWrap: 'bg-[#C29B4A]/15 text-[#C29B4A]',
         title: 'text-white',
         badge: 'bg-white/10 text-[#E5BA82]',
-        divide: 'divide-white/10',
-        footerBg: 'bg-[#0E0C0A]/95 border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]',
+        footerBg: 'bg-[#0E0C0A]/95 shadow-[0_-15px_35px_rgba(0,0,0,0.6)]',
         footerLabel: 'text-neutral-400',
         footerPrice: 'text-white',
         footerNote: 'text-neutral-400',
       }
     : {
         bg: 'bg-[#FAF8F5]/98 backdrop-blur-2xl text-neutral-900',
-        headerBg: 'bg-[#FAF8F5]/90 border-b border-black/[0.06]',
+        headerBg: 'bg-[#FAF8F5]/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)]',
         closeBtn:
           'text-neutral-600 hover:text-neutral-900 bg-black/[0.05] hover:bg-black/[0.08]',
         iconWrap: 'bg-accent-cognac/10 text-accent-cognac',
         title: 'text-neutral-900',
         badge: 'bg-neutral-200/70 text-neutral-700',
-        divide: 'divide-black/[0.06]',
-        footerBg: 'bg-[#FAF8F5]/95 border-t border-black/[0.06] shadow-[0_-10px_30px_rgba(0,0,0,0.03)]',
+        footerBg: 'bg-[#FAF8F5]/95 shadow-[0_-15px_35px_rgba(0,0,0,0.04)]',
         footerLabel: 'text-neutral-600',
         footerPrice: 'text-neutral-900',
         footerNote: 'text-neutral-500',
@@ -133,7 +131,7 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
         side="right"
         className={`w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col shadow-2xl select-none border-none outline-none ${theme.bg}`}
       >
-        {/* 1. Header: Symmetrical Atelier Luxury Top Bar */}
+        {/* 1. Header: Symmetrical Atelier Luxury Top Bar (Frameless) */}
         <div className={`flex items-center justify-between px-5 sm:px-6 py-4 backdrop-blur-md sticky top-0 z-20 shrink-0 ${theme.headerBg}`}>
           <div className="flex items-center gap-2.5">
             <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${theme.iconWrap}`}>
@@ -158,7 +156,7 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
           </DrawerClose>
         </div>
 
-        {/* 2. Scrollable Body: Milestone Bar, Items & Notes */}
+        {/* 2. Scrollable Body: Milestone Bar, Items & Notes (Frameless, Borderless) */}
         <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
           {lines.length === 0 ? (
             <EmptyCartRecovery
@@ -172,7 +170,7 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
               <CartMilestoneBar subtotal={subtotalAmount} isDark={isHome} />
 
               {/* Line Items List */}
-              <div className={`divide-y ${theme.divide}`}>
+              <div className="space-y-3">
                 {lines.map((line) => (
                   <CartLineItem
                     key={line.id}

@@ -43,9 +43,9 @@ export function EmptyCartRecovery({
 }: EmptyCartRecoveryProps) {
   return (
     <div className="py-6 px-2 text-center">
-      {/* Empty State Hero */}
-      <div className={`w-16 h-16 rounded-full border flex items-center justify-center mx-auto mb-4 ${
-        isDark ? 'bg-white/5 border-white/10 text-[#C29B4A]' : 'bg-surface-elevated border-border-subtle text-accent-cognac'
+      {/* Empty State Hero (Frameless) */}
+      <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 ${
+        isDark ? 'bg-white/5 text-[#C29B4A]' : 'bg-black/[0.04] text-accent-cognac'
       }`}>
         <AtelierBagIcon className="w-7 h-7" />
       </div>
@@ -57,8 +57,8 @@ export function EmptyCartRecovery({
         Belum ada mahakarya kulit sapi asli yang ditambahkan. Temukan aksesoris artisan pelengkap harian Anda:
       </p>
 
-      {/* 3 Quick-Add Accessory Cards */}
-      <div className={`text-left space-y-3 pt-3 border-t ${isDark ? 'border-white/10' : 'border-border-subtle'}`}>
+      {/* 3 Quick-Add Accessory Items (Frameless) */}
+      <div className="text-left space-y-2.5 pt-2">
         <div className={`text-[11px] font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
           <span>Aksesoris Kulit Terlaris (Quick Add):</span>
         </div>
@@ -66,10 +66,10 @@ export function EmptyCartRecovery({
         {CURATED_ACCESSORIES.map((item) => (
           <div
             key={item.handle}
-            className={`flex items-center justify-between p-3 rounded-xl border transition-colors ${
+            className={`flex items-center justify-between p-3 rounded-2xl transition-colors ${
               isDark
-                ? 'border-white/10 bg-white/[0.04] hover:border-[#C29B4A]'
-                : 'border-border-subtle bg-surface hover:border-accent-cognac'
+                ? 'bg-white/[0.04] hover:bg-white/[0.08]'
+                : 'bg-black/[0.03] hover:bg-black/[0.05]'
             }`}
           >
             <div className="min-w-0 flex-1 pr-2">
@@ -90,10 +90,10 @@ export function EmptyCartRecovery({
               variant="outline"
               disabled={isAdding}
               onClick={() => onQuickAdd(item)}
-              className={`rounded-full px-3 py-1 h-8 text-xs shrink-0 cursor-pointer ${
+              className={`rounded-full px-3 py-1 h-8 text-xs shrink-0 cursor-pointer border-none shadow-xs ${
                 isDark
-                  ? 'border-white/20 bg-white/5 text-neutral-200 hover:text-white hover:bg-[#C29B4A] hover:border-[#C29B4A]'
-                  : 'border-border-strong hover:border-accent-cognac hover:bg-accent-cognac hover:text-white'
+                  ? 'bg-white/10 text-neutral-200 hover:text-[#0E0C0A] hover:bg-[#C29B4A]'
+                  : 'bg-black/[0.06] text-neutral-800 hover:bg-accent-cognac hover:text-white'
               }`}
             >
               <Plus className="w-3.5 h-3.5 mr-1" />

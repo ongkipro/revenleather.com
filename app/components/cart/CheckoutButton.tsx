@@ -63,10 +63,10 @@ export function CheckoutButton({
           {PAYMENT_BADGES.map((badge) => (
             <span
               key={badge}
-              className={`px-2 py-0.5 rounded border text-[10px] font-semibold ${
+              className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
                 isDark
-                  ? 'bg-white/5 border-white/10 text-neutral-300'
-                  : 'bg-surface-elevated border-border-subtle text-text-secondary'
+                  ? 'bg-white/5 text-neutral-300'
+                  : 'bg-black/[0.04] text-text-secondary'
               }`}
             >
               {badge}

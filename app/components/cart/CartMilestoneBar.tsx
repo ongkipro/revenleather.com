@@ -21,10 +21,10 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
 
   return (
     <div
-      className={`p-3.5 sm:p-4 rounded-2xl border mb-4 transition-colors ${
+      className={`p-3.5 sm:p-4 rounded-2xl mb-4 transition-colors ${
         isDark
-          ? 'bg-white/[0.05] border-white/10 text-white'
-          : 'bg-surface-elevated border-border-subtle text-neutral-900'
+          ? 'bg-white/[0.05] text-white'
+          : 'bg-black/[0.03] text-neutral-900'
       }`}
     >
       {/* Dynamic Motivational Headline */}
@@ -60,25 +60,25 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
       </div>
 
       {/* Progress Track */}
-      <div className={`relative h-2 w-full rounded-full overflow-hidden mb-3 ${isDark ? 'bg-white/10' : 'bg-border-subtle'}`}>
+      <div className={`relative h-2 w-full rounded-full overflow-hidden mb-3 ${isDark ? 'bg-white/10' : 'bg-black/[0.06]'}`}>
         <div
           className="h-full bg-gradient-to-r from-accent-brass via-accent-cognac to-accent-cognac transition-all duration-500 rounded-full"
           style={{width: `${progressPercent}%`}}
         />
       </div>
 
-      {/* Milestone Badges */}
+      {/* Milestone Badges (Frameless) */}
       <div className="grid grid-cols-2 gap-2 text-[11px]">
         {/* Tier 1 Badge */}
         <div
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border transition-all ${
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-all ${
             isTier1Unlocked
               ? isDark
-                ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300 font-medium'
-                : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-800 font-medium'
+                ? 'bg-emerald-500/20 text-emerald-300 font-medium'
+                : 'bg-emerald-500/10 text-emerald-800 font-medium'
               : isDark
-                ? 'bg-white/[0.04] border-white/10 text-neutral-400'
-                : 'bg-surface border-border-subtle text-text-tertiary'
+                ? 'bg-white/[0.04] text-neutral-400'
+                : 'bg-black/[0.03] text-text-tertiary'
           }`}
         >
           <Gift
@@ -94,14 +94,14 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
 
         {/* Tier 2 Badge */}
         <div
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border transition-all ${
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-all ${
             isTier2Unlocked
               ? isDark
-                ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-300 font-medium'
-                : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-800 font-medium'
+                ? 'bg-emerald-500/20 text-emerald-300 font-medium'
+                : 'bg-emerald-500/10 text-emerald-800 font-medium'
               : isDark
-                ? 'bg-white/[0.04] border-white/10 text-neutral-400'
-                : 'bg-surface border-border-subtle text-text-tertiary'
+                ? 'bg-white/[0.04] text-neutral-400'
+                : 'bg-black/[0.03] text-text-tertiary'
           }`}
         >
           <Truck

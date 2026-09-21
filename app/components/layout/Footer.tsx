@@ -1,80 +1,65 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {Link} from 'react-router';
 import {
-  ShieldCheck,
-  ArrowRight,
-  CheckCircle2,
   MapPin,
   Clock,
   ExternalLink,
   MessageCircle,
 } from 'lucide-react';
-import {Button} from '~/components/ui/Button';
 
 export const Footer: React.FC = () => {
-  const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email && email.includes('@')) {
-      setIsSubscribed(true);
-      setEmail('');
-    }
-  };
-
   return (
-    <footer className="bg-[#0E0C0A] text-neutral-300 pt-16 sm:pt-20 pb-16 mt-auto select-none border-t border-white/[0.06]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        {/* Main Footer Layout: Big Logo (Left) | Brand Info + Address + Pin Loc + Socials (Center) | Menus (Right) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-16">
-          {/* 1. Large Brand Logo Image on the Left */}
-          <div className="md:col-span-3 flex flex-col items-start justify-start space-y-4">
+    <footer className="bg-[#0A0908] text-neutral-300 pt-20 pb-16 mt-auto select-none">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Main Footer: Frameless, Borderless Pure Atelier Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16">
+          {/* 1. Large Brand Logo Graphic on the Left (No Frame, No Box, No Border) */}
+          <div className="md:col-span-4 lg:col-span-3 flex flex-col items-start space-y-5">
             <Link
               to="/"
-              className="group inline-block active:scale-95 transition-transform"
-              aria-label="Reven Leather - Kembali ke Beranda"
+              className="group inline-block active:scale-98 transition-transform"
+              aria-label="Reven Leather - Beranda"
             >
               <img
                 src="/logo-header-white.webp?v=white"
-                alt="Reven Leather - Handcrafted Genuine Leather Goods"
+                alt="Reven Leather"
                 width={895}
                 height={1161}
-                className="h-28 sm:h-36 lg:h-44 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity drop-shadow-[0_4px_24px_rgba(194,155,74,0.15)]"
+                className="h-28 sm:h-36 lg:h-44 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
               />
             </Link>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[10px] font-mono uppercase tracking-[0.25em] text-[#C29B4A]">
-              <span>Handcrafted Atelier</span>
-            </div>
-            <p className="text-[11px] text-neutral-500 font-light max-w-[220px] leading-relaxed">
-              Karya kulit sapi asli Nusantara diproduksi langsung dari workshop Bululawang, Malang.
+            <p className="text-xs text-neutral-400 font-serif italic tracking-wide">
+              More Than Leather, It’s Character.
+            </p>
+            <p className="text-xs text-neutral-400 font-light leading-relaxed max-w-xs">
+              Instrumen kulit sapi asli Nusantara. Dibuat presisi oleh tangan artisan Bululawang, Malang.
             </p>
           </div>
 
-          {/* 2. Brand Summary, Workshop Address, Pin Loc, and Social Media */}
-          <div className="md:col-span-4 lg:col-span-4 space-y-5 text-xs text-neutral-400 font-light">
-            <div>
-              <h4 className="font-serif text-base text-white font-medium tracking-wide mb-2">
+          {/* 2. Brand & Workshop Details: Pure Typography, Pin Location & Socials (No Frame, No Lines) */}
+          <div className="md:col-span-4 lg:col-span-4 space-y-6 text-xs font-light">
+            <div className="space-y-1.5">
+              <h4 className="font-serif text-base text-white font-medium tracking-wide">
                 CV Reven Kreatif Industri
               </h4>
-              <p className="leading-relaxed text-neutral-300">
-                Pusat kerajinan produk 100% kulit sapi asli pilihan Nusantara (Crazy Horse, Pull-Up, dan Nappa) bergaransi resmi 1 tahun.
+              <p className="text-neutral-300 leading-relaxed">
+                Pusat kerajinan 100% kulit sapi asli pilihan Nusantara (Crazy Horse, Pull-Up, dan Nappa) bergaransi resmi 1 tahun.
               </p>
             </div>
 
-            {/* Address & Google Maps Pin Location */}
-            <div className="space-y-2 pt-1 border-t border-white/10">
+            {/* Address & Pin Location Google Maps */}
+            <div className="space-y-2 text-neutral-300">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C29B4A] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="text-neutral-300 font-normal leading-relaxed">
-                    Jl. Pahlawan I No. 90, Dusun Krajan RT 04 / RW 02, Karangrejo, Kec. Bululawang, Kab. Malang, Jawa Timur 65171
+                  <p className="leading-relaxed">
+                    Jl. Pahlawan I No. 90, Karangrejo, Kec. Bululawang, Kabupaten Malang, Jawa Timur 65171
                   </p>
                   <a
                     href="https://maps.google.com/?q=CV+Reven+Kreatif+Industri+Bululawang+Malang"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-mono text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium underline underline-offset-4"
                   >
                     <span>Petunjuk Arah Google Maps</span>
                     <ExternalLink className="w-3 h-3" />
@@ -85,25 +70,24 @@ export const Footer: React.FC = () => {
               {/* Operating Hours */}
               <div className="flex items-center gap-2.5 text-neutral-400 pt-1">
                 <Clock className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                <span>Senin – Sabtu: 08.00 – 17.00 WIB (Workshop Resmi)</span>
+                <span>Senin – Sabtu: 08.00 – 17.00 WIB</span>
               </div>
             </div>
 
-            {/* Social Media & Official Direct Touchpoints */}
-            <div className="pt-2 border-t border-white/10">
-              <span className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-2.5">
-                Saluran Resmi &amp; Sosial Media:
+            {/* Social Media Links (Pure Text/Icon Touchpoints, No Framed Pills) */}
+            <div className="space-y-2 pt-1">
+              <span className="text-[11px] font-mono tracking-wider uppercase text-neutral-400 block">
+                Saluran Resmi:
               </span>
-              <div className="flex flex-wrap items-center gap-2">
-                {/* Instagram */}
+              <div className="flex flex-wrap items-center gap-5 text-neutral-300">
                 <a
                   href="https://instagram.com/revenleather"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-[11px] transition-colors border border-white/10"
+                  className="flex items-center gap-1.5 hover:text-[#C29B4A] transition-colors"
                 >
                   <svg
-                    className="w-3.5 h-3.5 text-[#C29B4A]"
+                    className="w-4 h-4 text-[#C29B4A]"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -113,26 +97,24 @@ export const Footer: React.FC = () => {
                   <span>@revenleather</span>
                 </a>
 
-                {/* WhatsApp */}
                 <a
                   href="https://wa.me/6281233445636"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-[11px] transition-colors border border-white/10"
+                  className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                  <MessageCircle className="w-4 h-4 text-emerald-400" />
                   <span>WhatsApp Care</span>
                 </a>
 
-                {/* TikTok */}
                 <a
                   href="https://tiktok.com/@revenleather"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-[11px] transition-colors border border-white/10"
+                  className="flex items-center gap-1.5 hover:text-[#C29B4A] transition-colors"
                 >
                   <svg
-                    className="w-3.5 h-3.5 text-[#C29B4A]"
+                    className="w-4 h-4 text-[#C29B4A]"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -145,21 +127,20 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* 3. Navigation Menus on the Right */}
-          <div className="md:col-span-5 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8">
-            {/* Menu A: Koleksi Pilihan */}
+          {/* 3. Navigation Menus on the Right (Pure Typography Rhythm) */}
+          <div className="md:col-span-4 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:pl-4">
+            {/* Menu 1: Koleksi Pilihan */}
             <div>
               <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
                 Koleksi Pilihan
               </h4>
-              <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
+              <ul className="space-y-3 text-xs text-neutral-400 font-light">
                 <li>
                   <Link
                     to="/collections/all"
-                    className="text-neutral-200 hover:text-[#C29B4A] transition-colors font-medium flex items-center gap-1"
+                    className="text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium"
                   >
-                    <span>Semua Koleksi</span>
-                    <ArrowRight className="w-3 h-3 text-[#C29B4A]" />
+                    Semua Koleksi Atelier →
                   </Link>
                 </li>
                 <li>
@@ -195,12 +176,12 @@ export const Footer: React.FC = () => {
               </ul>
             </div>
 
-            {/* Menu B: Tentang & Layanan */}
+            {/* Menu 2: Tentang & Layanan */}
             <div>
               <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
                 Tentang &amp; Layanan
               </h4>
-              <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
+              <ul className="space-y-3 text-xs text-neutral-400 font-light">
                 <li>
                   <Link to="/pages/tentang-kami" className="hover:text-white transition-colors">
                     Tentang Kami (Profil)
@@ -239,49 +220,48 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Courier & Payment Trust Badges - Clean Background Separation */}
-        <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/10">
+        {/* Courier & Payment Monochromatic Touchpoints (Frameless, Borderless) */}
+        <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-6 text-neutral-400">
           {/* Couriers */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-            <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">
+          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left text-xs">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
               Ekspedisi Pengiriman:
             </span>
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono font-medium text-white tracking-wider">
-                JNE
-              </span>
-              <span className="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono font-medium text-white tracking-wider">
-                SICEPAT
-              </span>
-              <span className="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono font-medium text-white tracking-wider">
-                J&amp;T
-              </span>
+            <div className="flex items-center gap-3 font-mono font-medium text-neutral-300">
+              <span>JNE</span>
+              <span>•</span>
+              <span>SICEPAT</span>
+              <span>•</span>
+              <span>J&amp;T</span>
             </div>
           </div>
 
           {/* Payment Badges */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-right">
-            <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">
+          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-right text-xs">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
               Metode Pembayaran:
             </span>
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
-              {['QRIS', 'BCA', 'MANDIRI', 'BRI', 'BNI', 'VISA', 'MASTERCARD', 'COD'].map(
-                (badge) => (
-                  <span
-                    key={badge}
-                    className="px-2 py-0.5 rounded-md bg-white/5 text-[10px] font-mono text-neutral-300 font-medium"
-                  >
-                    {badge}
-                  </span>
-                ),
-              )}
+            <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-neutral-300">
+              <span>QRIS</span>
+              <span>•</span>
+              <span>BCA</span>
+              <span>•</span>
+              <span>MANDIRI</span>
+              <span>•</span>
+              <span>BRI</span>
+              <span>•</span>
+              <span>BNI</span>
+              <span>•</span>
+              <span>VISA</span>
+              <span>•</span>
+              <span>COD</span>
             </div>
           </div>
         </div>
 
-        {/* Bottom Legal Policies & Copyright */}
-        <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-light">
-          <p>© 2026 Reven Leather (CV Reven Kreatif Industri). Hak Cipta Dilindungi.</p>
+        {/* Bottom Legal Policies & Copyright (Frameless, Clean Spacing) */}
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-light">
+          <p>© 2026 Reven Leather. CV Reven Kreatif Industri.</p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-neutral-400">
             <Link to="/policies/privacy-policy" className="hover:text-white transition-colors">
               Kebijakan Privasi
