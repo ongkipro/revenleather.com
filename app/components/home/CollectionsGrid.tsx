@@ -1,7 +1,6 @@
 import React from 'react';
 import {Link} from 'react-router';
 import {ArrowRight} from 'lucide-react';
-import {Heading} from '~/components/ui/Heading';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';
 
@@ -31,12 +30,9 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 group-hover:from-black/85" />
 
         {/* Top Floating Archive Tag */}
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+        <div className="absolute top-4 left-4 z-10">
           <span className="text-[10px] font-mono tracking-widest text-[#E5BA82] bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full uppercase font-medium">
             N° {archiveNumber}
-          </span>
-          <span className="text-[10px] font-mono tracking-wider text-white/90 bg-white/15 backdrop-blur-md px-2.5 py-1 rounded-full">
-            {collection.count} Produk
           </span>
         </div>
 
@@ -65,34 +61,7 @@ export const CollectionsGrid: React.FC = () => {
   const marqueeCollections = [...COLLECTIONS_NAV, ...COLLECTIONS_NAV];
 
   return (
-    <section id="collections-grid" className="py-20 lg:py-28 bg-canvas select-none overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header with Vintage Editorial Hallmark */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 lg:mb-12 gap-4">
-          <div className="space-y-2 sm:space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-cognac font-medium">
-              Catalogue Archive • Series 2026
-            </span>
-            <Heading
-              variant="h2"
-              className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-text-primary"
-            >
-              Koleksi Pilihan Atelier
-            </Heading>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 max-w-md">
-            <p className="text-text-secondary text-xs sm:text-sm font-light leading-relaxed">
-              Setiap kategori dirancang dari grade kulit sapi murni pilihan dengan ketahanan puluhan tahun.
-            </p>
-            {/* Mobile swipe hint */}
-            <span className="md:hidden text-[10px] font-mono uppercase tracking-wider text-[#C29B4A] shrink-0">
-              Geser 1 baris →
-            </span>
-          </div>
-        </div>
-      </div>
-
+    <section id="collections-grid" className="py-6 sm:py-8 lg:py-12 bg-canvas select-none overflow-hidden">
       {/* 1. DESKTOP VIEW: Continuous Horizontal Infinite Marquee (1 Line) */}
       <div className="hidden md:block relative w-full overflow-hidden group/marquee">
         {/* Soft Left & Right Vignette Gradients */}
