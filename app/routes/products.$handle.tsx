@@ -275,6 +275,18 @@ export async function action({request, context}: ActionFunctionArgs) {
     },
   ]);
 
+  if (!result?.cart?.id) {
+    console.error('cart.addLines failed or returned null cart:', JSON.stringify(result));
+    return Response.json(
+      {
+        cart: null,
+        userErrors: result?.userErrors || [{message: 'Gagal menambahkan ke keranjang'}],
+        success: false,
+      },
+      {status: 400},
+    );
+  }
+
   const headers = cart.setCartId(result.cart.id);
   const fullCart = result.cart?.lines?.nodes
     ? result.cart

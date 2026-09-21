@@ -1,4 +1,5 @@
-import {Gift, Truck, CheckCircle2} from 'lucide-react';
+import React from 'react';
+import {Check} from 'lucide-react';
 import {formatIDR} from '~/lib/currency';
 
 interface CartMilestoneBarProps {
@@ -20,99 +21,87 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
   );
 
   return (
-    <div
-      className={`p-3.5 sm:p-4 rounded-2xl mb-4 transition-colors ${
-        isDark
-          ? 'bg-white/[0.05] text-white'
-          : 'bg-black/[0.03] text-neutral-900'
-      }`}
-    >
-      {/* Dynamic Motivational Headline */}
-      <div className="flex items-center gap-2 mb-2 text-xs">
-        {isTier2Unlocked ? (
-          <div className={`flex items-center gap-1.5 font-semibold ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
-            <CheckCircle2 className={`w-4 h-4 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
-            <span>Selamat! Anda Mendapatkan Free Gift & Gratis Ongkir!</span>
-          </div>
-        ) : isTier1Unlocked ? (
-          <div className={`flex items-center gap-1.5 font-medium ${isDark ? 'text-neutral-200' : 'text-text-primary'}`}>
-            <CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
-            <span>
-              Free Gift didapat! Tambah{' '}
-              <strong className={isDark ? 'text-[#E5BA82]' : 'text-accent-cognac'}>
-                {formatIDR(TIER_2_FREE_SHIPPING - subtotal)}
-              </strong>{' '}
-              lagi untuk <strong>Gratis Ongkir</strong>.
+    <div className="py-2.5 mb-4 select-none">
+      {/* Dynamic Headline Row: Status on left, Percentage on right */}
+      <div className="flex items-center justify-between text-xs font-mono mb-2">
+        <div className="flex items-center gap-1.5 min-w-0 pr-2">
+          {isTier2Unlocked ? (
+            <span className={`truncate ${isDark ? 'text-[#E5BA82]' : 'text-neutral-900'} font-medium`}>
+              Bebas Biaya Kirim &amp; Hadiah Kriya Aktif
             </span>
-          </div>
-        ) : (
-          <div className={`flex items-center gap-1.5 font-medium ${isDark ? 'text-neutral-300' : 'text-text-secondary'}`}>
-            <Gift className={`w-4 h-4 shrink-0 ${isDark ? 'text-[#C29B4A]' : 'text-accent-cognac'}`} />
-            <span>
-              Belanja{' '}
-              <strong className={isDark ? 'text-[#E5BA82]' : 'text-accent-cognac'}>
+          ) : isTier1Unlocked ? (
+            <span className="truncate">
+              <span className={isDark ? 'text-[#E5BA82] font-medium' : 'text-neutral-900 font-medium'}>
+                Hadiah Kriya Aktif
+              </span>
+              <span className={isDark ? 'text-neutral-400' : 'text-neutral-500'}>
+                {' '}• Tambah {formatIDR(TIER_2_FREE_SHIPPING - subtotal)} untuk Bebas Ongkir
+              </span>
+            </span>
+          ) : (
+            <span className={isDark ? 'text-neutral-400' : 'text-neutral-600'}>
+              Tambah{' '}
+              <span className={isDark ? 'text-[#E5BA82] font-medium' : 'text-accent-cognac font-medium'}>
                 {formatIDR(TIER_1_FREE_GIFT - subtotal)}
-              </strong>{' '}
-              lagi untuk dapatkan <strong>FREE GIFT KULIT</strong>!
+              </span>{' '}
+              untuk Hadiah Kriya Kulit
             </span>
-          </div>
-        )}
+          )}
+        </div>
+
+        <span className={`text-[11px] font-mono shrink-0 ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+          {Math.round(progressPercent)}%
+        </span>
       </div>
 
-      {/* Progress Track */}
-      <div className={`relative h-2 w-full rounded-full overflow-hidden mb-3 ${isDark ? 'bg-white/10' : 'bg-black/[0.06]'}`}>
+      {/* Slender Hairline Progress Track (Flat, No AI Slop) */}
+      <div className={`relative h-1 w-full rounded-full overflow-hidden ${isDark ? 'bg-white/10' : 'bg-neutral-200/80'}`}>
         <div
-          className="h-full bg-gradient-to-r from-accent-brass via-accent-cognac to-accent-cognac transition-all duration-500 rounded-full"
+          className="h-full bg-[#C29B4A] transition-all duration-500 rounded-full"
           style={{width: `${progressPercent}%`}}
         />
       </div>
 
-      {/* Milestone Badges (Frameless) */}
-      <div className="grid grid-cols-2 gap-2 text-[11px]">
-        {/* Tier 1 Badge */}
+      {/* Understated Milestone Indicators */}
+      <div className="flex items-center justify-between text-[11px] font-mono mt-2">
+        {/* Tier 1 */}
         <div
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-all ${
+          className={`flex items-center gap-1.5 ${
             isTier1Unlocked
               ? isDark
-                ? 'bg-emerald-500/20 text-emerald-300 font-medium'
-                : 'bg-emerald-500/10 text-emerald-800 font-medium'
+                ? 'text-[#E5BA82]'
+                : 'text-neutral-900 font-medium'
               : isDark
-                ? 'bg-white/[0.04] text-neutral-400'
-                : 'bg-black/[0.03] text-text-tertiary'
+                ? 'text-neutral-500'
+                : 'text-neutral-400'
           }`}
         >
-          <Gift
-            className={`w-3.5 h-3.5 ${
-              isTier1Unlocked ? (isDark ? 'text-emerald-400' : 'text-emerald-600') : (isDark ? 'text-neutral-500' : 'text-text-tertiary')
-            }`}
-          />
-          <span className="truncate">Free Gift (Rp 500rb)</span>
-          {isTier1Unlocked && (
-            <CheckCircle2 className={`w-3 h-3 ml-auto shrink-0 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
+          {isTier1Unlocked ? (
+            <Check className="w-3 h-3 text-[#C29B4A] stroke-[2.5]" />
+          ) : (
+            <span className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
           )}
+          <span>Hadiah Kriya (≥ Rp 500rb)</span>
         </div>
 
-        {/* Tier 2 Badge */}
+        {/* Tier 2 */}
         <div
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-all ${
+          className={`flex items-center gap-1.5 ${
             isTier2Unlocked
               ? isDark
-                ? 'bg-emerald-500/20 text-emerald-300 font-medium'
-                : 'bg-emerald-500/10 text-emerald-800 font-medium'
+                ? 'text-[#E5BA82]'
+                : 'text-neutral-900 font-medium'
               : isDark
-                ? 'bg-white/[0.04] text-neutral-400'
-                : 'bg-black/[0.03] text-text-tertiary'
+                ? 'text-neutral-500'
+                : 'text-neutral-400'
           }`}
         >
-          <Truck
-            className={`w-3.5 h-3.5 ${
-              isTier2Unlocked ? (isDark ? 'text-emerald-400' : 'text-emerald-600') : (isDark ? 'text-neutral-500' : 'text-text-tertiary')
-            }`}
-          />
-          <span className="truncate">Gratis Ongkir (Rp 750rb)</span>
-          {isTier2Unlocked && (
-            <CheckCircle2 className={`w-3 h-3 ml-auto shrink-0 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
+          {isTier2Unlocked ? (
+            <Check className="w-3 h-3 text-[#C29B4A] stroke-[2.5]" />
+          ) : (
+            <span className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
           )}
+          <span>Gratis Ongkir (≥ Rp 750rb)</span>
         </div>
       </div>
     </div>

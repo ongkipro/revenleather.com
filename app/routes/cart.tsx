@@ -119,6 +119,17 @@ export async function action({request, context}: ActionFunctionArgs) {
       return Response.json({error: 'Invalid action type'}, {status: 400});
   }
 
+  if (!result?.cart?.id) {
+    console.error('cart mutation failed or returned null cart:', JSON.stringify(result));
+    return Response.json(
+      {
+        cart: null,
+        userErrors: result?.userErrors || [{message: 'Gagal memperbarui tas belanja'}],
+      },
+      {status: 400},
+    );
+  }
+
   const headers = cart.setCartId(result.cart.id);
   const fullCart = result.cart?.lines?.nodes
     ? result.cart
