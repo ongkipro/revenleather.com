@@ -1,5 +1,5 @@
 import React from 'react';
-import {Check, Ruler, Scale} from 'lucide-react';
+import {Check} from 'lucide-react';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 type VariantNode = NonNullable<ProductCardFragment['variants']>['nodes'][number];
@@ -39,20 +39,20 @@ export function VariantSelector({
   };
 
   return (
-    <div className="space-y-4 my-6">
-      {/* Variant Selection (Warna Kulit) - Clean Minimal Without Clunky Borders */}
+    <div className="space-y-3.5 my-5">
+      {/* Variant Selection (Warna Kulit) - Clean Minimal Without Clunky Duplication */}
       {hasMultipleVariants && (
         <div>
-          <div className="flex items-center justify-between text-xs mb-2.5">
-            <span className="font-semibold uppercase tracking-wider text-text-primary">
-              Pilihan Warna Kulit:
+          <div className="flex items-center gap-2 text-xs mb-2.5">
+            <span className="text-neutral-500 font-mono uppercase tracking-wider text-[11px]">
+              Pilihan Warna:
             </span>
-            <span className="font-medium text-accent-cognac">
+            <span className="font-semibold text-accent-cognac">
               {selectedVariant.title}
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {variants.map((v) => {
               const isSelected = v.id === selectedVariant.id;
               const isAvailable = v.availableForSale;
@@ -64,7 +64,7 @@ export function VariantSelector({
                   type="button"
                   disabled={!isAvailable}
                   onClick={() => onSelectVariant(v)}
-                  className={`group relative flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                  className={`group relative flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed select-none ${
                     isSelected
                       ? 'bg-text-primary text-white shadow-xs'
                       : 'bg-neutral-50 border border-neutral-200/80 text-text-secondary hover:text-text-primary hover:bg-neutral-100'
@@ -72,7 +72,7 @@ export function VariantSelector({
                 >
                   {/* Swatch Color Dot */}
                   <span
-                    className="w-3.5 h-3.5 rounded-full shrink-0 flex items-center justify-center transition-transform group-hover:scale-110 shadow-xs"
+                    className="w-3 h-3 rounded-full shrink-0 flex items-center justify-center transition-transform group-hover:scale-110 shadow-2xs"
                     style={{
                       backgroundColor: colorMeta.hex,
                     }}
@@ -85,7 +85,7 @@ export function VariantSelector({
                   <span>{v.title}</span>
 
                   {!isAvailable && (
-                    <span className="text-[10px] text-red-500 font-normal">
+                    <span className="text-[10px] text-red-500 font-normal ml-1">
                       (Habis)
                     </span>
                   )}
@@ -96,32 +96,19 @@ export function VariantSelector({
         </div>
       )}
 
-      {/* Real-time Inventory Urgency Indicator */}
+      {/* Real-time Inventory Status */}
       <div className="flex items-center gap-2 text-xs">
         {selectedVariant.availableForSale ? (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 font-medium">
+          <span className="inline-flex items-center gap-1.5 text-xs text-emerald-800 font-medium">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-            Tersedia (Siap Kirim dari Workshop)
+            <span>Tersedia • Siap Kirim dari Workshop</span>
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-200 text-neutral-600 font-medium">
+          <span className="inline-flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
             <span className="w-2 h-2 rounded-full bg-neutral-400" />
-            Stok Habis Sementara
+            <span>Stok Habis Sementara</span>
           </span>
         )}
-      </div>
-
-      {/* Product Physical Dimensions & Weight Specifications */}
-      <div className="flex flex-wrap items-center gap-4 text-xs text-text-tertiary pt-2">
-        <div className="flex items-center gap-1.5">
-          <Ruler className="w-3.5 h-3.5 text-accent-cognac" />
-          <span>Dimensi: 23 x 14 x 4 cm</span>
-        </div>
-        <span className="text-border-subtle">•</span>
-        <div className="flex items-center gap-1.5">
-          <Scale className="w-3.5 h-3.5 text-accent-cognac" />
-          <span>Berat: ~350 gram</span>
-        </div>
       </div>
     </div>
   );

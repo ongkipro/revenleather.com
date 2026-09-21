@@ -426,14 +426,14 @@ export default function ProductDetailRoute() {
 
           {/* Right Column: Product Info & Commerce Controls (5 cols on lg) */}
           <div className="lg:col-span-5 flex flex-col">
-            {/* Brand & Genuine Cowhide Metadata - Clean No Box Badges */}
+            {/* Brand Heritage Kicker */}
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-accent-cognac font-medium">
-                100% Genuine Cowhide
+              <span className="text-[11px] font-mono tracking-[0.22em] uppercase text-accent-cognac font-medium">
+                Atelier Leathercraft
               </span>
               <span className="text-neutral-300">•</span>
-              <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-text-muted">
-                Garansi Servis 1 Tahun
+              <span className="text-[11px] font-mono tracking-[0.22em] uppercase text-neutral-400">
+                Handmade in Indonesia
               </span>
             </div>
 

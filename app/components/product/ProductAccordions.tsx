@@ -5,7 +5,7 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from '~/components/ui/Accordion';
-import {ShieldCheck, Layers, Box, CheckCircle2} from 'lucide-react';
+import {ShieldCheck, FileText, Sparkles, CheckCircle2} from 'lucide-react';
 
 interface ProductAccordionsProps {
   productTitle?: string;
@@ -17,115 +17,95 @@ export function ProductAccordions({
   descriptionHtml,
 }: ProductAccordionsProps) {
   return (
-    <div className="w-full mt-8 pt-6 border-t border-border-subtle">
-      <h3 className="text-xs uppercase tracking-wider font-semibold text-text-tertiary mb-3">
+    <div className="w-full mt-6 pt-5 border-t border-neutral-200/80">
+      <h3 className="text-[11px] uppercase tracking-[0.25em] font-mono font-semibold text-neutral-500 mb-3">
         Informasi Lengkap Produk
       </h3>
 
-      <Accordion type="single" collapsible defaultValue="specs" className="w-full">
-        {/* Panel 1: Detail & Spesifikasi Bahan */}
-        <AccordionItem value="specs">
-          <AccordionTrigger className="text-sm font-semibold text-text-primary">
+      <Accordion type="single" collapsible defaultValue="description" className="w-full">
+        {/* Panel 1: Deskripsi & Spesifikasi Produk Asli dari Workshop */}
+        <AccordionItem value="description" className="border-b border-neutral-200/60">
+          <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
             <span className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-accent-cognac" />
-              Detail & Spesifikasi Bahan
+              <FileText className="w-4 h-4 text-accent-cognac" />
+              Deskripsi &amp; Spesifikasi Produk
             </span>
           </AccordionTrigger>
-          <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-3">
-            <ul className="space-y-2 list-none pl-0">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
-                <span>
-                  <strong>Material Kulit:</strong> 100% Kulit Sapi Asli (Full Grain / Crazy Horse grade A berkualitas ekspor).
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
-                <span>
-                  <strong>Lapisan Furing Dalam:</strong> Kain beludru suede lembut yang melindungi smartphone dan kacamata dari goresan.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
-                <span>
-                  <strong>Hardware & Zipper:</strong> Resleting logam kuningan solid (heavy duty brass) anti-macet dan anti-karat.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
-                <span>
-                  <strong>Konstruksi Jahitan:</strong> Benang nilon berlilin (waxed nylon thread) berkekuatan tinggi dengan kerapatan ganda.
-                </span>
-              </li>
-            </ul>
-
-            {descriptionHtml && (
+          <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-3 pt-1 pb-4 leading-relaxed">
+            {descriptionHtml ? (
               <div
-                className="mt-4 pt-4 border-t border-border-subtle/50 prose prose-sm text-text-secondary max-w-none text-xs"
+                className="prose prose-neutral prose-sm max-w-none text-xs sm:text-sm text-text-secondary leading-relaxed space-y-2
+                  [&_h2]:font-serif [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-text-primary [&_h2]:mt-3 [&_h2]:mb-1
+                  [&_h3]:font-serif [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-text-primary [&_h3]:mt-3 [&_h3]:mb-1
+                  [&_p]:leading-relaxed [&_p]:mb-2
+                  [&_ul]:list-disc [&_ul]:pl-4 [&_ul]:space-y-1 [&_ul]:mb-2
+                  [&_li]:text-xs [&_li]:leading-normal
+                  [&_strong]:text-text-primary [&_strong]:font-medium"
                 dangerouslySetInnerHTML={{__html: descriptionHtml}}
               />
+            ) : (
+              <p className="text-xs text-text-muted">
+                Produk 100% kulit sapi asli buatan tangan dari workshop Reven Leather.
+              </p>
             )}
           </AccordionContent>
         </AccordionItem>
 
-        {/* Panel 2: Kompartemen & Kapasitas */}
-        <AccordionItem value="capacity">
-          <AccordionTrigger className="text-sm font-semibold text-text-primary">
-            <span className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-accent-cognac" />
-              Kompartemen & Kapasitas
-            </span>
-          </AccordionTrigger>
-          <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2">
-            <p>
-              Dirancang dengan kompartemen fungsional untuk memudahkan mobilitas harian pria modern:
-            </p>
-            <ul className="space-y-1.5 list-disc pl-5">
-              <li>Kompartemen utama luas muat dompet, kunci kendaraan, dan smartphone ukuran besar (hingga 6.7 inci).</li>
-              <li>Slot kartu interior terdedikasi untuk akses cepat kartu debit/kredit/e-toll.</li>
-              <li>Saku rahasia beresleting di bagian dalam untuk menyimpan uang tunai darurat atau dokumen penting.</li>
-              <li>Tali genggam ergonomis (hand-strap) berbahan kulit senada yang nyaman digenggam.</li>
-            </ul>
-          </AccordionContent>
-        </AccordionItem>
-
-        {/* Panel 3: Paket Free Gift & Unboxing */}
-        <AccordionItem value="gift">
-          <AccordionTrigger className="text-sm font-semibold text-text-primary">
-            <span className="flex items-center gap-2">
-              <Box className="w-4 h-4 text-accent-cognac" />
-              Paket Free Gift & Unboxing
-            </span>
-          </AccordionTrigger>
-          <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2">
-            <p>
-              Setiap pesanan dikemas secara mewah, siap dijadikan kado istimewa untuk diri sendiri maupun orang terkasih:
-            </p>
-            <ul className="space-y-1.5 list-disc pl-5">
-              <li><strong>Hardbox Eksklusif:</strong> Kotak kemasan premium kokoh bermagnet dengan logo emas Reven Leather.</li>
-              <li><strong>FREE Bonus Kulit Asli:</strong> Dilengkapi dompet STNK atau card holder kulit sapi asli gratis di dalam paket.</li>
-              <li><strong>Dustbag Pelindung:</strong> Sarung kain pelindung anti-debu untuk penyimpanan jangka panjang.</li>
-              <li><strong>Official Warranty Card:</strong> Kartu sertifikat garansi resmi keaslian 1 tahun.</li>
-            </ul>
-          </AccordionContent>
-        </AccordionItem>
-
-        {/* Panel 4: Ketentuan Garansi 1 Tahun */}
-        <AccordionItem value="warranty">
-          <AccordionTrigger className="text-sm font-semibold text-text-primary">
+        {/* Panel 2: Paket Pembelian & Garansi Servis Resmi */}
+        <AccordionItem value="warranty" className="border-b border-neutral-200/60">
+          <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
             <span className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-accent-cognac" />
-              Ketentuan Garansi 1 Tahun
+              Paket Pembelian &amp; Garansi 1 Tahun
             </span>
           </AccordionTrigger>
-          <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2">
+          <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2.5 pt-1 pb-4">
+            <ul className="space-y-2 list-none pl-0">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
+                <span>
+                  <strong>Kelengkapan Paket:</strong> 1x Produk Asli Reven Leather, 1x Hardbox Eksklusif, 1x Kartu Garansi Resmi, 1x Free Gift Kulit Sapi Asli.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
+                <span>
+                  <strong>Cakupan Garansi 1 Tahun:</strong> Perbaikan gratis untuk kerusakan jahitan, resleting, dan aksesoris logam.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
+                <span>
+                  <strong>Jaminan Keaslian:</strong> Garansi uang kembali 100% jika terbukti bukan kulit sapi asli.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
+                <span>
+                  <strong>Klaim Praktis:</strong> Cukup hubungi layanan pelanggan Reven Leather dengan menyertakan foto produk dan nomor pesanan.
+                </span>
+              </li>
+            </ul>
+          </AccordionContent>
+        </AccordionItem>
+
+        {/* Panel 3: Panduan Perawatan Kulit Asli */}
+        <AccordionItem value="care" className="border-b-0">
+          <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
+            <span className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-accent-cognac" />
+              Panduan Perawatan Kulit Asli (Leather Care)
+            </span>
+          </AccordionTrigger>
+          <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2 pt-1 pb-4 leading-relaxed">
             <p>
-              Reven Leather memberikan komitmen perlindungan purna jual tanpa ribet:
+              Kulit sapi asli akan membentuk <em>patina</em> alami yang semakin indah dan berkarakter seiring waktu. Berikut tips perawatannya:
             </p>
-            <ul className="space-y-1.5 list-disc pl-5">
-              <li><strong>Cakupan Garansi:</strong> Gratis perbaikan untuk jahitan yang terlepas, resleting macet/rusak, dan pengait tali logam yang patah selama 12 bulan sejak tanggal pembelian.</li>
-              <li><strong>Klaim Mudah:</strong> Cukup hubungi WhatsApp Customer Care Reven Leather dengan menunjukkan nomor pesanan atau kartu garansi.</li>
-              <li><strong>Jaminan Kulit Asli:</strong> Garansi uang kembali 100% jika produk terbukti bukan berasal dari kulit sapi asli melalui uji bakar atau uji lab.</li>
+            <ul className="space-y-1.5 list-disc pl-4 text-xs">
+              <li>Bersihkan debu secara berkala menggunakan kain microfiber kering atau sikat berbulu halus.</li>
+              <li>Oleskan <em>leather conditioner</em> atau balsam khusus kulit setiap 2–3 bulan untuk menjaga kelenturan alami pori-pori kulit.</li>
+              <li>Jika terkena air, segera tepuk perlahan dengan kain kering dan biarkan kering secara alami (hindari penggunaan hair dryer atau sinar matahari langsung).</li>
+              <li>Simpan di tempat yang sejuk, kering, dan memiliki sirkulasi udara baik dengan menggunakan dustbag pelindung.</li>
             </ul>
           </AccordionContent>
         </AccordionItem>
