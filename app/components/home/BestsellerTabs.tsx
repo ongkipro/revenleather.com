@@ -24,33 +24,27 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
   return (
     <section className="py-16 lg:py-24 bg-canvas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header - Editorial Vintage Luxury Layout */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 lg:mb-14 gap-4 sm:gap-6">
-          <div className="space-y-2 sm:space-y-3 max-w-xl">
-            <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-cognac font-medium block">
-              Curated Selection • Most Revered
+        {/* Header - Simple & Clean */}
+        <div className="flex items-end justify-between mb-8 sm:mb-10 gap-4">
+          <div className="space-y-1">
+            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-accent-cognac font-medium block">
+              Best Seller
             </span>
             <Heading
               variant="h2"
-              className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-text-primary"
+              className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-text-primary"
             >
               Karya Paling Diminati
             </Heading>
-            <p className="text-text-secondary text-xs sm:text-sm font-light leading-relaxed pt-1">
-              Koleksi mahakarya kulit sapi murni pilihan yang paling diminati, dirancang dengan karakter tangguh dan estetika vintage abadi.
-            </p>
           </div>
 
-          {/* Desktop Direct Link to Full Archive */}
-          <div className="hidden md:flex items-center shrink-0">
-            <Link
-              to="/collections/all"
-              className="group inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-text-primary hover:text-accent-cognac transition-colors pb-1 border-b border-text-primary/20 hover:border-accent-cognac"
-            >
-              <span>Jelajahi Semua Arsip</span>
-              <ArrowRight className="w-3.5 h-3.5 text-accent-cognac transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
+          <Link
+            to="/collections/all"
+            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-text-primary hover:text-accent-cognac transition-colors pb-0.5 border-b border-text-primary/20 hover:border-accent-cognac shrink-0"
+          >
+            <span>Semua Koleksi</span>
+            <ArrowRight className="w-3.5 h-3.5 text-accent-cognac transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
         </div>
 
         {/* 4 Focused Best Seller Cards Grid */}

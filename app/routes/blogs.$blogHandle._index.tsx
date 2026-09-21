@@ -84,7 +84,7 @@ interface ArticleNode {
   excerpt?: string | null;
   tags?: string[];
   image?: {
-    id?: string;
+    id?: string | null;
     url: string;
     altText?: string | null;
   } | null;
