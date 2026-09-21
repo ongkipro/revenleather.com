@@ -44,6 +44,10 @@ const COLLECTION_LINKS = [
 
 const SERVICE_LINKS = [
   {
+    to: '/blogs/jurnal',
+    label: 'Jurnal & Edukasi Kulit',
+  },
+  {
     to: '/pages/tentang-kami',
     label: 'Tentang Kami (Profil)',
   },

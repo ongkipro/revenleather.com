@@ -265,7 +265,7 @@ export default function BlogIndexRoute() {
                         </Link>
                       </h2>
 
-                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed line-clamp-2 font-light hidden xs:block">
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed line-clamp-2 font-light hidden sm:block">
                         {article.excerpt ||
                           'Pelajari panduan komparasi mendalam seputar karakter fisik, daya tahan, dan estetika kriya kulit sapi asli Nusantara.'}
                       </p>
@@ -293,7 +293,7 @@ export default function BlogIndexRoute() {
                     {/* Right Thumbnail Image - No border, no box shadow */}
                     <Link
                       to={`/blogs/${blogHandle}/${article.handle}`}
-                      className="w-24 h-20 xs:w-28 xs:h-24 sm:w-36 sm:h-28 lg:w-44 lg:h-30 shrink-0 rounded-2xl overflow-hidden bg-[#F5F2ED] block group-hover:opacity-95 transition-opacity"
+                      className="w-24 h-20 sm:w-36 sm:h-28 lg:w-44 lg:h-32 shrink-0 rounded-2xl overflow-hidden bg-[#F5F2ED] block group-hover:opacity-95 transition-opacity"
                     >
                       {article.image ? (
                         <img

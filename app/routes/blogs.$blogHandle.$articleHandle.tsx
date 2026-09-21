@@ -236,7 +236,7 @@ export default function ArticleRoute() {
             Jurnal
           </Link>
           <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-900 font-medium truncate max-w-[200px]">
+          <span className="text-neutral-900 font-medium truncate max-w-[160px] sm:max-w-md">
             {article.title}
           </span>
         </nav>
@@ -323,7 +323,7 @@ export default function ArticleRoute() {
         )}
 
         {/* Medium-Grade Body Content - Directly on Canvas, No Wrapper Card */}
-        <div className="prose prose-neutral max-w-none prose-p:font-serif prose-p:text-[17px] sm:prose-p:text-[19px] prose-p:leading-[1.85] prose-p:text-neutral-800 prose-p:font-light prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-neutral-900 prose-h2:tracking-tight prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-neutral-900 prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:border-l-2 prose-blockquote:border-accent-cognac prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg sm:prose-blockquote:text-xl prose-blockquote:text-neutral-700 prose-blockquote:my-8 prose-li:font-serif prose-li:text-[17px] sm:prose-li:text-[19px] prose-li:leading-relaxed prose-li:text-neutral-800 prose-img:rounded-2xl">
+        <div className="prose prose-neutral max-w-none break-words overflow-hidden [&_table]:w-full [&_table]:overflow-x-auto [&_table]:block [&_img]:max-w-full [&_img]:h-auto prose-p:font-serif prose-p:text-[17px] sm:prose-p:text-[19px] prose-p:leading-[1.85] prose-p:text-neutral-800 prose-p:font-light prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-neutral-900 prose-h2:tracking-tight prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-neutral-900 prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:border-l-2 prose-blockquote:border-accent-cognac prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg sm:prose-blockquote:text-xl prose-blockquote:text-neutral-700 prose-blockquote:my-8 prose-li:font-serif prose-li:text-[17px] sm:prose-li:text-[19px] prose-li:leading-relaxed prose-li:text-neutral-800 prose-img:rounded-2xl">
           <div dangerouslySetInnerHTML={{__html: article.contentHtml}} />
         </div>
 
