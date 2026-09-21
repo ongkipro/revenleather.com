@@ -127,12 +127,12 @@ export type CartApiQueryFragment = Pick<
   };
 };
 
-export type HomeProductsQueryVariables = StorefrontAPI.Exact<{
+export type HomeDataQueryVariables = StorefrontAPI.Exact<{
   country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
   language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
 }>;
 
-export type HomeProductsQuery = {
+export type HomeDataQuery = {
   products: {
     nodes: Array<
       Pick<
@@ -190,6 +190,28 @@ export type HomeProductsQuery = {
       }
     >;
   };
+  blog?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Blog, 'id' | 'title' | 'handle'> & {
+      articles: {
+        nodes: Array<
+          Pick<
+            StorefrontAPI.Article,
+            'id' | 'title' | 'handle' | 'publishedAt' | 'excerpt' | 'tags'
+          > & {
+            image?: StorefrontAPI.Maybe<
+              Pick<
+                StorefrontAPI.Image,
+                'id' | 'url' | 'altText' | 'width' | 'height'
+              >
+            >;
+            authorV2?: StorefrontAPI.Maybe<
+              Pick<StorefrontAPI.ArticleAuthor, 'name'>
+            >;
+          }
+        >;
+      };
+    }
+  >;
 };
 
 export type PredictiveSearchQueryVariables = StorefrontAPI.Exact<{
@@ -255,16 +277,16 @@ export type ArticleDetailQuery = {
         }
       >;
       articles: {
-        edges: Array<{
-          node: Pick<
+        nodes: Array<
+          Pick<
             StorefrontAPI.Article,
-            'id' | 'title' | 'handle' | 'publishedAt' | 'excerpt'
+            'id' | 'title' | 'handle' | 'publishedAt' | 'excerpt' | 'tags'
           > & {
             image?: StorefrontAPI.Maybe<
               Pick<StorefrontAPI.Image, 'url' | 'altText'>
             >;
-          };
-        }>;
+          }
+        >;
       };
     }
   >;
@@ -284,8 +306,8 @@ export type BlogDetailQuery = {
         Pick<StorefrontAPI.Seo, 'title' | 'description'>
       >;
       articles: {
-        edges: Array<{
-          node: Pick<
+        nodes: Array<
+          Pick<
             StorefrontAPI.Article,
             'id' | 'title' | 'handle' | 'publishedAt' | 'excerpt' | 'tags'
           > & {
@@ -298,8 +320,8 @@ export type BlogDetailQuery = {
             authorV2?: StorefrontAPI.Maybe<
               Pick<StorefrontAPI.ArticleAuthor, 'name'>
             >;
-          };
-        }>;
+          }
+        >;
       };
     }
   >;
@@ -805,19 +827,19 @@ export type SearchProductsQuery = {
 };
 
 interface GeneratedQueryTypes {
-  '#graphql\n  query HomeProducts($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    products(first: 16, sortKey: BEST_SELLING) {\n      nodes {\n        ...ProductCard\n      }\n    }\n  }\n  #graphql\n  fragment ProductCard on Product {\n    id\n    title\n    handle\n    vendor\n    availableForSale\n    priceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    compareAtPriceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    featuredImage {\n      id\n      url\n      altText\n      width\n      height\n    }\n    images(first: 4) {\n      nodes {\n        id\n        url\n        altText\n        width\n        height\n      }\n    }\n    variants(first: 10) {\n      nodes {\n        id\n        title\n        availableForSale\n        price {\n          amount\n          currencyCode\n        }\n        compareAtPrice {\n          amount\n          currencyCode\n        }\n        selectedOptions {\n          name\n          value\n        }\n        image {\n          id\n          url\n          altText\n          width\n          height\n        }\n      }\n    }\n  }\n\n': {
-    return: HomeProductsQuery;
-    variables: HomeProductsQueryVariables;
+  '#graphql\n  query HomeData($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    products(first: 16, sortKey: BEST_SELLING) {\n      nodes {\n        ...ProductCard\n      }\n    }\n    blog(handle: "jurnal") {\n      id\n      title\n      handle\n      articles(first: 3, sortKey: PUBLISHED_AT, reverse: true) {\n        nodes {\n          id\n          title\n          handle\n          publishedAt\n          excerpt\n          tags\n          image {\n            id\n            url\n            altText\n            width\n            height\n          }\n          authorV2 {\n            name\n          }\n        }\n      }\n    }\n  }\n  #graphql\n  fragment ProductCard on Product {\n    id\n    title\n    handle\n    vendor\n    availableForSale\n    priceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    compareAtPriceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    featuredImage {\n      id\n      url\n      altText\n      width\n      height\n    }\n    images(first: 4) {\n      nodes {\n        id\n        url\n        altText\n        width\n        height\n      }\n    }\n    variants(first: 10) {\n      nodes {\n        id\n        title\n        availableForSale\n        price {\n          amount\n          currencyCode\n        }\n        compareAtPrice {\n          amount\n          currencyCode\n        }\n        selectedOptions {\n          name\n          value\n        }\n        image {\n          id\n          url\n          altText\n          width\n          height\n        }\n      }\n    }\n  }\n\n': {
+    return: HomeDataQuery;
+    variables: HomeDataQueryVariables;
   };
   '#graphql\n  query PredictiveSearch(\n    $query: String!\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    predictiveSearch(query: $query, limit: 6, types: [PRODUCT, COLLECTION]) {\n      products {\n        id\n        title\n        handle\n        featuredImage {\n          url\n          altText\n        }\n        priceRange {\n          minVariantPrice {\n            amount\n            currencyCode\n          }\n        }\n      }\n      collections {\n        id\n        title\n        handle\n      }\n    }\n  }\n': {
     return: PredictiveSearchQuery;
     variables: PredictiveSearchQueryVariables;
   };
-  '#graphql\n  query ArticleDetail(\n    $blogHandle: String!\n    $articleHandle: String!\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    blog(handle: $blogHandle) {\n      id\n      title\n      handle\n      articleByHandle(handle: $articleHandle) {\n        id\n        title\n        handle\n        publishedAt\n        contentHtml\n        excerpt\n        tags\n        image {\n          id\n          url\n          altText\n          width\n          height\n        }\n        authorV2 {\n          name\n        }\n        seo {\n          title\n          description\n        }\n      }\n      articles(first: 4, sortKey: PUBLISHED_AT, reverse: true) {\n        edges {\n          node {\n            id\n            title\n            handle\n            publishedAt\n            excerpt\n            image {\n              url\n              altText\n            }\n          }\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query ArticleDetail(\n    $blogHandle: String!\n    $articleHandle: String!\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    blog(handle: $blogHandle) {\n      id\n      title\n      handle\n      articleByHandle(handle: $articleHandle) {\n        id\n        title\n        handle\n        publishedAt\n        contentHtml\n        excerpt\n        tags\n        image {\n          id\n          url\n          altText\n          width\n          height\n        }\n        authorV2 {\n          name\n        }\n        seo {\n          title\n          description\n        }\n      }\n      articles(first: 4, sortKey: PUBLISHED_AT, reverse: true) {\n        nodes {\n          id\n          title\n          handle\n          publishedAt\n          excerpt\n          tags\n          image {\n            url\n            altText\n          }\n        }\n      }\n    }\n  }\n': {
     return: ArticleDetailQuery;
     variables: ArticleDetailQueryVariables;
   };
-  '#graphql\n  query BlogDetail(\n    $blogHandle: String!\n    $first: Int = 30\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    blog(handle: $blogHandle) {\n      id\n      title\n      handle\n      seo {\n        title\n        description\n      }\n      articles(first: $first, sortKey: PUBLISHED_AT, reverse: true) {\n        edges {\n          node {\n            id\n            title\n            handle\n            publishedAt\n            excerpt\n            tags\n            image {\n              id\n              url\n              altText\n              width\n              height\n            }\n            authorV2 {\n              name\n            }\n          }\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query BlogDetail(\n    $blogHandle: String!\n    $first: Int = 30\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    blog(handle: $blogHandle) {\n      id\n      title\n      handle\n      seo {\n        title\n        description\n      }\n      articles(first: $first, sortKey: PUBLISHED_AT, reverse: true) {\n        nodes {\n          id\n          title\n          handle\n          publishedAt\n          excerpt\n          tags\n          image {\n            id\n            url\n            altText\n            width\n            height\n          }\n          authorV2 {\n            name\n          }\n        }\n      }\n    }\n  }\n': {
     return: BlogDetailQuery;
     variables: BlogDetailQueryVariables;
   };
