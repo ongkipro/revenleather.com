@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {Link, useLocation} from 'react-router';
-import {Search, ShoppingBag, Menu, ChevronDown, User} from 'lucide-react';
+import {Search, Menu, ChevronDown, User} from 'lucide-react';
+import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {MegaMenu} from './MegaMenu';
 import {ACCOUNT_URL} from '~/lib/domain';
 
@@ -60,14 +61,14 @@ export const Header: React.FC<HeaderProps> = ({
     ? 'bg-transparent text-[#F8F5F0]'
     : 'bg-white text-text-primary';
 
-  // Precision header dimensions identical across all pages
+  // Precision header dimensions identical across all pages (refined for stately mobile prominence)
   const headerPositionStyle = isHome
     ? isScrolled
-      ? 'fixed top-0 left-0 right-0 py-2.5 sm:py-3.5'
-      : 'absolute top-8 sm:top-9 left-0 right-0 py-3.5 sm:py-5 lg:py-6'
+      ? 'fixed top-0 left-0 right-0 py-3 sm:py-3.5'
+      : 'absolute top-8 sm:top-9 left-0 right-0 py-4 sm:py-5 lg:py-6'
     : isScrolled
-    ? 'sticky top-0 left-0 right-0 py-2.5 sm:py-3.5'
-    : 'sticky top-0 left-0 right-0 py-3.5 sm:py-5 lg:py-6';
+    ? 'sticky top-0 left-0 right-0 py-3 sm:py-3.5'
+    : 'sticky top-0 left-0 right-0 py-4 sm:py-5 lg:py-6';
 
   return (
     <>
@@ -81,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenMobileNav}
               aria-label="Buka menu navigasi"
-              className={`lg:hidden p-2 -ml-2 ${iconColor} transition-colors cursor-pointer`}
+              className={`lg:hidden p-2 -ml-2 ${iconColor} transition-transform active:scale-90 duration-150 cursor-pointer`}
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -137,8 +138,8 @@ export const Header: React.FC<HeaderProps> = ({
                 isHome ? 'brightness-0 invert' : ''
               } ${
                 isScrolled
-                  ? 'h-11 sm:h-13 lg:h-14'
-                  : 'h-14 sm:h-18 lg:h-20'
+                  ? 'h-13 sm:h-13 lg:h-14'
+                  : 'h-16 sm:h-18 lg:h-20'
               }`}
               loading="eager"
             />
@@ -150,16 +151,16 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenSearch}
             aria-label="Cari produk kulit"
-            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-colors cursor-pointer inline-flex items-center`}
+            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-all active:scale-90 duration-150 cursor-pointer inline-flex items-center`}
           >
             <Search className="w-5 h-5" />
           </button>
 
-          {/* Customer Account Icon (account.revenleather.com) */}
+          {/* Customer Account Icon (Desktop Only - Mobile Moved to Burger Menu) */}
           <a
             href={ACCOUNT_URL}
             aria-label="Akun Pelanggan Reven Leather"
-            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-colors cursor-pointer inline-flex items-center group`}
+            className={`hidden md:inline-flex p-2 ${iconColor} ${iconHoverBg} rounded-full transition-all active:scale-90 duration-150 cursor-pointer items-center group`}
           >
             <User className="w-5 h-5 group-hover:scale-105 transition-transform" />
           </a>
@@ -167,11 +168,11 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenCart}
             aria-label={`Keranjang belanja (${cartQuantity} item)`}
-            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-colors cursor-pointer relative`}
+            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-all active:scale-90 duration-150 cursor-pointer relative`}
           >
-            <ShoppingBag className="w-5 h-5" />
+            <AtelierBagIcon className="w-5 h-5" />
             {cartQuantity > 0 && (
-              <span className="absolute top-1 right-1 bg-[#8F4820] text-white text-[10px] font-mono font-bold w-4 h-4 rounded-full flex items-center justify-center animate-scale-in shadow-sm">
+              <span className="absolute -top-0.5 -right-0.5 bg-[#8F4820] text-white text-[9px] font-mono font-bold w-4 h-4 rounded-full flex items-center justify-center animate-scale-in shadow-xs ring-2 ring-white dark:ring-[#0E0C0A]">
                 {cartQuantity > 99 ? '99+' : cartQuantity}
               </span>
             )}

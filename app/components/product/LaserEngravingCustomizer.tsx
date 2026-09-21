@@ -92,8 +92,8 @@ export function LaserEngravingCustomizer({
                 className="w-full uppercase font-mono tracking-widest px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-cognac/50 transition-all placeholder:text-text-tertiary"
               />
             </div>
-            <p className="text-[11px] text-text-tertiary mt-1 flex items-center gap-1">
-              <Info className="w-3 h-3 text-accent-cognac" />
+            <p className="text-[11px] text-text-tertiary mt-1.5 flex items-start gap-1.5 leading-relaxed">
+              <Info className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
               <span>Huruf kapital, angka, dan spasi. Nama akan diukir permanen di permukaan kulit produk.</span>
             </p>
           </div>

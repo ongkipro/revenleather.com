@@ -6,7 +6,7 @@ import {COLLECTIONS_NAV} from '~/lib/navigation';
 
 export const CollectionsGrid: React.FC = () => {
   return (
-    <section className="py-20 lg:py-28 bg-canvas select-none">
+    <section id="collections-grid" className="py-20 lg:py-28 bg-canvas select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with Vintage Editorial Hallmark */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6">

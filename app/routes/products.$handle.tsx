@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
 import {useLoaderData, useFetcher, Link} from 'react-router';
 import {ProductGallery} from '~/components/product/ProductGallery';
@@ -9,20 +9,25 @@ import {
 } from '~/components/product/LaserEngravingCustomizer';
 import {ObjectionBadges} from '~/components/product/ObjectionBadges';
 import {ProductAccordions} from '~/components/product/ProductAccordions';
-import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
 import {Price} from '~/components/ui/Price';
 import {Button} from '~/components/ui/Button';
 import {Badge} from '~/components/ui/Badge';
 import {
   ChevronRight,
-  ShoppingBag,
   ShieldCheck,
   Check,
+  Minus,
+  Plus,
+  ArrowRight,
+  Lock,
 } from 'lucide-react';
+import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {trackProductView, trackAddToCart} from '~/lib/analytics';
+import {ProductCard} from '~/components/product/ProductCard';
+import {formatCheckoutUrl} from '~/lib/domain';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -122,7 +127,13 @@ const PRODUCT_DETAIL_QUERY = `#graphql
         description
       }
     }
+    recommendedProducts: products(first: 8, sortKey: BEST_SELLING) {
+      nodes {
+        ...ProductCard
+      }
+    }
   }
+  ${PRODUCT_CARD_FRAGMENT}
 ` as const;
 
 const FALLBACK_PRODUCT_QUERY = `#graphql
@@ -234,13 +245,19 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     throw new Response('Product not found', {status: 404});
   }
 
-  return {product};
+  const rawRecommendations = (data?.recommendedProducts?.nodes || []) as ProductCardFragment[];
+  const relatedProducts = rawRecommendations
+    .filter((p) => p.id !== product.id)
+    .slice(0, 4);
+
+  return {product, relatedProducts};
 }
 
 export async function action({request, context}: ActionFunctionArgs) {
   const {cart} = context;
   const formData = await request.formData();
 
+  const intent = (formData.get('intent') as string) || 'add_to_cart';
   const merchandiseId = formData.get('merchandiseId') as string;
   const quantity = parseInt((formData.get('quantity') as string) || '1', 10);
   const engravingName = formData.get('engravingName') as string;
@@ -260,6 +277,19 @@ export async function action({request, context}: ActionFunctionArgs) {
 
   const headers = cart.setCartId(result.cart.id);
 
+  if (intent === 'buy_now') {
+    const checkoutUrl = formatCheckoutUrl(result.cart.checkoutUrl);
+    return Response.json(
+      {
+        cart: result.cart,
+        userErrors: result.userErrors,
+        success: !result.userErrors || result.userErrors.length === 0,
+        redirectTo: checkoutUrl,
+      },
+      {status: 200, headers},
+    );
+  }
+
   return Response.json(
     {
       cart: result.cart,
@@ -271,8 +301,14 @@ export async function action({request, context}: ActionFunctionArgs) {
 }
 
 export default function ProductDetailRoute() {
-  const {product} = useLoaderData<typeof loader>();
-  const fetcher = useFetcher<{success?: boolean; cart?: any}>();
+  const {product, relatedProducts = []} = useLoaderData<typeof loader>();
+  const fetcher = useFetcher<{
+    success?: boolean;
+    cart?: any;
+    redirectTo?: string;
+  }>();
+
+  const [quantity, setQuantity] = useState(1);
 
   const variants = product.variants?.nodes || [];
   const [selectedVariant, setSelectedVariant] = useState(
@@ -291,24 +327,6 @@ export default function ProductDetailRoute() {
   const [engravingEnabled, setEngravingEnabled] = useState(false);
   const [engravedName, setEngravedName] = useState('');
 
-  // Primary Buy Button Ref for IntersectionObserver
-  const buyBoxRef = useRef<HTMLDivElement>(null);
-  const [isStickyBarVisible, setIsStickyBarVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsStickyBarVisible(!entry.isIntersecting);
-      },
-      {threshold: 0.1},
-    );
-
-    if (buyBoxRef.current) {
-      observer.observe(buyBoxRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     trackProductView({
@@ -326,7 +344,7 @@ export default function ProductDetailRoute() {
 
     if (variant.image) {
       const imgIdx = images.findIndex(
-        (img) => Boolean(img.id && img.id === variant.image?.id),
+        (img: any) => Boolean(img?.id && img.id === variant.image?.id),
       );
       if (imgIdx >= 0) {
         setActiveImageIndex(imgIdx);
@@ -334,7 +352,19 @@ export default function ProductDetailRoute() {
     }
   };
 
-  const isAdding = fetcher.state === 'submitting';
+  // Redirect to checkout when Buy Now completes
+  useEffect(() => {
+    if (fetcher.data?.redirectTo) {
+      window.location.href = fetcher.data.redirectTo;
+    }
+  }, [fetcher.data?.redirectTo]);
+
+  const isBuyingNow =
+    fetcher.state === 'submitting' &&
+    fetcher.formData?.get('intent') === 'buy_now';
+  const isAdding =
+    fetcher.state === 'submitting' &&
+    fetcher.formData?.get('intent') !== 'buy_now';
   const isAvailable = selectedVariant.availableForSale;
 
   const handleAddToCart = () => {
@@ -344,15 +374,39 @@ export default function ProductDetailRoute() {
       id: selectedVariant.id,
       title: product.title,
       price: parseFloat(selectedVariant.price.amount),
-      quantity: 1,
+      quantity,
       variantTitle: selectedVariant.title,
       engravedName: engravingEnabled ? engravedName : undefined,
     });
 
     fetcher.submit(
       {
+        intent: 'add_to_cart',
         merchandiseId: selectedVariant.id,
-        quantity: '1',
+        quantity: quantity.toString(),
+        engravingName: engravingEnabled ? engravedName : '',
+      },
+      {method: 'POST'},
+    );
+  };
+
+  const handleBuyNow = () => {
+    if (!isAvailable || !selectedVariant.id) return;
+
+    trackAddToCart({
+      id: selectedVariant.id,
+      title: product.title,
+      price: parseFloat(selectedVariant.price.amount),
+      quantity,
+      variantTitle: selectedVariant.title,
+      engravedName: engravingEnabled ? engravedName : undefined,
+    });
+
+    fetcher.submit(
+      {
+        intent: 'buy_now',
+        merchandiseId: selectedVariant.id,
+        quantity: quantity.toString(),
         engravingName: engravingEnabled ? engravedName : '',
       },
       {method: 'POST'},
@@ -368,7 +422,7 @@ export default function ProductDetailRoute() {
     title: product.title,
     description: product.seo?.description || undefined,
     url: `https://revenleather.com/products/${product.handle}`,
-    images: images.map((img) => img.url),
+    images: images.map((img: any) => img?.url || '').filter(Boolean),
     price: priceAmount,
     availableForSale: selectedVariant.availableForSale,
   });
@@ -414,8 +468,8 @@ export default function ProductDetailRoute() {
       {/* Main PDP Grid: Gallery (Left) & Buy Box (Right) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Gallery (7 cols on lg) */}
-          <div className="lg:col-span-7 sticky top-20">
+          {/* Left Column: Gallery (7 cols on lg - natural fluid vertical scroll) */}
+          <div className="lg:col-span-7 flex flex-col">
             <ProductGallery
               images={images}
               title={product.title}
@@ -468,27 +522,73 @@ export default function ProductDetailRoute() {
               />
             </div>
 
-            {/* Primary Buy Box Ref Container */}
-            <div ref={buyBoxRef} className="pt-4 space-y-3">
+            {/* Primary Buy Box Container */}
+            <div className="pt-4 space-y-3">
+              {/* Row 1: Quantity Capsule + Tambahkan ke Keranjang */}
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                {/* Quantity Capsule */}
+                <div className="flex items-center justify-between w-28 sm:w-32 h-12 sm:h-13 px-2 rounded-full border border-neutral-300 bg-neutral-50/80 text-text-primary select-none shrink-0">
+                  <button
+                    type="button"
+                    disabled={quantity <= 1 || !isAvailable}
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    aria-label="Kurangi jumlah"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="font-semibold text-sm sm:text-base font-mono w-7 text-center">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={quantity >= 99 || !isAvailable}
+                    onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                    aria-label="Tambah jumlah"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* Tambahkan ke Keranjang Button */}
+                <Button
+                  type="button"
+                  disabled={!isAvailable}
+                  isLoading={isAdding}
+                  onClick={handleAddToCart}
+                  variant="outline"
+                  size="lg"
+                  className="group flex-1 h-12 sm:h-13 rounded-full border border-neutral-900 bg-white text-neutral-900 hover:bg-neutral-900 hover:text-white hover:border-neutral-900 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs"
+                >
+                  <AtelierBagIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
+                  <span>Tambahkan ke Keranjang</span>
+                </Button>
+              </div>
+
+              {/* Row 2: Beli Sekarang (Direct Checkout Full-Width) */}
               <Button
                 type="button"
                 disabled={!isAvailable}
-                isLoading={isAdding}
-                onClick={handleAddToCart}
+                isLoading={isBuyingNow}
+                onClick={handleBuyNow}
                 variant="primary"
                 size="lg"
-                className="w-full bg-accent-cognac hover:bg-accent-cognac/90 text-white font-semibold rounded-full shadow-lg h-14 text-base"
+                className="w-full h-12 sm:h-13 bg-accent-cognac hover:bg-[#783915] text-white font-semibold rounded-full shadow-md hover:shadow-lg text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <ShoppingBag className="w-5 h-5 mr-2" />
+                <Lock className="w-4 h-4" />
                 <span>
-                  {isAvailable ? 'Tambahkan ke Keranjang' : 'Stok Habis Sementara'}
+                  {isAvailable ? 'Beli Sekarang' : 'Stok Habis Sementara'}
                 </span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
 
-              {fetcher.data?.success && (
+              {fetcher.data?.success && !fetcher.data?.redirectTo && (
                 <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-xs flex items-center gap-2 animate-in fade-in duration-200">
                   <Check className="w-4 h-4 shrink-0" />
-                  <span>Produk berhasil ditambahkan ke keranjang belanja Anda!</span>
+                  <span>
+                    {quantity}x produk berhasil ditambahkan ke keranjang belanja Anda!
+                  </span>
                 </div>
               )}
             </div>
@@ -505,17 +605,30 @@ export default function ProductDetailRoute() {
         </div>
       </div>
 
-      {/* Floating Sticky Mobile Buy Bar */}
-      <StickyMobileBuyBar
-        product={{
-          title: product.title,
-          featuredImage: product.featuredImage,
-        }}
-        selectedVariant={selectedVariant}
-        isVisible={isStickyBarVisible}
-        onAddToCart={handleAddToCart}
-        isLoading={isAdding}
-      />
+      {/* Related Products Section */}
+      {relatedProducts.length > 0 && (
+        <section className="border-t border-neutral-200/60 bg-[#FAF9F6] py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
+              <span className="text-[11px] font-mono tracking-[0.25em] uppercase text-accent-cognac font-medium mb-1">
+                Koleksi Pilihan
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-text-primary font-normal tracking-tight">
+                Lengkapi Gaya Klasik Anda
+              </h2>
+              <p className="text-xs sm:text-sm text-text-secondary mt-2 max-w-md">
+                Karya kerajinan kulit sapi asli pilihan dari workshop Reven Leather dengan karakter tangguh dan bergaransi resmi.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+              {relatedProducts.map((relProduct) => (
+                <ProductCard key={relProduct.id} product={relProduct} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -137,7 +137,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
   const theme = isHome
     ? {
         sheetBg:
-          'bg-[#0E0C0A]/90 backdrop-blur-3xl text-[#F8F5F0] border-b border-white/[0.08] shadow-[0_30px_90px_rgba(0,0,0,0.85)]',
+          'bg-[#0E0C0A]/95 backdrop-blur-3xl text-[#F8F5F0] sm:border-b border-white/[0.08] shadow-[0_30px_90px_rgba(0,0,0,0.85)]',
         inputColor: 'text-[#F8F5F0] placeholder:text-neutral-500',
         accentColor: 'text-[#C29B4A]',
         kickerColor: 'text-[#C29B4A]',
@@ -155,7 +155,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
       }
     : {
         sheetBg:
-          'bg-[#FAF8F5]/98 backdrop-blur-2xl text-text-primary border-b border-border-subtle shadow-2xl',
+          'bg-[#FAF8F5]/98 backdrop-blur-2xl text-text-primary sm:border-b border-border-subtle shadow-2xl',
         inputColor: 'text-text-primary placeholder:text-text-tertiary',
         accentColor: 'text-accent-cognac',
         kickerColor: 'text-accent-cognac',
@@ -178,11 +178,11 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
         <DialogOverlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex flex-col justify-start items-center">
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-h-[92vh] flex flex-col transition-all duration-300 animate-in slide-in-from-top-3 fade-in select-none ${theme.sheetBg}`}
+            className={`w-full h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col transition-all duration-300 animate-in slide-in-from-top-3 fade-in select-none ${theme.sheetBg}`}
           >
-            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-6 sm:pt-7 sm:pb-8 flex flex-col max-h-[92vh]">
+            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-4 sm:pb-8 flex flex-col h-full sm:max-h-[92vh]">
               {/* 1. Header Search Input Bar */}
-              <div className="relative flex items-center pb-4 sm:pb-5 border-b border-white/[0.08]">
+              <div className="relative flex items-center pb-3.5 sm:pb-5 border-b border-white/[0.08]">
                 <Search
                   className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 mr-3.5 ${theme.accentColor}`}
                 />
@@ -201,20 +201,28 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                   />
                 )}
 
-                {/* Editorial Close Action (Zero rounded hover blob) */}
+                {/* Editorial Close Action (Tactile on Mobile & Desktop) */}
                 <button
                   type="button"
                   onClick={() => onOpenChange(false)}
-                  className={`flex items-center gap-1.5 py-1 px-1.5 text-xs font-mono uppercase tracking-[0.2em] transition-colors cursor-pointer group outline-none select-none ${theme.closeText}`}
+                  className={`flex items-center gap-1.5 py-1 px-1 sm:px-1.5 text-xs font-mono uppercase tracking-[0.2em] transition-colors cursor-pointer group outline-none select-none ${theme.closeText}`}
                   aria-label="Tutup pencarian"
                 >
                   <span className="hidden sm:inline-block text-[11px] font-mono tracking-wider">
                     Tutup
                   </span>
-                  <span className="text-[10px] opacity-60 group-hover:opacity-100 font-mono tracking-normal">
+                  <span className="text-[10px] opacity-60 group-hover:opacity-100 font-mono tracking-normal hidden sm:inline-block">
                     [ESC]
                   </span>
-                  <X className="w-4 h-4 ml-0.5 transition-transform duration-300 group-hover:rotate-90" />
+                  <div
+                    className={`w-8 h-8 sm:w-auto sm:h-auto rounded-full flex items-center justify-center transition-colors ${
+                      isHome
+                        ? 'bg-white/10 sm:bg-transparent text-white'
+                        : 'bg-neutral-200/70 sm:bg-transparent text-neutral-800'
+                    }`}
+                  >
+                    <X className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
+                  </div>
                 </button>
               </div>
 
@@ -228,7 +236,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                     <button
                       type="button"
                       onClick={() => setQuery(kw)}
-                      className={`font-medium transition-colors cursor-pointer ${theme.trendingLink}`}
+                      className={`font-medium transition-all active:scale-95 duration-150 cursor-pointer ${theme.trendingLink}`}
                     >
                       {kw}
                     </button>
@@ -267,7 +275,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                           key={col.handle}
                           type="button"
                           onClick={() => handleSelectLink(`/collections/${col.handle}`)}
-                          className={`group relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden text-left border cursor-pointer ${theme.cardBorder}`}
+                          className={`group relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden text-left border cursor-pointer active:scale-[0.98] transition-all duration-150 ${theme.cardBorder}`}
                         >
                           {/* Real Collection Banner Image */}
                           <img
@@ -326,7 +334,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                     `/collections/${col.handle}`,
                                   )
                                 }
-                                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] border border-white/[0.08] hover:border-[#C29B4A]/50 text-neutral-300 hover:text-white transition-all cursor-pointer"
+                                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] border border-white/[0.08] hover:border-[#C29B4A]/50 text-neutral-300 hover:text-white transition-all active:scale-95 duration-150 cursor-pointer"
                               >
                                 <span>{col.title}</span>
                                 <ArrowRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5" />
@@ -360,7 +368,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                   onClick={() =>
                                     handleSelectLink(`/products/${prod.handle}`)
                                   }
-                                  className={`w-full flex items-center gap-3.5 p-2.5 transition-all text-left cursor-pointer group ${theme.productCard}`}
+                                  className={`w-full flex items-center gap-3.5 p-2.5 transition-all active:scale-[0.98] duration-150 text-left cursor-pointer group ${theme.productCard}`}
                                 >
                                   <div
                                     className={`w-12 h-14 sm:w-14 sm:h-16 rounded-lg overflow-hidden border shrink-0 ${theme.imgBorder}`}
@@ -419,15 +427,15 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
 
               {/* Bottom Reassurance / Keybind Bar */}
               <div
-                className={`mt-4 pt-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-light ${theme.footerText}`}
+                className={`mt-auto pt-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-light ${theme.footerText}`}
               >
                 <div className="flex items-center gap-2">
                   <ShieldCheck className={`w-3.5 h-3.5 ${theme.accentColor}`} />
-                  <span>
+                  <span className="text-[11px] sm:text-xs">
                     Katalog Resmi 100% Genuine Cowhide Guaranteed
                   </span>
                 </div>
-                <span>
+                <span className="hidden sm:inline">
                   Tekan <kbd className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-white/5 border border-white/10">ESC</kbd> untuk menutup
                 </span>
               </div>

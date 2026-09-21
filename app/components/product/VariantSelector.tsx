@@ -18,6 +18,7 @@ const COLOR_MAP: Record<string, {hex: string}> = {
   coklat: {hex: '#582F0E'},
   tan: {hex: '#A35D2E'},
   walnut: {hex: '#3B2314'},
+  woxy: {hex: '#4A2810'},
   navy: {hex: '#1E293B'},
   green: {hex: '#14532D'},
   hijau: {hex: '#14532D'},
@@ -28,7 +29,9 @@ export function VariantSelector({
   selectedVariant,
   onSelectVariant,
 }: VariantSelectorProps) {
-  const hasMultipleVariants = variants.length > 1;
+  const hasMultipleVariants =
+    variants.length > 1 &&
+    !variants.every((v) => v.title.toLowerCase().includes('default'));
 
   const getColorMeta = (title: string) => {
     const lower = title.toLowerCase();
@@ -39,15 +42,15 @@ export function VariantSelector({
   };
 
   return (
-    <div className="space-y-3.5 my-5">
-      {/* Variant Selection (Warna Kulit) - Clean Minimal Without Clunky Duplication */}
+    <div className={hasMultipleVariants ? 'space-y-3 my-4' : 'my-2.5'}>
+      {/* Variant Selection (Warna Kulit) - Minimalist & High Precision */}
       {hasMultipleVariants && (
         <div>
-          <div className="flex items-center gap-2 text-xs mb-2.5">
-            <span className="text-neutral-500 font-mono uppercase tracking-wider text-[11px]">
+          <div className="flex items-baseline gap-2 text-xs mb-2.5 select-none">
+            <span className="text-neutral-400 font-mono uppercase tracking-[0.2em] text-[11px]">
               Pilihan Warna:
             </span>
-            <span className="font-semibold text-accent-cognac">
+            <span className="font-serif text-sm font-medium text-text-primary tracking-tight">
               {selectedVariant.title}
             </span>
           </div>
@@ -64,28 +67,26 @@ export function VariantSelector({
                   type="button"
                   disabled={!isAvailable}
                   onClick={() => onSelectVariant(v)}
-                  className={`group relative flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed select-none ${
+                  className={`group relative h-9 px-3.5 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer select-none flex items-center gap-2 border ${
                     isSelected
-                      ? 'bg-text-primary text-white shadow-xs'
-                      : 'bg-neutral-50 border border-neutral-200/80 text-text-secondary hover:text-text-primary hover:bg-neutral-100'
-                  }`}
+                      ? 'bg-neutral-900 border-neutral-900 text-white shadow-xs'
+                      : 'bg-white border-neutral-200/90 text-neutral-800 hover:border-neutral-900 hover:text-neutral-900 hover:bg-neutral-50'
+                  } disabled:opacity-35 disabled:cursor-not-allowed`}
                 >
-                  {/* Swatch Color Dot */}
+                  {/* Swatch Dot */}
                   <span
-                    className="w-3 h-3 rounded-full shrink-0 flex items-center justify-center transition-transform group-hover:scale-110 shadow-2xs"
-                    style={{
-                      backgroundColor: colorMeta.hex,
-                    }}
+                    className="w-3 h-3 rounded-full shrink-0 ring-1 ring-inset ring-black/10 flex items-center justify-center transition-transform group-hover:scale-105"
+                    style={{backgroundColor: colorMeta.hex}}
                   >
                     {isSelected && (
-                      <Check className="w-2 h-2 text-white stroke-[3]" />
+                      <Check className="w-2 h-2 text-white stroke-[3.5]" />
                     )}
                   </span>
 
                   <span>{v.title}</span>
 
                   {!isAvailable && (
-                    <span className="text-[10px] text-red-500 font-normal ml-1">
+                    <span className="text-[10px] text-red-500 font-normal">
                       (Habis)
                     </span>
                   )}
@@ -96,18 +97,18 @@ export function VariantSelector({
         </div>
       )}
 
-      {/* Real-time Inventory Status */}
-      <div className="flex items-center gap-2 text-xs">
+      {/* Workshop Availability Status - Refined Atelier Quiet Tone */}
+      <div className="flex items-center gap-2 pt-1 select-none">
         {selectedVariant.availableForSale ? (
-          <span className="inline-flex items-center gap-1.5 text-xs text-emerald-800 font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-            <span>Tersedia • Siap Kirim dari Workshop</span>
-          </span>
+          <div className="inline-flex items-center gap-2 text-xs text-neutral-600">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#285437] shrink-0" />
+            <span>Tersedia (Siap Kirim dari Workshop)</span>
+          </div>
         ) : (
-          <span className="inline-flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
-            <span className="w-2 h-2 rounded-full bg-neutral-400" />
+          <div className="inline-flex items-center gap-2 text-xs text-neutral-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 shrink-0" />
             <span>Stok Habis Sementara</span>
-          </span>
+          </div>
         )}
       </div>
     </div>

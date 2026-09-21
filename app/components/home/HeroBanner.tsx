@@ -1,6 +1,6 @@
 import React, {useState, useRef} from 'react';
 import {Link} from 'react-router';
-import {ArrowRight, Play, Pause} from 'lucide-react';
+import {ArrowRight, Play, Pause, ChevronDown} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 
 export const HeroBanner: React.FC = () => {
@@ -125,13 +125,33 @@ export const HeroBanner: React.FC = () => {
         </Link>
       </div>
 
-      {/* 5. Scroll to Explore Hint */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-2 pointer-events-none opacity-70">
-        <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-neutral-400">
-          Gulir untuk Menjelajahi
-        </span>
-        <div className="w-px h-6 bg-gradient-to-b from-[#C29B4A] to-transparent animate-pulse" />
-      </div>
+      {/* 5. Interactive Scroll Indicator (Mobile & Desktop - Atelier Mouse Capsule & Arrow) */}
+      <button
+        type="button"
+        onClick={() => {
+          const nextSection = document.getElementById('collections-grid') || document.querySelector('section:nth-of-type(2)');
+          if (nextSection) {
+            nextSection.scrollIntoView({behavior: 'smooth'});
+          } else {
+            window.scrollTo({top: window.innerHeight * 0.9, behavior: 'smooth'});
+          }
+        }}
+        aria-label="Gulir ke bawah untuk menjelajahi koleksi atelier"
+        className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 cursor-pointer group outline-none select-none transition-transform duration-300 hover:translate-y-0.5"
+      >
+        {/* Minimalist Mouse Capsule with sliding gold wheel dot */}
+        <div className="w-[18px] h-[29px] sm:w-5 sm:h-8 rounded-full border border-white/35 group-hover:border-[#C29B4A] flex items-start justify-center pt-1.5 backdrop-blur-xs bg-black/25 shadow-sm transition-colors">
+          <div className="w-1 h-1.5 sm:h-2 rounded-full bg-[#C29B4A] animate-scroll-wheel" />
+        </div>
+
+        {/* Text & Down Arrow Indicator */}
+        <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+          <span className="text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.24em] uppercase text-neutral-300 group-hover:text-white transition-colors">
+            Gulir Jelajahi
+          </span>
+          <ChevronDown className="w-3 h-3 text-[#C29B4A] animate-gentle-bounce shrink-0" />
+        </div>
+      </button>
     </section>
   );
 };

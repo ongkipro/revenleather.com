@@ -1,15 +1,13 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import {useFetcher, useRouteLoaderData} from 'react-router';
 import {
   Drawer,
-  DrawerPortal,
-  DrawerOverlay,
   DrawerContent,
-  DrawerHeader,
   DrawerTitle,
   DrawerClose,
 } from '~/components/ui/Drawer';
-import {X, ShoppingBag} from 'lucide-react';
+import {X} from 'lucide-react';
+import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {CartLineItem} from './CartLineItem';
 import {CartMilestoneBar} from './CartMilestoneBar';
 import {OrderNotes} from './OrderNotes';
@@ -78,7 +76,6 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
 
   // Handle quick add from empty state
   const handleQuickAdd = (item: {title: string; price: number; handle: string}) => {
-    // For quick add items, find or use first available variant ID
     const sampleVariantId =
       lines[0]?.merchandise?.id || 'gid://shopify/ProductVariant/45829102938192';
 
@@ -98,27 +95,37 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
 
   return (
     <Drawer open={isOpen} onOpenChange={onOpenChange}>
-      <DrawerContent side="right" className="w-full sm:max-w-md flex flex-col">
-        {/* Drawer Header */}
-        <DrawerHeader className="flex items-center justify-between border-b border-border-subtle py-4 px-5">
-          <div className="flex items-center gap-2">
-            <ShoppingBag className="w-4 h-4 text-accent-cognac" />
-            <DrawerTitle className="font-serif text-lg font-normal text-text-primary">
-              Keranjang Belanja ({totalQuantity})
+      <DrawerContent
+        side="right"
+        className="w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col bg-[#FAF8F5]/98 backdrop-blur-2xl text-text-primary shadow-2xl select-none"
+      >
+        {/* 1. Header: Symmetrical Atelier Luxury Top Bar */}
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-black/[0.06] bg-[#FAF8F5]/85 backdrop-blur-md sticky top-0 z-20 shrink-0">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full bg-accent-cognac/10 text-accent-cognac flex items-center justify-center shrink-0">
+              <AtelierBagIcon className="w-4 h-4" />
+            </div>
+            <DrawerTitle className="font-serif text-base sm:text-lg font-normal text-text-primary flex items-center gap-2">
+              <span>Tas Belanja Atelier</span>
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-neutral-200/70 text-neutral-700">
+                {totalQuantity}
+              </span>
             </DrawerTitle>
           </div>
+
           <DrawerClose asChild>
             <button
               type="button"
-              className="p-1.5 rounded-full text-text-tertiary hover:text-text-primary hover:bg-surface-elevated transition-colors cursor-pointer"
+              aria-label="Tutup keranjang"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-neutral-600 hover:text-neutral-900 bg-black/[0.04] hover:bg-black/[0.08] active:scale-90 active:rotate-90 transition-all duration-200 cursor-pointer outline-none"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </DrawerClose>
-        </DrawerHeader>
+        </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        {/* 2. Scrollable Body: Milestone Bar, Items & Notes */}
+        <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
           {lines.length === 0 ? (
             <EmptyCartRecovery
               onQuickAdd={handleQuickAdd}
@@ -130,7 +137,7 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
               <CartMilestoneBar subtotal={subtotalAmount} />
 
               {/* Line Items List */}
-              <div className="divide-y divide-border-subtle">
+              <div className="divide-y divide-black/[0.06]">
                 {lines.map((line) => (
                   <CartLineItem
                     key={line.id}
@@ -152,18 +159,20 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
           )}
         </div>
 
-        {/* Drawer Footer with Subtotal & Checkout Button */}
+        {/* 3. Drawer Footer with Subtotal & Direct Official Checkout Hand-off */}
         {lines.length > 0 && (
-          <div className="border-t border-border-subtle bg-surface p-5 space-y-3 shadow-lg">
+          <div className="sticky bottom-0 left-0 right-0 border-t border-black/[0.06] bg-[#FAF8F5]/95 backdrop-blur-xl p-5 space-y-3 shrink-0 shadow-[0_-10px_30px_rgba(0,0,0,0.03)]">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-text-secondary">Subtotal Pesanan:</span>
-              <span className="font-bold font-mono text-base text-text-primary">
+              <span className="text-text-secondary text-xs uppercase font-mono tracking-wider">
+                Subtotal Pesanan:
+              </span>
+              <span className="font-bold font-mono text-lg text-text-primary">
                 {formatIDR(subtotalAmount)}
               </span>
             </div>
 
-            <p className="text-[11px] text-text-tertiary">
-              Ongkos kirim dan diskon promo akan dihitung otomatis saat checkout.
+            <p className="text-[11px] text-text-tertiary font-light">
+              Ongkos kirim dan garansi servis resmi 1 tahun dihitung otomatis saat checkout.
             </p>
 
             <CheckoutButton

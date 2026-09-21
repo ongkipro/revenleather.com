@@ -12,6 +12,28 @@ export interface ProductCardProps {
   isLoading?: boolean;
 }
 
+const COLOR_MAP: Record<string, string> = {
+  black: '#1C1917',
+  hitam: '#1C1917',
+  brown: '#582F0E',
+  cokelat: '#582F0E',
+  coklat: '#582F0E',
+  tan: '#A35D2E',
+  walnut: '#3B2314',
+  woxy: '#4A2810',
+  navy: '#1E293B',
+  green: '#14532D',
+  hijau: '#14532D',
+};
+
+function getVariantColor(title: string): string {
+  const lower = title.toLowerCase();
+  for (const [key, hex] of Object.entries(COLOR_MAP)) {
+    if (lower.includes(key)) return hex;
+  }
+  return '#78716C';
+}
+
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onQuickAdd,
@@ -21,6 +43,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const variants = product.variants?.nodes || [];
   const activeVariant = variants[selectedVariantIndex] || variants[0];
 
+  const hasMultipleColors =
+    variants.length > 1 &&
+    !variants.every((v) => v.title.toLowerCase().includes('default'));
+
   const primaryImage =
     activeVariant?.image?.url ||
     product.featuredImage?.url ||
@@ -29,12 +55,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const secondaryImage =
     product.images?.nodes?.[1]?.url || primaryImage;
 
-  const minPrice = activeVariant?.price?.amount || product.priceRange.minVariantPrice.amount;
+  const minPrice =
+    activeVariant?.price?.amount || product.priceRange.minVariantPrice.amount;
   const compareAtPrice =
     activeVariant?.compareAtPrice?.amount ||
     product.compareAtPriceRange?.minVariantPrice?.amount;
 
-  const isAvailable = activeVariant ? activeVariant.availableForSale : product.availableForSale;
+  const isAvailable = activeVariant
+    ? activeVariant.availableForSale
+    : product.availableForSale;
 
   return (
     <div className="group flex flex-col bg-transparent select-none">
@@ -69,7 +98,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Status Badge (Only shown when out of stock) */}
         {!isAvailable && (
           <div className="absolute top-3 left-3 z-10">
-            <Badge variant="warning" size="sm" className="bg-black/75 text-white backdrop-blur-md border-0 text-[10px]">
+            <Badge
+              variant="warning"
+              size="sm"
+              className="bg-black/75 text-white backdrop-blur-md border-0 text-[10px]"
+            >
               Stok Habis
             </Badge>
           </div>
@@ -88,7 +121,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 onQuickAdd(activeVariant?.id || product.id);
               }}
               aria-label={`Tambah ${product.title} ke keranjang`}
-              className="h-9 w-9 rounded-full bg-white text-text-primary shadow-md hover:bg-accent-cognac hover:text-white transition-all duration-200 border-0"
+              className="h-9 w-9 rounded-full bg-white text-text-primary shadow-md hover:bg-accent-cognac hover:text-white transition-all duration-200 border-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
             </Button>
@@ -96,56 +129,65 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         )}
       </Link>
 
-      {/* Product Content Details - Clean, Spacious, No Box Lines */}
-      <div className="pt-3.5 pb-1 flex flex-col flex-1 justify-between gap-1.5">
-        {/* Variant Swatch Options (Clean dots or minimal pills) */}
-        {variants.length > 1 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
-            {variants.slice(0, 4).map((v, idx) => {
-              const optValue = v.selectedOptions?.[0]?.value || v.title;
-              const isSelected = idx === selectedVariantIndex;
-              return (
-                <button
-                  key={v.id}
-                  onClick={() => setSelectedVariantIndex(idx)}
-                  title={optValue}
-                  className={`text-[10px] px-2 py-0.5 rounded-full transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-text-primary text-white font-medium'
-                      : 'text-text-secondary hover:text-text-primary bg-black/5'
-                  }`}
-                >
-                  {optValue}
-                </button>
-              );
-            })}
-            {variants.length > 4 && (
-              <span className="text-[10px] font-mono text-text-muted">
-                +{variants.length - 4}
-              </span>
-            )}
-          </div>
-        )}
-
-        {/* Product Title */}
+      {/* Product Content Details: Title -> Price (Centered, No Discount Badge) -> Color Dots (Centered) */}
+      <div className="pt-3 pb-1 flex flex-col items-center text-center flex-1 gap-1 w-full">
+        {/* 1. Product Title (Center) */}
         <Link
           to={`/products/${product.handle}`}
-          className="block font-serif text-base sm:text-lg font-normal text-text-primary hover:text-accent-cognac transition-colors line-clamp-1 leading-snug"
+          className="block font-serif text-base sm:text-lg font-normal text-text-primary hover:text-accent-cognac transition-colors line-clamp-1 leading-snug text-center w-full"
         >
           {product.title}
         </Link>
 
-        {/* Pricing - Clean Without Dividing Border Line */}
-        <div className="flex items-center justify-between pt-0.5">
+        {/* 2. Pricing Matrix (Center, Discount Badge Removed) */}
+        <div className="flex items-center justify-center pt-0.5 w-full">
           <Price
             amount={minPrice}
             compareAtAmount={compareAtPrice}
             size="sm"
+            showDiscountBadge={false}
+            className="justify-center"
           />
-          <span className="text-[10px] font-mono text-text-muted">
-            100% Cowhide
-          </span>
         </div>
+
+        {/* 3. Modern Color Dots - Positioned at the very bottom (Center) */}
+        {hasMultipleColors && (
+          <div className="flex items-center justify-center gap-2 pt-1 w-full">
+            <div className="flex items-center justify-center gap-1.5">
+              {variants.slice(0, 5).map((v, idx) => {
+                const colorHex = getVariantColor(v.title);
+                const isSelected = idx === selectedVariantIndex;
+
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setSelectedVariantIndex(idx);
+                    }}
+                    onMouseEnter={() => setSelectedVariantIndex(idx)}
+                    title={v.title}
+                    aria-label={`Pilih warna ${v.title}`}
+                    className={`w-3.5 h-3.5 rounded-full transition-all duration-150 cursor-pointer relative ${
+                      isSelected
+                        ? 'ring-1.5 ring-offset-1.5 ring-neutral-900 scale-105'
+                        : 'ring-1 ring-inset ring-black/15 hover:scale-115 opacity-80 hover:opacity-100'
+                    }`}
+                    style={{backgroundColor: colorHex}}
+                  />
+                );
+              })}
+            </div>
+
+            {variants.length > 5 && (
+              <span className="text-[10px] font-mono text-neutral-400">
+                +{variants.length - 5}
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

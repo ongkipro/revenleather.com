@@ -1,4 +1,5 @@
-import {ShoppingBag, Plus} from 'lucide-react';
+import {Plus} from 'lucide-react';
+import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {Button} from '~/components/ui/Button';
 import {formatIDR} from '~/lib/currency';
 
@@ -42,7 +43,7 @@ export function EmptyCartRecovery({
     <div className="py-6 px-2 text-center">
       {/* Empty State Hero */}
       <div className="w-16 h-16 rounded-full bg-surface-elevated border border-border-subtle flex items-center justify-center mx-auto mb-4 text-accent-cognac">
-        <ShoppingBag className="w-7 h-7" />
+        <AtelierBagIcon className="w-7 h-7" />
       </div>
 
       <h3 className="font-serif text-xl text-text-primary font-normal mb-1">

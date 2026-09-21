@@ -2,7 +2,6 @@ import React, {useState} from 'react';
 import {AnnouncementBar} from './AnnouncementBar';
 import {Header} from './Header';
 import {MobileDrawer} from './MobileDrawer';
-import {BottomNav} from './BottomNav';
 import {Footer} from './Footer';
 
 export interface PageLayoutProps {
@@ -37,13 +36,6 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
       <MobileDrawer
         isOpen={isMobileNavOpen}
         onClose={() => setIsMobileNavOpen(false)}
-      />
-
-      <BottomNav
-        cartQuantity={cartQuantity}
-        onOpenCart={onOpenCart}
-        onOpenSearch={onOpenSearch}
-        onOpenCollections={() => setIsMobileNavOpen(true)}
       />
     </div>
   );

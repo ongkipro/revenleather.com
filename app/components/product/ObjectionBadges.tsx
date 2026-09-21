@@ -3,7 +3,7 @@ import {ShieldCheck, Award, Truck, Gift} from 'lucide-react';
 
 export function ObjectionBadges() {
   return (
-    <div className="py-4 border-y border-neutral-200/80 my-5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-text-secondary select-none">
+    <div className="py-3 my-3.5 grid grid-cols-2 gap-x-5 gap-y-3.5 text-xs text-text-secondary select-none">
       {/* 1. Genuine Leather */}
       <div className="flex items-center gap-2">
         <Award className="w-4 h-4 text-accent-cognac shrink-0" />

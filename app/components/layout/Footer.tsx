@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#0E0C0A] text-neutral-300 pt-20 pb-24 md:pb-16 mt-auto select-none">
+    <footer className="bg-[#0E0C0A] text-neutral-300 pt-20 pb-16 mt-auto select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16">
           {/* Column 1: Brand Story & Philosophy */}
@@ -77,30 +77,35 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Column 3: Layanan & Kebijakan */}
+          {/* Column 3: Layanan & Brand Story */}
           <div>
             <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
-              Layanan Pelanggan
+              Tentang &amp; Layanan
             </h4>
             <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
+              <li>
+                <Link to="/pages/tentang-kami" className="hover:text-white transition-colors">
+                  Tentang Reven Leather
+                </Link>
+              </li>
+              <li>
+                <Link to="/pages/kisah-kami" className="hover:text-white transition-colors">
+                  Kisah Kami (Our Story)
+                </Link>
+              </li>
+              <li>
+                <Link to="/pages/keahlian-dan-material" className="hover:text-white transition-colors">
+                  Material &amp; Karakter Kulit
+                </Link>
+              </li>
               <li>
                 <Link to="/products/grafir-nama" className="hover:text-white transition-colors">
                   Layanan Grafir Inisial Laser
                 </Link>
               </li>
               <li>
-                <a href="#craftsmanship" className="hover:text-white transition-colors">
-                  Panduan &amp; Karakter Bahan Kulit
-                </a>
-              </li>
-              <li>
-                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                  Bantuan &amp; Konsultasi WhatsApp
-                </a>
-              </li>
-              <li>
-                <Link to="/policies/refund-policy" className="hover:text-white transition-colors">
-                  Ketentuan Garansi &amp; Pengembalian
+                <Link to="/pages/garansi-dan-kontak" className="hover:text-white transition-colors">
+                  Garansi Resmi &amp; Workshop
                 </Link>
               </li>
             </ul>
