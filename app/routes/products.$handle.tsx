@@ -276,12 +276,13 @@ export async function action({request, context}: ActionFunctionArgs) {
   ]);
 
   const headers = cart.setCartId(result.cart.id);
+  const fullCart = result.cart?.lines?.nodes ? result.cart : await cart.get();
 
   if (intent === 'buy_now') {
     const checkoutUrl = formatCheckoutUrl(result.cart.checkoutUrl);
     return Response.json(
       {
-        cart: result.cart,
+        cart: fullCart || result.cart,
         userErrors: result.userErrors,
         success: !result.userErrors || result.userErrors.length === 0,
         redirectTo: checkoutUrl,
@@ -292,7 +293,7 @@ export async function action({request, context}: ActionFunctionArgs) {
 
   return Response.json(
     {
-      cart: result.cart,
+      cart: fullCart || result.cart,
       userErrors: result.userErrors,
       success: !result.userErrors || result.userErrors.length === 0,
     },
@@ -352,11 +353,14 @@ export default function ProductDetailRoute() {
     }
   };
 
+  const [showAddedFeedback, setShowAddedFeedback] = useState(false);
+
   // Redirect to checkout when Buy Now completes, or open Cart Drawer on Add to Cart
   useEffect(() => {
     if (fetcher.data?.redirectTo) {
       window.location.href = fetcher.data.redirectTo;
     } else if (fetcher.data?.success && fetcher.data?.cart) {
+      setShowAddedFeedback(true);
       if (typeof window !== 'undefined') {
         window.dispatchEvent(
           new CustomEvent('cart-updated', {detail: {cart: fetcher.data.cart}}),
@@ -365,6 +369,10 @@ export default function ProductDetailRoute() {
           new CustomEvent('open-cart', {detail: {cart: fetcher.data.cart}}),
         );
       }
+      const timer = setTimeout(() => {
+        setShowAddedFeedback(false);
+      }, 5000);
+      return () => clearTimeout(timer);
     }
   }, [fetcher.data]);
 
@@ -592,12 +600,34 @@ export default function ProductDetailRoute() {
                 <ArrowRight className="w-4 h-4" />
               </Button>
 
-              {fetcher.data?.success && !fetcher.data?.redirectTo && (
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-xs flex items-center gap-2 animate-in fade-in duration-200">
-                  <Check className="w-4 h-4 shrink-0" />
-                  <span>
-                    {quantity}x produk berhasil ditambahkan ke keranjang belanja Anda!
-                  </span>
+              {showAddedFeedback && (
+                <div className="py-2.5 px-0 flex items-center justify-between text-xs font-mono text-neutral-800 animate-in fade-in duration-300">
+                  <div className="flex items-center gap-2">
+                    <span className="w-4 h-4 rounded-full bg-[#C29B4A]/20 text-[#8F4820] flex items-center justify-center shrink-0">
+                      <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                    </span>
+                    <span className="font-light tracking-wide text-neutral-700">
+                      {selectedVariant.title && selectedVariant.title !== 'Default'
+                        ? `${selectedVariant.title} • `
+                        : ''}
+                      Tersimpan di tas belanja
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (typeof window !== 'undefined') {
+                        window.dispatchEvent(
+                          new CustomEvent('open-cart', {
+                            detail: {cart: fetcher.data?.cart},
+                          }),
+                        );
+                      }
+                    }}
+                    className="text-[11px] font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac underline underline-offset-4 cursor-pointer font-medium"
+                  >
+                    Buka Tas ({fetcher.data?.cart?.totalQuantity || quantity}) →
+                  </button>
                 </div>
               )}
             </div>

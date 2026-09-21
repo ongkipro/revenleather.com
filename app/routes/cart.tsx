@@ -120,10 +120,11 @@ export async function action({request, context}: ActionFunctionArgs) {
   }
 
   const headers = cart.setCartId(result.cart.id);
+  const fullCart = result.cart?.lines?.nodes ? result.cart : await cart.get();
 
   return Response.json(
     {
-      cart: result.cart,
+      cart: fullCart || result.cart,
       userErrors: result.userErrors,
     },
     {status: 200, headers},

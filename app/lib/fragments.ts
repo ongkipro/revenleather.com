@@ -100,6 +100,77 @@ export const CART_QUERY_FRAGMENT = `#graphql
         currencyCode
       }
     }
+    lines(first: $numCartLines) {
+      nodes {
+        id
+        quantity
+        cost {
+          totalAmount {
+            amount
+            currencyCode
+          }
+        }
+        merchandise {
+          ... on ProductVariant {
+            id
+            title
+            availableForSale
+            price {
+              amount
+              currencyCode
+            }
+            compareAtPrice {
+              amount
+              currencyCode
+            }
+            product {
+              id
+              title
+              handle
+              vendor
+            }
+            selectedOptions {
+              name
+              value
+            }
+            image {
+              id
+              url
+              altText
+              width
+              height
+            }
+          }
+        }
+        attributes {
+          key
+          value
+        }
+      }
+    }
+  }
+` as const;
+
+export const CART_MUTATE_FRAGMENT = `#graphql
+  fragment CartApiMutation on Cart {
+    id
+    checkoutUrl
+    totalQuantity
+    note
+    cost {
+      subtotalAmount {
+        amount
+        currencyCode
+      }
+      totalAmount {
+        amount
+        currencyCode
+      }
+      totalTaxAmount {
+        amount
+        currencyCode
+      }
+    }
     lines(first: 100) {
       nodes {
         id
