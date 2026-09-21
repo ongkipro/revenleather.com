@@ -1,6 +1,14 @@
 import React, {useState} from 'react';
 import {Link} from 'react-router';
-import {ShieldCheck, ArrowRight, CheckCircle2} from 'lucide-react';
+import {
+  ShieldCheck,
+  ArrowRight,
+  CheckCircle2,
+  MapPin,
+  Clock,
+  ExternalLink,
+  MessageCircle,
+} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 
 export const Footer: React.FC = () => {
@@ -16,145 +24,223 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#0E0C0A] text-neutral-300 pt-20 pb-16 mt-auto select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16">
-          {/* Column 1: Brand Story & Philosophy */}
-          <div className="space-y-4">
-            <Link to="/" className="inline-block">
-              <span className="font-serif text-2xl tracking-[0.25em] uppercase text-white font-normal">
-                REVEN
-              </span>
-              <span className="block text-[10px] uppercase tracking-[0.35em] text-[#C29B4A] font-sans font-medium -mt-0.5">
-                LEATHER
-              </span>
+    <footer className="bg-[#0E0C0A] text-neutral-300 pt-16 sm:pt-20 pb-16 mt-auto select-none border-t border-white/[0.06]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        {/* Main Footer Layout: Big Logo (Left) | Brand Info + Address + Pin Loc + Socials (Center) | Menus (Right) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-16">
+          {/* 1. Large Brand Logo Image on the Left */}
+          <div className="md:col-span-3 flex flex-col items-start justify-start space-y-4">
+            <Link
+              to="/"
+              className="group inline-block active:scale-95 transition-transform"
+              aria-label="Reven Leather - Kembali ke Beranda"
+            >
+              <img
+                src="/logo-header-white.webp?v=white"
+                alt="Reven Leather - Handcrafted Genuine Leather Goods"
+                width={895}
+                height={1161}
+                className="h-28 sm:h-36 lg:h-44 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity drop-shadow-[0_4px_24px_rgba(194,155,74,0.15)]"
+              />
             </Link>
-            <p className="text-xs text-neutral-400 leading-relaxed max-w-sm font-light">
-              Kerajinan produk kulit sapi asli Indonesia. Dibuat presisi menggunakan bahan 100% Full Grain &amp; Crazy Horse Leather pilihan yang dirancang untuk daya tahan puluhan tahun.
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[10px] font-mono uppercase tracking-[0.25em] text-[#C29B4A]">
+              <span>Handcrafted Atelier</span>
+            </div>
+            <p className="text-[11px] text-neutral-500 font-light max-w-[220px] leading-relaxed">
+              Karya kulit sapi asli Nusantara diproduksi langsung dari workshop Bululawang, Malang.
             </p>
-            <div className="flex items-center gap-2 text-xs text-[#C29B4A]">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Garansi Servis Resmi 1 Tahun</span>
+          </div>
+
+          {/* 2. Brand Summary, Workshop Address, Pin Loc, and Social Media */}
+          <div className="md:col-span-4 lg:col-span-4 space-y-5 text-xs text-neutral-400 font-light">
+            <div>
+              <h4 className="font-serif text-base text-white font-medium tracking-wide mb-2">
+                CV Reven Kreatif Industri
+              </h4>
+              <p className="leading-relaxed text-neutral-300">
+                Pusat kerajinan produk 100% kulit sapi asli pilihan Nusantara (Crazy Horse, Pull-Up, dan Nappa) bergaransi resmi 1 tahun.
+              </p>
+            </div>
+
+            {/* Address & Google Maps Pin Location */}
+            <div className="space-y-2 pt-1 border-t border-white/10">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#C29B4A] shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="text-neutral-300 font-normal leading-relaxed">
+                    Jl. Pahlawan I No. 90, Dusun Krajan RT 04 / RW 02, Karangrejo, Kec. Bululawang, Kab. Malang, Jawa Timur 65171
+                  </p>
+                  <a
+                    href="https://maps.google.com/?q=CV+Reven+Kreatif+Industri+Bululawang+Malang"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium underline underline-offset-4"
+                  >
+                    <span>Petunjuk Arah Google Maps</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Operating Hours */}
+              <div className="flex items-center gap-2.5 text-neutral-400 pt-1">
+                <Clock className="w-4 h-4 text-[#C29B4A] shrink-0" />
+                <span>Senin – Sabtu: 08.00 – 17.00 WIB (Workshop Resmi)</span>
+              </div>
+            </div>
+
+            {/* Social Media & Official Direct Touchpoints */}
+            <div className="pt-2 border-t border-white/10">
+              <span className="block text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-2.5">
+                Saluran Resmi &amp; Sosial Media:
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Instagram */}
+                <a
+                  href="https://instagram.com/revenleather"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-[11px] transition-colors border border-white/10"
+                >
+                  <svg
+                    className="w-3.5 h-3.5 text-[#C29B4A]"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                  </svg>
+                  <span>@revenleather</span>
+                </a>
+
+                {/* WhatsApp */}
+                <a
+                  href="https://wa.me/6281233445636"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-[11px] transition-colors border border-white/10"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>WhatsApp Care</span>
+                </a>
+
+                {/* TikTok */}
+                <a
+                  href="https://tiktok.com/@revenleather"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-[11px] transition-colors border border-white/10"
+                >
+                  <svg
+                    className="w-3.5 h-3.5 text-[#C29B4A]"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.47 6.29 6.29 0 0 0 1.96-4.5V8.82a8.28 8.28 0 0 0 5.21 1.83V7.21a4.83 4.83 0 0 1-1.4-.52z" />
+                  </svg>
+                  <span>TikTok</span>
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Column 2: Navigasi Koleksi */}
-          <div>
-            <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
-              Koleksi Pilihan
-            </h4>
-            <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
-              <li>
-                <Link to="/collections/all" className="text-neutral-200 hover:text-[#C29B4A] transition-colors font-medium">
-                  Semua Koleksi Atelier →
-                </Link>
-              </li>
-              <li>
-                <Link to="/collections/handbag-clutch" className="hover:text-white transition-colors">
-                  Clutch &amp; Handbag Pria
-                </Link>
-              </li>
-              <li>
-                <Link to="/collections/sling-bag" className="hover:text-white transition-colors">
-                  Tas Selempang / Sling Bag
-                </Link>
-              </li>
-              <li>
-                <Link to="/collections/dompet-wallet" className="hover:text-white transition-colors">
-                  Dompet Kulit Asli
-                </Link>
-              </li>
-              <li>
-                <Link to="/collections/ikat-pinggang-belt" className="hover:text-white transition-colors">
-                  Ikat Pinggang / Gesper
-                </Link>
-              </li>
-              <li>
-                <Link to="/collections/backpack-tas-ransel" className="hover:text-white transition-colors">
-                  Tas Ransel / Backpack
-                </Link>
-              </li>
-              <li>
-                <Link to="/collections/laptop-sleeve" className="hover:text-white transition-colors">
-                  Tas Laptop &amp; Aksesoris
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* 3. Navigation Menus on the Right */}
+          <div className="md:col-span-5 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            {/* Menu A: Koleksi Pilihan */}
+            <div>
+              <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
+                Koleksi Pilihan
+              </h4>
+              <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
+                <li>
+                  <Link
+                    to="/collections/all"
+                    className="text-neutral-200 hover:text-[#C29B4A] transition-colors font-medium flex items-center gap-1"
+                  >
+                    <span>Semua Koleksi</span>
+                    <ArrowRight className="w-3 h-3 text-[#C29B4A]" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/collections/handbag-clutch" className="hover:text-white transition-colors">
+                    Clutch &amp; Handbag Pria
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/collections/sling-bag" className="hover:text-white transition-colors">
+                    Tas Selempang / Sling Bag
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/collections/dompet-wallet" className="hover:text-white transition-colors">
+                    Dompet Kulit Asli
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/collections/ikat-pinggang-belt" className="hover:text-white transition-colors">
+                    Ikat Pinggang / Gesper
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/collections/backpack-tas-ransel" className="hover:text-white transition-colors">
+                    Tas Ransel / Backpack
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/collections/laptop-sleeve" className="hover:text-white transition-colors">
+                    Tas Laptop &amp; Aksesoris
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Column 3: Layanan & Brand Story */}
-          <div>
-            <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
-              Tentang &amp; Layanan
-            </h4>
-            <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
-              <li>
-                <Link to="/pages/tentang-kami" className="hover:text-white transition-colors">
-                  Tentang Kami (Profil)
-                </Link>
-              </li>
-              <li>
-                <Link to="/pages/kisah-kami" className="hover:text-white transition-colors">
-                  Kisah Kami (Our Story)
-                </Link>
-              </li>
-              <li>
-                <Link to="/pages/keahlian-dan-material" className="hover:text-white transition-colors">
-                  Material &amp; Craftsmanship
-                </Link>
-              </li>
-              <li>
-                <Link to="/pages/garansi-resmi" className="hover:text-white transition-colors">
-                  Garansi Resmi 1 Tahun
-                </Link>
-              </li>
-              <li>
-                <Link to="/pages/hubungi-kami" className="hover:text-white transition-colors">
-                  Hubungi Kami &amp; Workshop
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/grafir-nama" className="text-accent-cognac hover:text-[#E5BA82] transition-colors font-medium">
-                  Layanan Grafir Laser Custom
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Newsletter Signup */}
-          <div className="space-y-4">
-            <h4 className="font-serif text-base text-white font-medium tracking-wide">
-              Katalog &amp; Informasi Rilisan
-            </h4>
-            <p className="text-xs text-neutral-400 leading-relaxed font-light">
-              Daftarkan email Anda untuk informasi rilisan koleksi kulit terbaru dan panduan perawatan produk.
-            </p>
-
-            {isSubscribed ? (
-              <div className="flex items-center gap-2 p-3 bg-white/5 rounded-xl text-xs text-emerald-400">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Terima kasih! Email Anda telah terdaftar.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Alamat email Anda..."
-                  className="flex-1 bg-white/5 hover:bg-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-[#C29B4A]"
-                />
-                <Button variant="primary" size="sm" type="submit" className="rounded-full px-4 bg-[#8F4820] hover:bg-[#783915] text-white">
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Button>
-              </form>
-            )}
+            {/* Menu B: Tentang & Layanan */}
+            <div>
+              <h4 className="font-serif text-base text-white font-medium mb-4 tracking-wide">
+                Tentang &amp; Layanan
+              </h4>
+              <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
+                <li>
+                  <Link to="/pages/tentang-kami" className="hover:text-white transition-colors">
+                    Tentang Kami (Profil)
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/pages/kisah-kami" className="hover:text-white transition-colors">
+                    Kisah Kami (Our Story)
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/pages/keahlian-dan-material" className="hover:text-white transition-colors">
+                    Material &amp; Craftsmanship
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/pages/garansi-resmi" className="hover:text-white transition-colors">
+                    Garansi Resmi 1 Tahun
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/pages/hubungi-kami" className="hover:text-white transition-colors">
+                    Hubungi Kami &amp; Workshop
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/products/grafir-nama"
+                    className="text-[#E5BA82] hover:text-[#C29B4A] transition-colors font-medium"
+                  >
+                    Layanan Grafir Laser Custom
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
         {/* Courier & Payment Trust Badges - Clean Background Separation */}
-        <div className="py-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/10">
+        <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/10">
           {/* Couriers */}
           <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
             <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">
@@ -179,7 +265,7 @@ export const Footer: React.FC = () => {
               Metode Pembayaran:
             </span>
             <div className="flex flex-wrap items-center justify-center gap-1.5">
-              {['QRIS', 'BCA', 'MANDIRI', 'BRI', 'BNI', 'VISA', 'MASTERCARD'].map(
+              {['QRIS', 'BCA', 'MANDIRI', 'BRI', 'BNI', 'VISA', 'MASTERCARD', 'COD'].map(
                 (badge) => (
                   <span
                     key={badge}
@@ -206,7 +292,7 @@ export const Footer: React.FC = () => {
             </Link>
             <span>•</span>
             <Link to="/policies/refund-policy" className="hover:text-white transition-colors">
-              Kebijakan Pengembalian
+              Kebijakan Pengembalian &amp; Garansi
             </Link>
           </div>
           <p className="font-mono text-[11px] text-neutral-500">

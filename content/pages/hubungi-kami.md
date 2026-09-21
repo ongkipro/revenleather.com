@@ -2,7 +2,6 @@
 id: "gid://shopify/Page/126280728630"
 title: "Hubungi Kami"
 handle: "hubungi-kami"
-featured_image: "https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/layanan-kustom.webp?v=1790005443"
 seo:
   title: "Hubungi Kami Workshop & Layanan Pelanggan - Reven Leather"
   description: "Hubungi tim layanan pelanggan dan workshop Reven Leather di Bululawang Malang. Layanan konsultasi produk kulit asli, garansi resmi, dan pesanan custom B2B."

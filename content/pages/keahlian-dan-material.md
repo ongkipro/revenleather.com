@@ -2,7 +2,6 @@
 id: "gid://shopify/Page/126298816566"
 title: "Material & Craftsmanship"
 handle: "keahlian-dan-material"
-featured_image: "https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/handbag-clutch.webp?v=1790005357"
 seo:
   title: "Material & Craftsmanship Kulit Sapi Asli - Reven Leather"
   description: "Kenali karakter material kulit Crazy Horse, Pull-Up, dan Nappa pilihan Reven Leather dengan presisi jahitan nilon dan aksen logam solid anti karat."

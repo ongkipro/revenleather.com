@@ -2,7 +2,6 @@
 id: "gid://shopify/Page/126298751030"
 title: "Tentang Kami"
 handle: "tentang-kami"
-featured_image: "https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/frontpage.webp?v=1790005448"
 seo:
   title: "Tentang Kami Profil Pengrajin Kulit Asli - Reven Leather"
   description: "Mengenal profil dan dedikasi Reven Leather asal Bululawang Malang dalam menghadirkan produk 100% kulit sapi asli berkarakter tangguh bergaransi 1 tahun."

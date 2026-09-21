@@ -2,7 +2,6 @@
 id: "gid://shopify/Page/126298783798"
 title: "Kisah Kami"
 handle: "kisah-kami"
-featured_image: "https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/backpack-tas-ransel.webp?v=1790005435"
 seo:
   title: "Kisah Kami Perjalanan Brand Reven Leather - Reven Leather"
   description: "Perjalanan otentik Reven Leather sejak 2014 dari bilik warnet di Malang hingga sukses memberdayakan puluhan perajin desa dan ekspor ke mancanegara."

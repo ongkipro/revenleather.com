@@ -2,7 +2,6 @@
 id: "gid://shopify/Page/126298849334"
 title: "Garansi Resmi"
 handle: "garansi-resmi"
-featured_image: "https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/ikat-pinggang-belt.webp?v=1790005422"
 seo:
   title: "Ketentuan Garansi Resmi 1 Tahun Produk - Reven Leather"
   description: "Jaminan perlindungan resmi 1 tahun untuk seluruh produk Reven Leather: garansi keaslian 100% kulit sapi alami, perbaikan jahitan, dan resleting gratis."
