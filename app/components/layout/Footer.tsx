@@ -45,6 +45,11 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
               <li>
+                <Link to="/collections/all" className="text-neutral-200 hover:text-[#C29B4A] transition-colors font-medium">
+                  Semua Koleksi Atelier →
+                </Link>
+              </li>
+              <li>
                 <Link to="/collections/handbag-clutch" className="hover:text-white transition-colors">
                   Clutch &amp; Handbag Pria
                 </Link>
@@ -85,7 +90,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
               <li>
                 <Link to="/pages/tentang-kami" className="hover:text-white transition-colors">
-                  Tentang Reven Leather
+                  Tentang Kami (Profil)
                 </Link>
               </li>
               <li>
@@ -95,17 +100,22 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/pages/keahlian-dan-material" className="hover:text-white transition-colors">
-                  Material &amp; Karakter Kulit
+                  Material &amp; Craftsmanship
                 </Link>
               </li>
               <li>
-                <Link to="/products/grafir-nama" className="hover:text-white transition-colors">
-                  Layanan Grafir Inisial Laser
+                <Link to="/pages/garansi-resmi" className="hover:text-white transition-colors">
+                  Garansi Resmi 1 Tahun
                 </Link>
               </li>
               <li>
-                <Link to="/pages/garansi-dan-kontak" className="hover:text-white transition-colors">
-                  Garansi Resmi &amp; Workshop
+                <Link to="/pages/hubungi-kami" className="hover:text-white transition-colors">
+                  Hubungi Kami &amp; Workshop
+                </Link>
+              </li>
+              <li>
+                <Link to="/products/grafir-nama" className="text-accent-cognac hover:text-[#E5BA82] transition-colors font-medium">
+                  Layanan Grafir Laser Custom
                 </Link>
               </li>
             </ul>
@@ -144,7 +154,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Courier & Payment Trust Badges - Clean Background Separation */}
-        <div className="py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="py-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/10">
           {/* Couriers */}
           <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
             <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">
@@ -183,9 +193,22 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-light">
-          <p>© 2026 Reven Leather. Hak Cipta Dilindungi.</p>
+        {/* Bottom Legal Policies & Copyright */}
+        <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-light">
+          <p>© 2026 Reven Leather (CV Reven Kreatif Industri). Hak Cipta Dilindungi.</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-neutral-400">
+            <Link to="/policies/privacy-policy" className="hover:text-white transition-colors">
+              Kebijakan Privasi
+            </Link>
+            <span>•</span>
+            <Link to="/policies/terms-of-service" className="hover:text-white transition-colors">
+              Syarat &amp; Ketentuan
+            </Link>
+            <span>•</span>
+            <Link to="/policies/refund-policy" className="hover:text-white transition-colors">
+              Kebijakan Pengembalian
+            </Link>
+          </div>
           <p className="font-mono text-[11px] text-neutral-500">
             Handcrafted Genuine Leather Goods
           </p>

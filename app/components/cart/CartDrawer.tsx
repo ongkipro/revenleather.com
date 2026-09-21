@@ -1,5 +1,5 @@
 import React from 'react';
-import {useFetcher, useRouteLoaderData} from 'react-router';
+import {useFetcher, useRouteLoaderData, useLocation} from 'react-router';
 import {
   Drawer,
   DrawerContent,
@@ -22,6 +22,9 @@ interface CartDrawerProps {
 }
 
 export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
+  const location = useLocation();
+  const isHome = location.pathname === '/' || location.pathname === '';
+
   const rootData = useRouteLoaderData('root') as {
     cart?: CartApiQueryFragment | null;
   } | undefined;
@@ -93,21 +96,52 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
     );
   };
 
+  // Dynamic Theme: Obsidian Dark Glass for Homepage, Pure Silk Glass for Non-Homepage
+  const theme = isHome
+    ? {
+        bg: 'bg-[#0E0C0A]/96 backdrop-blur-2xl text-white',
+        headerBg: 'bg-[#0E0C0A]/90 border-b border-white/10',
+        closeBtn:
+          'text-neutral-300 hover:text-white bg-white/10 hover:bg-white/15',
+        iconWrap: 'bg-[#C29B4A]/15 text-[#C29B4A]',
+        title: 'text-white',
+        badge: 'bg-white/10 text-[#E5BA82]',
+        divide: 'divide-white/10',
+        footerBg: 'bg-[#0E0C0A]/95 border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]',
+        footerLabel: 'text-neutral-400',
+        footerPrice: 'text-white',
+        footerNote: 'text-neutral-400',
+      }
+    : {
+        bg: 'bg-[#FAF8F5]/98 backdrop-blur-2xl text-neutral-900',
+        headerBg: 'bg-[#FAF8F5]/90 border-b border-black/[0.06]',
+        closeBtn:
+          'text-neutral-600 hover:text-neutral-900 bg-black/[0.05] hover:bg-black/[0.08]',
+        iconWrap: 'bg-accent-cognac/10 text-accent-cognac',
+        title: 'text-neutral-900',
+        badge: 'bg-neutral-200/70 text-neutral-700',
+        divide: 'divide-black/[0.06]',
+        footerBg: 'bg-[#FAF8F5]/95 border-t border-black/[0.06] shadow-[0_-10px_30px_rgba(0,0,0,0.03)]',
+        footerLabel: 'text-neutral-600',
+        footerPrice: 'text-neutral-900',
+        footerNote: 'text-neutral-500',
+      };
+
   return (
     <Drawer open={isOpen} onOpenChange={onOpenChange}>
       <DrawerContent
         side="right"
-        className="w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col bg-[#FAF8F5]/98 backdrop-blur-2xl text-text-primary shadow-2xl select-none"
+        className={`w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col shadow-2xl select-none border-none outline-none ${theme.bg}`}
       >
         {/* 1. Header: Symmetrical Atelier Luxury Top Bar */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-black/[0.06] bg-[#FAF8F5]/85 backdrop-blur-md sticky top-0 z-20 shrink-0">
+        <div className={`flex items-center justify-between px-5 sm:px-6 py-4 backdrop-blur-md sticky top-0 z-20 shrink-0 ${theme.headerBg}`}>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-accent-cognac/10 text-accent-cognac flex items-center justify-center shrink-0">
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${theme.iconWrap}`}>
               <AtelierBagIcon className="w-4 h-4" />
             </div>
-            <DrawerTitle className="font-serif text-base sm:text-lg font-normal text-text-primary flex items-center gap-2">
+            <DrawerTitle className={`font-serif text-base sm:text-lg font-normal flex items-center gap-2 ${theme.title}`}>
               <span>Tas Belanja Atelier</span>
-              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-neutral-200/70 text-neutral-700">
+              <span className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full ${theme.badge}`}>
                 {totalQuantity}
               </span>
             </DrawerTitle>
@@ -117,7 +151,7 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
             <button
               type="button"
               aria-label="Tutup keranjang"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-neutral-600 hover:text-neutral-900 bg-black/[0.04] hover:bg-black/[0.08] active:scale-90 active:rotate-90 transition-all duration-200 cursor-pointer outline-none"
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 active:rotate-90 cursor-pointer outline-none ${theme.closeBtn}`}
             >
               <X className="w-4 h-4" />
             </button>
@@ -130,14 +164,15 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
             <EmptyCartRecovery
               onQuickAdd={handleQuickAdd}
               isAdding={isMutating}
+              isDark={isHome}
             />
           ) : (
             <div className="space-y-4">
               {/* Dynamic Free Gift & Free Shipping Milestone Bar */}
-              <CartMilestoneBar subtotal={subtotalAmount} />
+              <CartMilestoneBar subtotal={subtotalAmount} isDark={isHome} />
 
               {/* Line Items List */}
-              <div className="divide-y divide-black/[0.06]">
+              <div className={`divide-y ${theme.divide}`}>
                 {lines.map((line) => (
                   <CartLineItem
                     key={line.id}
@@ -145,6 +180,7 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
                     onUpdateQuantity={handleUpdateQuantity}
                     onRemove={handleRemoveLine}
                     isUpdating={isMutating}
+                    isDark={isHome}
                   />
                 ))}
               </div>
@@ -154,6 +190,7 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
                 initialNote={cart?.note || ''}
                 onSaveNote={handleSaveNote}
                 isSaving={isMutating}
+                isDark={isHome}
               />
             </div>
           )}
@@ -161,23 +198,24 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
 
         {/* 3. Drawer Footer with Subtotal & Direct Official Checkout Hand-off */}
         {lines.length > 0 && (
-          <div className="sticky bottom-0 left-0 right-0 border-t border-black/[0.06] bg-[#FAF8F5]/95 backdrop-blur-xl p-5 space-y-3 shrink-0 shadow-[0_-10px_30px_rgba(0,0,0,0.03)]">
+          <div className={`sticky bottom-0 left-0 right-0 backdrop-blur-xl p-5 space-y-3 shrink-0 ${theme.footerBg}`}>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-text-secondary text-xs uppercase font-mono tracking-wider">
+              <span className={`text-xs uppercase font-mono tracking-wider ${theme.footerLabel}`}>
                 Subtotal Pesanan:
               </span>
-              <span className="font-bold font-mono text-lg text-text-primary">
+              <span className={`font-bold font-mono text-lg ${theme.footerPrice}`}>
                 {formatIDR(subtotalAmount)}
               </span>
             </div>
 
-            <p className="text-[11px] text-text-tertiary font-light">
+            <p className={`text-[11px] font-light ${theme.footerNote}`}>
               Ongkos kirim dan garansi servis resmi 1 tahun dihitung otomatis saat checkout.
             </p>
 
             <CheckoutButton
               checkoutUrl={checkoutUrl}
               disabled={isMutating || !checkoutUrl}
+              isDark={isHome}
             />
           </div>
         )}

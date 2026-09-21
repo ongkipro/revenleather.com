@@ -124,14 +124,14 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
           </button>
         </div>
 
-        {/* 2. Scrollable Body: Pure Atelier Typography & Spacious Rhythm (No Card, No Line, No Border) */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-9">
+        {/* 2. Scrollable Body: Pure Atelier Grand Typography & Spacious Rhythm (No Card, No Line, No Border) */}
+        <div className="flex-1 overflow-y-auto px-6 sm:px-8 py-6 space-y-10">
           {/* Primary Editorial Navigation Links */}
-          <nav className="flex flex-col space-y-4">
+          <nav className="flex flex-col space-y-5">
             <Link
               to="/"
               onClick={onClose}
-              className={`text-2xl sm:text-3xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-50 ${theme.primaryLink}`}
+              className={`text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-50 ${theme.primaryLink}`}
             >
               Beranda
             </Link>
@@ -139,11 +139,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             <Link
               to="/collections/all"
               onClick={onClose}
-              className={`flex items-center justify-between text-2xl sm:text-3xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-100 ${theme.primaryLink}`}
+              className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-100 ${theme.primaryLink}`}
             >
               <span>Semua Koleksi</span>
               <span
-                className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-0.5 rounded-full font-semibold ${theme.pillBadge}`}
+                className={`text-[10px] font-mono tracking-widest uppercase px-3 py-1 rounded-full font-semibold ${theme.pillBadge}`}
               >
                 Archive
               </span>
@@ -152,11 +152,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             <Link
               to="/products/grafir-nama"
               onClick={onClose}
-              className={`flex items-center justify-between text-2xl sm:text-3xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-150 ${theme.primaryLink}`}
+              className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-150 ${theme.primaryLink}`}
             >
               <span>Layanan Grafir Laser</span>
               <span
-                className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-0.5 rounded-full font-semibold ${theme.goldBadge}`}
+                className={`text-[10px] font-mono tracking-widest uppercase px-3 py-1 rounded-full font-semibold ${theme.goldBadge}`}
               >
                 Personal
               </span>
@@ -165,7 +165,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             <Link
               to="/#craftsmanship"
               onClick={onClose}
-              className={`text-base sm:text-lg font-serif font-light transition-all active:scale-[0.98] pt-1 animate-mobile-reveal delay-200 ${theme.secondaryLink}`}
+              className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] pt-2 animate-mobile-reveal delay-200 ${theme.secondaryLink}`}
             >
               Kisah Atelier (Our Story)
             </Link>
@@ -173,56 +173,56 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             <Link
               to="/#features"
               onClick={onClose}
-              className={`text-base sm:text-lg font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-250 ${theme.secondaryLink}`}
+              className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-250 ${theme.secondaryLink}`}
             >
               Karakter &amp; Durabilitas Kulit
             </Link>
           </nav>
 
-          {/* Catalogue Archive Categories (Pure Typography Grid, No Card, No Border, No Numbers) */}
-          <div className="pt-2 animate-mobile-reveal delay-200">
-            <div className="flex items-center justify-between mb-4">
+          {/* Catalogue Archive Categories (Grand Typography Grid, No Card, No Border, No Numbers) */}
+          <div className="pt-3 animate-mobile-reveal delay-200">
+            <div className="flex items-center justify-between mb-5">
               <span
-                className={`text-[10px] font-mono uppercase tracking-[0.28em] font-semibold ${theme.kicker}`}
+                className={`text-xs font-mono uppercase tracking-[0.3em] font-semibold ${theme.kicker}`}
               >
                 Katalog Produk Kulit
               </span>
               <Link
                 to="/collections/all"
                 onClick={onClose}
-                className={`text-[11px] font-mono tracking-wider uppercase transition-opacity hover:underline active:opacity-75 ${theme.secondaryLink}`}
+                className={`text-xs font-mono tracking-wider uppercase transition-opacity hover:underline active:opacity-75 ${theme.secondaryLink}`}
               >
                 Lihat Semua
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
+            <div className="grid grid-cols-1 gap-y-3 sm:gap-y-4">
               {COLLECTIONS_NAV.map((col) => (
                 <Link
                   key={col.handle}
                   to={`/collections/${col.handle}`}
                   onClick={onClose}
-                  className={`group flex items-center justify-between py-1.5 transition-all active:scale-[0.98] ${theme.categoryLink}`}
+                  className={`group flex items-center justify-between py-2 transition-all active:scale-[0.98] ${theme.categoryLink}`}
                 >
-                  <span className="text-lg sm:text-xl font-serif font-normal tracking-tight group-hover:translate-x-1 transition-transform">
+                  <span className="text-2xl sm:text-3xl font-serif font-normal tracking-tight group-hover:translate-x-1.5 transition-transform">
                     {col.title}
                   </span>
-                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-[#C29B4A]" />
+                  <ArrowRight className="w-5 h-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-[#C29B4A]" />
                 </Link>
               ))}
             </div>
           </div>
 
           {/* Atelier Hallmark Guarantee (Clean Typographic Note, No Card Box, No Border) */}
-          <div className="pt-2 pb-4 animate-mobile-reveal delay-250">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${theme.guaranteeIcon}`} />
-              <div className="space-y-0.5">
-                <h4 className={`text-xs font-semibold tracking-wide ${theme.guaranteeTitle}`}>
+          <div className="pt-3 pb-6 animate-mobile-reveal delay-250">
+            <div className="flex items-start gap-3.5">
+              <ShieldCheck className={`w-5 h-5 shrink-0 mt-0.5 ${theme.guaranteeIcon}`} />
+              <div className="space-y-1">
+                <h4 className={`text-sm font-semibold tracking-wide ${theme.guaranteeTitle}`}>
                   Garansi Servis Resmi 1 Tahun
                 </h4>
-                <p className={`text-[11px] font-light leading-relaxed ${theme.guaranteeDesc}`}>
-                  100% genuine cowhide atelier. Gratis perbaikan jahitan, resleting, dan aksesoris logam langsung dari workshop.
+                <p className={`text-xs font-light leading-relaxed ${theme.guaranteeDesc}`}>
+                  100% genuine cowhide atelier. Gratis perbaikan jahitan, resleting, dan aksesoris logam langsung dari workshop Bululawang.
                 </p>
               </div>
             </div>

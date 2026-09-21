@@ -6,6 +6,7 @@ import {formatCheckoutUrl} from '~/lib/domain';
 interface CheckoutButtonProps {
   checkoutUrl?: string;
   disabled?: boolean;
+  isDark?: boolean;
 }
 
 const PAYMENT_BADGES = [
@@ -22,6 +23,7 @@ const PAYMENT_BADGES = [
 export function CheckoutButton({
   checkoutUrl,
   disabled = false,
+  isDark = false,
 }: CheckoutButtonProps) {
   const handleCheckout = () => {
     const targetUrl = formatCheckoutUrl(checkoutUrl);
@@ -39,7 +41,11 @@ export function CheckoutButton({
         onClick={handleCheckout}
         variant="primary"
         size="lg"
-        className="w-full bg-accent-cognac hover:bg-accent-cognac/90 text-white font-semibold rounded-full shadow-lg h-13 text-sm sm:text-base flex items-center justify-center gap-2"
+        className={`w-full font-semibold rounded-full shadow-lg h-13 text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98] ${
+          isDark
+            ? 'bg-[#C29B4A] hover:bg-[#D4AC5B] text-[#0E0C0A] shadow-[#C29B4A]/20'
+            : 'bg-accent-cognac hover:bg-accent-cognac/90 text-white shadow-accent-cognac/20'
+        }`}
       >
         <Lock className="w-4 h-4" />
         <span>Lanjut ke Checkout Aman</span>
@@ -48,8 +54,8 @@ export function CheckoutButton({
 
       {/* Security & Payment Methods */}
       <div className="text-center">
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-text-tertiary mb-2">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+        <div className={`flex items-center justify-center gap-1.5 text-[11px] mb-2 ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
+          <ShieldCheck className={`w-3.5 h-3.5 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
           <span>Enkripsi SSL 256-Bit Resmi Shopify Checkout</span>
         </div>
 
@@ -57,7 +63,11 @@ export function CheckoutButton({
           {PAYMENT_BADGES.map((badge) => (
             <span
               key={badge}
-              className="px-2 py-0.5 rounded border border-border-subtle bg-surface-elevated text-[10px] font-semibold text-text-secondary"
+              className={`px-2 py-0.5 rounded border text-[10px] font-semibold ${
+                isDark
+                  ? 'bg-white/5 border-white/10 text-neutral-300'
+                  : 'bg-surface-elevated border-border-subtle text-text-secondary'
+              }`}
             >
               {badge}
             </span>
