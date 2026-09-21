@@ -136,16 +136,18 @@ export function ProductGallery({
           );
         })}
 
-        {/* Collapse Gallery Button when Expanded */}
+        {/* Collapse Gallery Button when Expanded - Pure Flat Minimalist */}
         {isExpanded && hasMoreThanFour && (
-          <div className="col-span-2 pt-2 flex justify-center animate-in fade-in duration-300">
+          <div className="col-span-2 pt-4 pb-2 flex justify-center animate-in fade-in duration-300">
             <button
               type="button"
               onClick={() => setIsExpanded(false)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-xs font-mono uppercase tracking-wider text-text-primary transition-all cursor-pointer shadow-xs border border-neutral-200 select-none"
+              className="inline-flex items-center gap-2 py-2 text-[11px] font-mono uppercase tracking-[0.25em] text-neutral-500 hover:text-accent-cognac transition-all duration-300 cursor-pointer select-none group"
             >
-              <span>Ringkas Galeri</span>
-              <ChevronUp className="w-3.5 h-3.5 text-accent-cognac" />
+              <span className="group-hover:tracking-[0.28em] transition-all duration-300">
+                Ringkas Galeri
+              </span>
+              <ChevronUp className="w-3.5 h-3.5 text-accent-cognac group-hover:-translate-y-0.5 transition-transform duration-200" />
             </button>
           </div>
         )}
