@@ -53,7 +53,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
     },
   ];
 
-  // Smoked Obsidian Glass Theme (82% opacity + Ultra Blur + Subtle Glass Displays)
+  // Smoked Obsidian Glass Theme on Home (82% opacity) vs Pure Atelier White Theme on Subpages
   const theme = isHome
     ? {
         bg: 'bg-[#0E0C0A]/82 backdrop-blur-2xl text-[#F8F5F0] shadow-[0_30px_90px_rgba(0,0,0,0.7)]',
@@ -63,18 +63,28 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
         subtext: 'text-neutral-400',
         cardBg: 'bg-white/[0.04] backdrop-blur-md border border-white/[0.07] hover:bg-white/[0.08] hover:border-[#C29B4A]/30 shadow-sm',
         spotlightCardBg: 'bg-gradient-to-b from-white/[0.07] via-white/[0.03] to-transparent backdrop-blur-md border border-white/[0.08] hover:border-[#C29B4A]/40 shadow-xl',
+        spotlightImgBg: 'bg-neutral-900 border-white/[0.06]',
+        priceText: 'text-[#E5BA82]',
+        hoverAccent: 'group-hover:text-[#E5BA82]',
+        iconAccent: 'text-[#C29B4A]',
+        dotAccent: 'bg-[#C29B4A]',
         footerText: 'text-neutral-400',
         allLink: 'text-[#E5BA82] hover:text-white',
       }
     : {
-        bg: 'bg-[#FAF8F5]/95 backdrop-blur-2xl text-text-primary shadow-[0_30px_70px_rgba(0,0,0,0.06)]',
+        bg: 'bg-white/98 backdrop-blur-2xl text-text-primary border-b border-black/[0.06] shadow-[0_30px_70px_rgba(0,0,0,0.08)]',
         headerText: 'text-accent-cognac',
         titleText: 'text-text-primary',
-        linkText: 'text-text-secondary hover:text-text-primary',
-        subtext: 'text-text-tertiary',
-        cardBg: 'bg-black/[0.02] border border-black/[0.05] hover:bg-black/[0.05] hover:border-accent-cognac/30',
-        spotlightCardBg: 'bg-[#F5F2ED] border border-border-subtle hover:border-accent-cognac/30 shadow-sm',
-        footerText: 'text-text-secondary',
+        linkText: 'text-neutral-700 hover:text-accent-cognac',
+        subtext: 'text-neutral-500',
+        cardBg: 'bg-[#F9F8F6] border border-neutral-200/80 hover:bg-[#F2EFE9] hover:border-accent-cognac/40 shadow-xs',
+        spotlightCardBg: 'bg-[#F9F8F6] border border-neutral-200/80 hover:border-accent-cognac/40 shadow-sm',
+        spotlightImgBg: 'bg-neutral-100 border-black/[0.06]',
+        priceText: 'text-accent-cognac',
+        hoverAccent: 'group-hover:text-accent-cognac',
+        iconAccent: 'text-accent-cognac',
+        dotAccent: 'bg-accent-cognac',
+        footerText: 'text-neutral-600',
         allLink: 'text-accent-cognac hover:text-accent-cognac/80',
       };
 
@@ -182,7 +192,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
                   onClick={onClose}
                   className={`group block p-2.5 rounded-xl transition-all ${theme.cardBg}`}
                 >
-                  <span className="font-serif text-sm font-normal group-hover:text-[#E5BA82] transition-colors block">
+                  <span className={`font-serif text-sm font-normal ${theme.hoverAccent} transition-colors block`}>
                     {item.title}
                   </span>
                   <p className={`text-[11px] font-light mt-0.5 ${theme.subtext}`}>
@@ -200,9 +210,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
               onClick={onClose}
               className={`group block p-3.5 rounded-2xl transition-all overflow-hidden ${theme.spotlightCardBg}`}
             >
-              <div className="aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-neutral-900 border border-white/[0.06]">
+              <div className={`aspect-[4/3] rounded-xl overflow-hidden mb-3 ${theme.spotlightImgBg}`}>
                 <img
-                  src="/videos/reven-hero-bg-poster.jpg"
+                  src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837"
                   alt="Reven Osiris Backpack"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
@@ -210,9 +220,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className={theme.headerText}>Atelier Spotlight</span>
-                  <span className="font-semibold text-[#E5BA82]">Rp 1.380.000</span>
+                  <span className={`font-semibold font-mono ${theme.priceText}`}>Rp 1.380.000</span>
                 </div>
-                <h4 className="font-serif text-base font-normal group-hover:text-[#E5BA82] transition-colors">
+                <h4 className={`font-serif text-base font-normal ${theme.hoverAccent} transition-colors`}>
                   Reven Osiris Backpack
                 </h4>
                 <p className={`text-[11px] font-light line-clamp-2 ${theme.subtext}`}>
@@ -229,17 +239,17 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
         >
           <div className="flex flex-wrap items-center gap-6">
             <span className="flex items-center gap-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#C29B4A]" />
+              <ShieldCheck className={`w-3.5 h-3.5 ${theme.iconAccent}`} />
               <span>Garansi Servis 1 Tahun</span>
             </span>
             <span className="text-current/30 hidden sm:inline">•</span>
             <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C29B4A]" />
+              <span className={`w-1.5 h-1.5 rounded-full ${theme.dotAccent}`} />
               <span>100% Genuine Cowhide Guaranteed</span>
             </span>
             <span className="text-current/30 hidden sm:inline">•</span>
             <span className="flex items-center gap-2">
-              <Truck className="w-3.5 h-3.5 text-[#C29B4A]" />
+              <Truck className={`w-3.5 h-3.5 ${theme.iconAccent}`} />
               <span>Bisa COD Se-Indonesia</span>
             </span>
           </div>

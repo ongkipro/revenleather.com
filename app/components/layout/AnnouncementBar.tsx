@@ -5,7 +5,7 @@ export const AnnouncementBar: React.FC = () => {
     <aside
       role="region"
       aria-label="Informasi Atelier"
-      className="bg-[#0E0C0A] text-[#C29B4A] text-[10px] sm:text-[11px] font-mono tracking-[0.22em] uppercase px-4 select-none relative z-50 h-8 sm:h-9 flex items-center justify-center border-b border-white/[0.06]"
+      className="bg-[#0E0C0A] text-[#C29B4A] text-[10px] sm:text-[11px] font-mono tracking-[0.22em] uppercase px-4 select-none relative z-50 h-8 sm:h-9 flex items-center justify-center"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center truncate">
         <span>

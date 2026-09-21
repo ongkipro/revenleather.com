@@ -38,30 +38,36 @@ export const Header: React.FC<HeaderProps> = ({
   const isDarkNav = isHome || (isMegaMenuOpen && isHome);
   const navTextColor = isDarkNav
     ? 'text-[#F8F5F0]/85 hover:text-[#E5BA82]'
-    : 'text-text-secondary hover:text-text-primary';
+    : 'text-neutral-600 hover:text-black';
   const navActiveColor = isDarkNav
     ? 'text-[#F8F5F0] hover:text-[#E5BA82]'
     : 'text-text-primary hover:text-accent-cognac';
   const iconColor = isDarkNav
     ? 'text-[#F8F5F0] hover:text-[#E5BA82]'
     : 'text-text-primary hover:text-accent-cognac';
+  const iconHoverBg = isDarkNav ? 'hover:bg-white/10' : 'hover:bg-black/5';
 
-  // Dynamic header background: when mega menu is open, match mega menu smoked obsidian glass
+  // Dynamic header background: pure white on subpages, smoked glass on homepage
   const headerBgStyle = isMegaMenuOpen
     ? isHome
       ? 'bg-[#0E0C0A]/82 backdrop-blur-2xl text-[#F8F5F0]'
-      : 'bg-[#FAF8F5]/95 backdrop-blur-2xl text-text-primary shadow-sm'
+      : 'bg-white/98 backdrop-blur-2xl text-text-primary border-b border-black/[0.06] shadow-sm'
     : isScrolled
-    ? 'bg-[#0E0C0A]/90 backdrop-blur-xl text-[#F8F5F0] shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
+    ? isHome
+      ? 'bg-[#0E0C0A]/90 backdrop-blur-xl text-[#F8F5F0] shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
+      : 'bg-white/95 backdrop-blur-xl text-text-primary border-b border-black/[0.06] shadow-[0_4px_25px_rgba(0,0,0,0.05)]'
     : isHome
     ? 'bg-transparent text-[#F8F5F0]'
-    : 'bg-canvas/95 backdrop-blur-md text-text-primary border-b border-border-subtle/40';
+    : 'bg-white text-text-primary';
 
-  const headerPositionStyle = isScrolled
-    ? 'fixed top-0 left-0 right-0 py-2.5 sm:py-3.5'
-    : isHome
-    ? 'absolute top-8 sm:top-9 left-0 right-0 py-3.5 sm:py-5 lg:py-6'
-    : 'sticky top-0 py-4 sm:py-5';
+  // Precision header dimensions identical across all pages
+  const headerPositionStyle = isHome
+    ? isScrolled
+      ? 'fixed top-0 left-0 right-0 py-2.5 sm:py-3.5'
+      : 'absolute top-8 sm:top-9 left-0 right-0 py-3.5 sm:py-5 lg:py-6'
+    : isScrolled
+    ? 'sticky top-0 left-0 right-0 py-2.5 sm:py-3.5'
+    : 'sticky top-0 left-0 right-0 py-3.5 sm:py-5 lg:py-6';
 
   return (
     <>
@@ -144,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenSearch}
             aria-label="Cari produk kulit"
-            className={`p-2 ${iconColor} transition-colors cursor-pointer inline-flex items-center`}
+            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-colors cursor-pointer inline-flex items-center`}
           >
             <Search className="w-5 h-5" />
           </button>
@@ -153,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href={ACCOUNT_URL}
             aria-label="Akun Pelanggan Reven Leather"
-            className={`p-2 ${iconColor} transition-colors cursor-pointer inline-flex items-center group`}
+            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-colors cursor-pointer inline-flex items-center group`}
           >
             <User className="w-5 h-5 group-hover:scale-105 transition-transform" />
           </a>
@@ -161,7 +167,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenCart}
             aria-label={`Keranjang belanja (${cartQuantity} item)`}
-            className={`p-2 ${iconColor} hover:bg-white/10 rounded-full transition-colors cursor-pointer relative`}
+            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-colors cursor-pointer relative`}
           >
             <ShoppingBag className="w-5 h-5" />
             {cartQuantity > 0 && (
