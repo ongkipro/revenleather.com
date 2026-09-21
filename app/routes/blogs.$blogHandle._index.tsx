@@ -2,18 +2,9 @@ import React, {useState, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Link} from 'react-router';
 import {
-  Calendar,
-  Clock,
   ChevronRight,
   ArrowRight,
-  Sparkles,
   BookOpen,
-  Share2,
-  Bookmark,
-  ShieldCheck,
-  Award,
-  Truck,
-  MessageCircle,
 } from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 
@@ -40,7 +31,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 const BLOG_QUERY = `#graphql
   query BlogDetail(
     $blogHandle: String!
-    $first: Int = 30
+    $first: Int = 50
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
@@ -101,7 +92,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     const data = await storefront.query(BLOG_QUERY, {
       variables: {
         blogHandle,
-        first: 30,
+        first: 50,
         country: storefront.i18n.country,
         language: storefront.i18n.language,
       },
@@ -124,10 +115,11 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 export default function BlogIndexRoute() {
   const {blog, blogHandle} = useLoaderData<typeof loader>();
   const [selectedTag, setSelectedTag] = useState<string>('Semua');
+  const [visibleCount, setVisibleCount] = useState<number>(10);
 
   const articles: ArticleNode[] = blog.articles?.nodes || [];
 
-  // Extract all unique tags
+  // Extract unique tags
   const allTags: string[] = useMemo(() => {
     return [
       'Semua',
@@ -142,7 +134,16 @@ export default function BlogIndexRoute() {
     return articles.filter((a: ArticleNode) => a.tags?.includes(selectedTag));
   }, [articles, selectedTag]);
 
-  // Schema Collection/Blog Structured Data
+  const handleTagSelect = (tag: string) => {
+    setSelectedTag(tag);
+    setVisibleCount(10);
+  };
+
+  const displayedArticles = filteredArticles.slice(0, visibleCount);
+  const hasMore = filteredArticles.length > visibleCount;
+  const remainingCount = filteredArticles.length - visibleCount;
+
+  // Schema Blog Structured Data
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -169,14 +170,14 @@ export default function BlogIndexRoute() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-10 md:py-16 select-none">
+    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-12 select-none">
       <StructuredData schema={blogSchema as any} />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-8"
+          className="flex items-center gap-1.5 text-[11px] font-mono text-neutral-400 mb-6 sm:mb-8"
         >
           <Link to="/" className="hover:text-neutral-900 transition-colors">
             Beranda
@@ -185,42 +186,33 @@ export default function BlogIndexRoute() {
           <span className="text-neutral-900 font-medium">Jurnal Atelier</span>
         </nav>
 
-        {/* Medium-style Publication Header */}
-        <header className="border-b border-neutral-200/80 pb-8 sm:pb-12 mb-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-cognac font-medium block">
-                Atelier Chronicles • Stories of Craft
-              </span>
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-neutral-900 font-normal tracking-tight leading-tight">
-                Jurnal Reven Leather
-              </h1>
-              <p className="text-neutral-600 text-sm sm:text-base font-light leading-relaxed">
-                Eksplorasi wawasan seputar karakter kulit sapi murni Nusantara, panduan perawatan pusaka kulit bebas jamur, serta cerita dedikasi tangan perajin Bululawang, Malang.
-              </p>
-            </div>
-
-            {/* Publication Stats / Motto */}
-            <div className="hidden lg:flex flex-col items-end text-right text-xs font-mono text-neutral-400 space-y-1">
-              <span className="text-neutral-900 font-medium tracking-wide">
-                {articles.length} Esai Kriya
-              </span>
-              <span>Terbit Berkala • Kurasi Pengrajin</span>
-            </div>
+        {/* Minimalist Editorial Header - No Frame, No Card */}
+        <header className="pb-6 sm:pb-8 mb-6 sm:mb-8 border-b border-neutral-200/60">
+          <div className="space-y-2 sm:space-y-3">
+            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-accent-cognac font-medium block">
+              Atelier Chronicles • Stories of Craft
+            </span>
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-neutral-900 font-normal tracking-tight leading-tight">
+              Jurnal Reven Leather
+            </h1>
+            <p className="text-neutral-600 text-xs sm:text-sm font-light leading-relaxed max-w-2xl">
+              Eksplorasi wawasan seputar anatomi kulit sapi murni Nusantara, panduan perawatan pusaka kulit bebas jamur, dan dedikasi kriya tangan perajin Bululawang, Malang.
+            </p>
           </div>
 
-          {/* Medium Topic Pills Bar */}
-          <div className="flex items-center gap-2 overflow-x-auto pt-8 pb-2 scrollbar-none">
+          {/* Minimalist Horizontal Tag Pills Bar */}
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pt-6 pb-2 scrollbar-none">
             {allTags.slice(0, 10).map((tag) => {
               const isActive = selectedTag === tag;
               return (
                 <button
                   key={tag}
-                  onClick={() => setSelectedTag(tag)}
-                  className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer shrink-0 ${
+                  type="button"
+                  onClick={() => handleTagSelect(tag)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer shrink-0 ${
                     isActive
-                      ? 'bg-neutral-900 text-white shadow-sm'
-                      : 'bg-white/80 hover:bg-neutral-200/60 text-neutral-600 border border-neutral-200/60'
+                      ? 'bg-neutral-900 text-white'
+                      : 'bg-neutral-200/50 hover:bg-neutral-200 text-neutral-700'
                   }`}
                 >
                   {tag === 'Semua' ? 'Semua Topik' : `#${tag}`}
@@ -230,185 +222,116 @@ export default function BlogIndexRoute() {
           </div>
         </header>
 
-        {/* Medium-Style Main Content Layout (Feed + Right Sidebar) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          {/* Main Feed Column (8 cols) */}
-          <main className="lg:col-span-8 divide-y divide-neutral-200/70">
-            {filteredArticles.length === 0 ? (
-              <div className="py-16 text-center text-neutral-400 font-serif text-lg">
-                Tidak ada artikel dalam topik ini.
-              </div>
-            ) : (
-              filteredArticles.map((article: ArticleNode, idx: number) => {
-                const dateStr = new Date(article.publishedAt).toLocaleDateString(
-                  'id-ID',
-                  {day: 'numeric', month: 'short', year: 'numeric'},
-                );
-                const primaryTag = article.tags?.[0] || 'Kriya';
+        {/* Story Feed - Strictly No Card, No Frame, No Box Shadow */}
+        <main className="space-y-0">
+          {displayedArticles.length === 0 ? (
+            <div className="py-16 text-center text-neutral-400 font-serif text-base">
+              Tidak ada tulisan dalam topik ini.
+            </div>
+          ) : (
+            displayedArticles.map((article: ArticleNode, idx: number) => {
+              const dateStr = new Date(article.publishedAt).toLocaleDateString(
+                'id-ID',
+                {day: 'numeric', month: 'short', year: 'numeric'},
+              );
+              const primaryTag = article.tags?.[0] || 'Kriya';
 
-                return (
-                  <article
-                    key={article.id}
-                    className="py-7 sm:py-8 first:pt-0 group flex items-start justify-between gap-4 sm:gap-6"
-                  >
-                    {/* Left Column: Author + Title + Excerpt + Meta Info */}
-                    <div className="flex-1 space-y-2.5 pr-2">
-                      {/* Author & Date Row ala Medium */}
-                      <div className="flex items-center gap-2.5 text-xs text-neutral-500 font-light">
-                        <div className="w-5 h-5 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-[10px] font-bold">
-                          R
-                        </div>
-                        <span className="font-mono text-[11px] text-neutral-700 truncate max-w-[140px]">
-                          {article.authorV2?.name || 'Reven Artisan'}
-                        </span>
-                        <span>•</span>
-                        <span className="text-[11px] font-mono text-neutral-400">
-                          {dateStr}
-                        </span>
-                      </div>
+              return (
+                <article
+                  key={article.id}
+                  className="py-6 sm:py-8 border-b border-neutral-200/60 first:pt-0 group"
+                >
+                  {/* Author & Meta Row */}
+                  <div className="flex items-center gap-2 text-xs text-neutral-500 font-light mb-2.5 flex-wrap">
+                    <div className="w-5 h-5 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-[10px] font-bold shrink-0">
+                      R
+                    </div>
+                    <span className="font-mono text-[11px] text-neutral-800 font-medium">
+                      {article.authorV2?.name || 'Reven Artisan'}
+                    </span>
+                    <span className="text-neutral-300">•</span>
+                    <span className="text-[11px] font-mono text-neutral-400">
+                      {dateStr}
+                    </span>
+                  </div>
 
-                      {/* Article Title */}
-                      <h2 className="font-serif text-lg sm:text-2xl font-bold sm:font-normal text-neutral-900 group-hover:text-accent-cognac transition-colors leading-snug line-clamp-2">
+                  {/* Content + Thumbnail Layout (Fluid, No Overlap on Mobile) */}
+                  <div className="flex items-start justify-between gap-4 sm:gap-6">
+                    {/* Left Text Block */}
+                    <div className="flex-1 min-w-0 space-y-1.5">
+                      <h2 className="font-serif text-lg sm:text-2xl font-normal text-neutral-900 group-hover:text-accent-cognac transition-colors leading-snug line-clamp-2 break-words">
                         <Link to={`/blogs/${blogHandle}/${article.handle}`}>
                           {article.title}
                         </Link>
                       </h2>
 
-                      {/* Excerpt */}
-                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed line-clamp-2 font-light">
+                      <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed line-clamp-2 font-light hidden xs:block">
                         {article.excerpt ||
                           'Pelajari panduan komparasi mendalam seputar karakter fisik, daya tahan, dan estetika kriya kulit sapi asli Nusantara.'}
                       </p>
 
                       {/* Footer Row: Tag + Reading Time + Read Link */}
-                      <div className="pt-2 flex items-center gap-3 text-xs">
-                        <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-600 text-[10px] font-mono uppercase tracking-wider">
-                          {primaryTag}
+                      <div className="pt-2 flex items-center gap-2.5 sm:gap-3 text-xs flex-wrap">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-accent-cognac font-medium">
+                          #{primaryTag}
                         </span>
+                        <span className="text-neutral-300">•</span>
                         <span className="text-[11px] font-mono text-neutral-400">
                           4 min baca
                         </span>
                         <span className="text-neutral-300">•</span>
                         <Link
                           to={`/blogs/${blogHandle}/${article.handle}`}
-                          className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-accent-cognac hover:text-[#582F0E] transition-colors font-medium"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-neutral-900 group-hover:text-accent-cognac transition-colors font-medium"
                         >
                           <span>Baca</span>
-                          <ArrowRight className="w-3 h-3" />
+                          <ArrowRight className="w-3 h-3 text-accent-cognac" />
                         </Link>
                       </div>
                     </div>
 
-                    {/* Right Column: Medium Thumbnail (Aspect Square / 4:3) */}
+                    {/* Right Thumbnail Image - No border, no box shadow */}
                     <Link
                       to={`/blogs/${blogHandle}/${article.handle}`}
-                      className="relative w-24 h-24 sm:w-36 sm:h-28 lg:w-44 lg:h-32 shrink-0 rounded-2xl overflow-hidden bg-[#F5F2ED] block group-hover:shadow-md transition-all duration-300"
+                      className="w-24 h-20 xs:w-28 xs:h-24 sm:w-36 sm:h-28 lg:w-44 lg:h-30 shrink-0 rounded-2xl overflow-hidden bg-[#F5F2ED] block group-hover:opacity-95 transition-opacity"
                     >
                       {article.image ? (
                         <img
                           src={article.image.url}
                           alt={article.image.altText || article.title}
-                          loading={idx < 4 ? 'eager' : 'lazy'}
+                          loading={idx < 3 ? 'eager' : 'lazy'}
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-neutral-200 text-neutral-400">
-                          <BookOpen className="w-6 h-6" />
+                          <BookOpen className="w-5 h-5" />
                         </div>
                       )}
                     </Link>
-                  </article>
-                );
-              })
-            )}
-          </main>
+                  </div>
+                </article>
+              );
+            })
+          )}
+        </main>
 
-          {/* Right Sidebar Column (4 cols) - Medium Staff Picks & Atelier Identity */}
-          <aside className="lg:col-span-4 space-y-8 border-t lg:border-t-0 lg:border-l border-neutral-200/80 pt-8 lg:pt-0 lg:pl-10">
-            {/* Atelier Identity Box */}
-            <div className="space-y-3">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-accent-cognac font-medium block">
-                Tentang Jurnal Ini
-              </span>
-              <h3 className="font-serif text-lg font-normal text-neutral-900">
-                Pusat Wawasan Kriya Kulit Sapi Asli
-              </h3>
-              <p className="text-xs text-neutral-600 leading-relaxed font-light">
-                Dikelola langsung oleh kurator kriya Reven Leather di Bululawang, Malang. Kami menyajikan panduan faktual mengenai jenis penyamakan, cara merawat patina, hingga tips membedakan kulit asli vs imitasi.
-              </p>
-              <div className="pt-1">
-                <Link
-                  to="/pages/tentang-kami"
-                  className="text-xs font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac transition-colors underline underline-offset-4 font-medium"
-                >
-                  Profil Studio Atelier →
-                </Link>
-              </div>
-            </div>
-
-            {/* Popular Topics / Tags */}
-            <div className="pt-6 border-t border-neutral-200/70 space-y-3">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400 font-medium block">
-                Rekomendasi Topik
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {allTags.slice(1, 8).map((t) => (
-                  <button
-                    key={t}
-                    onClick={() => setSelectedTag(t)}
-                    className="px-3 py-1.5 rounded-full bg-white text-neutral-700 hover:bg-neutral-900 hover:text-white transition-colors text-xs font-mono border border-neutral-200/80 cursor-pointer"
-                  >
-                    #{t}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Staff Picks (Top 3 articles) */}
-            <div className="pt-6 border-t border-neutral-200/70 space-y-4">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400 font-medium block">
-                Pilihan Kurator Atelier
-              </span>
-              <div className="space-y-4">
-                {articles.slice(0, 3).map((a, i) => (
-                  <Link
-                    key={a.id}
-                    to={`/blogs/${blogHandle}/${a.handle}`}
-                    className="group block space-y-1"
-                  >
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-neutral-400">
-                      <span>N° 0{i + 1}</span>
-                      <span>•</span>
-                      <span>{a.tags?.[0] || 'Kriya'}</span>
-                    </div>
-                    <h4 className="font-serif text-sm font-normal text-neutral-900 group-hover:text-accent-cognac transition-colors line-clamp-2 leading-snug">
-                      {a.title}
-                    </h4>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Catalog Banner Teaser */}
-            <div className="p-6 bg-[#1C1917] text-white rounded-2xl space-y-3 shadow-sm">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#E5BA82]">
-                Koleksi Resmi
-              </span>
-              <h4 className="font-serif text-base font-normal text-white">
-                Sentuhan Kulit Sapi Pilihan Nusantara
-              </h4>
-              <p className="text-xs text-neutral-400 font-light leading-relaxed">
-                Setiap karya dibuat dengan garansi resmi 1 tahun servis gratis langsung dari workshop.
-              </p>
-              <Link
-                to="/collections/all"
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#E5BA82] hover:text-white transition-colors pt-1"
-              >
-                <span>Buka Katalog →</span>
-              </Link>
-            </div>
-          </aside>
-        </div>
+        {/* Load More Button - Flat Minimalist Luxury */}
+        {hasMore && (
+          <div className="pt-10 sm:pt-14 pb-8 flex flex-col items-center text-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((c) => c + 10)}
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-neutral-900 hover:bg-accent-cognac text-white text-xs font-mono uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer shadow-xs"
+            >
+              <span>Muat Tulisan Lainnya</span>
+              <span className="text-[#E5BA82] font-semibold">({remainingCount})</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#E5BA82]" />
+            </button>
+            <span className="text-[11px] font-mono text-neutral-400 mt-2.5">
+              Menampilkan {displayedArticles.length} dari {filteredArticles.length} esai kriya
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -8,15 +8,13 @@ import {
   ArrowLeft,
   ArrowRight,
   Share2,
-  Bookmark,
   Check,
-  Award,
-  ShieldCheck,
-  Truck,
-  MessageCircle,
   BookOpen,
 } from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
+import {ProductCard} from '~/components/product/ProductCard';
+import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
+import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.article) {
@@ -87,7 +85,7 @@ const ARTICLE_QUERY = `#graphql
           description
         }
       }
-      articles(first: 4, sortKey: PUBLISHED_AT, reverse: true) {
+      articles(first: 6, sortKey: PUBLISHED_AT, reverse: true) {
         nodes {
           id
           title
@@ -96,13 +94,22 @@ const ARTICLE_QUERY = `#graphql
           excerpt
           tags
           image {
+            id
             url
             altText
+            width
+            height
           }
         }
       }
     }
+    products(first: 8, sortKey: BEST_SELLING) {
+      nodes {
+        ...ProductCard
+      }
+    }
   }
+  ${PRODUCT_CARD_FRAGMENT}
 ` as const;
 
 export async function loader({params, context}: LoaderFunctionArgs) {
@@ -128,15 +135,21 @@ export async function loader({params, context}: LoaderFunctionArgs) {
       throw new Response('Artikel tidak ditemukan', {status: 404});
     }
 
-    const relatedArticles =
-      (data?.blog?.articles?.nodes || [])
-        .filter((a: any) => a.handle !== articleHandle)
-        .slice(0, 3);
+    const relatedArticles = (data?.blog?.articles?.nodes || [])
+      .filter((a: any) => a.handle !== articleHandle)
+      .slice(0, 3);
+
+    const allProducts = (data?.products?.nodes || []) as ProductCardFragment[];
+    // 4 produk acak
+    const randomProducts = [...allProducts]
+      .sort(() => 0.5 - Math.random())
+      .slice(0, 4);
 
     return {
       blog: data.blog,
       article,
       relatedArticles,
+      randomProducts,
       blogHandle,
     };
   } catch (e) {
@@ -146,7 +159,8 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 }
 
 export default function ArticleRoute() {
-  const {article, relatedArticles, blogHandle} = useLoaderData<typeof loader>();
+  const {article, relatedArticles, randomProducts, blogHandle} =
+    useLoaderData<typeof loader>();
   const [copied, setCopied] = useState(false);
 
   const dateFormatted = new Date(article.publishedAt).toLocaleDateString(
@@ -186,11 +200,13 @@ export default function ArticleRoute() {
 
   const handleShare = () => {
     if (typeof window !== 'undefined' && navigator.share) {
-      navigator.share({
-        title: article.title,
-        text: article.excerpt || '',
-        url: window.location.href,
-      }).catch(() => {});
+      navigator
+        .share({
+          title: article.title,
+          text: article.excerpt || '',
+          url: window.location.href,
+        })
+        .catch(() => {});
     } else if (typeof window !== 'undefined') {
       navigator.clipboard.writeText(window.location.href);
       setCopied(true);
@@ -199,15 +215,15 @@ export default function ArticleRoute() {
   };
 
   return (
-    <article className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-10 md:py-16 select-none">
+    <article className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-12 select-none">
       <StructuredData schema={articleSchema as any} />
 
-      {/* Medium Reading Container - Optimal Line Length */}
+      {/* 1. NARROW READING CONTAINER - Pure Typography, No Card, No Box Shadow */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-8 flex-wrap"
+          className="flex items-center gap-1.5 text-[11px] font-mono text-neutral-400 mb-6 sm:mb-8 flex-wrap"
         >
           <Link to="/" className="hover:text-neutral-900 transition-colors">
             Beranda
@@ -220,41 +236,37 @@ export default function ArticleRoute() {
             Jurnal
           </Link>
           <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-900 font-medium truncate max-w-[220px]">
+          <span className="text-neutral-900 font-medium truncate max-w-[200px]">
             {article.title}
           </span>
         </nav>
 
         {/* Medium-style Article Header */}
-        <header className="space-y-4 mb-8">
-          {/* Topic Tag */}
+        <header className="space-y-3 mb-6 sm:mb-8">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-accent-cognac font-medium">
+            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-accent-cognac font-medium">
               #{primaryTag}
             </span>
           </div>
 
-          {/* Article Main Headline */}
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-neutral-900 tracking-tight leading-[1.25]">
+          <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-normal text-neutral-900 tracking-tight leading-[1.22] break-words">
             {article.title}
           </h1>
 
-          {/* Subtitle / Excerpt */}
           {article.excerpt && (
-            <p className="font-light text-base sm:text-lg text-neutral-600 leading-relaxed pt-1">
+            <p className="font-light text-sm sm:text-base lg:text-lg text-neutral-600 leading-relaxed pt-1">
               {article.excerpt}
             </p>
           )}
 
-          {/* Medium Author Row Bar */}
-          <div className="pt-4 border-t border-neutral-200/80 flex items-center justify-between gap-4">
-            {/* Author Avatar + Meta */}
+          {/* Author Row - Fluid Mobile Layout (No Overlap) */}
+          <div className="pt-4 border-t border-neutral-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-base font-bold shadow-xs shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-sm font-bold shrink-0">
                 R
               </div>
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-2">
+              <div className="space-y-0.5 min-w-0">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="font-mono text-xs font-semibold text-neutral-900">
                     {article.authorV2?.name || 'Reven Leather Atelier'}
                   </span>
@@ -262,7 +274,7 @@ export default function ArticleRoute() {
                     Artisan
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-neutral-500 font-light">
+                <div className="flex items-center gap-2 text-xs text-neutral-400 font-light">
                   <time dateTime={article.publishedAt}>{dateFormatted}</time>
                   <span>•</span>
                   <span>4 menit baca</span>
@@ -270,34 +282,31 @@ export default function ArticleRoute() {
               </div>
             </div>
 
-            {/* Actions: Share & Copy */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleShare}
-                aria-label="Bagikan artikel"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neutral-200 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer bg-white"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span className="text-emerald-600">Tersalin!</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="w-3.5 h-3.5" />
-                    <span>Bagikan</span>
-                  </>
-                )}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleShare}
+              aria-label="Bagikan artikel"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer bg-white self-start sm:self-auto"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-emerald-600">Tersalin!</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Bagikan</span>
+                </>
+              )}
+            </button>
           </div>
         </header>
 
-        {/* Featured Image - Clean with Minimal Caption */}
+        {/* Featured Image */}
         {article.image && (
-          <figure className="mb-10 sm:mb-12">
-            <div className="rounded-2xl overflow-hidden bg-[#F5F2ED] aspect-[16/10] shadow-sm">
+          <figure className="mb-8 sm:mb-10">
+            <div className="rounded-2xl overflow-hidden bg-[#F5F2ED] aspect-[16/10]">
               <img
                 src={article.image.url}
                 alt={article.image.altText || article.title}
@@ -313,20 +322,20 @@ export default function ArticleRoute() {
           </figure>
         )}
 
-        {/* Medium-Grade Body Content */}
-        <div className="prose prose-neutral max-w-none prose-p:font-serif prose-p:text-[18px] sm:prose-p:text-[19px] prose-p:leading-[1.85] prose-p:text-neutral-800 prose-p:font-light prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-neutral-900 prose-h2:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-neutral-900 prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:border-l-2 prose-blockquote:border-accent-cognac prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-xl prose-blockquote:text-neutral-700 prose-blockquote:my-8 prose-li:font-serif prose-li:text-[18px] prose-li:leading-relaxed prose-li:text-neutral-800 prose-img:rounded-xl prose-img:shadow-sm">
+        {/* Medium-Grade Body Content - Directly on Canvas, No Wrapper Card */}
+        <div className="prose prose-neutral max-w-none prose-p:font-serif prose-p:text-[17px] sm:prose-p:text-[19px] prose-p:leading-[1.85] prose-p:text-neutral-800 prose-p:font-light prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-neutral-900 prose-h2:tracking-tight prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-neutral-900 prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:border-l-2 prose-blockquote:border-accent-cognac prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg sm:prose-blockquote:text-xl prose-blockquote:text-neutral-700 prose-blockquote:my-8 prose-li:font-serif prose-li:text-[17px] sm:prose-li:text-[19px] prose-li:leading-relaxed prose-li:text-neutral-800 prose-img:rounded-2xl">
           <div dangerouslySetInnerHTML={{__html: article.contentHtml}} />
         </div>
 
         {/* Tags Row */}
         {article.tags && article.tags.length > 0 && (
-          <div className="mt-12 pt-6 border-t border-neutral-200/80 flex items-center gap-2 flex-wrap">
+          <div className="mt-10 pt-6 border-t border-neutral-200/60 flex items-center gap-1.5 flex-wrap">
             <span className="text-xs font-mono text-neutral-400">Topik:</span>
             {article.tags.map((tag: string) => (
               <Link
                 key={tag}
                 to={`/blogs/${blogHandle}`}
-                className="px-3 py-1 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-mono transition-colors"
+                className="px-3 py-1 rounded-full bg-neutral-200/60 hover:bg-neutral-900 hover:text-white text-neutral-700 text-xs font-mono transition-colors"
               >
                 #{tag}
               </Link>
@@ -334,59 +343,76 @@ export default function ArticleRoute() {
           </div>
         )}
 
-        {/* Medium-style Author Bio Footer Box */}
-        <div className="mt-12 p-6 sm:p-8 bg-white border border-neutral-200/80 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-xl font-bold shadow-xs shrink-0">
+        {/* Author Bio - Flat Minimalist Luxury */}
+        <div className="mt-10 p-6 rounded-2xl bg-neutral-100/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-lg font-bold shrink-0">
               R
             </div>
-            <div className="space-y-1">
-              <div className="font-serif text-base font-normal text-neutral-900">
+            <div className="space-y-0.5">
+              <div className="font-serif text-sm sm:text-base font-normal text-neutral-900">
                 Ditulis oleh Tim Artisan Reven Leather
               </div>
               <p className="text-xs text-neutral-500 font-light leading-relaxed max-w-md">
-                Pusat kerajinan kulit sapi murni Bululawang, Malang. Berdedikasi melestarikan kriya berkualitas tinggi sejak 2014.
+                Pusat kerajinan kulit sapi murni Bululawang, Malang. Berdedikasi menghadirkan karya berkualitas tinggi bergaransi resmi 1 tahun.
               </p>
             </div>
           </div>
 
           <Link
             to="/pages/tentang-kami"
-            className="px-5 py-2.5 rounded-full border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors text-xs font-mono uppercase tracking-wider shrink-0"
+            className="px-4 py-2 rounded-full border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors text-xs font-mono uppercase tracking-wider shrink-0"
           >
             Profil Atelier
           </Link>
         </div>
+      </div>
 
-        {/* Related Articles - Medium Story Cards */}
-        {relatedArticles.length > 0 && (
-          <div className="mt-16 pt-10 border-t border-neutral-200/80 space-y-6">
-            <div className="flex items-center justify-between">
-              <h3 className="font-serif text-2xl font-normal text-neutral-900">
-                Bacaan Selanjutnya
+      {/* 2. RELATED ARTICLES SECTION - 3 Articles Styled Exactly Like Homepage */}
+      {relatedArticles.length > 0 && (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20 pt-10 sm:pt-14 border-t border-neutral-200/60">
+          <div className="flex items-end justify-between mb-8 sm:mb-10 gap-4">
+            <div className="space-y-1">
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-accent-cognac font-medium block">
+                Journal &amp; Chronicles • Further Reading
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-neutral-900">
+                Bacaan Kriya Terkait
               </h3>
-              <Link
-                to={`/blogs/${blogHandle}`}
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-accent-cognac hover:text-[#582F0E] transition-colors font-medium"
-              >
-                <span>Lihat Semua Jurnal</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {relatedArticles.map((rel: any) => (
-                <Link
+            <Link
+              to={`/blogs/${blogHandle}`}
+              className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac transition-colors pb-0.5 border-b border-neutral-900/20 hover:border-accent-cognac shrink-0"
+            >
+              <span>Semua Esai</span>
+              <ArrowRight className="w-3.5 h-3.5 text-accent-cognac transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          {/* 3 Articles Grid Matching Homepage Journal Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {relatedArticles.map((rel: any) => {
+              const dateStr = new Date(rel.publishedAt).toLocaleDateString(
+                'id-ID',
+                {day: 'numeric', month: 'short', year: 'numeric'},
+              );
+              const primaryRelTag = rel.tags?.[0] || 'Kriya';
+
+              return (
+                <article
                   key={rel.id}
-                  to={`/blogs/${blogHandle}/${rel.handle}`}
                   className="group flex flex-col bg-transparent"
                 >
-                  <div className="aspect-[16/10] overflow-hidden rounded-xl bg-[#F5F2ED] mb-3">
+                  <Link
+                    to={`/blogs/${blogHandle}/${rel.handle}`}
+                    className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F5F2ED] block mb-3"
+                  >
                     {rel.image ? (
                       <img
                         src={rel.image.url}
                         alt={rel.image.altText || rel.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                         loading="lazy"
                       />
                     ) : (
@@ -394,33 +420,87 @@ export default function ArticleRoute() {
                         <BookOpen className="w-6 h-6" />
                       </div>
                     )}
-                  </div>
-                  <span className="text-[10px] font-mono text-neutral-400 mb-1">
-                    {new Date(rel.publishedAt).toLocaleDateString('id-ID', {
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
-                  </span>
-                  <h4 className="font-serif text-sm font-normal text-neutral-900 group-hover:text-accent-cognac transition-colors line-clamp-2 leading-snug">
-                    {rel.title}
-                  </h4>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+                    <div className="absolute top-3 left-3 z-10">
+                      <span className="text-[10px] font-mono tracking-wider text-[#E5BA82] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full uppercase font-medium">
+                        #{primaryRelTag}
+                      </span>
+                    </div>
+                  </Link>
 
-        {/* Back Link to Journal */}
-        <div className="mt-12 text-center">
-          <Link
-            to={`/blogs/${blogHandle}`}
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-500 hover:text-neutral-900 transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Kembali ke Indeks Jurnal</span>
-          </Link>
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-400 mb-1.5">
+                    <Calendar className="w-3 h-3 text-[#C29B4A]" />
+                    <span>{dateStr}</span>
+                    <span>•</span>
+                    <Clock className="w-3 h-3 text-[#C29B4A]" />
+                    <span>4 min baca</span>
+                  </div>
+
+                  <h4 className="font-serif text-base sm:text-lg font-normal text-neutral-900 group-hover:text-accent-cognac transition-colors line-clamp-2 leading-snug mb-1.5">
+                    <Link to={`/blogs/${blogHandle}/${rel.handle}`}>
+                      {rel.title}
+                    </Link>
+                  </h4>
+
+                  <p className="text-xs text-neutral-600 line-clamp-2 font-light leading-relaxed mb-3 flex-1">
+                    {rel.excerpt ||
+                      'Pelajari panduan komparasi mendalam seputar karakter kriya kulit sapi asli Nusantara.'}
+                  </p>
+
+                  <div>
+                    <Link
+                      to={`/blogs/${blogHandle}/${rel.handle}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-900 group-hover:text-accent-cognac transition-colors font-medium"
+                    >
+                      <span>Baca Esai</span>
+                      <ArrowRight className="w-3 h-3 text-[#C29B4A] transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
+      )}
+
+      {/* 3. RANDOM PRODUK 4 LIST - Styled Like Collection / Bestseller Section */}
+      {randomProducts.length > 0 && (
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20 pt-10 sm:pt-14 border-t border-neutral-200/60">
+          <div className="flex items-end justify-between mb-8 sm:mb-10 gap-4">
+            <div className="space-y-1">
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-accent-cognac font-medium block">
+                Curated Atelier Selection
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-neutral-900">
+                Koleksi Mahakarya Pilihan
+              </h3>
+            </div>
+
+            <Link
+              to="/collections/all"
+              className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac transition-colors pb-0.5 border-b border-neutral-900/20 hover:border-accent-cognac shrink-0"
+            >
+              <span>Semua Koleksi</span>
+              <ArrowRight className="w-3.5 h-3.5 text-accent-cognac transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+            {randomProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Back to Index Link */}
+      <div className="mt-14 sm:mt-16 text-center">
+        <Link
+          to={`/blogs/${blogHandle}`}
+          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-500 hover:text-neutral-900 transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Kembali ke Indeks Jurnal</span>
+        </Link>
       </div>
     </article>
   );
