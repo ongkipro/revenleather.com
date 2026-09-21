@@ -40,21 +40,21 @@ export const HeroBanner: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0E0C0A]/85 via-transparent to-[#0E0C0A]/80" />
       </div>
 
-      {/* 2. Ambient Motion Control (Bottom Left - Refined Glass Capsule) */}
+      {/* 2. Ambient Motion Control (Bottom Left - Borderless Flat Smoked Glass Capsule) */}
       <div className="absolute bottom-5 left-5 lg:bottom-8 lg:left-8 z-20">
         <button
           onClick={togglePlayback}
           aria-label={isPlaying ? 'Jeda video latar' : 'Putar video latar'}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-b from-white/[0.10] to-black/50 hover:from-white/[0.16] hover:to-black/70 backdrop-blur-xl border border-white/10 hover:border-[#C29B4A]/40 text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-all cursor-pointer shadow-lg"
+          className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#0E0C0A]/85 hover:bg-[#0E0C0A]/95 backdrop-blur-2xl text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-300 hover:text-[#E5BA82] transition-all duration-300 cursor-pointer shadow-[0_16px_40px_rgba(0,0,0,0.65)] select-none group"
         >
           {isPlaying ? (
             <>
-              <Pause className="w-3 h-3 text-[#C29B4A]" />
+              <Pause className="w-3.5 h-3.5 text-[#C29B4A] group-hover:scale-110 transition-transform" />
               <span className="hidden sm:inline">Gerak Sinematik</span>
             </>
           ) : (
             <>
-              <Play className="w-3 h-3 text-[#C29B4A]" />
+              <Play className="w-3.5 h-3.5 text-[#C29B4A] group-hover:scale-110 transition-transform" />
               <span className="hidden sm:inline">Putar Gerak</span>
             </>
           )}
@@ -90,13 +90,13 @@ export const HeroBanner: React.FC = () => {
         </div>
       </div>
 
-      {/* 4. Floating Discreet Atelier Spotlight (Bottom Right - Precision Atelier Plaque) */}
+      {/* 4. Floating Discreet Atelier Spotlight (Bottom Right - Borderless Flat Glass Plaque) */}
       <div className="absolute bottom-5 right-5 lg:bottom-8 lg:right-8 z-20 hidden md:block">
         <Link
           to="/products/osiris-backpack"
-          className="inline-flex items-center gap-3.5 bg-[#0E0C0A]/85 backdrop-blur-2xl p-2.5 pr-4 rounded-xl border border-white/[0.12] hover:border-[#C29B4A]/60 shadow-[0_12px_36px_rgba(0,0,0,0.6)] hover:bg-[#0E0C0A]/95 transition-all duration-300 group select-none"
+          className="inline-flex items-center gap-3.5 bg-[#0E0C0A]/85 backdrop-blur-2xl p-2.5 pr-4 rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] hover:bg-[#0E0C0A]/95 transition-all duration-300 group select-none"
         >
-          <div className="w-12 h-14 rounded-lg overflow-hidden bg-neutral-900 border border-white/10 shrink-0">
+          <div className="w-12 h-14 rounded-lg overflow-hidden bg-neutral-900 shrink-0">
             <img
               src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837"
               alt="Reven Osiris Backpack Crazy Horse Leather"
