@@ -19,9 +19,16 @@ import type {CartApiQueryFragment} from 'storefrontapi.generated';
 interface CartDrawerProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
+  cart?: CartApiQueryFragment | null;
+  onCartChange?: (cart: CartApiQueryFragment) => void;
 }
 
-export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
+export function CartDrawer({
+  isOpen,
+  onOpenChange,
+  cart: propCart,
+  onCartChange,
+}: CartDrawerProps) {
   const location = useLocation();
   const isHome = location.pathname === '/' || location.pathname === '';
 
@@ -31,9 +38,21 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
 
   const fetcher = useFetcher<{cart?: CartApiQueryFragment}>();
 
-  // Optimistic cart state: prefer fetcher response if available, else root loader cart
+  // Optimistic cart state: prefer fetcher response if available, else propCart, else root loader cart
   const cart: CartApiQueryFragment | null =
-    fetcher.data?.cart || rootData?.cart || null;
+    fetcher.data?.cart || propCart || rootData?.cart || null;
+
+  // Broadcast cart mutations to global listeners
+  React.useEffect(() => {
+    if (fetcher.data?.cart) {
+      onCartChange?.(fetcher.data.cart);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(
+          new CustomEvent('cart-updated', {detail: {cart: fetcher.data.cart}}),
+        );
+      }
+    }
+  }, [fetcher.data?.cart]);
 
   const lines = cart?.lines?.nodes || [];
   const totalQuantity = cart?.totalQuantity || 0;

@@ -199,6 +199,15 @@ export default function CartRoute() {
 
   const formattedCheckoutUrl = formatCheckoutUrl(checkoutUrl);
 
+  // Synchronize cart with header and drawer
+  React.useEffect(() => {
+    if (fetcher.data?.cart && typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('cart-updated', {detail: {cart: fetcher.data.cart}}),
+      );
+    }
+  }, [fetcher.data?.cart]);
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-10 sm:py-16 select-none">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">

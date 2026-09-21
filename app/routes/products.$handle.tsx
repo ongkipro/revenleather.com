@@ -356,9 +356,14 @@ export default function ProductDetailRoute() {
   useEffect(() => {
     if (fetcher.data?.redirectTo) {
       window.location.href = fetcher.data.redirectTo;
-    } else if (fetcher.data?.success) {
+    } else if (fetcher.data?.success && fetcher.data?.cart) {
       if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('open-cart'));
+        window.dispatchEvent(
+          new CustomEvent('cart-updated', {detail: {cart: fetcher.data.cart}}),
+        );
+        window.dispatchEvent(
+          new CustomEvent('open-cart', {detail: {cart: fetcher.data.cart}}),
+        );
       }
     }
   }, [fetcher.data]);

@@ -15,6 +15,7 @@ import appStyles from '~/styles/app.css?url';
 import {PageLayout} from '~/components/layout/PageLayout';
 import {CartDrawer} from '~/components/cart/CartDrawer';
 import {SearchModal} from '~/components/search/SearchModal';
+import type {CartApiQueryFragment} from 'storefrontapi.generated';
 
 export const shouldRevalidate: ShouldRevalidateFunction = ({
   formMethod,
@@ -81,22 +82,56 @@ export function Layout({children}: {children?: React.ReactNode}) {
 
 export default function App() {
   const data = useLoaderData<typeof loader>();
-  const cartQuantity = data?.cart?.totalQuantity || 0;
+  const [activeCart, setActiveCart] = useState<CartApiQueryFragment | null>(
+    data?.cart || null,
+  );
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
+  // Sync state whenever root loader updates
   useEffect(() => {
-    const handleOpenCart = () => setIsCartOpen(true);
+    if (data?.cart) {
+      setActiveCart(data.cart);
+    }
+  }, [data?.cart]);
+
+  // Global listeners for instant cart updates from PDP, QuickAdd, Drawer, Cart page
+  useEffect(() => {
+    const handleCartUpdated = (
+      e: CustomEvent<{cart?: CartApiQueryFragment}>,
+    ) => {
+      if (e.detail?.cart) {
+        setActiveCart(e.detail.cart);
+      }
+    };
+
+    const handleOpenCart = (e: CustomEvent<{cart?: CartApiQueryFragment}>) => {
+      if (e.detail?.cart) {
+        setActiveCart(e.detail.cart);
+      }
+      setIsCartOpen(true);
+    };
+
     const handleOpenSearch = () => setIsSearchOpen(true);
 
-    window.addEventListener('open-cart', handleOpenCart);
+    window.addEventListener('cart-updated', handleCartUpdated as EventListener);
+    window.addEventListener('open-cart', handleOpenCart as EventListener);
     window.addEventListener('open-search', handleOpenSearch);
 
     return () => {
-      window.removeEventListener('open-cart', handleOpenCart);
+      window.removeEventListener(
+        'cart-updated',
+        handleCartUpdated as EventListener,
+      );
+      window.removeEventListener(
+        'open-cart',
+        handleOpenCart as EventListener,
+      );
       window.removeEventListener('open-search', handleOpenSearch);
     };
   }, []);
+
+  const cartQuantity = activeCart?.totalQuantity || 0;
 
   return (
     <PageLayout
@@ -105,7 +140,12 @@ export default function App() {
       onOpenSearch={() => setIsSearchOpen(true)}
     >
       <Outlet />
-      <CartDrawer isOpen={isCartOpen} onOpenChange={setIsCartOpen} />
+      <CartDrawer
+        isOpen={isCartOpen}
+        onOpenChange={setIsCartOpen}
+        cart={activeCart}
+        onCartChange={setActiveCart}
+      />
       <SearchModal isOpen={isSearchOpen} onOpenChange={setIsSearchOpen} />
     </PageLayout>
   );
