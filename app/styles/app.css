@@ -139,3 +139,23 @@
   animation-delay: 300ms;
 }
 
+/* Continuous Infinite Horizontal Marquee for Collections */
+@keyframes collectionsMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-collections-marquee {
+  display: flex;
+  width: max-content;
+  animation: collectionsMarquee 50s linear infinite;
+  will-change: transform;
+}
+
+.animate-collections-marquee:hover {
+  animation-play-state: paused;
+}

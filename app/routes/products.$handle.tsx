@@ -352,12 +352,16 @@ export default function ProductDetailRoute() {
     }
   };
 
-  // Redirect to checkout when Buy Now completes
+  // Redirect to checkout when Buy Now completes, or open Cart Drawer on Add to Cart
   useEffect(() => {
     if (fetcher.data?.redirectTo) {
       window.location.href = fetcher.data.redirectTo;
+    } else if (fetcher.data?.success) {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('open-cart'));
+      }
     }
-  }, [fetcher.data?.redirectTo]);
+  }, [fetcher.data]);
 
   const isBuyingNow =
     fetcher.state === 'submitting' &&
@@ -480,13 +484,13 @@ export default function ProductDetailRoute() {
 
           {/* Right Column: Product Info & Commerce Controls (5 cols on lg) */}
           <div className="lg:col-span-5 flex flex-col">
-            {/* Brand Heritage Kicker */}
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[11px] font-mono tracking-[0.22em] uppercase text-accent-cognac font-medium">
+            {/* Brand Heritage Kicker (Strictly 1 line on mobile & desktop) */}
+            <div className="flex items-center gap-1.5 sm:gap-2 mb-2 whitespace-nowrap overflow-hidden">
+              <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-accent-cognac font-medium shrink-0">
                 Atelier Leathercraft
               </span>
-              <span className="text-neutral-300">•</span>
-              <span className="text-[11px] font-mono tracking-[0.22em] uppercase text-neutral-400">
+              <span className="text-neutral-300 shrink-0">•</span>
+              <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-neutral-400 shrink-0">
                 Handmade in Indonesia
               </span>
             </div>

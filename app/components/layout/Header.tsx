@@ -119,6 +119,15 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 Craftsmanship
               </Link>
+
+              {/* 4. Jurnal */}
+              <Link
+                to="/blogs/jurnal"
+                onMouseEnter={() => setIsMegaMenuOpen(false)}
+                className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
+              >
+                Jurnal
+              </Link>
             </nav>
           </div>
 

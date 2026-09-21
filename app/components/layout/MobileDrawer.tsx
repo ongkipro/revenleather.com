@@ -177,6 +177,14 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             >
               Karakter &amp; Durabilitas Kulit
             </Link>
+
+            <Link
+              to="/blogs/jurnal"
+              onClick={onClose}
+              className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-300 ${theme.secondaryLink}`}
+            >
+              Jurnal &amp; Edukasi Kulit
+            </Link>
           </nav>
 
           {/* Catalogue Archive Categories (Grand Typography Grid, No Card, No Border, No Numbers) */}

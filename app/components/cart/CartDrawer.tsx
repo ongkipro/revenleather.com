@@ -1,5 +1,5 @@
 import React from 'react';
-import {useFetcher, useRouteLoaderData, useLocation} from 'react-router';
+import {useFetcher, useRouteLoaderData, useLocation, Link} from 'react-router';
 import {
   Drawer,
   DrawerContent,
@@ -215,6 +215,20 @@ export function CartDrawer({isOpen, onOpenChange}: CartDrawerProps) {
               disabled={isMutating || !checkoutUrl}
               isDark={isHome}
             />
+
+            <div className="text-center pt-1">
+              <Link
+                to="/cart"
+                onClick={() => onOpenChange(false)}
+                className={`inline-flex items-center justify-center text-xs font-mono tracking-wider uppercase underline underline-offset-4 py-1 transition-colors ${
+                  isHome
+                    ? 'text-neutral-400 hover:text-white'
+                    : 'text-neutral-600 hover:text-neutral-900'
+                }`}
+              >
+                Lihat Tas Belanja Lengkap
+              </Link>
+            </div>
           </div>
         )}
       </DrawerContent>
