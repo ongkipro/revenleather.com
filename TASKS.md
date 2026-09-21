@@ -1,0 +1,699 @@
+# 📋 Implementation Tasks & Roadmap (TASKS.md)
+## Project: Reven Leather Hydrogen Headless Flagship (`revenleather.com`)
+**Spec Authority**: [PRD.md](file:///Users/ongki/Projects/revenleather.com/PRD.md) • [DESIGN.md](file:///Users/ongki/Projects/revenleather.com/DESIGN.md)  
+**Shopify Store**: `euzdfv-ur.myshopify.com`  
+**Status**: Ready for Scaffolding & Execution  
+**Execution Standard**: Dotfiles `prd-taskbreaker` & `headless-shopify`  
+
+---
+
+## 📜 Execution Rules for Developers & Agents
+1. **One Task at a Time**: Execute tasks sequentially. Verify each task's `Done when` and `TEST Procedure` before checking off `[x]`.
+2. **Strict Scope Discipline**: Implement only the files, components, and contracts specified in the task. Do NOT add unrequested abstractions or third-party packages without authorization.
+3. **Pure Markdown Content**: All documentation and content files in `content/` must remain 100% free of raw HTML tags.
+4. **No Arbitrary Checkout Modification**: Checkout handoff must route authoritatively to Shopify-hosted checkout preserving cart line properties.
+5. **No AI Attribution**: Never commit with `Co-Authored-By` or AI attribution trailers.
+
+---
+
+## Phase 1: Project Scaffolding & Hydrogen Edge Foundation
+
+### TASK-01: Hydrogen Storefront Initialization & Oxygen Edge Config
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `NFR-01`, `NFR-05`
+- **Dependencies**: None
+- **Target Files**:
+  - `package.json`
+  - `remix.config.js` / `vite.config.ts`
+  - `server.ts`
+  - `app/entry.server.tsx`
+  - `app/root.tsx`
+  - `.env.example`
+- **Implementation Blueprint**:
+  - Scaffold official `@shopify/hydrogen` application targeting the Oxygen edge worker runtime.
+  - Configure Storefront API client credentials in `server.ts` using `createStorefrontClient` bound to `euzdfv-ur.myshopify.com`.
+  - Establish environment variable contracts: `PUBLIC_STORE_DOMAIN`, `PUBLIC_STOREFRONT_API_TOKEN`, `PUBLIC_STOREFRONT_API_VERSION="2025-01"`.
+  - Ensure zero private credentials leak to browser bundles.
+- **Done when**: `npm run dev` starts the local Oxygen edge simulator on `http://localhost:3000` with sub-second HMR and 0 TypeScript compilation errors.
+- **TEST Procedure**: Run `npm run typecheck && curl -I http://localhost:3000` and assert HTTP status 200 with Oxygen edge headers.
+
+---
+
+### TASK-02: Tailwind CSS v4 Architecture & Design System Tokens
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `DESIGN.md Section 2`, `NFR-02`
+- **Dependencies**: `TASK-01`
+- **Target Files**:
+  - `app/styles/app.css`
+  - `app/root.tsx`
+- **Implementation Blueprint**:
+  - Configure Tailwind CSS v4 with `@theme` block matching [DESIGN.md](file:///Users/ongki/Projects/revenleather.com/DESIGN.md):
+    - Backgrounds: `--color-canvas: #FAF8F5`, `--color-surface: #FFFFFF`, `--color-surface-elevated: #F3EFEA`, `--color-surface-dark: #0C0D10`.
+    - Accents: `--color-accent-cognac: #A35D2E`, `--color-accent-saddle: #C27E47`, `--color-accent-brass: #C5A059`.
+    - Fonts: Cormorant Garamond (`serif`), Plus Jakarta Sans (`sans`), JetBrains Mono (`mono`).
+  - Preload Google Fonts with `font-display: swap` in `app/root.tsx` `<head>`.
+  - Set baseline body styles: `bg-canvas text-text-primary antialiased selection:bg-accent-cognac selection:text-white`.
+- **Done when**: Page renders with Warm Chalk background, custom typography fonts active, and zero unstyled flash (FOUC).
+- **TEST Procedure**: Inspect rendered DOM in browser; verify `getComputedStyle(document.body).backgroundColor` equals `rgb(250, 248, 245)`.
+
+---
+
+### TASK-03: GraphQL Codegen & Storefront API Schema Setup
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-11`
+- **Constraints**: `PRD.md Section 8`, `NFR-06`
+- **Dependencies**: `TASK-01`
+- **Target Files**:
+  - `codegen.ts`
+  - `app/lib/fragments.ts`
+  - `app/lib/type.ts`
+- **Implementation Blueprint**:
+  - Setup `@shopify/hydrogen-codegen` to generate TypeScript types directly from Shopify Storefront API schema.
+  - Define reusable GraphQL fragments in `app/lib/fragments.ts`:
+    - `PRODUCT_CARD_FRAGMENT`: id, title, handle, vendor, availableForSale, priceRange, compareAtPriceRange, featuredImage, images(first: 2), variants(first: 10), metafield(leather_spec).
+    - `COLLECTION_ITEM_FRAGMENT`: id, title, handle, description, image.
+    - `CART_FRAGMENT`: id, checkoutUrl, totalQuantity, cost, lines, attributes.
+- **Done when**: Running `npm run codegen` generates `storefrontapi.generated.d.ts` without errors.
+- **TEST Procedure**: Run `npm run codegen && npm run typecheck` and assert exit code 0.
+
+---
+
+## Phase 2: UI Primitives & Design System Layer
+
+### TASK-04: Radix UI Accessible Primitives Implementation
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `NFR-03`, `DESIGN.md Section 7`
+- **Dependencies**: `TASK-02`
+- **Target Files**:
+  - `app/components/ui/Button.tsx`
+  - `app/components/ui/Dialog.tsx`
+  - `app/components/ui/Drawer.tsx`
+  - `app/components/ui/Accordion.tsx`
+  - `app/components/ui/Slider.tsx`
+  - `app/components/ui/Badge.tsx`
+- **Implementation Blueprint**:
+  - Wrap unstyled `@radix-ui/react-*` primitives into lightweight, fully accessible React components.
+  - Enforce luxury styling tokens: 1px hairline borders (`border-border-subtle`), spring transitions, and focus rings (`focus-visible:ring-2 focus-visible:ring-accent-cognac`).
+  - Implement full 7-state interaction matrix for all buttons and form inputs (Default, Hover, Active, Focus, Disabled, Loading, Error).
+- **Done when**: All UI primitives export type-safe props and pass keyboard navigation tests (Tab traversal, Escape dismissal).
+- **TEST Procedure**: Render test suite in Vitest asserting ARIA attribute existence (`aria-expanded`, `aria-controls`, `role="dialog"`).
+
+---
+
+### TASK-05: Typography, Price & Indonesian Currency Formatting
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `PRD.md Section 2.2`
+- **Dependencies**: `TASK-02`
+- **Target Files**:
+  - `app/components/ui/Heading.tsx`
+  - `app/components/ui/Text.tsx`
+  - `app/components/ui/Price.tsx`
+  - `app/lib/currency.ts`
+- **Implementation Blueprint**:
+  - Build `formatIDR(amount: number | string): string` using `Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 })`.
+  - Build `<Price />` component supporting dual prices: current price in bold tabular mono, compare-at price in strikethrough, and calculated discount percentage badge (`-23%`).
+  - Build `<Heading />` component with semantic levels (`h1`, `h2`, `h3`, `display`) applying editorial serif styling.
+- **Done when**: `formatIDR(510100)` renders `"Rp 510.100"` with no trailing zero decimals.
+- **TEST Procedure**: Run unit test: assert `formatIDR(510100) === 'Rp 510.100'` and `formatIDR('15000') === 'Rp 15.000'`.
+
+---
+
+### TASK-06: Responsive Media Picture & WebP Image Component
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-15`
+- **Constraints**: `NFR-02`, `DESIGN.md Section 5.2`
+- **Dependencies**: `TASK-02`
+- **Target Files**:
+  - `app/components/ui/Image.tsx`
+- **Implementation Blueprint**:
+  - Wrap `@shopify/hydrogen` `<Image />` component with luxury aspect ratio presets (`3:4` for products, `16:9` for storytelling banners).
+  - Enforce dynamic CDN image transformations: auto format `format=webp`, responsive `srcset` (360w, 640w, 800w, 1200w), and low-quality blur placeholder.
+  - Implement luxury hover zoom utility (`scale-[1.03]` on group hover with `transition-transform duration-500 var(--ease-spring)`).
+- **Done when**: Images render as responsive WebP with `loading="lazy"` (except above-the-fold hero with `loading="eager"`).
+- **TEST Procedure**: Inspect rendered HTML tag in browser; verify `<img srcset="..." loading="lazy" />` outputs WebP URLs.
+
+---
+
+## Phase 3: Global Storefront Layout & Navigation
+
+### TASK-07: Rotating Value Proposition Announcement Bar
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-04`
+- **Constraints**: `NFR-03`
+- **Dependencies**: `TASK-04`
+- **Target Files**:
+  - `app/components/layout/AnnouncementBar.tsx`
+- **Implementation Blueprint**:
+  - Render top bar with 3 rotating USP messages:
+    1. *"Garansi Resmi 1 Tahun Kulit Sapi Asli"*
+    2. *"100% Full Grain & Crazy Horse Genuine Leather"*
+    3. *"Gratis Ongkir Seluruh Indonesia & Layanan Grafir Nama"*
+  - Autoplay every 5000ms with smooth vertical slide transition.
+  - Include pause on mouse hover and keyboard focus for accessibility compliance.
+- **Done when**: Announcement bar automatically cycles through all 3 messages with smooth spring motion.
+- **TEST Procedure**: Assert DOM contains `role="region"` and `aria-live="polite"` with all 3 messages alternating.
+
+---
+
+### TASK-08: Sticky Glassmorphic Header & Collection Mega-Menu
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`, `REQ-02`
+- **Constraints**: `DESIGN.md Section 5.1`, `NFR-01`
+- **Dependencies**: `TASK-04`, `TASK-05`
+- **Target Files**:
+  - `app/components/layout/Header.tsx`
+  - `app/components/layout/MegaMenu.tsx`
+- **Implementation Blueprint**:
+  - Desktop layout: Centered or split brand logo, primary collection links (Handbag, Sling Bag, Dompet, Belt, Ransel, Aksesoris), search trigger, customer account icon, interactive cart counter badge.
+  - Glassmorphic styling: `backdrop-blur-md bg-canvas/85 border-b border-subtle/50 transition-all duration-300`.
+  - Mega-Menu dropdown: Activates on hover with 150ms intent delay, showcasing collection categories with featured product thumbnails.
+  - Scroll listener: Elevates shadow (`shadow-sm`) when `window.scrollY > 20`.
+- **Done when**: Header stays pinned on scroll, blurs background smoothly, and mega-menu displays 10 collections.
+- **TEST Procedure**: Scroll page down in browser; verify class list dynamically toggles elevated styling.
+
+---
+
+### TASK-09: Mobile Navigation Drawer & Bottom Thumb Bar
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-03`
+- **Constraints**: `DESIGN.md Section 5.1`
+- **Dependencies**: `TASK-04`
+- **Target Files**:
+  - `app/components/layout/MobileDrawer.tsx`
+  - `app/components/layout/BottomNav.tsx`
+- **Implementation Blueprint**:
+  - Slide-out mobile navigation drawer using Radix Dialog / Sheet from left viewport.
+  - Accordion panels grouping the 10 collections with icon indicators.
+  - Mobile bottom fixed navigation bar (Menu, Cari, Koleksi, Keranjang) positioned within optimal ergonomic thumb zones.
+- **Done when**: Tapping hamburger opens drawer smoothly; tapping bottom bar navigates to respective views.
+- **TEST Procedure**: Emulate mobile viewport (375px); verify bottom bar remains fixed and accessible.
+
+---
+
+### TASK-10: Luxury Heritage Footer & Indonesian Trust Badges
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `DESIGN.md Section 2.1`
+- **Dependencies**: `TASK-04`
+- **Target Files**:
+  - `app/components/layout/Footer.tsx`
+- **Implementation Blueprint**:
+  - Dark luxury theme: `bg-surface-dark text-text-inverse`.
+  - 4-column layout: Brand Story & Leather Philosophy, Navigasi Koleksi, Layanan Pelanggan (Garansi, Cek Resi, FAQ), Newsletter Signup with email validation.
+  - Indonesian Courier Badges: JNE, SiCepat, J&T.
+  - Indonesian Payment Badges: QRIS, BCA, Mandiri, BRI, BNI, Visa, Mastercard, GoPay, ShopeePay.
+  - Copyright: `© 2026 Reven Leather. Hak Cipta Dilindungi.`
+- **Done when**: Footer renders responsive 4-column desktop / accordion mobile layout with all badges.
+- **TEST Procedure**: Verify footer HTML contains all 8 payment channels and 3 courier badges.
+
+---
+
+## Phase 4: Flagship Home Page (`/`) & Storytelling Engine
+
+### TASK-11: Editorial Hero Banner & Metaobject Carousel
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-05`
+- **Constraints**: `NFR-01`, `NFR-02`
+- **Dependencies**: `TASK-03`, `TASK-06`
+- **Target Files**:
+  - `app/routes/_index.tsx`
+  - `app/components/home/HeroBanner.tsx`
+- **Implementation Blueprint**:
+  - Server-side loader querying Shopify `hero_slide` Metaobjects via Storefront API.
+  - Fallback to curated static editorial slides if metaobjects are unpopulated:
+    - Headline: *"Mahakarya Kulit Sapi Asli Indonesia"*
+    - Subtitle: *"Dibuat dengan tangan dari 100% kulit sapi pilihan berkarakter tangguh, bergaransi resmi 1 tahun."*
+    - CTA: *"Jelajahi Koleksi"* (routes to `/collections/handbag-clutch`).
+  - Smooth carousel transitions, autoplay with pause-on-hover, priority eager loading for slide 1.
+- **Done when**: Hero renders with high-res WebP image, zero layout shift (CLS < 0.05), and responsive text.
+- **TEST Procedure**: Run Lighthouse performance test on `/`; assert LCP image loads with high priority.
+
+---
+
+### TASK-12: Curated Collections 10-Tile Visual Showcase
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-06`
+- **Constraints**: `DESIGN.md Section 4.1`
+- **Dependencies**: `TASK-03`, `TASK-06`
+- **Target Files**:
+  - `app/components/home/CollectionsGrid.tsx`
+- **Implementation Blueprint**:
+  - Query all 10 collections from Shopify (`handbag-clutch`, `sling-bag`, `dompet-wallet`, `aksesoris-kulit`, `ikat-pinggang-belt`, `waist-bag`, `laptop-sleeve`, `backpack-tas-ransel`, `totebag`, `layanan-kustom`).
+  - Render responsive bento grid (featured collections take 2-column span on desktop).
+  - Hover zoom interaction with product count badges (`24 Produk`, `19 Produk`).
+- **Done when**: All 10 collections display active photography, titles, and links to `/collections/:handle`.
+- **TEST Procedure**: Verify 10 card links match active Shopify collection handles.
+
+---
+
+### TASK-13: The Story of Leather (Craftsmanship Comparator)
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-07`
+- **Constraints**: `DESIGN.md Section 1`
+- **Dependencies**: `TASK-04`
+- **Target Files**:
+  - `app/components/home/CraftsmanshipSection.tsx`
+- **Implementation Blueprint**:
+  - 3-card comparison section:
+    1. **Crazy Horse Leather**: Karakteristik lilin alami, efek goresan vintage yang membentuk patina eksotis seiring waktu.
+    2. **Nappa Leather**: Permukaan halus lembut, elastis, dan mewah untuk gaya formal eksekutif.
+    3. **Full Grain Leather**: Lapisan kulit sapi terkuat dan teratas tanpa rekayasa, menampakkan guratan alami autentik.
+  - Interactive texture magnification lens: hovering over the leather swatch zooms the authentic grain.
+- **Done when**: Users can toggle between the 3 leather types and view detailed texture close-ups.
+- **TEST Procedure**: Click each leather tab; verify active state updates and grain description changes.
+
+---
+
+### TASK-14: Bestseller Tabs Showcase with Instant Add-to-Cart
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-08`
+- **Constraints**: `DESIGN.md Section 5.2`
+- **Dependencies**: `TASK-03`, `TASK-05`, `TASK-06`
+- **Target Files**:
+  - `app/components/home/BestsellerTabs.tsx`
+  - `app/components/product/ProductCard.tsx`
+- **Implementation Blueprint**:
+  - Tabbed interface: *Semua*, *Handbag & Clutch*, *Sling Bag*, *Dompet*, *Ikat Pinggang*.
+  - Render ProductCard components with 3:4 aspect ratio, live color swatch pills, dual pricing, and Quick Add button.
+  - Quick Add triggers optimistic drawer cart opening.
+- **Done when**: Switching tabs filters products instantly; clicking quick-add adds item to cart.
+- **TEST Procedure**: Click "Dompet" tab; verify rendered cards belong exclusively to wallet collection.
+
+---
+
+### TASK-15: "3-Second Confidence" Trust Bento Grid
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-09`
+- **Constraints**: `DESIGN.md Section 5.6`
+- **Dependencies**: `TASK-04`
+- **Target Files**:
+  - `app/components/home/TrustBento.tsx`
+- **Implementation Blueprint**:
+  - 4-tile asymmetric bento grid layout:
+    - **Tile 1 (Large)**: *Garansi Resmi 1 Tahun*. Perlindungan penuh terhadap jahitan lepas, ritsleting macet, dan kerusakan gesper logam.
+    - **Tile 2**: *100% Genuine Cowhide*. Garansi uang kembali 100% jika terbukti bukan kulit sapi asli.
+    - **Tile 3**: *Layanan Grafir Nama Laser*. Personalisasi eksklusif permanen dengan mesin laser CNC presisi.
+    - **Tile 4**: *Free Leather Care Box*. Setiap pembelian tas mendapatkan box eksklusif dan card holder/dompet STNK gratis.
+- **Done when**: Bento grid renders responsively with hairline borders and luxury metallic icons.
+- **TEST Procedure**: Verify all 4 trust tiles render on both mobile (single column) and desktop (bento layout).
+
+---
+
+### TASK-16: Customer Patina Journey & Verified Social Proof
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-10`
+- **Constraints**: `DESIGN.md Section 1`
+- **Dependencies**: `TASK-06`
+- **Target Files**:
+  - `app/components/home/PatinaShowcase.tsx`
+- **Implementation Blueprint**:
+  - Customer review carousel showing photos of Reven Leather products after 6, 12, and 24 months of daily use.
+  - Interactive Before/After patina comparison slider.
+  - Verified buyer quotes, ratings (5.0 stars), and product tag links.
+- **Done when**: Patina showcase renders customer proof cards with smooth horizontal swipe on mobile.
+- **TEST Procedure**: Test slider drag interaction; assert split image reflects new vs aged leather.
+
+---
+
+## Phase 5: Collection Listing & Multi-Attribute Filtering (`/collections/:handle`)
+
+### TASK-17: Collection Route Server Loader & Hero Header
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-11`
+- **Constraints**: `NFR-01`, `NFR-04`
+- **Dependencies**: `TASK-03`
+- **Target Files**:
+  - `app/routes/collections.$handle.tsx`
+  - `app/components/collection/CollectionHeader.tsx`
+- **Implementation Blueprint**:
+  - Route loader querying collection by handle using Storefront API GraphQL.
+  - Extract curated `hero_description`, title, product count, and SEO meta.
+  - Render luxury collection hero banner with punchy editorial description (from curated category data).
+  - Return HTTP 404 with graceful recovery if handle does not exist.
+- **Done when**: Visiting `/collections/handbag-clutch` displays correct title, hero description, and products.
+- **TEST Procedure**: Fetch `/collections/handbag-clutch`; assert HTML contains curated hero description.
+
+---
+
+### TASK-18: Multi-Attribute Filter & Sort Toolbar
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-12`
+- **Constraints**: `PRD.md Section 4.3`
+- **Dependencies**: `TASK-04`, `TASK-17`
+- **Target Files**:
+  - `app/components/collection/FilterToolbar.tsx`
+  - `app/components/collection/FilterDrawer.tsx`
+- **Implementation Blueprint**:
+  - Multi-attribute filter criteria:
+    - Leather Type: `Crazy Horse`, `Nappa`, `Full Grain`, `Pull-Up`.
+    - Color: `Black`, `Brown`, `Tan`, `Walnut Brown`.
+    - Price Range: Dual slider (Min: Rp 15.000, Max: Rp 2.500.000).
+    - Sort: *Terlaris*, *Harga Terendah*, *Harga Tertinggi*, *Terbaru*.
+  - Synchronize filter selections with URL Search Params (`?color=Tan&sort=price-asc`).
+  - Mobile: Filter sheet drawer with sticky "Terapkan Filter" button.
+- **Done when**: Adjusting filters updates URL parameters and filters products without page refresh.
+- **TEST Procedure**: Click filter "Tan"; verify URL becomes `?color=Tan` and product list updates.
+
+---
+
+### TASK-19: Responsive 3:4 Product Grid & Edge Prefetch Pagination
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-14`
+- **Constraints**: `NFR-02`
+- **Dependencies**: `TASK-14`, `TASK-17`
+- **Target Files**:
+  - `app/components/collection/ProductGrid.tsx`
+- **Implementation Blueprint**:
+  - 4 columns on desktop (`lg`), 3 columns on tablet (`md`), 2 columns on mobile (`sm`).
+  - Cursor-based pagination using Hydrogen's `<Pagination />` component.
+  - Prefetch next page edge on hover over "Muat Lebih Banyak" button.
+  - Maintain user scroll position upon appending newly loaded products.
+- **Done when**: Grid renders all products with consistent 3:4 card ratios and smooth infinite loading.
+- **TEST Procedure**: Click "Muat Lebih Banyak"; verify additional product cards append without jumping scroll.
+
+---
+
+### TASK-20: Zero-State Filter Recovery Experience
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-13`
+- **Constraints**: `PRD.md Section 7`
+- **Dependencies**: `TASK-18`
+- **Target Files**:
+  - `app/components/collection/EmptyFilterState.tsx`
+- **Implementation Blueprint**:
+  - Rendered when active filter combination yields 0 matching products.
+  - Message: *"Tidak ada produk yang cocok dengan filter yang dipilih."*
+  - Single-click action button: *"Reset Semua Filter"*.
+  - Quick-browse chips for popular categories (Clutch, Sling Bag, Dompet).
+- **Done when**: Filter combination resulting in 0 items shows the recovery card and reset action.
+- **TEST Procedure**: Apply impossible filter; assert empty state renders and clicking reset restores all products.
+
+---
+
+## Phase 6: Product Detail Page (PDP) & Custom Engraving (`/products/:handle`)
+
+### TASK-21: Multi-Angle Media Gallery & Zoomable Viewport
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-15`, `REQ-16`
+- **Constraints**: `NFR-02`, `DESIGN.md Section 5.3`
+- **Dependencies**: `TASK-06`
+- **Target Files**:
+  - `app/routes/products.$handle.tsx`
+  - `app/components/product/ProductGallery.tsx`
+- **Implementation Blueprint**:
+  - Desktop: Vertical thumbnail strip (left) + sticky main viewport (right) with click-to-zoom modal lightbox.
+  - Mobile: Full-bleed horizontal swipeable carousel with position pill indicators.
+  - Variant Image Linking: Selecting a color variant automatically scrolls to and highlights that variant's primary image.
+- **Done when**: Selecting "Tan" instantly displays the Tan product photos; mobile swipe operates at 60fps.
+- **TEST Procedure**: Click "Brown" swatch; assert active gallery image updates to Brown variant image.
+
+---
+
+### TASK-22: Tactile Variant Selector & Real-Time Stock Status
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-17`, `REQ-18`
+- **Constraints**: `DESIGN.md Section 5.3`
+- **Dependencies**: `TASK-04`, `TASK-05`
+- **Target Files**:
+  - `app/components/product/VariantSelector.tsx`
+- **Implementation Blueprint**:
+  - Tactile color swatch buttons with thumbnail circles and double-ring active borders.
+  - Live stock urgency indicator:
+    - In Stock: `● Tersedia (Siap Kirim)` (green).
+    - Low Stock: `● Sisa 2 unit lagi` (warning amber).
+    - Sold Out: `○ Stok Habis` (disabled with strikethrough line).
+  - Dimension and weight display: `Dimensi: 23 x 14 x 4 cm | Berat: 350g`.
+- **Done when**: Changing swatches updates active price, SKU, dimension specs, and inventory status.
+- **TEST Procedure**: Select out-of-stock variant (if any); verify Add-to-Cart button disables with label "Stok Habis".
+
+---
+
+### TASK-23: Live Laser Name Engraving Customizer (Grafir Nama)
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-19`, `REQ-20`
+- **Constraints**: `PRD.md Section 4.4`, `DESIGN.md Section 5.4`
+- **Dependencies**: `TASK-04`
+- **Target Files**:
+  - `app/components/product/LaserEngravingCustomizer.tsx`
+- **Implementation Blueprint**:
+  - Checkbox toggle: *"Tambahkan Grafir Nama Laser (+Rp 15.000)"*.
+  - When enabled: reveals clean text input field.
+  - Validation: Alphanumeric and spaces only, max 15 characters, auto-uppercasing.
+  - Real-time debossed preview on a mock leather patch surface.
+  - State injected into Cart form line item custom attributes: `_grafir_nama: text`.
+- **Done when**: Typing "ONGKHI" renders live text on leather badge and attaches to cart submission.
+- **TEST Procedure**: Submit product with engraving; inspect Cart line payload to verify `_grafir_nama` attribute.
+
+---
+
+### TASK-24: Specifications, Dimensions & Care Accordion Tabs
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `PRD.md Section 4.4`
+- **Dependencies**: `TASK-04`
+- **Target Files**:
+  - `app/components/product/ProductAccordions.tsx`
+- **Implementation Blueprint**:
+  - 4 collapsible accordion panels using Radix Accordion:
+    1. **Detail & Spesifikasi Bahan**: 100% Kulit Sapi Asli (Full Grain/Crazy Horse), jenis furing kain suede lembut, ritsleting logam anti-karat.
+    2. **Kompartemen & Kapasitas**: Jumlah slot kartu, slot uang tunai, kompartemen HP, ruang rahasia beresleting.
+    3. **Paket Free Gift & Unboxing**: Box kemasan premium, Free Gift dompet kartu/dompet STNK kulit asli, kartu garansi resmi.
+    4. **Ketentuan Garansi 1 Tahun**: Cakupan garansi perbaikan jahitan, resleting, dan aksesoris logam.
+- **Done when**: Accordion tabs expand/collapse with smooth spring animation and accessible ARIA attributes.
+- **TEST Procedure**: Click accordion header; verify content expands and `aria-expanded="true"` is set.
+
+---
+
+### TASK-25: Sticky Mobile Add-to-Cart Floating Bar
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-21`
+- **Constraints**: `DESIGN.md Section 4.1`
+- **Dependencies**: `TASK-04`, `TASK-05`
+- **Target Files**:
+  - `app/components/product/StickyMobileBuyBar.tsx`
+- **Implementation Blueprint**:
+  - IntersectionObserver detecting when primary buy box scrolls out of mobile viewport.
+  - Slides up from bottom edge (`translate-y-0 duration-300 var(--ease-spring)`).
+  - Displays mini product thumbnail, selected variant title, price, and instant "Beli Sekarang" CTA.
+- **Done when**: Scrolling past main button triggers sticky bar; clicking adds item to cart.
+- **TEST Procedure**: Scroll PDP down on mobile viewport (375px); verify floating bar appears at bottom.
+
+---
+
+### TASK-26: In-Place Objection-Snapping Reassurance Badges
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-09`
+- **Constraints**: `DESIGN.md Section 5.6`
+- **Dependencies**: `TASK-04`
+- **Target Files**:
+  - `app/components/product/ObjectionBadges.tsx`
+- **Implementation Blueprint**:
+  - Strategic micro-badges placed adjacent to decision triggers:
+    - Below price: `🛡️ 100% Kulit Sapi Asli • Garansi Uang Kembali 100%`
+    - Below CTA: `⭐ Garansi Resmi 1 Tahun: Jahitan, Ritsleting & Hardware Logam`
+    - Below shipping info: `🚚 Pengiriman Cepat 1x24 Jam • Gratis Asuransi Pengiriman`
+- **Done when**: Badges render in subtle hairline frames without creating visual noise.
+- **TEST Procedure**: Verify badges render adjacent to buy box and meet WCAG contrast ratio (>= 4.5:1).
+
+---
+
+## Phase 7: Drawer Cart & Authoritative Checkout Handoff
+
+### TASK-27: Slide-Over Drawer Cart with Optimistic State
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-22`
+- **Constraints**: `NFR-01`, `PRD.md Section 4.5`
+- **Dependencies**: `TASK-03`, `TASK-04`
+- **Target Files**:
+  - `app/components/cart/CartDrawer.tsx`
+  - `app/components/cart/CartLineItem.tsx`
+- **Implementation Blueprint**:
+  - Slide-out drawer using Radix Dialog from right viewport.
+  - Utilize Hydrogen's `useOptimisticCart` for instant visual updates on quantity change and removal.
+  - Line item display: 3:4 thumbnail, product title, variant color, laser engraving name property (`_grafir_nama`), quantity stepper, remove button.
+  - Real-time subtotal calculation in IDR.
+- **Done when**: Adding product opens drawer immediately; quantity adjustments update subtotal without lag.
+- **TEST Procedure**: Click quantity increment (+); verify optimistic update fires before network response.
+
+---
+
+### TASK-28: Dynamic Free Gift & Free Shipping Milestone Bar
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-23`
+- **Constraints**: `PRD.md Section 4.5`, `DESIGN.md Section 5.5`
+- **Dependencies**: `TASK-27`
+- **Target Files**:
+  - `app/components/cart/CartMilestoneBar.tsx`
+- **Implementation Blueprint**:
+  - Milestone thresholds:
+    - Tier 1 (Rp 500.000): Free Leather Card Holder / Dompet STNK.
+    - Tier 2 (Rp 750.000): Gratis Ongkir Seluruh Indonesia.
+  - Calculates remaining spend: `threshold - subtotal`.
+  - Animated progress bar with confetti burst upon reaching 100% completion.
+- **Done when**: Cart with Rp 300.000 displays *"Belanja Rp 200.000 lagi untuk mendapatkan FREE GIFT"*; 100% unlocks gift badge.
+- **TEST Procedure**: Add product of Rp 510.100; verify milestone bar shows 100% unlocked for Free Gift.
+
+---
+
+### TASK-29: Order Notes & Gift Packaging Attribute Field
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-22`
+- **Constraints**: `PRD.md Section 9`
+- **Dependencies**: `TASK-27`
+- **Target Files**:
+  - `app/components/cart/OrderNotes.tsx`
+- **Implementation Blueprint**:
+  - Expandable textarea: *"Tambahkan Catatan Pesanan / Ucapan Kado"*.
+  - Debounced mutation updating cart notes (`cartNoteUpdate`).
+  - Saved directly to Shopify Order notes for warehouse fulfillment team.
+- **Done when**: Customer can write gift message and observe auto-saved indicator.
+- **TEST Procedure**: Enter test note; verify GraphQL `cartNoteUpdate` mutation sends content to Shopify.
+
+---
+
+### TASK-30: Authoritative 1-Click Shopify Checkout Handoff
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-24`
+- **Constraints**: `PRD.md Section 3.2 (NG-02)`
+- **Dependencies**: `TASK-27`
+- **Target Files**:
+  - `app/components/cart/CheckoutButton.tsx`
+- **Implementation Blueprint**:
+  - Primary button: *"Lanjut ke Checkout Aman →"*.
+  - Redirects browser directly to `cart.checkoutUrl` generated by Shopify Storefront API.
+  - Preserves UTM marketing parameters and custom line item attributes (`_grafir_nama`).
+  - Displays security reassure icons below CTA: QRIS, BCA, Mandiri, BRI, BNI, Visa, Mastercard, COD.
+- **Done when**: Clicking checkout navigates to Shopify checkout URL with all cart lines and attributes intact.
+- **TEST Procedure**: Click checkout button; verify destination URL domain is `euzdfv-ur.myshopify.com` or `checkout.revenleather.com`.
+
+---
+
+### TASK-31: Empty Cart Recovery Surface with Curated Quick-Adds
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-25`
+- **Constraints**: `PRD.md Section 7`
+- **Dependencies**: `TASK-27`
+- **Target Files**:
+  - `app/components/cart/EmptyCartRecovery.tsx`
+- **Implementation Blueprint**:
+  - Rendered when `cart.totalQuantity === 0`.
+  - Warm leather icon + *"Keranjang Anda masih kosong"*.
+  - 3 curated bestselling accessory quick-add cards (Reven Saka Card Holder, Reven Batara ID Card, Reven Premium Leather Balm).
+  - Single-click Add-to-Cart from within the empty state.
+- **Done when**: Empty cart presents 3 product quick-adds; clicking quick-add fills cart immediately.
+- **TEST Procedure**: Open empty cart drawer; click quick-add on Card Holder; assert item enters cart.
+
+---
+
+## Phase 8: Predictive Search & Customer Account Integration
+
+### TASK-32: Predictive Autocomplete Search Modal (`⌘K`)
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-26`
+- **Constraints**: `NFR-01`, `NFR-03`
+- **Dependencies**: `TASK-03`, `TASK-04`
+- **Target Files**:
+  - `app/components/search/SearchModal.tsx`
+- **Implementation Blueprint**:
+  - Global modal dialog triggered by `⌘K`, `Ctrl+K`, or header search icon.
+  - 150ms debounced predictive query querying products and collections simultaneously.
+  - Instant dropdown results displaying 3:4 thumbnail, product title, category tag, and price.
+- **Done when**: Pressing `⌘K` opens search; typing "clutch" returns matching products with prices.
+- **TEST Procedure**: Press `⌘K` in browser; type "bima"; assert `Reven Bima Sling Bag` appears in results.
+
+---
+
+### TASK-33: Zero-Result Search Recovery Experience
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-26`
+- **Constraints**: `PRD.md Section 7`
+- **Dependencies**: `TASK-32`
+- **Target Files**:
+  - `app/components/search/ZeroSearchResult.tsx`
+- **Implementation Blueprint**:
+  - Rendered when query yields 0 results.
+  - Message: *"Tidak ditemukan hasil untuk '{query}'"*.
+  - Trending search suggestion pills: *Clutch Pria*, *Tas Laptop Kulit*, *Dompet Bifold*, *Ikat Pinggang*.
+  - Direct WhatsApp CS assistance link for custom inquiries.
+- **Done when**: Invalid query displays helpful trending suggestions and quick recovery links.
+- **TEST Procedure**: Search for "xyzrandomnonexistent"; verify recovery chips appear and are clickable.
+
+---
+
+### TASK-34: Shopify Customer Account API Passwordless Auth
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `PRD.md Section 6.2`, `NFR-05`
+- **Dependencies**: `TASK-01`
+- **Target Files**:
+  - `app/routes/account.$.tsx`
+  - `app/components/account/AccountDashboard.tsx`
+- **Implementation Blueprint**:
+  - Implement Shopify Customer Account API integration with passwordless Magic Link / Passkey authentication.
+  - Order history tracking view showing order status, tracking number, and items purchased.
+  - Saved customer address book management.
+- **Done when**: Customer can log in via email magic link and view past orders.
+- **TEST Procedure**: Test account route; verify redirect to Shopify Customer Account OAuth handoff.
+
+---
+
+## Phase 9: SEO, Analytics, Performance Audits & Oxygen Deployment
+
+### TASK-35: Schema.org Structured Data & OpenGraph Social Engine
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `NFR-04`
+- **Dependencies**: `TASK-11`, `TASK-17`, `TASK-21`
+- **Target Files**:
+  - `app/components/seo/StructuredData.tsx`
+  - `app/lib/seo.ts`
+- **Implementation Blueprint**:
+  - Generate JSON-LD schemas:
+    - Organization: Reven Leather, official logo, social links, contact info.
+    - Product: name, description, brand, sku, offers (price, currency IDR, inStock), image gallery.
+    - BreadcrumbList: Home ➔ Collection ➔ Product.
+  - OpenGraph & Twitter Card tags: Dynamic title (`[Name] - Reven Leather`), description, and high-res share images.
+  - Enforce pure hyphen `-` separators in all titles (never pipe `|`).
+- **Done when**: Google Rich Results Test validates Product and Breadcrumb schemas without errors.
+- **TEST Procedure**: Run structured data validator on `/products/adam-clutch-bag`; assert 0 errors and 0 warnings.
+
+---
+
+### TASK-36: Shopify Web Pixels & Server-Side Analytics Engine
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `PRD.md Section 6.3`, `NFR-05`
+- **Dependencies**: `TASK-01`
+- **Target Files**:
+  - `app/lib/analytics.ts`
+- **Implementation Blueprint**:
+  - Integrate Shopify Web Pixels API for consent-aware client event tracking (`page_view`, `product_viewed`, `collection_viewed`, `cart_updated`).
+  - Configure server-side forwarding for Google Analytics 4 (GA4) and Meta Pixel (Conversions API).
+  - Ensure zero blocking scripts on the main thread.
+- **Done when**: Analytics events fire seamlessly with user consent preserved and zero TBT degradation.
+- **TEST Procedure**: Inspect network tab on product view; verify pixel beacon sends without blocking render.
+
+---
+
+### TASK-37: End-to-End Lighthouse Audit & Oxygen Edge Deployment
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-01`
+- **Constraints**: `NFR-01`, `NFR-02`, `NFR-03`, `NFR-04`
+- **Dependencies**: All prior tasks (`TASK-01` through `TASK-36`)
+- **Target Files**:
+  - `package.json`
+  - `wrangler.toml` / `shopify.web.toml`
+- **Implementation Blueprint**:
+  - Execute automated Lighthouse CI audit targeting:
+    - Performance: >= 95
+    - Accessibility: 100
+    - Best Practices: 100
+    - SEO: 100
+  - Verify edge cache headers: `Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400`.
+  - Deploy storefront to Shopify Oxygen edge environment linked to `revenleather.com`.
+- **Done when**: Production build compiles, passes all audits, and deploys to Oxygen with sub-250ms edge TTFB.
+- **TEST Procedure**: Run `npm run build && npx lighthouse-ci collect` and assert score thresholds pass.

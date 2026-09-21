@@ -1,0 +1,4074 @@
+[
+  {
+    "id": "gid://shopify/Product/9379530801206",
+    "title": "Reven Abimana Mini Pouch",
+    "handle": "abimana-mini-pouch",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:47:50Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379530965046",
+    "title": "Reven Adam Clutch Bag",
+    "handle": "adam-clutch-bag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:48:32Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531161654",
+    "title": "Reven Alden Multibag",
+    "handle": "alden-multibag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:48:49Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531325494",
+    "title": "Reven Apollo Long Wallet",
+    "handle": "alw",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:48:50Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531522102",
+    "title": "Reven Amba Sleeve L",
+    "handle": "amba-sleeve-l",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:03Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/el-7-8-2-4",
+      "name": "Laptop Sleeves",
+      "fullName": "Electronics > Electronics Accessories > Computer Accessories > Computer Covers & Skins > Laptop Sleeves"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531784246",
+    "title": "Reven Amba Sleeve M",
+    "handle": "amba-sleeve-m",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:06Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/el-7-8-2-4",
+      "name": "Laptop Sleeves",
+      "fullName": "Electronics > Electronics Accessories > Computer Accessories > Computer Covers & Skins > Laptop Sleeves"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531980854",
+    "title": "Reven Amba Sleeve S",
+    "handle": "amba-sleeve-s",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:07Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/el-7-8-2-4",
+      "name": "Laptop Sleeves",
+      "fullName": "Electronics > Electronics Accessories > Computer Accessories > Computer Covers & Skins > Laptop Sleeves"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532111926",
+    "title": "Reven Angkara Multibag",
+    "handle": "angkara-multibag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:07Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532242998",
+    "title": "Reven Athena Wallet",
+    "handle": "apw",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:08Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532374070",
+    "title": "Reven Arcen Multi-Pocket Totebag",
+    "handle": "arcen-multi-pocket-totebag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:08Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-13",
+      "name": "Tote Bags",
+      "fullName": "Luggage & Bags > Tote Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532603446",
+    "title": "Reven Ardana Multibag",
+    "handle": "ardana-multibag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:12Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532734518",
+    "title": "Reven Arjuna Wallet",
+    "handle": "arjuna-wallet",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:12Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532865590",
+    "title": "Reven Asgard Leather Laptop Bag",
+    "handle": "asgard-tas-laptop",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:13Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-15",
+      "name": "Laptop Bags",
+      "fullName": "Luggage & Bags > Laptop Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532996662",
+    "title": "Reven Aslan Wallet",
+    "handle": "aslan-wallet",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:13Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533127734",
+    "title": "Reven Asoka Wallet",
+    "handle": "asoka-wallet",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:14Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533291574",
+    "title": "Reven Barry Sling Bag",
+    "handle": "barry-slingbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:17Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533422646",
+    "title": "Reven Batara ID Card Holder",
+    "handle": "batara-id-card",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:17Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-1-3",
+      "name": "ID Card Holders",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Badge & Pass Holders > ID Card Holders"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533553718",
+    "title": "Reven Benjamin Handbag",
+    "handle": "benjamin-handbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:18Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533619254",
+    "title": "Reven Bilfold Wallet",
+    "handle": "bilfold-wallet",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:19Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533652022",
+    "title": "Reven Bima Sling Bag",
+    "handle": "bima-slingbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:19Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533684790",
+    "title": "Reven Bisma Genuine Leather Belt",
+    "handle": "bisma-belt",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:23Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-2-6",
+      "name": "Belts",
+      "fullName": "Apparel & Accessories > Clothing Accessories > Belts"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533881398",
+    "title": "Reven Broto Waist Bag",
+    "handle": "broto-waistbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:23Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-7",
+      "name": "Fanny Packs",
+      "fullName": "Luggage & Bags > Fanny Packs"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534012470",
+    "title": "Reven Darius Clutch Bag",
+    "handle": "darius-clucth-bag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:24Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534110774",
+    "title": "Reven Dewa Exclusive Handbag",
+    "handle": "dewa-exclusive-handbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:24Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534274614",
+    "title": "Reven Frontier Bag",
+    "handle": "frontier-bag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:25Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534405686",
+    "title": "Reven Futura Multibag",
+    "handle": "futura-bag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:28Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534569526",
+    "title": "Reven Gatot Kaca Genuine Leather Belt",
+    "handle": "gatot-kaca-belt",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:28Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-2-6",
+      "name": "Belts",
+      "fullName": "Apparel & Accessories > Clothing Accessories > Belts"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534700598",
+    "title": "Reven Gavin Wallet",
+    "handle": "gavin",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:29Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534897206",
+    "title": "Reven Gerald Wallet",
+    "handle": "gerald-wallet",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:29Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535061046",
+    "title": "Reven Gio Handbag",
+    "handle": "gio-handbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:30Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535192118",
+    "title": "Reven Glory Wallet",
+    "handle": "glory",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:32Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535421494",
+    "title": "Reven Greyson Handbag Clutch",
+    "handle": "greyson-handbag-clutch",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:33Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535552566",
+    "title": "Reven Harier Backpack",
+    "handle": "harier-backpack",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:34Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-1",
+      "name": "Backpacks",
+      "fullName": "Luggage & Bags > Backpacks"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535716406",
+    "title": "Reven Helsinki Leather Laptop Bag",
+    "handle": "helsinki-tas-laptop",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:35Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-15",
+      "name": "Laptop Bags",
+      "fullName": "Luggage & Bags > Laptop Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535847478",
+    "title": "Reven Arca ID Card Holder",
+    "handle": "idcard",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:37Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-1-3",
+      "name": "ID Card Holders",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Badge & Pass Holders > ID Card Holders"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536011318",
+    "title": "Reven Ironhide Pouch",
+    "handle": "ironhide-pouch",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:38Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536142390",
+    "title": "Reven Jason Man Wallet",
+    "handle": "jason-man-wallet",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:38Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536240694",
+    "title": "Reven Jayatra Handbag",
+    "handle": "jayatra-handbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:39Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536371766",
+    "title": "Reven Khalid Clutch",
+    "handle": "khalid-clucth",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:39Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536568374",
+    "title": "Reven Khalid Pouch",
+    "handle": "khalid-pouch",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:42Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536732214",
+    "title": "Reven Key Holder Sling Bag",
+    "handle": "khs",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:43Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536928822",
+    "title": "Reven Lisbon Handbag",
+    "handle": "lisbon-handbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:44Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537125430",
+    "title": "Reven Magnus Multibag",
+    "handle": "magnus-multibag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:44Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537190966",
+    "title": "Reven Mahameru Waist Bag",
+    "handle": "mahameru-waistbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:47Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-7",
+      "name": "Fanny Packs",
+      "fullName": "Luggage & Bags > Fanny Packs"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537223734",
+    "title": "Reven Mahawira Mini Pouch",
+    "handle": "mahawira-minipouch",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:47Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537354806",
+    "title": "Reven Mahesa Multibag",
+    "handle": "mahesa-multibag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:48Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537453110",
+    "title": "Reven Marque Sling Bag",
+    "handle": "marque-slingbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:48Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537616950",
+    "title": "Reven Matthew Handbag",
+    "handle": "mattew-handbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:49Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537780790",
+    "title": "Reven Maximus Genuine Leather Belt",
+    "handle": "maximus-belt",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:52Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-2-6",
+      "name": "Belts",
+      "fullName": "Apparel & Accessories > Clothing Accessories > Belts"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537911862",
+    "title": "Reven Mirage Waist Bag",
+    "handle": "mirage-bag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:53Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-7",
+      "name": "Fanny Packs",
+      "fullName": "Luggage & Bags > Fanny Packs"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537977398",
+    "title": "Reven Custom Laser Name Engraving (Grafir Nama)",
+    "handle": "grafir-nama",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:33Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-4",
+      "name": "Handbag & Wallet Accessories",
+      "fullName": "Apparel & Accessories > Handbag & Wallet Accessories"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538108470",
+    "title": "Reven Nakula Pouch Bag",
+    "handle": "nakula-pouch-bag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:53Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538272310",
+    "title": "Reven Narendra Handbag",
+    "handle": "narendra-handbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:54Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538501686",
+    "title": "Reven Nayaka Pouch",
+    "handle": "nayaka-pouch",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:54Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538632758",
+    "title": "Reven Osiris Backpack",
+    "handle": "osiris-backpack",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:57Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-1",
+      "name": "Backpacks",
+      "fullName": "Luggage & Bags > Backpacks"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538796598",
+    "title": "Reven Oslo Sling Bag",
+    "handle": "oslo-multibag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:58Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538960438",
+    "title": "Reven Outlander Backpack",
+    "handle": "outlander-backpack",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:58Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-1",
+      "name": "Backpacks",
+      "fullName": "Luggage & Bags > Backpacks"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539091510",
+    "title": "Reven Orion Padel Racket Bag",
+    "handle": "padel-bag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:59Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/sg-1-20-6-2",
+      "name": "Tennis Racket Bags",
+      "fullName": "Sporting Goods > Athletics > Tennis > Tennis Racket Accessories > Tennis Racket Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539288118",
+    "title": "Reven Prabu Wallet",
+    "handle": "prabu-wallet",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:02Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539419190",
+    "title": "Reven Rama Mini Pouch",
+    "handle": "rama-mini-pouch",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:03Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-5",
+      "name": "Clutch Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Clutch Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539517494",
+    "title": "Reven Ranger Wallet",
+    "handle": "ranger",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:04Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539648566",
+    "title": "Reven Ammar Sling Bag",
+    "handle": "reven-ammar-bag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:04Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539779638",
+    "title": "Reven Benicio Handbag",
+    "handle": "reven-benicio-handbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:05Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539943478",
+    "title": "Reven Bonature Sling Bag",
+    "handle": "reven-bonature",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:08Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540041782",
+    "title": "Reven Breaker Sling Bag",
+    "handle": "reven-breaker-singbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:08Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540205622",
+    "title": "Reven Diamante Handbag",
+    "handle": "reven-diamante-handbag-2807",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:09Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540336694",
+    "title": "Reven Hazar Waist Bag",
+    "handle": "reven-hazar-waistbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:09Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/lb-7",
+      "name": "Fanny Packs",
+      "fullName": "Luggage & Bags > Fanny Packs"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540467766",
+    "title": "Reven Rogue Wallet",
+    "handle": "rogue",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:10Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540631606",
+    "title": "Reven Rover Sling Bag",
+    "handle": "rover-slingbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:13Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Hydrogen"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540828214",
+    "title": "Reven Sadewa Multibag",
+    "handle": "sadewa-multibag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:13Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4",
+      "name": "Handbags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541024822",
+    "title": "Reven Saka Card Holder",
+    "handle": "saka-card-holder",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:14Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-2",
+      "name": "Card Cases",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Card Cases"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541090358",
+    "title": "Reven Sayekti Genuine Leather Belt",
+    "handle": "sayekti-belt",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:14Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-2-6",
+      "name": "Belts",
+      "fullName": "Apparel & Accessories > Clothing Accessories > Belts"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541155894",
+    "title": "Reven Stainer Sling Bag",
+    "handle": "steiner",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:14Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541319734",
+    "title": "Reven Vintage Wallet",
+    "handle": "vintage",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:18Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541450806",
+    "title": "Reven Xavier Wallet",
+    "handle": "xavier-wallet",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:18Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-5-7",
+      "name": "Wallets",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips > Wallets"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541581878",
+    "title": "Reven Yudistira Sling Bag",
+    "handle": "yudistira-slingbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:19Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541680182",
+    "title": "Reven Yunus Sling Bag",
+    "handle": "yunus-slingbag",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:19Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379542401078",
+    "title": "Reven Premium Leather Balm Care",
+    "handle": "leather-balm",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:43Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/hg-10-14",
+      "name": "Shoe Care & Tools",
+      "fullName": "Home & Garden > Household Supplies > Shoe Care & Tools"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379542761526",
+    "title": "Reven Pentador Phone Bag",
+    "handle": "pentador",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:49:59Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-5-4-7",
+      "name": "Cross Body Bags",
+      "fullName": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags > Cross Body Bags"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379542859830",
+    "title": "Reven Torino Reversible Leather Belt",
+    "handle": "torino-belt",
+    "status": "ACTIVE",
+    "publishedAt": "2026-09-21T11:50:17Z",
+    "category": {
+      "id": "gid://shopify/TaxonomyCategory/aa-2-6",
+      "name": "Belts",
+      "fullName": "Apparel & Accessories > Clothing Accessories > Belts"
+    },
+    "resourcePublications": {
+      "edges": [
+        {
+          "node": {
+            "publication": {
+              "name": "Online Store"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Point of Sale"
+            },
+            "isPublished": true
+          }
+        },
+        {
+          "node": {
+            "publication": {
+              "name": "Reven Leather Headless"
+            },
+            "isPublished": true
+          }
+        }
+      ]
+    }
+  }
+]

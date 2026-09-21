@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces & Backgrounds */
+  --color-canvas: #FAF8F5;          /* Main warm editorial background */
+  --color-surface: #FFFFFF;         /* Cards, sheets, popovers, dropdowns */
+  --color-surface-elevated: #F3EFEA;/* Subtle secondary backgrounds, filter bars */
+  --color-surface-dark: #0C0D10;    /* Dark mode sections, hero frames, footer */
+  --color-surface-dark-card: #1A1412; /* Elevated card inside dark sections */
+
+  /* Text & Typography */
+  --color-text-primary: #111215;    /* Headings, titles, high-contrast labels */
+  --color-text-secondary: #5C5E66;  /* Subtitles, specs, body copy, descriptions */
+  --color-text-muted: #8C8E96;      /* Breadcrumbs, disabled states, subtle metadata */
+  --color-text-inverse: #FAF8F5;    /* Text on dark surfaces */
+
+  /* Leathercraft & Hardware Accents */
+  --color-accent-cognac: #A35D2E;   /* Primary luxury brand accent, active swatches */
+  --color-accent-saddle: #C27E47;   /* Secondary accent, warranty seals, hover badges */
+  --color-accent-brass: #C5A059;    /* Metallic accents, rating stars, gold hallmarks */
+
+  /* Borders & Dividers */
+  --color-border-subtle: #EAE5DD;   /* Hairline dividers, card outlines */
+  --color-border-strong: #D1C9BE;   /* Form inputs, active borders, interactive tabs */
+
+  /* Semantic Feedback */
+  --color-status-success: #2D6A4F;  /* Stock availability, free gift unlocked */
+  --color-status-warning: #B45309;  /* Low-stock urgency */
+  --color-status-error: #BE123C;    /* Validation errors, out of stock notice */
+
+  /* Font Families */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* Spring Physics Timings */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-cognac);
+    color: #FFFFFF;
+  }
+}
+
+/* Luxury 1px Hairline Border helper */
+.hairline-border {
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* Debossed text effect for Laser Engraving simulation */
+.debossed-text {
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4), 0 -1px 1px rgba(0, 0, 0, 0.6);
+  color: rgba(35, 22, 16, 0.85);
+}
+
+/* Smooth spring transition utility */
+.transition-spring {
+  transition-timing-function: var(--ease-spring);
+}

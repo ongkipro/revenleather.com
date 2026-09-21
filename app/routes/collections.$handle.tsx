@@ -1,0 +1,353 @@
+import React from 'react';
+import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
+import {useLoaderData, useSearchParams} from 'react-router';
+import {CollectionHeader} from '~/components/collection/CollectionHeader';
+import {FilterToolbar} from '~/components/collection/FilterToolbar';
+import {ProductGrid} from '~/components/collection/ProductGrid';
+import {EmptyFilterState} from '~/components/collection/EmptyFilterState';
+import type {FilterValues} from '~/components/collection/FilterDrawer';
+import {COLLECTIONS_NAV} from '~/lib/navigation';
+import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
+import type {ProductCardFragment} from 'storefrontapi.generated';
+import {ShieldCheck, Truck, Sparkles, Award} from 'lucide-react';
+
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  if (!data?.collection && !data?.isAllProducts) {
+    return [
+      {title: 'Koleksi Tidak Ditemukan - Reven Leather'},
+      {name: 'description', content: 'Koleksi yang Anda cari tidak ditemukan.'},
+    ];
+  }
+
+  const title = data.collection?.title || 'Semua Produk';
+  const desc =
+    data.curatedDescription ||
+    data.collection?.description ||
+    `Koleksi mahakarya ${title} 100% kulit sapi asli bergaransi 1 tahun dari Reven Leather.`;
+
+  return [
+    {title: `${title} - Reven Leather Genuine Cowhide`},
+    {name: 'description', content: desc},
+    {property: 'og:title', content: `${title} - Reven Leather`},
+    {property: 'og:description', content: desc},
+  ];
+};
+
+const COLLECTION_QUERY = `#graphql
+  query CollectionDetail(
+    $handle: String!
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    collection(handle: $handle) {
+      id
+      handle
+      title
+      description
+      image {
+        id
+        url
+        altText
+        width
+        height
+      }
+      products(first: 50) {
+        nodes {
+          ...ProductCard
+        }
+      }
+    }
+  }
+  ${PRODUCT_CARD_FRAGMENT}
+` as const;
+
+const ALL_PRODUCTS_QUERY = `#graphql
+  query AllProducts(
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    products(first: 50, sortKey: BEST_SELLING) {
+      nodes {
+        ...ProductCard
+      }
+    }
+  }
+  ${PRODUCT_CARD_FRAGMENT}
+` as const;
+
+export async function loader({params, context}: LoaderFunctionArgs) {
+  const {handle} = params;
+  const {storefront} = context;
+
+  if (!handle) {
+    throw new Response('Collection handle required', {status: 400});
+  }
+
+  // Find curated metadata
+  const curatedMeta = COLLECTIONS_NAV.find((item) => item.handle === handle);
+
+  let collection = null;
+  let products: ProductCardFragment[] = [];
+  let isAllProducts = false;
+
+  if (handle === 'all' || handle === 'semua-produk') {
+    isAllProducts = true;
+    const allData = await storefront.query(ALL_PRODUCTS_QUERY, {
+      variables: {
+        country: storefront.i18n.country,
+        language: storefront.i18n.language,
+      },
+    });
+    products = (allData?.products?.nodes || []) as ProductCardFragment[];
+  } else {
+    const data = await storefront.query(COLLECTION_QUERY, {
+      variables: {
+        handle,
+        country: storefront.i18n.country,
+        language: storefront.i18n.language,
+      },
+    });
+
+    if (data?.collection) {
+      collection = data.collection;
+      products = (data.collection.products?.nodes || []) as ProductCardFragment[];
+    } else {
+      // If Shopify collection not yet populated, fallback to query all products for smooth development preview
+      const fallbackData = await storefront.query(ALL_PRODUCTS_QUERY, {
+        variables: {
+          country: storefront.i18n.country,
+          language: storefront.i18n.language,
+        },
+      });
+      products = (fallbackData?.products?.nodes || []) as ProductCardFragment[];
+    }
+  }
+
+  return {
+    handle,
+    collection,
+    isAllProducts,
+    products,
+    curatedTitle: curatedMeta?.title,
+    curatedDescription: curatedMeta?.description,
+    curatedCount: curatedMeta?.count || products.length,
+  };
+}
+
+export default function CollectionRoute() {
+  const {
+    collection,
+    isAllProducts,
+    products,
+    curatedTitle,
+    curatedDescription,
+    curatedCount,
+  } = useLoaderData<typeof loader>();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Read active filter states from URL search params
+  const activeSort = searchParams.get('sort') || 'terlaris';
+  const activeLeather = searchParams.get('leather')
+    ? searchParams.get('leather')!.split(',').filter(Boolean)
+    : [];
+  const activeColors = searchParams.get('color')
+    ? searchParams.get('color')!.split(',').filter(Boolean)
+    : [];
+  const minPrice = searchParams.get('minPrice')
+    ? parseInt(searchParams.get('minPrice')!, 10)
+    : 15000;
+  const maxPrice = searchParams.get('maxPrice')
+    ? parseInt(searchParams.get('maxPrice')!, 10)
+    : 2500000;
+
+  const filters: FilterValues = React.useMemo(
+    () => ({
+      leatherTypes: activeLeather,
+      colors: activeColors,
+      priceRange: [minPrice, maxPrice],
+      sort: activeSort,
+    }),
+    [activeLeather, activeColors, minPrice, maxPrice, activeSort],
+  );
+
+  // Sync state changes with URL query string
+  const handleFilterChange = (newFilters: FilterValues) => {
+    const params = new URLSearchParams();
+
+    if (newFilters.sort && newFilters.sort !== 'terlaris') {
+      params.set('sort', newFilters.sort);
+    }
+    if (newFilters.leatherTypes.length > 0) {
+      params.set('leather', newFilters.leatherTypes.join(','));
+    }
+    if (newFilters.colors.length > 0) {
+      params.set('color', newFilters.colors.join(','));
+    }
+    if (newFilters.priceRange[0] > 15000) {
+      params.set('minPrice', newFilters.priceRange[0].toString());
+    }
+    if (newFilters.priceRange[1] < 2500000) {
+      params.set('maxPrice', newFilters.priceRange[1].toString());
+    }
+
+    setSearchParams(params, {preventScrollReset: true});
+  };
+
+  const handleResetFilters = () => {
+    setSearchParams(new URLSearchParams(), {preventScrollReset: true});
+  };
+
+  // Filter products client-side for ultra-fast, snappy UX
+  const filteredProducts = React.useMemo(() => {
+    let result = [...products];
+
+    // Filter by Leather Type
+    if (filters.leatherTypes.length > 0) {
+      result = result.filter((p) => {
+        const titleLower = p.title.toLowerCase();
+        return filters.leatherTypes.some((type) =>
+          titleLower.includes(type.toLowerCase()),
+        );
+      });
+    }
+
+    // Filter by Color
+    if (filters.colors.length > 0) {
+      result = result.filter((p) => {
+        const titleLower = p.title.toLowerCase();
+        const hasVariantColor = p.variants?.nodes?.some((v) => {
+          const optColor = v.selectedOptions?.some((opt) =>
+            filters.colors.some((c) =>
+              opt.value.toLowerCase().includes(c.toLowerCase()),
+            ),
+          );
+          const vTitle = v.title.toLowerCase();
+          return (
+            optColor ||
+            filters.colors.some((c) => vTitle.includes(c.toLowerCase()))
+          );
+        });
+        const hasColorInTitle = filters.colors.some((c) =>
+          titleLower.includes(c.toLowerCase()),
+        );
+        return hasVariantColor || hasColorInTitle;
+      });
+    }
+
+    // Filter by Price Range
+    result = result.filter((p) => {
+      const price = parseFloat(p.priceRange.minVariantPrice.amount);
+      return (
+        price >= filters.priceRange[0] && price <= filters.priceRange[1]
+      );
+    });
+
+    // Apply Sorting
+    switch (filters.sort) {
+      case 'harga-terendah':
+        result.sort(
+          (a, b) =>
+            parseFloat(a.priceRange.minVariantPrice.amount) -
+            parseFloat(b.priceRange.minVariantPrice.amount),
+        );
+        break;
+      case 'harga-tertinggi':
+        result.sort(
+          (a, b) =>
+            parseFloat(b.priceRange.minVariantPrice.amount) -
+            parseFloat(a.priceRange.minVariantPrice.amount),
+        );
+        break;
+      case 'terbaru':
+        result.sort((a, b) => b.id.localeCompare(a.id));
+        break;
+      case 'terlaris':
+      default:
+        // Default order
+        break;
+    }
+
+    return result;
+  }, [products, filters]);
+
+  const displayTitle =
+    collection?.title || curatedTitle || (isAllProducts ? 'Semua Produk' : 'Koleksi Kulit');
+  const displayDescription =
+    curatedDescription ||
+    collection?.description ||
+    'Koleksi mahakarya berbahan 100% kulit sapi asli pilihan dengan pengerjaan presisi tangan artisan Indonesia.';
+
+  return (
+    <div className="flex flex-col min-h-screen bg-canvas">
+      {/* 1. Collection Hero Header */}
+      <CollectionHeader
+        title={displayTitle}
+        description={displayDescription}
+        productCount={curatedCount || filteredProducts.length}
+      />
+
+      {/* 2. Filter & Sort Toolbar */}
+      <FilterToolbar
+        totalCount={products.length}
+        filteredCount={filteredProducts.length}
+        filters={filters}
+        onFilterChange={handleFilterChange}
+        onReset={handleResetFilters}
+      />
+
+      {/* 3. Product Grid or Zero State */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex-1 w-full">
+        {filteredProducts.length === 0 ? (
+          <EmptyFilterState onReset={handleResetFilters} />
+        ) : (
+          <ProductGrid products={filteredProducts} />
+        )}
+      </div>
+
+      {/* 4. Bottom Assurance Ticker */}
+      <div className="bg-surface border-t border-border-subtle py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div className="flex flex-col items-center">
+              <ShieldCheck className="w-6 h-6 text-accent-cognac mb-2" />
+              <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+                Garansi 1 Tahun
+              </h4>
+              <p className="text-xs text-text-secondary mt-1 font-light">
+                Perbaikan gratis jahitan & resleting
+              </p>
+            </div>
+            <div className="flex flex-col items-center">
+              <Award className="w-6 h-6 text-accent-cognac mb-2" />
+              <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+                100% Genuine Leather
+              </h4>
+              <p className="text-xs text-text-secondary mt-1 font-light">
+                Garansi uang kembali jika sintetis
+              </p>
+            </div>
+            <div className="flex flex-col items-center">
+              <Sparkles className="w-6 h-6 text-accent-cognac mb-2" />
+              <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+                Layanan Grafir Nama
+              </h4>
+              <p className="text-xs text-text-secondary mt-1 font-light">
+                Ukiran laser CNC permanen eksklusif
+              </p>
+            </div>
+            <div className="flex flex-col items-center">
+              <Truck className="w-6 h-6 text-accent-cognac mb-2" />
+              <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+                Pengiriman Terpercaya
+              </h4>
+              <p className="text-xs text-text-secondary mt-1 font-light">
+                JNE, SiCepat & J&T Express
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,882 @@
+[
+  {
+    "id": "gid://shopify/Product/9379530801206",
+    "title": "Reven Abimana Mini Pouch",
+    "handle": "abimana-mini-pouch",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "360100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379530965046",
+    "title": "Reven Adam Clutch Bag",
+    "handle": "adam-clutch-bag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "510100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531161654",
+    "title": "Reven Alden Multibag",
+    "handle": "alden-multibag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "560100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531325494",
+    "title": "Reven Apollo Long Wallet",
+    "handle": "alw",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "220100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531522102",
+    "title": "Reven Amba Sleeve L",
+    "handle": "amba-sleeve-l",
+    "productType": "Laptop Sleeve",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "750100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531784246",
+    "title": "Reven Amba Sleeve M",
+    "handle": "amba-sleeve-m",
+    "productType": "Laptop Sleeve",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "600100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379531980854",
+    "title": "Reven Amba Sleeve S",
+    "handle": "amba-sleeve-s",
+    "productType": "Laptop Sleeve",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "540100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532111926",
+    "title": "Reven Angkara Multibag",
+    "handle": "angkara-multibag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "820100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532242998",
+    "title": "Reven Athena Wallet",
+    "handle": "apw",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "190100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532374070",
+    "title": "Reven Arcen Multi-Pocket Totebag",
+    "handle": "arcen-multi-pocket-totebag",
+    "productType": "Totebag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "1020100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532603446",
+    "title": "Reven Ardana Multibag",
+    "handle": "ardana-multibag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "540100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532734518",
+    "title": "Reven Arjuna Wallet",
+    "handle": "arjuna-wallet",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "250100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532865590",
+    "title": "Reven Asgard Leather Laptop Bag",
+    "handle": "asgard-tas-laptop",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "1040100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379532996662",
+    "title": "Reven Aslan Wallet",
+    "handle": "aslan-wallet",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "290100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533127734",
+    "title": "Reven Asoka Wallet",
+    "handle": "asoka-wallet",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "230100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533291574",
+    "title": "Reven Barry Sling Bag",
+    "handle": "barry-slingbag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "510100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533422646",
+    "title": "Reven Batara ID Card Holder",
+    "handle": "batara-id-card",
+    "productType": "Aksesoris Kulit",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "190100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533553718",
+    "title": "Reven Benjamin Handbag",
+    "handle": "benjamin-handbag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "620100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533619254",
+    "title": "Reven Bilfold Wallet",
+    "handle": "bilfold-wallet",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "320100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533652022",
+    "title": "Reven Bima Sling Bag",
+    "handle": "bima-slingbag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "790100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533684790",
+    "title": "Reven Bisma Genuine Leather Belt",
+    "handle": "bisma-belt",
+    "productType": "Ikat Pinggang / Belt",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "370100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379533881398",
+    "title": "Reven Broto Waist Bag",
+    "handle": "broto-waistbag",
+    "productType": "Waist Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "610100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534012470",
+    "title": "Reven Darius Clutch Bag",
+    "handle": "darius-clucth-bag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "420100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534110774",
+    "title": "Reven Dewa Exclusive Handbag",
+    "handle": "dewa-exclusive-handbag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "740100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534274614",
+    "title": "Reven Frontier Bag",
+    "handle": "frontier-bag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "780100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534405686",
+    "title": "Reven Futura Multibag",
+    "handle": "futura-bag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "560100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534569526",
+    "title": "Reven Gatot Kaca Genuine Leather Belt",
+    "handle": "gatot-kaca-belt",
+    "productType": "Ikat Pinggang / Belt",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "340100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534700598",
+    "title": "Reven Gavin Wallet",
+    "handle": "gavin",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "240100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379534897206",
+    "title": "Reven Gerald Wallet",
+    "handle": "gerald-wallet",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "300100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535061046",
+    "title": "Reven Gio Handbag",
+    "handle": "gio-handbag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "460100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535192118",
+    "title": "Reven Glory Wallet",
+    "handle": "glory",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "270100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535421494",
+    "title": "Reven Greyson Handbag Clutch",
+    "handle": "greyson-handbag-clutch",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "560100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535552566",
+    "title": "Reven Harier Backpack",
+    "handle": "harier-backpack",
+    "productType": "Backpack / Tas Ransel",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "2370100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535716406",
+    "title": "Reven Helsinki Leather Laptop Bag",
+    "handle": "helsinki-tas-laptop",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "1270000.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379535847478",
+    "title": "Reven Arca ID Card Holder",
+    "handle": "idcard",
+    "productType": "Aksesoris Kulit",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "180100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536011318",
+    "title": "Reven Ironhide Pouch",
+    "handle": "ironhide-pouch",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "450100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536142390",
+    "title": "Reven Jason Man Wallet",
+    "handle": "jason-man-wallet",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "280100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536240694",
+    "title": "Reven Jayatra Handbag",
+    "handle": "jayatra-handbag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "510100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536371766",
+    "title": "Reven Khalid Clutch",
+    "handle": "khalid-clucth",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "570100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536568374",
+    "title": "Reven Khalid Pouch",
+    "handle": "khalid-pouch",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "530100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536732214",
+    "title": "Reven Key Holder Sling Bag",
+    "handle": "khs",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "520100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379536928822",
+    "title": "Reven Lisbon Handbag",
+    "handle": "lisbon-handbag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "530100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537125430",
+    "title": "Reven Magnus Multibag",
+    "handle": "magnus-multibag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "720100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537190966",
+    "title": "Reven Mahameru Waist Bag",
+    "handle": "mahameru-waistbag",
+    "productType": "Waist Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "430100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537223734",
+    "title": "Reven Mahawira Mini Pouch",
+    "handle": "mahawira-minipouch",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "410100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537354806",
+    "title": "Reven Mahesa Multibag",
+    "handle": "mahesa-multibag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "610100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537453110",
+    "title": "Reven Marque Sling Bag",
+    "handle": "marque-slingbag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "890100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537616950",
+    "title": "Reven Matthew Handbag",
+    "handle": "mattew-handbag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "510100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537780790",
+    "title": "Reven Maximus Genuine Leather Belt",
+    "handle": "maximus-belt",
+    "productType": "Ikat Pinggang / Belt",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "370100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537911862",
+    "title": "Reven Mirage Waist Bag",
+    "handle": "mirage-bag",
+    "productType": "Waist Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "580100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379537977398",
+    "title": "Reven Custom Laser Name Engraving (Grafir Nama)",
+    "handle": "grafir-nama",
+    "productType": "Layanan Kustom / Custom Service",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "15000.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538108470",
+    "title": "Reven Nakula Pouch Bag",
+    "handle": "nakula-pouch-bag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "600100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538272310",
+    "title": "Reven Narendra Handbag",
+    "handle": "narendra-handbag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "510100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538501686",
+    "title": "Reven Nayaka Pouch",
+    "handle": "nayaka-pouch",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "500100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538632758",
+    "title": "Reven Osiris Backpack",
+    "handle": "osiris-backpack",
+    "productType": "Backpack / Tas Ransel",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "1380000.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538796598",
+    "title": "Reven Oslo Sling Bag",
+    "handle": "oslo-multibag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "570100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379538960438",
+    "title": "Reven Outlander Backpack",
+    "handle": "outlander-backpack",
+    "productType": "Backpack / Tas Ransel",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "1350100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539091510",
+    "title": "Reven Orion Padel Racket Bag",
+    "handle": "padel-bag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "800100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539288118",
+    "title": "Reven Prabu Wallet",
+    "handle": "prabu-wallet",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "290100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539419190",
+    "title": "Reven Rama Mini Pouch",
+    "handle": "rama-mini-pouch",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "420100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539517494",
+    "title": "Reven Ranger Wallet",
+    "handle": "ranger",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "190100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539648566",
+    "title": "Reven Ammar Sling Bag",
+    "handle": "reven-ammar-bag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "850100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539779638",
+    "title": "Reven Benicio Handbag",
+    "handle": "reven-benicio-handbag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "460100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379539943478",
+    "title": "Reven Bonature Sling Bag",
+    "handle": "reven-bonature",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "750100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540041782",
+    "title": "Reven Breaker Sling Bag",
+    "handle": "reven-breaker-singbag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "500100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540205622",
+    "title": "Reven Diamante Handbag",
+    "handle": "reven-diamante-handbag-2807",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "470100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540336694",
+    "title": "Reven Hazar Waist Bag",
+    "handle": "reven-hazar-waistbag",
+    "productType": "Waist Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "500100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540467766",
+    "title": "Reven Rogue Wallet",
+    "handle": "rogue",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "180100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540631606",
+    "title": "Reven Rover Sling Bag",
+    "handle": "rover-slingbag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "610100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379540828214",
+    "title": "Reven Sadewa Multibag",
+    "handle": "sadewa-multibag",
+    "productType": "Handbag & Clutch",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "690100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541024822",
+    "title": "Reven Saka Card Holder",
+    "handle": "saka-card-holder",
+    "productType": "Aksesoris Kulit",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "170100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541090358",
+    "title": "Reven Sayekti Genuine Leather Belt",
+    "handle": "sayekti-belt",
+    "productType": "Ikat Pinggang / Belt",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "320100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541155894",
+    "title": "Reven Stainer Sling Bag",
+    "handle": "steiner",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "600100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541319734",
+    "title": "Reven Vintage Wallet",
+    "handle": "vintage",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "340100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541450806",
+    "title": "Reven Xavier Wallet",
+    "handle": "xavier-wallet",
+    "productType": "Dompet & Wallet",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "170100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541581878",
+    "title": "Reven Yudistira Sling Bag",
+    "handle": "yudistira-slingbag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "860100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379541680182",
+    "title": "Reven Yunus Sling Bag",
+    "handle": "yunus-slingbag",
+    "productType": "Sling Bag",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "620100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379542401078",
+    "title": "Reven Premium Leather Balm Care",
+    "handle": "leather-balm",
+    "productType": "Aksesoris Kulit",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "140100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379542761526",
+    "title": "Reven Pentador Phone Bag",
+    "handle": "pentador",
+    "productType": "Aksesoris Kulit",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "200100.0"
+      }
+    }
+  },
+  {
+    "id": "gid://shopify/Product/9379542859830",
+    "title": "Reven Torino Reversible Leather Belt",
+    "handle": "torino-belt",
+    "productType": "Ikat Pinggang / Belt",
+    "priceRangeV2": {
+      "minVariantPrice": {
+        "amount": "340100.0"
+      }
+    }
+  }
+]

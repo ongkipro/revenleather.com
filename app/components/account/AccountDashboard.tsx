@@ -1,0 +1,296 @@
+import React, {useState} from 'react';
+import {
+  User,
+  Package,
+  MapPin,
+  ShieldCheck,
+  MessageCircle,
+  ExternalLink,
+  Clock,
+  CheckCircle2,
+  Truck,
+  LogOut,
+  Mail,
+} from 'lucide-react';
+import {Button} from '~/components/ui/Button';
+import {Badge} from '~/components/ui/Badge';
+import {formatIDR} from '~/lib/currency';
+
+interface OrderMock {
+  id: string;
+  orderNumber: string;
+  date: string;
+  total: number;
+  financialStatus: 'PAID' | 'PENDING';
+  fulfillmentStatus: 'DELIVERED' | 'IN_TRANSIT' | 'PROCESSING';
+  trackingNumber?: string;
+  courier?: string;
+  items: Array<{
+    title: string;
+    variant: string;
+    quantity: number;
+    price: number;
+    engravedName?: string;
+  }>;
+}
+
+const SAMPLE_ORDERS: OrderMock[] = [
+  {
+    id: 'ord_1',
+    orderNumber: '#RL-89421',
+    date: '18 September 2026',
+    total: 625000,
+    financialStatus: 'PAID',
+    fulfillmentStatus: 'IN_TRANSIT',
+    courier: 'JNE Reguler',
+    trackingNumber: 'JNE-88294102941',
+    items: [
+      {
+        title: 'Reven Bima Sling Bag',
+        variant: 'Crazy Horse Tan',
+        quantity: 1,
+        price: 610000,
+        engravedName: 'ONGKHI P.',
+      },
+    ],
+  },
+  {
+    id: 'ord_2',
+    orderNumber: '#RL-76120',
+    date: '12 Agustus 2026',
+    total: 345000,
+    financialStatus: 'PAID',
+    fulfillmentStatus: 'DELIVERED',
+    courier: 'SiCepat BEST',
+    trackingNumber: '003928172910',
+    items: [
+      {
+        title: 'Reven Predator Wallet',
+        variant: 'Dark Brown',
+        quantity: 1,
+        price: 345000,
+      },
+    ],
+  },
+];
+
+export function AccountDashboard() {
+  const [activeTab, setActiveTab] = useState<'orders' | 'addresses' | 'warranty'>('orders');
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
+      {/* Account Profile Header */}
+      <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 shadow-xs">
+        <div className="flex items-center gap-4">
+          <div className="w-16 h-16 rounded-full bg-surface-elevated border border-accent-cognac/30 text-accent-cognac flex items-center justify-center font-serif text-2xl font-bold">
+            PO
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="font-serif text-2xl text-text-primary font-normal">
+                Paduka Ongki
+              </h1>
+              <Badge variant="cognac" size="sm">
+                VIP Member
+              </Badge>
+            </div>
+            <p className="text-xs text-text-secondary mt-0.5 flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-text-tertiary" />
+              <span>ongki@example.com</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20butuh%20bantuan%20terkait%20akun%20saya"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border-strong hover:border-emerald-600 text-xs font-semibold text-text-primary hover:text-emerald-700 bg-surface transition-colors"
+          >
+            <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Bantuan CS WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Navigation Tabs */}
+      <div className="flex items-center gap-2 border-b border-border-subtle pb-4 mb-6 text-sm font-medium">
+        <button
+          type="button"
+          onClick={() => setActiveTab('orders')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all cursor-pointer ${
+            activeTab === 'orders'
+              ? 'bg-accent-cognac text-white font-semibold'
+              : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated'
+          }`}
+        >
+          <Package className="w-4 h-4" />
+          <span>Riwayat Pesanan ({SAMPLE_ORDERS.length})</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('addresses')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all cursor-pointer ${
+            activeTab === 'addresses'
+              ? 'bg-accent-cognac text-white font-semibold'
+              : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated'
+          }`}
+        >
+          <MapPin className="w-4 h-4" />
+          <span>Buku Alamat</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('warranty')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all cursor-pointer ${
+            activeTab === 'warranty'
+              ? 'bg-accent-cognac text-white font-semibold'
+              : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated'
+          }`}
+        >
+          <ShieldCheck className="w-4 h-4" />
+          <span>Garansi 1 Tahun</span>
+        </button>
+      </div>
+
+      {/* Tab Content 1: Orders */}
+      {activeTab === 'orders' && (
+        <div className="space-y-4 animate-in fade-in duration-200">
+          {SAMPLE_ORDERS.map((order) => (
+            <div
+              key={order.id}
+              className="bg-surface rounded-2xl border border-border-subtle p-5 sm:p-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-border-subtle">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-sm text-text-primary">
+                      {order.orderNumber}
+                    </span>
+                    <Badge variant="outline" size="sm">
+                      {order.date}
+                    </Badge>
+                  </div>
+                  {order.trackingNumber && (
+                    <div className="flex items-center gap-2 text-xs text-text-tertiary mt-1">
+                      <Truck className="w-3.5 h-3.5 text-accent-cognac" />
+                      <span>
+                        {order.courier}:{' '}
+                        <strong className="font-mono text-text-primary">
+                          {order.trackingNumber}
+                        </strong>
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <Badge
+                    variant={
+                      order.fulfillmentStatus === 'DELIVERED'
+                        ? 'success'
+                        : 'cognac'
+                    }
+                    size="sm"
+                  >
+                    {order.fulfillmentStatus === 'DELIVERED'
+                      ? 'Telah Diterima'
+                      : 'Dalam Pengiriman'}
+                  </Badge>
+                </div>
+              </div>
+
+              {/* Items in Order */}
+              <div className="py-4 space-y-3">
+                {order.items.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between text-xs sm:text-sm"
+                  >
+                    <div>
+                      <h4 className="font-semibold text-text-primary">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-text-tertiary">
+                        {item.variant} &times; {item.quantity}
+                      </p>
+                      {item.engravedName && (
+                        <p className="text-[11px] text-accent-cognac font-mono mt-0.5">
+                          Grafir: {item.engravedName}
+                        </p>
+                      )}
+                    </div>
+                    <span className="font-mono font-bold text-text-primary">
+                      {formatIDR(item.price)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Order Footer */}
+              <div className="pt-3 border-t border-border-subtle flex items-center justify-between">
+                <span className="text-xs text-text-tertiary">
+                  Status Pembayaran: <strong className="text-emerald-700">Lunas (Paid)</strong>
+                </span>
+                <div className="text-right">
+                  <span className="text-xs text-text-tertiary mr-2">Total:</span>
+                  <span className="font-mono font-bold text-base text-accent-cognac">
+                    {formatIDR(order.total)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Tab Content 2: Addresses */}
+      {activeTab === 'addresses' && (
+        <div className="bg-surface rounded-2xl border border-border-subtle p-6 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-serif text-lg text-text-primary font-normal">
+              Alamat Pengiriman Utama
+            </h3>
+            <Badge variant="cognac" size="sm">
+              Default
+            </Badge>
+          </div>
+          <div className="text-xs sm:text-sm text-text-secondary space-y-1">
+            <p className="font-semibold text-text-primary">Paduka Ongki</p>
+            <p>0812-3456-7890</p>
+            <p>Jl. Jendral Sudirman No. 45, Kebayoran Baru</p>
+            <p>Jakarta Selatan, DKI Jakarta 12190</p>
+            <p>Indonesia</p>
+          </div>
+        </div>
+      )}
+
+      {/* Tab Content 3: Warranty */}
+      {activeTab === 'warranty' && (
+        <div className="bg-surface rounded-2xl border border-border-subtle p-6 animate-in fade-in duration-200">
+          <div className="flex items-center gap-3 mb-3">
+            <ShieldCheck className="w-6 h-6 text-accent-cognac" />
+            <h3 className="font-serif text-lg text-text-primary font-normal">
+              Klaim Garansi Resmi 1 Tahun
+            </h3>
+          </div>
+          <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
+            Seluruh produk Reven Leather dilindungi garansi perbaikan resmi selama 1 tahun untuk jahitan, resleting, dan aksesoris logam. Apabila terdapat kendala kualitas, silakan hubungi pusat layanan purna jual kami dengan menyertakan foto produk dan nomor pesanan.
+          </p>
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20ingin%20klaim%20garansi%20produk%20nomor%20pesanan%20%23RL-89421"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-cognac text-white text-xs font-semibold hover:bg-accent-cognac/90 transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Ajukan Klaim Garansi via WhatsApp</span>
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
