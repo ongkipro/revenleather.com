@@ -5,7 +5,7 @@ export function ObjectionBadges() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 pb-2 my-6">
       {/* 1. Genuine Leather Assurance */}
-      <div className="flex items-start gap-3 p-3 rounded-xl bg-surface-elevated">
+      <div className="flex items-start gap-3 p-3 rounded-xl bg-[#FAFAFA] border border-neutral-200/70">
         <Award className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
         <div>
           <span className="text-xs font-semibold text-text-primary block">
@@ -18,7 +18,7 @@ export function ObjectionBadges() {
       </div>
 
       {/* 2. Official 1-Year Warranty */}
-      <div className="flex items-start gap-3 p-3 rounded-xl bg-surface-elevated">
+      <div className="flex items-start gap-3 p-3 rounded-xl bg-[#FAFAFA] border border-neutral-200/70">
         <ShieldCheck className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
         <div>
           <span className="text-xs font-semibold text-text-primary block">
@@ -31,7 +31,7 @@ export function ObjectionBadges() {
       </div>
 
       {/* 3. Free Exclusive Gift Box */}
-      <div className="flex items-start gap-3 p-3 rounded-xl bg-surface-elevated">
+      <div className="flex items-start gap-3 p-3 rounded-xl bg-[#FAFAFA] border border-neutral-200/70">
         <Gift className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
         <div>
           <span className="text-xs font-semibold text-text-primary block">
@@ -44,7 +44,7 @@ export function ObjectionBadges() {
       </div>
 
       {/* 4. Fast & Insured Shipping */}
-      <div className="flex items-start gap-3 p-3 rounded-xl bg-surface-elevated">
+      <div className="flex items-start gap-3 p-3 rounded-xl bg-[#FAFAFA] border border-neutral-200/70">
         <Truck className="w-4 h-4 text-accent-cognac shrink-0 mt-0.5" />
         <div>
           <span className="text-xs font-semibold text-text-primary block">

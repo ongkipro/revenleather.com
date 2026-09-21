@@ -27,7 +27,7 @@ export function LaserEngravingCustomizer({
   };
 
   return (
-    <div className="rounded-2xl bg-surface-elevated p-4 sm:p-5 transition-all duration-200">
+    <div className="rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 p-4 sm:p-5 transition-all duration-200">
       {/* Toggle Checkbox Row */}
       <div className="flex items-start justify-between gap-3">
         <label className="flex items-start gap-3 cursor-pointer select-none flex-1">
@@ -89,7 +89,7 @@ export function LaserEngravingCustomizer({
                 onChange={handleInputChange}
                 placeholder="CONTOH: RADITYA O."
                 maxLength={15}
-                className="w-full uppercase font-mono tracking-widest px-4 py-2.5 rounded-xl bg-surface text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-cognac/50 transition-all placeholder:text-text-tertiary"
+                className="w-full uppercase font-mono tracking-widest px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-cognac/50 transition-all placeholder:text-text-tertiary"
               />
             </div>
             <p className="text-[11px] text-text-tertiary mt-1 flex items-center gap-1">

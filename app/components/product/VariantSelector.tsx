@@ -67,7 +67,7 @@ export function VariantSelector({
                   className={`group relative flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                     isSelected
                       ? 'bg-text-primary text-white shadow-xs'
-                      : 'bg-surface-elevated text-text-secondary hover:text-text-primary hover:bg-black/10'
+                      : 'bg-neutral-50 border border-neutral-200/80 text-text-secondary hover:text-text-primary hover:bg-neutral-100'
                   }`}
                 >
                   {/* Swatch Color Dot */}

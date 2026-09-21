@@ -61,10 +61,10 @@ export function ProductGallery({
             key={img.id || idx}
             type="button"
             onClick={() => onSelectImage(idx)}
-            className={`relative w-16 h-16 rounded-xl overflow-hidden transition-all duration-200 cursor-pointer bg-[#F5F2ED] ${
+            className={`relative w-16 h-16 rounded-xl overflow-hidden transition-all duration-200 cursor-pointer bg-[#FAFAFA] border border-neutral-200/70 ${
               activeImageIndex === idx
                 ? 'ring-2 ring-accent-cognac shadow-sm'
-                : 'opacity-60 hover:opacity-100'
+                : 'opacity-70 hover:opacity-100'
             }`}
           >
             <Image
@@ -83,7 +83,7 @@ export function ProductGallery({
       </div>
 
       {/* 2. Main Viewport - 1:1 Aspect Ratio, Clean No Border */}
-      <div className="relative flex-1 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F5F2ED] group aspect-square order-1 md:order-2 shadow-xs">
+      <div className="relative flex-1 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#FAFAFA] border border-neutral-200/60 group aspect-square order-1 md:order-2 shadow-xs">
         <Image
           data={{
             id: currentImage.id,

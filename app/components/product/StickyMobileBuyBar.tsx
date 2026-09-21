@@ -39,7 +39,7 @@ export function StickyMobileBuyBar({
         {/* Left: Thumbnail & Details */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           {product.featuredImage && (
-            <div className="w-11 h-11 rounded-lg overflow-hidden border border-border-subtle bg-surface-elevated shrink-0">
+            <div className="w-11 h-11 rounded-lg overflow-hidden border border-neutral-200 bg-neutral-50 shrink-0">
               <Image
                 data={{
                   url: product.featuredImage.url,
