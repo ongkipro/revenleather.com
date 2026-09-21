@@ -64,41 +64,36 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDOPgYfOwk7hC4CcDyGUYiJqLobcJQyGJbG7h55Ftzw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcD7zt0hCSvaflpCcDy6UH0LB8mKWTSx6l0fWdV0c2g.jpg"
 seo:
-  title: "Reven Athena Wallet - Reven Leather Official"
-  description: "Dompet dengan bahan kulit premium, ukuran pas di dompet dan slot kartunya banyak."
+  title: "Reven Athena Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Athena Wallet berbahan material 100% kulit sapi asli kualitas terbaik. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Athena Wallet
-
-Athena Wallet by Reven Leather
-
-Material:  PULL UP LEATHER // 100% FULL GRAIN LEATHER.
+### Reven Athena Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Pull-Up Leather)**
 
 Athena Wallet adalah dompet pria eksklusif yang dibuat dari bahan kulit sapi asli kualitas premium tanpa kain atau furing di dalamnya, sehingga seluruh bagian dompet ini menggunakan full kulit asli luar dalam. Desainnya simpel, maskulin, dan tetap elegan, cocok untuk pria modern yang ingin tampil stylish dengan dompet berkualitas tinggi.Dengan kapasitas penyimpanan yang luas, dompet ini dilengkapi dengan banyak slot kartu dan ruang uang, serta 2 slot rahasia untuk menjaga barang berharga tetap aman.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari kulit sapi asli premium kualitas full grain (luar dan dalam).
 - Desain 3/4 yang simple, maskulin, dan praktis.
-- 2 slot rahasia.
-- 2 slot uang.
-- 16 slot kartu.
+- slot rahasia.
+- slot uang.
+- slot kartu.
 - Jahitan rapi dan presisi.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Pull-Up Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: T 13 cm x P 10 cm x L 1,5 cm
+- **Pilihan Warna**: Hitam, Tan, Coklat
+- **Model Penggunaan**: Dompet Pria 3/4 Slim Premium
 
-- Bahan: 100% Kulit Sapi Asli Premium (Full Leather)
-- Ukuran: T 13 cm x P 10 cm x L 1,5 cm
-- Warna: Hitam, Tan, Coklat
-- Model: Dompet Pria 3/4 Slim Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Athena Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- P: 10 cm x T: 13 cm x L: 1,5 cm
-
-Athena Wallet adalah dompet full kulit asli yang tidak hanya awet digunakan hingga bertahun-tahun, tetapi juga memberikan kesan elegan dan premium setiap kali digunakan. Dengan desain eksklusif dan ruang penyimpanan yang luas, dompet ini adalah pilihan tepat untuk pria modern yang mengutamakan kualitas.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

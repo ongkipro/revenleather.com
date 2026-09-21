@@ -18,7 +18,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="Navigasi Mobile Cepat"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 backdrop-blur-lg bg-canvas/90 border-t border-border-subtle py-2 px-6 shadow-lg select-none"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 backdrop-blur-xl bg-canvas/95 py-2.5 px-6 shadow-[0_-8px_30px_rgba(0,0,0,0.06)] select-none"
     >
       <div className="flex items-center justify-between max-w-md mx-auto">
         <Link

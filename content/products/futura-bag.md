@@ -46,47 +46,45 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpurweM3sJIneCcpyplvJ9MyqWLiTriMVidYQaUIUw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpD5Co00kdiJ0AeCcpypIR50rJNEKqS5uibIhHmBsqQ.jpg"
 seo:
-  title: "Reven Futura Multibag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Futura Multibag Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Futura Multibag terbuat dari 100% kulit sapi asli premium yang tahan lama. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Futura Multibag
-
-### Futura Bag by Reven Leather
-
-Material:  NAPPA  LEATHER // 100% FULL GRAIN LEATHER
+### Reven Futura Multibag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Nappa Leather)**
 
 Futura Bag adalah tas terbaru dari Reven Leather yang merepresentasikan “Masa Depan” dalam sebuah tas. Dibuat dari kulit sapi asli premium dengan finishing glossy yang mewah, tas ini menghadirkan gaya modern yang stylish sekaligus fungsional.Dilengkapi dengan magnetic lock serta zipper halus, Futura Bag menjadi solusi bagi Anda yang ingin tampil elegan namun tetap praktis untuk aktivitas sehari-hari. Dengan desain modern dan detail eksklusif, Futura Bag adalah perwujudan karya baru Reven Leather yang tak lekang oleh waktu.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kulit sapi asli premium dengan glossy finish
 - Logo Reven eksklusif di bagian depan
 - Magnetic lock & zipper halus untuk kemudahan akses
-- 1 ruang utama luas untuk kebutuhan harian
-- 1 slot ruang depan untuk bon atau koin
-- 1 slot mini beresleting di dalam ruang utama
-- 1 ruang kecil tambahan di depan slot mini
-- 1 ruang belakang yang muat untuk menyimpan smartphone
+- ruang utama luas untuk kebutuhan harian
+- slot ruang depan untuk bon atau koin
+- slot mini beresleting di dalam ruang utama
+- ruang kecil tambahan di depan slot mini
+- ruang belakang yang muat untuk menyimpan smartphone
 - Ring selempang tas kuat & tahan lama
+- **Bahan**: Kulit Sapi Asli Glossy Premium
+- **Ukuran**: P 25 cm x T 15 cm x L 6 cm
+- **Warna**: Hitam Glossy
+- **Model**: Handbag & Slingbag Modern
+- **Panjang**: 25 cm
+- **Tinggi**: 15 cm
+- **Lebar**: 6 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Nappa Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Asli Glossy Premium
-- Ukuran: P 25 cm x T 15 cm x L 6 cm
-- Warna: Hitam Glossy
-- Model: Handbag & Slingbag Modern
+### Paket Pembelian & Kelengkapan
+- 1x Reven Futura Multibag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 25 cm
-- Tinggi: 15 cm
-- Lebar: 6 cm
-
-Futura Bag adalah tas kulit asli yang menggabungkan kemewahan glossy, desain modern, dan fungsi praktis. Cocok digunakan sehari-hari maupun acara spesial, tas ini siap menjadi representasi gaya masa depan dalam setiap penampilan Anda.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

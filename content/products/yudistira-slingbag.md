@@ -56,19 +56,16 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDIWWrZqQT2CaqCcD33PTnhLx1dIERkmLUYhifwY18Q.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDOzej4cpogCCFCcD33n7EArawkXMSYWFbG8KaWXKQ.jpg"
 seo:
-  title: "Reven Yudistira Sling Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Yudistira Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Yudistira Sling Bag berbahan 100% kulit sapi asli kualitas premium. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Yudistira Sling Bag
-
-Yudistira Slingbag by Reven Leather
-
-Material: NATURAL LEATHER // 100% FULL GRAIN LEATHER
+### Reven Yudistira Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Natural Mill Leather)**
 
 Yudistira Slingbag adalah rilisan terbaru dari Reven Leather yang menghadirkan sentuhan klasik dan menawan. Dibuat dari kulit sapi asli premium dengan tekstur Natural Mill, tas ini menghadirkan kesan elegan, kuat, dan berkelas. Dengan desain yang mengarah ke satchel bag, Yudistira Slingbag dirancang untuk Anda yang ingin tampil rapi dan stylish di segala kesempatan, baik formal maupun kasual.Tas ini dilengkapi dengan ruang penyimpanan yang fungsional dan kompartemen yang cukup banyak untuk menunjang kebutuhan harian Anda.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Tekstur kulit Natural Mill yang klasik dan premium.
 - Smooth zipper berkualitas tinggi.
 - Logo Reven eksklusif berbahan zinc alloy.
@@ -76,22 +73,19 @@ Yudistira Slingbag adalah rilisan terbaru dari Reven Leather yang menghadirkan s
 - Jahitan kuat dan rapi dikerjakan oleh pengrajin profesional.
 - Desain satchel bag yang fungsional dan stylish.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Natural Mill Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: P 28,5 cm x T 23 cm x L 6 cm
+- **Pilihan Warna**: Hitam & Cokelat
+- **Model Penggunaan**: Slingbag / Satchel Bag Premium
 
-- Bahan: Kulit Sapi Asli Natural Mill Leather
-- Ukuran: P 28,5 cm x T 23 cm x L 6 cm
-- Warna: Hitam & Cokelat
-- Model: Slingbag / Satchel Bag Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Yudistira Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Leather
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- P: 28,5 cm x T: 23 cm x L: 6 cm
-
-Yudistira Slingbag adalah jawaban untuk Anda yang menantikan tas selempang dengan karakter klasik, fungsional, dan penuh gaya. Dengan material kulit asli premium dan desain timeless, tas ini siap menemani aktivitas harian Anda dengan percaya diri.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

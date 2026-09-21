@@ -37,8 +37,8 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LTr10sf72qc7CecLTreSyXHHacMTsBSmeo3ZooaG579w.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LTr2eve0C0PVSfoULTBfXcBxzEUB4s3QVOo7xZ9Ccas2A.jpg"
 seo:
-  title: "Reven Custom Laser Name Engraving - Reven Leather"
-  description: "Layanan personalisasi grafir nama dan inisial laser CNC presisi tinggi pada produk kulit asli Reven Leather. Elegan dan permanen seumur hidup."
+  title: "Reven Custom Laser Name Engraving Grafir Nama Laser - Reven"
+  description: "Layanan grafir nama dan inisial laser presisi tinggi pada produk kulit asli Reven Leather. Hasil rapi, elegan, personal, dan bergaransi resmi 1 tahun."
 ---
 # Reven Custom Laser Name Engraving (Grafir Nama)
 
@@ -60,3 +60,4 @@ Hadirkan sentuhan personal yang abadi pada produk kulit pilihan Anda dengan Laya
    - Centang opsi *"Tambahkan Grafir Nama"* pada halaman produk atau masukkan produk layanan ini ke keranjang belanja bersamaan dengan produk yang ingin digrafir.
    - Tuliskan nama yang diinginkan pada kolom Catatan Pesanan saat checkout (Contoh: `Grafir: ONGKHI ARDIANSYAH`).
 4. **Waktu Pengerjaan**: Proses grafir laser diselesaikan dalam 1x24 jam tanpa memperlambat jadwal pengiriman pesanan Anda.
+

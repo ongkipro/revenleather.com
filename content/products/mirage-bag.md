@@ -57,8 +57,8 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccpuki60C1KTuCwDCcpJqlooFvZhDpgTAqyx8AsGXOYiw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpupQEgiICiL89CcpJqz5pkaZwGlRDGG0rJS3KHFgQ.jpg"
 seo:
-  title: "Reven Mirage Waist Bag - Reven Leather"
-  description: "Tas pinggang & dada pria berbahan 100% kulit sapi asli Crazy Horse. Desain ergonomis dengan kompartemen anti-theft dan garansi resmi 1 tahun."
+  title: "Reven Mirage Waist Bag Waist Bag Kulit Asli - Reven Leather"
+  description: "Reven Mirage Waist Bag menghadirkan material 100% kulit sapi asli berkualitas. Nyaman dipakai di pinggang atau dada untuk esensial. Bergaransi resmi 1 tahun."
 ---
 # Reven Mirage Waist Bag
 
@@ -92,3 +92,4 @@ Reven Mirage Waist Bag adalah tas pinggang dan dada maskulin dengan desain ergon
 
 ### Jaminan Garansi Resmi 1 Tahun
 Dilindungi Garansi Resmi 1 Tahun penuh untuk perbaikan jahitan, resleting, dan aksesoris logam. Jaminan 100% kulit sapi asli atau uang kembali.
+

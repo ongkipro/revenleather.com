@@ -63,45 +63,30 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LMHRPHi70uAZCAZLMHWT42akEKb92dQwimi5DoluEEbw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LMHRrrTppLJAfHyLMHWTdcBx2GIhlEQZ2wWNOggklOvw.jpg"
 seo:
-  title: "Reven Amba Sleeve L - Reven Leather Official"
-  description: "Amba Sleeve Large Laptop Bag by Reven Leather\n\nMaterial: CRAZY HORSE // 100% FULL GRAIN LEATHER\n\nAmba Sleeve Large Laptop Bag dirancang untuk pria modern y"
+  title: "Reven Amba Sleeve L Sleeve Laptop Kulit Asli - Reven Leather"
+  description: "Reven Amba Sleeve L menggunakan material 100% kulit sapi asli pilihan. Konstruksi presisi melindungi laptop dan dokumen kerja Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Amba Sleeve L
-
-### Amba Sleeve Large Laptop Bag by Reven Leather
-
-Material: CRAZY HORSE // 100% FULL GRAIN LEATHER
+### Reven Amba Sleeve L by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Amba Sleeve Large Laptop Bag dirancang untuk pria modern yang mengutamakan kepraktisan tanpa meninggalkan gaya. Dibuat dari kulit sapi asli pilihan dengan finishing crazy horse, tas laptop ini memberikan kesan elegan, eksklusif, sekaligus maskulin. Desainnya compact, cocok untuk aktivitas kantor/profesional sehari-hari.Dengan material ringan namun kuat, Amba sleeve menawarkan kenyamanan mobilitas tanpa mengorbankan daya tahan. Inovasi desainnya menghadirkan kombinasi fungsionalitas dan kepraktisan, sehingga pas digunakan sebagai daily carry premium untuk pria professional.
+Terbuat dari kulit sapi asli full grain dengan finishing crazy horse leather
 
-### Features
+### Fitur & Keunggulan Utama
 
-- Muat Mac Air 15 inch / Laptop windows 15 inch
-- Terbuat dari kulit sapi asli full grain dengan finishing crazy horse leather
-- Pin Reven eksklusif di bagian depan
-- Interior polyester lembut untuk kesan premium
-- Soft padding protection untuk kenyamanan & keamanan isi tas
-- 1 kompartemen utama dengan 2 ruang di bagian dalam
-- 1 extra kompartemen pada bagian belakang
-- Smooth YKK zipper
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: P 37 cm x L 2,2 cm x T 29 cm
+- **Pilihan Warna**: Black, Tan, Brown
+- **Model Penggunaan**: Laptop Sleeve
 
-### Overview
+### Paket Pembelian & Kelengkapan
+- 1x Reven Amba Sleeve L Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
 
-- Bahan: Kulit Sapi Natural Full Grain + Crazy Horse Leather
-- Bahan Dalam: Polyester Premium
-- Ukuran: P 37 cm x L 2,2 cm x T 29 cm
-- Model: Sleeve / Laptop Bag Pria Premium
-
-### Include / Kelengkapan
-
-- Box Reguler
-- Free Bonus Eksklusif
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 37 cm
-- Lebar: 2,2 cm
-- Tinggi: 29 cm
-
-Amba Sleeve Large Laptop Bag bukan sekadar sleeve, tapi sebuah investasi jangka panjang. Dengan desain compact yang elegan, ruang penyimpanan yang praktis, dan material kulit asli premium, Sleeve Compact hadir untuk memberikan perlindungan sekaligus menunjang gaya pria modern yang aktif. Ringkas, fungsional, dan timeless—sempurna untuk menemani aktivitas sehari-hari.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

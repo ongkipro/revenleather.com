@@ -1,6 +1,6 @@
 import React from 'react';
 import {Image} from '@shopify/hydrogen';
-import {Minus, Plus, Trash2, Sparkles} from 'lucide-react';
+import {Minus, Plus, Trash2} from 'lucide-react';
 import {formatIDR} from '~/lib/currency';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 
@@ -80,7 +80,6 @@ export function CartLineItem({
           {/* Laser Engraving Attribute Pill */}
           {engravingAttr?.value && (
             <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-accent-cognac/10 border border-accent-cognac/20 text-[10px] text-accent-cognac font-mono">
-              <Sparkles className="w-3 h-3 shrink-0" />
               <span>Grafir: {engravingAttr.value}</span>
             </div>
           )}

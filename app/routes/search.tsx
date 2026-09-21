@@ -1,7 +1,7 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Form} from 'react-router';
-import {Search, Sparkles} from 'lucide-react';
+import {Search} from 'lucide-react';
 import {ProductCard} from '~/components/product/ProductCard';
 import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';

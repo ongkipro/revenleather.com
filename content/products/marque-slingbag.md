@@ -86,46 +86,46 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpayOzpslSdcnCcp9UUPRVctFfotRP6xlBVWSLw72A.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccp6aGPlcT1YiDsCcp9b8I0oEP1obtQ5Oa9lhff7xAcw.jpg"
 seo:
-  title: "Reven Marque Sling Bag - Reven Leather Official"
-  description: "Singbag pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Marque Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Marque Sling Bag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Marque Sling Bag
-
-### Marque Slingbag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Marque Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Marque Slingbag adalah slingbag premium yang menggabungkan desain satchel klasik dengan fungsi modern. Memiliki total 6 kompartemen yang siap menampung kebutuhan harianmu—mulai dari gadget, dompet, hingga dokumen kecil. Dengan material kulit Crazy Horse yang tahan lama, Marque Slingbag bukan hanya stylish, tetapi juga investasi jangka panjang dalam gaya hidupmu.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Tekstur Crazy Horse dengan karakter klasik.
 - Smooth zipper premium yang halus dan awet.
 - Logo Reven berbahan zing alloy di bagian depan.
-- 2 kantong saku di bagian depan.
-- 1 ruang di belakang ruang saku.
-- 1 ruang utama luas.
-- 1 ruang kecil beresleting di bagian dalam ruang utama.
-- 2 kantong kecil tambahan di bagian dalam ruang utama.
-- 1 ruang tambahan di bagian belakang.
+- kantong saku di bagian depan.
+- ruang di belakang ruang saku.
+- ruang utama luas.
+- ruang kecil beresleting di bagian dalam ruang utama.
+- kantong kecil tambahan di bagian dalam ruang utama.
+- ruang tambahan di bagian belakang.
 - Bagian dalam menggunakan suede berkualitas.
+- **Bahan**: Kulit Sapi Asli Crazy Horse Premium
+- **Ukuran**: P 28,5 cm x T 23 cm x L 6 cm
+- **Warna**: Hitam, Tan, Coklat, Hijau
+- **Model**: Slingbag Pria Satchel Style
+- **Panjang**: 28,5 cm
+- **Tinggi**: 23 cm
+- **Lebar**: 6 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Tan, Green, Brown, Grey
+- **Model Penggunaan**: Sling Bag
 
-- Bahan: Kulit Sapi Asli Crazy Horse Premium
-- Ukuran: P 28,5 cm x T 23 cm x L 6 cm
-- Warna: Hitam, Tan, Coklat, Hijau
-- Model: Slingbag Pria Satchel Style
+### Paket Pembelian & Kelengkapan
+- 1x Reven Marque Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 28,5 cm
-- Tinggi: 23 cm
-- Lebar: 6 cm
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

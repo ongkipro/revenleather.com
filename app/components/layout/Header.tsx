@@ -1,7 +1,8 @@
 import React, {useState, useEffect} from 'react';
-import {Link} from 'react-router';
-import {Search, ShoppingBag, Menu, ChevronDown} from 'lucide-react';
+import {Link, useLocation} from 'react-router';
+import {Search, ShoppingBag, Menu, ChevronDown, User} from 'lucide-react';
 import {MegaMenu} from './MegaMenu';
+import {ACCOUNT_URL} from '~/lib/domain';
 
 export interface HeaderProps {
   cartQuantity?: number;
@@ -18,114 +19,153 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 25);
     };
     window.addEventListener('scroll', handleScroll, {passive: true});
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  return (
-    <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'backdrop-blur-md bg-canvas/90 border-b border-border-subtle shadow-xs py-3'
-          : 'bg-canvas border-b border-transparent py-4'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Left: Mobile Hamburger & Desktop Nav */}
-        <div className="flex items-center gap-6">
-          <button
-            onClick={onOpenMobileNav}
-            aria-label="Buka menu navigasi"
-            className="md:hidden p-2 -ml-2 text-text-primary hover:text-accent-cognac transition-colors cursor-pointer"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
+  // Close mega menu when navigating to another route
+  useEffect(() => {
+    setIsMegaMenuOpen(false);
+  }, [location.pathname]);
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium tracking-wide">
+  const isDarkNav = isHome || (isMegaMenuOpen && isHome);
+  const navTextColor = isDarkNav
+    ? 'text-[#F8F5F0]/85 hover:text-[#E5BA82]'
+    : 'text-text-secondary hover:text-text-primary';
+  const navActiveColor = isDarkNav
+    ? 'text-[#F8F5F0] hover:text-[#E5BA82]'
+    : 'text-text-primary hover:text-accent-cognac';
+  const iconColor = isDarkNav
+    ? 'text-[#F8F5F0] hover:text-[#E5BA82]'
+    : 'text-text-primary hover:text-accent-cognac';
+
+  // Dynamic header background: when mega menu is open, match mega menu smoked obsidian glass
+  const headerBgStyle = isMegaMenuOpen
+    ? isHome
+      ? 'bg-[#0E0C0A]/82 backdrop-blur-2xl text-[#F8F5F0]'
+      : 'bg-[#FAF8F5]/95 backdrop-blur-2xl text-text-primary shadow-sm'
+    : isScrolled
+    ? 'bg-[#0E0C0A]/90 backdrop-blur-xl text-[#F8F5F0] shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
+    : isHome
+    ? 'bg-transparent text-[#F8F5F0]'
+    : 'bg-canvas/95 backdrop-blur-md text-text-primary border-b border-border-subtle/40';
+
+  const headerPositionStyle = isScrolled
+    ? 'fixed top-0 left-0 right-0 py-2.5 sm:py-3.5'
+    : isHome
+    ? 'absolute top-8 sm:top-9 left-0 right-0 py-3.5 sm:py-5 lg:py-6'
+    : 'sticky top-0 py-4 sm:py-5';
+
+  return (
+    <>
+      <header
+        onMouseLeave={() => setIsMegaMenuOpen(false)}
+        className={`w-full z-40 transition-colors duration-300 ${headerPositionStyle} ${headerBgStyle}`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
+          {/* Left: Mobile Hamburger & Desktop Nav */}
+          <div className="flex items-center gap-4 lg:gap-6">
             <button
-              onMouseEnter={() => setIsMegaMenuOpen(true)}
-              onClick={() => setIsMegaMenuOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1 text-text-primary hover:text-accent-cognac transition-colors py-1 cursor-pointer outline-none"
+              onClick={onOpenMobileNav}
+              aria-label="Buka menu navigasi"
+              className={`lg:hidden p-2 -ml-2 ${iconColor} transition-colors cursor-pointer`}
             >
-              <span>Koleksi</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 text-text-muted ${
-                  isMegaMenuOpen ? 'rotate-180' : ''
-                }`}
-              />
+              <Menu className="w-5 h-5" />
             </button>
 
-            <Link
-              to="/collections/handbag-clutch"
-              className="text-text-secondary hover:text-text-primary transition-colors py-1"
-            >
-              Clutch & Handbag
-            </Link>
+            <nav className="hidden lg:flex items-center gap-7 xl:gap-8 text-sm font-medium tracking-wide">
+              {/* 1. Catalogue + Mega Menu */}
+              <button
+                onMouseEnter={() => setIsMegaMenuOpen(true)}
+                onClick={() => setIsMegaMenuOpen((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 ${navActiveColor} transition-colors py-1 cursor-pointer outline-none font-medium`}
+              >
+                <span>Catalogue</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    isDarkNav ? 'text-[#C29B4A]' : 'text-text-muted'
+                  } ${isMegaMenuOpen ? 'rotate-180 text-accent-cognac' : ''}`}
+                />
+              </button>
 
-            <Link
-              to="/collections/sling-bag"
-              className="text-text-secondary hover:text-text-primary transition-colors py-1"
-            >
-              Sling Bag
-            </Link>
+              {/* 2. Our Story */}
+              <Link
+                to="/#craftsmanship"
+                onMouseEnter={() => setIsMegaMenuOpen(false)}
+                className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
+              >
+                Our Story
+              </Link>
 
-            <Link
-              to="/collections/dompet-wallet"
-              className="text-text-secondary hover:text-text-primary transition-colors py-1"
-            >
-              Dompet
-            </Link>
+              {/* 3. Craftsmanship */}
+              <Link
+                to="/#features"
+                onMouseEnter={() => setIsMegaMenuOpen(false)}
+                className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
+              >
+                Craftsmanship
+              </Link>
+            </nav>
+          </div>
 
-            <Link
-              to="/#craftsmanship"
-              className="text-text-secondary hover:text-text-primary transition-colors py-1"
-            >
-              Cerita Kulit
-            </Link>
-          </nav>
-        </div>
-
-        {/* Center: Brand Identity Logo */}
-        <div className="flex items-center justify-center text-center">
+        {/* Center: Brand Identity Logo (Symmetrical Vertical Padding) */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto">
           <Link
             to="/"
             className="group flex flex-col items-center justify-center select-none"
+            aria-label="Reven Leather - Beranda"
           >
-            <span className="font-serif text-2xl sm:text-3xl font-medium tracking-[0.2em] uppercase text-text-primary group-hover:text-accent-cognac transition-colors">
-              REVEN
-            </span>
-            <span className="text-[9px] uppercase tracking-[0.35em] text-text-muted font-sans font-semibold -mt-1">
-              LEATHER
-            </span>
+            <img
+              src={isHome ? '/logo-header-white.webp?v=white' : '/logo-header.webp'}
+              alt="Reven Leather"
+              width={895}
+              height={1161}
+              className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
+                isHome ? 'brightness-0 invert' : ''
+              } ${
+                isScrolled
+                  ? 'h-11 sm:h-13 lg:h-14'
+                  : 'h-14 sm:h-18 lg:h-20'
+              }`}
+              loading="eager"
+            />
           </Link>
         </div>
 
-        {/* Right: Actions (Search, Cart) */}
-        <div className="flex items-center gap-3">
+        {/* Right: Actions (Search, Account, Cart) */}
+        <div className="flex items-center gap-1 sm:gap-2">
           <button
             onClick={onOpenSearch}
-            aria-label="Cari produk kulit (⌘K)"
-            className="p-2 text-text-primary hover:text-accent-cognac hover:bg-surface-elevated rounded-full transition-colors cursor-pointer inline-flex items-center gap-2"
+            aria-label="Cari produk kulit"
+            className={`p-2 ${iconColor} transition-colors cursor-pointer inline-flex items-center`}
           >
             <Search className="w-5 h-5" />
-            <kbd className="hidden lg:inline-flex items-center text-[10px] font-mono text-text-muted border border-border-subtle rounded px-1.5 py-0.5 bg-surface">
-              ⌘K
-            </kbd>
           </button>
+
+          {/* Customer Account Icon (account.revenleather.com) */}
+          <a
+            href={ACCOUNT_URL}
+            aria-label="Akun Pelanggan Reven Leather"
+            className={`p-2 ${iconColor} transition-colors cursor-pointer inline-flex items-center group`}
+          >
+            <User className="w-5 h-5 group-hover:scale-105 transition-transform" />
+          </a>
 
           <button
             onClick={onOpenCart}
             aria-label={`Keranjang belanja (${cartQuantity} item)`}
-            className="p-2 text-text-primary hover:text-accent-cognac hover:bg-surface-elevated rounded-full transition-colors cursor-pointer relative"
+            className={`p-2 ${iconColor} hover:bg-white/10 rounded-full transition-colors cursor-pointer relative`}
           >
             <ShoppingBag className="w-5 h-5" />
             {cartQuantity > 0 && (
-              <span className="absolute top-1 right-1 bg-accent-cognac text-white text-[10px] font-mono font-bold w-4 h-4 rounded-full flex items-center justify-center animate-scale-in">
+              <span className="absolute top-1 right-1 bg-[#8F4820] text-white text-[10px] font-mono font-bold w-4 h-4 rounded-full flex items-center justify-center animate-scale-in shadow-sm">
                 {cartQuantity > 99 ? '99+' : cartQuantity}
               </span>
             )}
@@ -139,5 +179,15 @@ export const Header: React.FC<HeaderProps> = ({
         onClose={() => setIsMegaMenuOpen(false)}
       />
     </header>
-  );
+
+    {/* Backdrop Dimmer when MegaMenu is open */}
+    {isMegaMenuOpen && (
+      <div
+        onClick={() => setIsMegaMenuOpen(false)}
+        className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-30 transition-opacity duration-300"
+        aria-hidden="true"
+      />
+    )}
+  </>
+);
 };

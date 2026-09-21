@@ -1,7 +1,7 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData} from 'react-router';
-import {ShieldCheck, Award, Sparkles} from 'lucide-react';
+import {ShieldCheck, Award} from 'lucide-react';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [

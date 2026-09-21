@@ -1,6 +1,6 @@
 import React from 'react';
 import {Link} from 'react-router';
-import {ChevronRight, Sparkles} from 'lucide-react';
+import {ChevronRight} from 'lucide-react';
 import {Badge} from '~/components/ui/Badge';
 
 interface CollectionHeaderProps {
@@ -47,7 +47,6 @@ export function CollectionHeader({
             {title}
           </h1>
           <Badge variant="cognac" size="md">
-            <Sparkles className="w-3 h-3 mr-1" />
             {productCount} Produk
           </Badge>
         </div>

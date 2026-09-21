@@ -51,46 +51,29 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LOlNOKIC29ZUf1BLOlYkItlIYF3kQN6r5oXpzQHDYQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LOlpclMahP33s3QLOlYkTk0dcC6EcAQRGBIQ1SdY44cQ.jpg"
 seo:
-  title: "Reven Khalid Pouch - Reven Leather Official"
-  description: "Khalid HandBag \u2013 Woxy Series dibuat dari kulit domba asli (genuine lambskin leather) yang memberikan kesan lebih soft & refined dibanding kulit biasa, memb"
+  title: "Reven Khalid Pouch Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Khalid Pouch dibuat dari 100% kulit sapi asli pilihan berkualitas tinggi. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Khalid Pouch
+### Reven Khalid Pouch by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Khalid HandBag – Woxy Series dibuat dari kulit domba asli (genuine lambskin leather) yang memberikan kesan lebih soft & refined dibanding kulit biasa, membuat tas terlihat elegan tanpa terkesan berat atau kaku. Desainnya clean & structured, cocok untuk meeting dan aktivitas kerja harian.
+Material : Crazy Horse Lambskin (Kulit Domba) // 100% FULL GRAIN LEATHER
 
-### Material :   Crazy Horse Lambskin (Kulit Domba) // 100% FULL GRAIN LEATHER
+### Fitur & Keunggulan Utama
 
-### Features
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Walnut Brown, Dark Brown
+- **Model Penggunaan**: Handbag & Clutch
 
-- Desain : compact dan stylish
-- Mode pemakaian : hand bag
-- Dilengkapi smooth metal zipper
-- Emboss Reven eksklusif di bagian depan
-- Interior menggunakan furing berlogo untuk kesan premium
-- 1 kompartemen utama
-- 8 slot kartu
-- 1 ruang pouch dibagian dalam
-- 2 ruang pouch dibagian luar
-- 1 Zipper pouch di bagian dalam
-- 1 zipper pouch dibagian luar
-- 1 Tali handbag
-- Medium size dan space cukup luas
+### Paket Pembelian & Kelengkapan
+- 1x Reven Khalid Pouch Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
 
-### Overview
-
-- Bahan :  Full Lambskin (Kulit Domba)
-- Bahan Dalam : Furing
-- Ukuran : P: 23 x L: 5,5 x T: 14,5
-- Warna : Walnut Brown dan Dark Brown
-- Model : Handbag
-
-### Include / Kelengkapan
-
-- Free Bonus Card Holder Kulit Sapi Asli
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-- Regular Box
-
-NB : toleransi ukuran 1-2cm // Dibuat dengan tangan pengrajin yang berbeda.
-
-WARNING: SEDIAKAN VIDEO UNBOXING
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

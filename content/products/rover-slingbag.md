@@ -56,45 +56,44 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyBaWxwdH5ygXCcy5FsAGuxkkGhXQ2TaBnFpwvPiw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyrAhSAU2Z1hfKCcy5FXPpyVjKC6QKOTtSWRmoArjw.jpg"
 seo:
-  title: "Reven Rover Sling Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Rover Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Rover Sling Bag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Rover Sling Bag
-
-### Rover Bag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Rover Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Rover Bag adalah sling bag eksklusif berbahan kulit sapi asli kualitas premium. Menggunakan kulit jenis Crazy Horse yang semakin lama digunakan justru semakin menampilkan tekstur unik, tas ini memadukan tampilan maskulin dengan daya tahan tinggi.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Banyak ruang multifungsi untuk menyimpan barang esensial
 - Jahitan rapi dan presisi untuk ketahanan jangka panjang
 - Resleting kuat dan halus
 - Tersedia slot khusus untuk dompet dan smartphone
 - Kapasitas luas, ideal untuk aktivitas harian
 - Tali panjang adjustable hingga 140 cm
-
-### Overview
-
-- Bahan: 100% Kulit Sapi Asli (Crazy Horse Premium Quality)
-- Ukuran: P 20,5 cm x L 5 cm x T 23,5 cm
-- Warna: Coklat & Tan
-- Desain: Ringkas, praktis, dan elegan
-
-### Include / Kelengkapan
-
-- Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Kartu Garansi Pemakaian 1 Tahun
+- **Bahan**: 100% Kulit Sapi Asli (Crazy Horse Premium Quality)
+- **Ukuran**: P 20,5 cm x L 5 cm x T 23,5 cm
+- **Warna**: Coklat & Tan
+- **Desain**: Ringkas, praktis, dan elegan
 - Bonus Gantungan Kunci
+- **P**: 20,5 cm
+- **L**: 5 cm
+- **T**: 23,5 cm
+- **Panjang Tali**: 140 cm Adjustable
 
-### Spesifikasi Ukuran
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Tan, Brown
+- **Model Penggunaan**: Sling Bag
 
-- P: 20,5 cm
-- L: 5 cm
-- T: 23,5 cm
-- Panjang Tali: 140 cm Adjustable
+### Paket Pembelian & Kelengkapan
+- 1x Reven Rover Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-Rover Bag adalah pilihan sempurna untuk pria yang mengutamakan gaya sekaligus fungsi. Dibuat dengan kulit Crazy Horse berkualitas, tas ini siap menemani berbagai aktivitas mulai dari kerja, nongkrong, hingga traveling. Dengan desain yang stylish, rapi, dan kuat, Rover Bag bukan hanya sekadar tas, tapi juga bagian dari gaya hidup modern.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

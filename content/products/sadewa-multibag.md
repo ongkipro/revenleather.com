@@ -71,48 +71,44 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccyrt8s0GxyPhslCcynYAyL0hE9UwjRdmip49DS0Ft7w.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcySyfonA7QgHLrCcynYmrWlvggLRLRRSH67D6V6l6sw.jpg"
 seo:
-  title: "Reven Sadewa Multibag - Reven Leather Official"
-  description: "Multibag pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Sadewa Multibag Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Sadewa Multibag terbuat dari 100% kulit sapi asli premium yang tahan lama. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Sadewa Multibag
-
-### Sadewa Bag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Sadewa Multibag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Sadewa Bag adalah slingbag pria klasik dengan sentuhan modern, terinspirasi dari tokoh pewayangan yang penuh wibawa. Dibuat dari kulit sapi asli kualitas premium, tersedia dalam dua tekstur elegan: Crazy Horse (untuk warna Tan & Coklat) dan Nappa (untuk warna Hitam). Tas ini simpel namun tetap fungsional, cocok untuk pria aktif dengan mobilitas tinggi.
 
-### Features
-
-- 1 ruang depan untuk barang kecil.
-- 2 ruang utama luas dengan sekat di dalamnya.
-- 1 ruang kecil beresleting untuk penyimpanan ekstra.
-- 6 slot kartu agar tetap rapi & praktis.
+### Fitur & Keunggulan Utama
+- ruang depan untuk barang kecil.
+- ruang utama luas dengan sekat di dalamnya.
+- ruang kecil beresleting untuk penyimpanan ekstra.
+- slot kartu agar tetap rapi & praktis.
 - Strap adjustable, lebar & nyaman dipakai.
 - Logo Reven elegan di bagian depan.
 - Bisa digunakan sebagai slingbag atau handbag dengan handle samping.
+- **Bahan**: Kulit Sapi Asli – Crazy Horse (Tan & Coklat) / Nappa (Hitam)
+- **Ukuran**: P 25,5 cm x T 15,5 cm x L 11 cm (muat tablet mini 7 inch)
+- **Bahan Dalam**: Furing Reven
+- **Warna**: Tan, Coklat & Hitam
+- **Model**: Slingbag Klasik Multifungsi
+- **P**: 25,5 cm
+- **T**: 15,5 cm
+- **L**: 11 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown, Tan
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Asli – Crazy Horse (Tan & Coklat) / Nappa (Hitam)
-- Ukuran: P 25,5 cm x T 15,5 cm x L 11 cm (muat tablet mini 7 inch)
-- Bahan Dalam: Furing Reven
-- Warna: Tan, Coklat & Hitam
-- Model: Slingbag Klasik Multifungsi
+### Paket Pembelian & Kelengkapan
+- 1x Reven Sadewa Multibag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- P: 25,5 cm
-- T: 15,5 cm
-- L: 11 cm
-
-NB : toleransi ukuran 1-2cm // Dibuat dengan tangan pengrajin yang berbeda.
-
-WARNING: SEDIAKAN VIDEO UNBOXING
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

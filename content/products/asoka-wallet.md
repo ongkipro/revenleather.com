@@ -53,43 +53,41 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDjiCIPyE9KsxCCcDVbaCYdW5P5suSta09dVQdnkEUg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDIazk5Pc1tCC3CcDVchTnzWaLdrYQpKde04XdG1ZA.jpg"
 seo:
-  title: "Reven Asoka Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Asoka Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Asoka Wallet terbuat dari 100% kulit sapi asli premium yang tahan lama. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Asoka Wallet
-
-### Asoka Man Wallet by Reven Leather
-
-Material:  NAPPA WOVEN LEATHER // 100% FULL GRAIN LEATHER.
+### Reven Asoka Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Nappa Woven Leather)**
 
 Asoka Man Wallet adalah dompet lipat pria yang dirancang untuk menghadirkan kombinasi antara gaya, kepraktisan, dan kualitas premium. Dibuat dari kulit sapi asli dengan tekstur anyaman elegan di bagian luar, dompet ini memberikan kesan mewah sekaligus kokoh.Bagian dalamnya menggunakan kulit Nappa yang lembut, menciptakan sentuhan premium setiap kali digunakan. Dengan desain compact namun fungsional, Asoka Man Wallet menjadi pilihan ideal untuk menunjang gaya formal maupun kasual sehari-hari.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kulit sapi asli dengan tekstur anyaman di bagian luar
 - Interior kulit Nappa lembut & premium
-- 1 slot uang kertas untuk menyimpan cash dengan rapi
-- 6 slot kartu untuk kartu identitas, ATM, maupun kredit
-- 2 slot samping di bagian dalam untuk kartu tambahan atau struk
+- slot uang kertas untuk menyimpan cash dengan rapi
+- slot kartu untuk kartu identitas, ATM, maupun kredit
+- slot samping di bagian dalam untuk kartu tambahan atau struk
 - Desain compact, elegan, dan praktis
+- **Bahan**: Kulit Sapi Asli Premium (Anyaman + Nappa)
+- **Ukuran**: P 9 cm x T 11 cm
+- **Warna**: Hitam & Coklat Elegan
+- **Model**: Dompet Lipat Pria Premium
+- **Panjang**: 9 cm
+- **Tinggi**: 11 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Nappa Woven Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown
+- **Model Penggunaan**: Dompet & Wallet
 
-- Bahan: Kulit Sapi Asli Premium (Anyaman + Nappa)
-- Ukuran: P 9 cm x T 11 cm
-- Warna: Hitam & Coklat Elegan
-- Model: Dompet Lipat Pria Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Asoka Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 9 cm
-- Tinggi: 11 cm
-
-Asoka Man Wallet adalah dompet kulit asli dengan desain elegan dan fungsional, cocok untuk pria yang mengutamakan kepraktisan tanpa mengorbankan gaya. Dengan tekstur anyaman luar yang kokoh dan interior Nappa yang halus, dompet ini siap melengkapi penampilan Anda di setiap kesempatan.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

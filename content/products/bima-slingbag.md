@@ -69,20 +69,17 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LKrG8HwRPm5PsnzLKBEVi6DHDqqgvRkixlTl3nHdjg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LKBSS5a08ArWAhc2LKBtJyh0hUSf3zwQNFVO97JaSenA.jpg"
 seo:
-  title: "Reven Bima Sling Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Bima Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Bima Sling Bag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Bima Sling Bag
-
-### Bima Bag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Bima Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Bima Bag merupakan tas selempang terbaru dari Reven Leather yang dibuat menggunakan kulit sapi asli jenis Crazy Horse premium quality. Jenis kulit ini terkenal dengan karakter unik yang semakin lama dipakai justru semakin bagus teksturnya.Tas ini memiliki kapasitas ruang luas dengan tambahan slot khusus ATM dan bolpoin di bagian dalam, serta ruang depan dengan kunci magnet yang kuat. Dilengkapi handle kokoh di bagian atas dan tali selempang adjustable hingga 130 cm, Bima Bag cocok digunakan dalam berbagai aktivitas harian dengan gaya kasual maupun formal.
 
-### Features
-
-- 100% kulit sapi asli premium (Crazy Horse)
+### Fitur & Keunggulan Utama
+- % kulit sapi asli premium (Crazy Horse)
 - Slot ATM dan bolpoin di bagian dalam
 - Ruang depan dengan kunci magnet
 - Handle atas yang kuat & nyaman digenggam
@@ -90,27 +87,27 @@ Bima Bag merupakan tas selempang terbaru dari Reven Leather yang dibuat mengguna
 - Jahitan presisi & rapi
 - Kapasitas luas, muat kebutuhan harian
 - Tali selempang adjustable hingga 130 cm
+- **Bahan**: Kulit Sapi Crazy Horse Premium
+- **Ukuran**: P 28 cm x L 10 cm x T 21 cm
+- **Panjang Tali**: 130 cm adjustable
+- **Warna**: Coklat & Tan
+- **Model**: Tas Selempang Multifungsi
+- **Panjang**: 28 cm
+- **Lebar**: 10 cm
+- **Tinggi**: 21 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Tan, Dark Tan
+- **Model Penggunaan**: Sling Bag
 
-- Bahan: Kulit Sapi Crazy Horse Premium
-- Ukuran: P 28 cm x L 10 cm x T 21 cm
-- Panjang Tali: 130 cm adjustable
-- Warna: Coklat & Tan
-- Model: Tas Selempang Multifungsi
+### Paket Pembelian & Kelengkapan
+- 1x Reven Bima Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 28 cm
-- Lebar: 10 cm
-- Tinggi: 21 cm
-- Panjang Tali: 130 cm adjustable
-
-Bima Bag adalah tas selempang kulit asli dengan desain elegan dan daya tahan tinggi, cocok untuk aktivitas harian hingga acara formal. Kulit Crazy Horse memberikan kesan maskulin premium yang semakin indah seiring pemakaian.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

@@ -57,40 +57,39 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyUDA1k31JWL7bCcp6CwaijaQKAppRk8IeyA3wg1kA.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpuASucCuXLfWlCcp6CcuXcoTDgadSTq81plIkAoyNg.jpg"
 seo:
-  title: "Reven Magnus Multibag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Magnus Multibag Tas Selempang Pria - Reven Leather"
+  description: "Reven Magnus Multibag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Magnus Multibag
-
-### Magnus Multi Bag by Reven Leather
-
-Material: NATURAL LEATHER // 100% FULL GRAIN LEATHE
+### Reven Magnus Multibag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Nappa Woven Leather)**
 
 Magnus Multi Bag adalah sling bag eksklusif yang dirancang untuk para profesional yang membutuhkan gaya sekaligus fungsi dalam satu paket. Terbuat dari kulit sapi asli berkualitas tinggi, tas ini memancarkan kesan premium, elegan, dan tahan lama. Dengan kompartemen luas serta desain ringan dan compact, tas ini cocok untuk bekerja, meeting, kuliah, maupun aktivitas harian.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kompartemen utama luas untuk iPad, tablet (hingga 11 inci), dan dokumen penting.
 - Terbuat dari kulit sapi asli berkualitas premium dengan tekstur natural & woven.
 - Tali bahu adjustable dan empuk untuk kenyamanan maksimal.
 - Resleting kuat dan saku tambahan untuk akses cepat.
 - Praktis, elegan, dan stylish untuk berbagai aktivitas.
+- **Bahan**: Kombinasi Kulit Sapi Natural Full Grain & Woven Texture
+- **Ukuran**: P 31 cm x L 10 cm x T 21 cm (muat tablet/iPad hingga 11 inci)
+- **Warna**: Coklat & Hitam
+- **Tali Bahu**: Adjustable dan empuk
+- **Model**: Sling Bag Kulit Sapi Asli
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Nappa Woven Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown
+- **Model Penggunaan**: Sling Bag
 
-- Bahan: Kombinasi Kulit Sapi Natural Full Grain & Woven Texture
-- Ukuran: P 31 cm x L 10 cm x T 21 cm (muat tablet/iPad hingga 11 inci)
-- Warna: Coklat & Hitam
-- Tali Bahu: Adjustable dan empuk
-- Model: Sling Bag Kulit Sapi Asli
+### Paket Pembelian & Kelengkapan
+- 1x Reven Magnus Multibag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli
 
-### Include / Kelengkapan
-
-- Sertifikat Leather
-- Free Gift Kulit Sapi Asli
-- Box Regular
-- Kartu Garansi Pemakaian 1 Tahun
-
-NB : toleransi ukuran 1-2cm // Dibuat dengan tangan pengrajin yang berbeda.
-
-WARNING: SEDIAKAN VIDEO UNBOXING
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

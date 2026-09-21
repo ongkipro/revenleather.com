@@ -10,10 +10,10 @@ export interface BestsellerTabsProps {
 }
 
 const TABS = [
-  {id: 'all', label: 'Semua Produk'},
+  {id: 'all', label: 'Semua Koleksi'},
   {id: 'handbag', label: 'Clutch & Handbag', keyword: 'clutch'},
   {id: 'sling', label: 'Sling Bag', keyword: 'sling'},
-  {id: 'wallet', label: 'Dompet Kulit', keyword: 'wallet'},
+  {id: 'wallet', label: 'Dompet & Wallet', keyword: 'wallet'},
   {id: 'belt', label: 'Ikat Pinggang', keyword: 'belt'},
 ];
 
@@ -36,9 +36,9 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
       return (
         handle.includes(tab.keyword!) ||
         title.includes(tab.keyword!) ||
-        (tab.id === 'handbag' && (handle.includes('pouch') || title.includes('pouch'))) ||
-        (tab.id === 'wallet' && (handle.includes('dompet') || title.includes('dompet') || handle.includes('alw'))) ||
-        (tab.id === 'belt' && (handle.includes('gesper') || title.includes('sabuk')))
+        (tab.id === 'handbag' && (handle.includes('pouch') || title.includes('pouch') || handle.includes('handbag'))) ||
+        (tab.id === 'wallet' && (handle.includes('dompet') || title.includes('dompet') || handle.includes('alw') || handle.includes('gavin'))) ||
+        (tab.id === 'belt' && (handle.includes('gesper') || handle.includes('sabuk') || handle.includes('bisma')))
       );
     });
 
@@ -46,29 +46,29 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
   }, [products, activeTab]);
 
   return (
-    <section className="py-20 bg-canvas border-b border-border-subtle">
+    <section className="py-20 lg:py-24 bg-canvas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <span className="text-xs uppercase tracking-widest text-accent-cognac font-bold">
-              Paling Diminati Pria Berkelas
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="space-y-3">
+            <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-cognac font-medium">
+              Curated Selection • Most Revered
             </span>
-            <Heading variant="h2" className="mt-1">
-              Karya Terlaris Minggu Ini
+            <Heading variant="h2" className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-text-primary">
+              Karya Paling Diminati
             </Heading>
           </div>
 
-          {/* Filter Tabs */}
+          {/* Filter Tabs - Clean Minimal Without Clunky Borders */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`px-5 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-accent-cognac text-white shadow-sm'
-                    : 'bg-surface text-text-secondary hover:text-text-primary border border-border-subtle'
+                    ? 'bg-text-primary text-white shadow-md'
+                    : 'text-text-secondary hover:text-text-primary bg-black/5 hover:bg-black/10'
                 }`}
               >
                 {tab.label}
@@ -77,8 +77,8 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
           </div>
         </div>
 
-        {/* Product Cards Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        {/* Product Cards Grid - Clean 1:1 Aspect Ratio Products */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
           {filteredProducts.map((p) => (
             <ProductCard
               key={p.id}

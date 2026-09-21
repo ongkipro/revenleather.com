@@ -1,6 +1,7 @@
 import React from 'react';
 import {ArrowRight, ShieldCheck, Lock} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
+import {formatCheckoutUrl} from '~/lib/domain';
 
 interface CheckoutButtonProps {
   checkoutUrl?: string;
@@ -23,8 +24,9 @@ export function CheckoutButton({
   disabled = false,
 }: CheckoutButtonProps) {
   const handleCheckout = () => {
-    if (checkoutUrl) {
-      window.location.href = checkoutUrl;
+    const targetUrl = formatCheckoutUrl(checkoutUrl);
+    if (targetUrl) {
+      window.location.href = targetUrl;
     }
   };
 

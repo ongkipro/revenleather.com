@@ -52,41 +52,35 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcySrFspowahHCpCcyqz0EbGKknqcRxCPbKMHWw9Srg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcVbxiEHDZmuiECCcyqo6x8O5Qye1BSWCirRCPFsEfjg.jpg"
 seo:
-  title: "Reven Bonature Sling Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Bonature Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Bonature Sling Bag menggunakan material 100% kulit sapi asli pilihan. Kapasitas optimal untuk gadget dan perlengkapan harian. Bergaransi resmi 1 tahun."
 ---
 # Reven Bonature Sling Bag
-
-Bonature Bag by Reven Leather
-
-Material:  PULL-UP LEATHER // 100% FULL GRAIN LEATHER
+### Reven Bonature Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Pull-Up Leather)**
 
 Bonature Bag adalah tas selempang pria eksklusif yang dirancang untuk memberikan kesan elegan, maskulin, sekaligus fungsional. Dibuat dari kulit sapi asli berkualitas premium, tas ini menawarkan ketahanan luar biasa sekaligus tampilan mewah yang cocok dipakai untuk aktivitas harian maupun acara formal.Dengan desain minimalis namun elegan, Bonature Bag mampu melengkapi gaya pria modern yang mengutamakan kesederhanaan berkelas.
 
-### Features
-
-- 100% kulit sapi asli premium dengan daya tahan luar biasa.
+### Fitur & Keunggulan Utama
+- % kulit sapi asli premium dengan daya tahan luar biasa.
 - Resleting logam berkualitas tinggi yang kuat dan smooth.
 - Desain minimalis, maskulin, cocok untuk acara formal maupun kasual.
 - Kompak namun tetap luas untuk barang-barang penting.
 - Multifungsi – cocok untuk bekerja, perjalanan, atau kegiatan santai.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Pull-Up Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: T 25 cm x P 22 cm x L 7 cm
+- **Pilihan Warna**: Coklat & Hitam
+- **Model Penggunaan**: Tas Selempang Pria Premium
 
-- Bahan: Kulit Sapi Asli Full Grain
-- Ukuran: T 25 cm x P 22 cm x L 7 cm
-- Warna: Coklat & Hitam
-- Model: Tas Selempang Pria Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Bonature Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Garansi 100% Kulit Asli
-
-### Spesifikasi Ukuran
-
-- P: 22 cm x L: 7 cm x T: 25 cm
-
-Bonature Bag adalah tas kulit pria multifungsi yang praktis sekaligus elegan. Ukurannya ideal untuk menyimpan dompet, ponsel, kunci, hingga aksesoris harian tanpa terasa berat. Dengan jaminan kulit sapi asli premium, tas ini tidak hanya menunjang penampilan tetapi juga memberi kepastian kualitas yang tahan lama.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

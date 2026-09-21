@@ -53,43 +53,37 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpBpzI0jsRhCTWCcpN8IDlDpCoyxSQQ6e98gAVbZU5Q.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcprA87P9ogfHXZCcpN80HNRU9Owk3SxKv6bocNcJlQg.jpg"
 seo:
-  title: "Reven Gavin Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Gavin Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Gavin Wallet terbuat dari 100% kulit sapi asli premium yang tahan lama. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Gavin Wallet
-
-Gavin Wallet by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Gavin Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Reven Gavin Wallet adalah dompet kulit premium yang dirancang untuk pria modern dengan gaya maskulin dan berkelas. Terbuat dari kulit sapi asli berkualitas tinggi jenis Crazy Horse, dompet ini memiliki tekstur unik yang semakin menawan seiring waktu pemakaian. Dengan desain eksklusif dan ukuran pas 18,5 x 10,5 cm, Gavin Wallet mampu menyimpan uang dengan rapi tanpa membuatnya terlipat.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari 100% kulit sapi asli jenis Crazy Horse premium.
 - Desain eksklusif dengan tampilan elegan dan macho.
-- 2 ruang uang luas, memastikan uang tetap rapi dan aman.
-- 15 slot kartu untuk menyimpan berbagai kartu penting.
+- ruang uang luas, memastikan uang tetap rapi dan aman.
+- slot kartu untuk menyimpan berbagai kartu penting.
 - Tersedia slot STNK untuk fungsionalitas lebih.
 - Jahitan rapi & presisi, memberikan daya tahan maksimal.
 - Ukuran compact, praktis dibawa sehari-hari.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: Panjang 18,5 cm x Tinggi 10,5 cm
+- **Pilihan Warna**: Tan & Coklat
+- **Model Penggunaan**: Dompet Pria Kulit Premium
 
-- Bahan: 100% Kulit Sapi Asli Crazy Horse Full Grain
-- Ukuran: Panjang 18,5 cm x Tinggi 10,5 cm
-- Warna: Tan & Coklat
-- Model: Dompet Pria Kulit Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Gavin Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Leather
-- Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- P: 18,5 cm x T: 10,5 cm
-
-Reven Gavin Wallet tidak hanya awet dan tahan lama, tetapi juga tahan air dan api berkat bahan kulit asli berkualitas tinggi. Dengan desain maskulin dan slot penyimpanan yang lengkap, dompet ini menjadi pilihan ideal untuk pria yang mengutamakan gaya, fungsi, dan kualitas dalam satu genggaman.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

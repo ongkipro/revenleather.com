@@ -65,45 +65,43 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CuU9HV34dtGMHSXCuba3rfj1HwylY7Qyw2Mn8h1n7vg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CubvViWxnj8Z0S7Cuba4qWEHx4hOITSThP9OqDI7kg.jpg"
 seo:
-  title: "Reven Outlander Backpack - Reven Leather Official"
-  description: "Tas Ransel pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Outlander Backpack Kulit Sapi Asli - Reven Leather"
+  description: "Reven Outlander Backpack berbahan 100% kulit sapi asli kualitas premium. Ruang lapang untuk laptop dan dokumen kerja harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Outlander Backpack
-
-### Outlander Backpack by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Outlander Backpack by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Outlander Backpack adalah perpaduan sempurna antara gaya, fungsionalitas, dan kualitas premium. Dibuat dari kulit sapi asli yang kokoh, tas ini hadir dalam tiga pilihan warna elegan: Coklat, Tan (Crazy Horse dengan efek vintage), dan Hitam (finishing Natural). Dengan desain stylish dan material berkualitas, Outlander cocok digunakan untuk bekerja, kuliah, maupun traveling.
 
-### Features
-
-- 1 ruang utama luas dengan slot khusus laptop.
-- 1 ruang tambahan di bagian depan (muat tablet) dengan sekat bolpoin & ponsel.
-- 1 ruang kecil dengan penutup magnet untuk nota/kertas penting.
-- 1 ruang tambahan kecil di bagian depan untuk akses cepat.
+### Fitur & Keunggulan Utama
+- ruang utama luas dengan slot khusus laptop.
+- ruang tambahan di bagian depan (muat tablet) dengan sekat bolpoin & ponsel.
+- ruang kecil dengan penutup magnet untuk nota/kertas penting.
+- ruang tambahan kecil di bagian depan untuk akses cepat.
 - Bahan dalam menggunakan furing.
 - Logo Reven berbahan zinc alloy eksklusif & tahan lama.
 - Dilengkapi handle kulit di bagian atas untuk kenyamanan ekstra.
+- **Bahan**: Kulit Sapi Asli (Crazy Horse & Natural)
+- **Ukuran**: P 30 cm x L 12 cm x T 40 cm
+- **Warna**: Coklat, Tan (Crazy Horse), Hitam (Natural)
+- **Model**: Backpack Laptop Premium
+- **Panjang**: 30 cm
+- **Lebar**: 12 cm
+- **Tinggi**: 40 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Tan, Brown
+- **Model Penggunaan**: Backpack / Tas Ransel
 
-- Bahan: Kulit Sapi Asli (Crazy Horse & Natural)
-- Ukuran: P 30 cm x L 12 cm x T 40 cm
-- Warna: Coklat, Tan (Crazy Horse), Hitam (Natural)
-- Model: Backpack Laptop Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Outlander Backpack Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 30 cm
-- Lebar: 12 cm
-- Tinggi: 40 cm
-
-Outlander Backpack adalah tas kerja & laptop premium yang menghadirkan kombinasi fungsi dan gaya elegan. Dengan ruang laptop khusus, tambahan kompartemen depan, hingga detail eksklusif seperti logo zinc alloy, tas ini tidak hanya praktis tetapi juga stylish. Handle di bagian atas memberikan fleksibilitas pemakaian, membuatnya ideal untuk aktivitas harian para profesional modern.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

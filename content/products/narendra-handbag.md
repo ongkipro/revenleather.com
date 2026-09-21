@@ -60,47 +60,46 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpuASucCuXLfWlCcpzeF1f9yZtb4FQRSVsrzLoXxotw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccpuki60C1KTuCwDCcpzez1pApPL2E6TOKlUJYiipJo4Q.jpg"
 seo:
-  title: "Reven Narendra Handbag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Narendra Handbag Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Narendra Handbag berbahan material 100% kulit sapi asli kualitas terbaik. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Narendra Handbag
-
-## Narendra Handbag by Reven Leather
+### Reven Narendra Handbag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Material : CRAZY HORSE LEATHER + WOVEN TEXTURE // 100% FULL GRAIN LEATHER
-
 Narendra Handbag adalah clutch bag pria premium yang menggabungkan kepraktisan dan estetika modern. Dibuat dari kulit sapi asli jenis Crazy Horse dengan tekstur woven elegan, tas ini menghadirkan tampilan urban classic yang cocok untuk berbagai aktivitas: rapat penting, santai di akhir pekan, hingga acara formal.Dengan desain kompak namun fungsional, Narendra Handbag dilengkapi slot kartu, ruang foto, hingga resleting tambahan yang membuat penyimpanan lebih rapi dan aman. Finishing full leather di bagian dalam serta soft padding protection memberikan kenyamanan maksimal saat digenggam.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari kulit sapi asli Crazy Horse premium dengan woven texture elegan
-- 2 kompartemen utama (depan & belakang) dengan total 12 slot kartu (6 di tiap kompartemen)
+- kompartemen utama (depan & belakang) dengan total 12 slot kartu (6 di tiap kompartemen)
 - Tambahan slot foto (kompartemen depan) & ruang resleting (kompartemen belakang)
 - Finishing full kulit bagian dalam dan luar untuk kesan premium
 - Resleting berkualitas tinggi dengan finishing brush
 - Emboss Reven eksklusif di bagian depan
 - Soft padding protection pada bagian luar untuk kenyamanan saat dipegang
 - Desain urban classic, cocok untuk gaya profesional maupun santai
+- **Bahan**: Kulit Sapi Crazy Horse Full Grain + Woven Texture
+- **Ukuran**: P 22 cm x L 4,5 cm x T 14 cm
+- **Warna**: Brown & Black Premium
+- **Model**: Handbag / Clutch Bag Pria Premium
+- Tali Clutch
+- **Panjang**: 22 cm
+- **Lebar**: 4,5 cm
+- **Tinggi**: 14 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Tan, Brown
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Crazy Horse Full Grain + Woven Texture
-- Ukuran: P 22 cm x L 4,5 cm x T 14 cm
-- Warna: Brown & Black Premium
-- Model: Handbag / Clutch Bag Pria Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Narendra Handbag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- 1 Tali Clutch
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Leather
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 22 cm
-- Lebar: 4,5 cm
-- Tinggi: 14 cm
-
-Narendra Handbag bukan hanya sekadar clutch bag pria, tetapi simbol kesempurnaan desain dan fungsionalitas. Tekstur woven yang elegan membuatnya tampil beda dan berkelas, menjadi partner sempurna bagi pria modern dengan mobilitas tinggi.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

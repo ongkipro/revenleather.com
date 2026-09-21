@@ -15,12 +15,12 @@ export const Heading: React.FC<HeadingProps> = ({
   ...props
 }) => {
   const variants = {
-    display: 'font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.08]',
+    display: 'font-display text-4xl sm:text-5xl md:text-6xl tracking-wide leading-[1.08]',
     h1: 'font-serif text-3xl sm:text-4xl md:text-5xl tracking-tight leading-[1.12]',
     h2: 'font-serif text-2xl sm:text-3xl md:text-4xl tracking-tight leading-[1.2]',
     h3: 'font-serif text-xl sm:text-2xl md:text-3xl leading-snug',
     h4: 'font-sans font-semibold text-lg md:text-xl tracking-tight',
-    subheading: 'font-sans text-xs uppercase tracking-widest text-accent-cognac font-bold',
+    subheading: 'font-mono text-xs uppercase tracking-[0.25em] text-accent-cognac font-medium',
   };
 
   return (

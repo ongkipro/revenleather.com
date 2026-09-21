@@ -61,45 +61,43 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeK35SgRofQ7LrqCeKYSdk9Qb1gDuTTR6YABkGwXEA.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeA3j9FHKyC6LaaCeKYSBW4QCkw5rVR2Cy9FlixQfZrw.jpg"
 seo:
-  title: "Reven Rogue Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Rogue Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Rogue Wallet terbuat dari 100% kulit sapi asli premium yang tahan lama. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Rogue Wallet
-
-### Rogue Wallet by Reven Leather
-
-Material:  PULL UP LEATHER // 100% FULL GRAIN LEATHER.
+### Reven Rogue Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Pull-Up Leather)**
 
 Rogue Wallet adalah dompet pria eksklusif yang dibuat dari kulit sapi asli premium. Dengan desain elegan dan eksklusif, dompet ini dikerjakan oleh penjahit berpengalaman sehingga menghasilkan kualitas terbaik.Dilengkapi dengan 16 slot kartu, dompet ini mampu menyimpan banyak kartu dengan rapi dan praktis. Selain itu, terdapat hidden slot, slot STNK/coin, serta photo slot yang menambah fungsi penyimpanan lebih lengkap. Ukurannya yang compact membuat dompet ini nyaman dibawa ke mana saja, cocok untuk kuliah, kerja, hingga travelling.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Bahan kulit asli premium, tahan api & air
-- 16 slot kartu
+- slot kartu
 - Hidden slot rahasia
 - STNK/coin slot untuk fleksibilitas penyimpanan
-- 1 photo slot
+- photo slot
 - Desain elegan & eksklusif dengan jahitan presisi
 - Ukuran compact, nyaman dibawa sehari-hari
+- **Bahan**: Premium Quality Leather (Kulit Sapi Asli)
+- **Ukuran**: P 10 cm x T 12,5 cm x L 1,5 cm
+- **Warna**: Hitam & Coklat Elegan
+- **Model**: Dompet Lipat Pria Premium
+- **Panjang**: 10 cm
+- **Tinggi**: 12,5 cm
+- **Lebar**: 1,5 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Pull-Up Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown, Tan
+- **Model Penggunaan**: Dompet & Wallet
 
-- Bahan: Premium Quality Leather (Kulit Sapi Asli)
-- Ukuran: P 10 cm x T 12,5 cm x L 1,5 cm
-- Warna: Hitam & Coklat Elegan
-- Model: Dompet Lipat Pria Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Rogue Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 10 cm
-- Tinggi: 12,5 cm
-- Lebar: 1,5 cm
-
-Rogue Wallet adalah dompet kulit asli premium dengan fungsi lengkap dan desain eksklusif. Dengan banyak slot kartu, hidden slot, hingga ruang khusus STNK/coin, dompet ini menjadi pilihan ideal untuk pria modern yang aktif dan stylish.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

@@ -81,47 +81,39 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeA3j9FHKyC6LaaCeK6p7dURZS1vcGRrOUp1HcMrnGAQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeKdFWtKOoeQi6pCeK6yUFCLhDtNhRKCNfQcLQQmoWg.jpg"
 seo:
-  title: "Reven Aslan Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Aslan Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Aslan Wallet terbuat dari 100% kulit sapi asli premium yang tahan lama. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Aslan Wallet
-
-Aslan Wallet by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Aslan Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Reven Aslan Wallet adalah dompet kulit premium dengan desain vintage khas kulit Crazy Horse. Kulit jenis ini memiliki karakter unik yang semakin menawan seiring waktu pemakaian: ketika ditarik atau tertekuk, warnanya akan sedikit lebih terang, menampilkan kesan natural dan klasik.
-
 Aslan Wallet hadir dengan double kancing yang kuat untuk keamanan ekstra, dilengkapi slot foto, ruang uang utama, 6 slot kartu, serta 4 slot khusus STNK. Kombinasi sempurna antara gaya elegan, fungsi praktis, dan kualitas premium dari kulit sapi asli.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari kulit sapi asli jenis Crazy Horse premium.
 - Tekstur vintage yang semakin estetik dengan pemakaian.
 - Double kancing pengunci untuk keamanan lebih.
 - Slot foto elegan untuk menyimpan identitas atau gambar berharga.
-- 6 slot kartu praktis untuk berbagai kebutuhan.
-- 4 slot STNK khusus yang rapi dan presisi.
+- slot kartu praktis untuk berbagai kebutuhan.
+- slot STNK khusus yang rapi dan presisi.
 - Jahitan kuat & detail presisi.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: Terbuka: 28,5 cm x 12,5 cm
+ ● Tertutup: 9,5 cm x 12 cm
+- **Pilihan Warna**: Tan & Brown
+- **Model Penggunaan**: Dompet Kulit Vintage Pria
 
-- Bahan: 100% Kulit Sapi Asli Crazy Horse Full Grain
-- Ukuran (terbuka): P 28,5 cm x T 12,5 cm
-- Ukuran (tertutup): P 9,5 cm x T 12 cm
-- Warna: Tan & Brown
-- Model: Dompet Kulit Vintage Pria
+### Paket Pembelian & Kelengkapan
+- 1x Reven Aslan Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Leather
-- Garansi 100% Kulit Asli
-
-### Spesifikasi Ukuran
-
-- Terbuka: 28,5 cm x 12,5 cm
-- Tertutup: 9,5 cm x 12 cm
-
-Aslan Wallet bukan sekadar dompet, tetapi representasi gaya klasik yang maskulin. Dengan kulit Crazy Horse yang semakin indah seiring waktu, dompet ini awet, tahan lama, dan cocok dipakai untuk aktivitas sehari-hari.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {Link} from 'react-router';
-import {Plus, ShieldCheck} from 'lucide-react';
+import {Plus} from 'lucide-react';
 import {Price} from '~/components/ui/Price';
 import {Badge} from '~/components/ui/Badge';
 import {Button} from '~/components/ui/Button';
@@ -37,11 +37,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const isAvailable = activeVariant ? activeVariant.availableForSale : product.availableForSale;
 
   return (
-    <div className="group flex flex-col bg-surface rounded-2xl border border-border-subtle hover:border-border-strong hover:shadow-md transition-all duration-300 overflow-hidden relative select-none">
-      {/* 3:4 Aspect Media Viewport */}
+    <div className="group flex flex-col bg-transparent select-none">
+      {/* 1:1 Aspect Ratio Image Frame - Clean No Border */}
       <Link
         to={`/products/${product.handle}`}
-        className="relative aspect-[3/4] w-full overflow-hidden bg-surface-elevated block"
+        className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#F5F2ED] block"
       >
         {primaryImage ? (
           <>
@@ -49,103 +49,102 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               src={primaryImage}
               alt={product.title}
               loading="lazy"
-              className="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-105"
+              className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
             {secondaryImage && secondaryImage !== primaryImage && (
               <img
                 src={secondaryImage}
-                alt={`${product.title} - Tampilan Alternatif`}
+                alt={`${product.title} - Alternatif`}
                 loading="lazy"
                 className="w-full h-full object-cover object-center transition-opacity duration-500 ease-out absolute inset-0 opacity-0 group-hover:opacity-100"
               />
             )}
           </>
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-surface-elevated text-text-muted font-serif text-lg">
+          <div className="w-full h-full flex items-center justify-center text-text-muted font-serif text-base">
             Reven Leather
           </div>
         )}
 
-        {/* Top Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10 pointer-events-none">
-          <Badge variant="cognac" size="sm">
-            100% Kulit Asli
-          </Badge>
-          {!isAvailable && (
-            <Badge variant="warning" size="sm">
+        {/* Status Badge (Only shown when out of stock) */}
+        {!isAvailable && (
+          <div className="absolute top-3 left-3 z-10">
+            <Badge variant="warning" size="sm" className="bg-black/75 text-white backdrop-blur-md border-0 text-[10px]">
               Stok Habis
             </Badge>
-          )}
-        </div>
+          </div>
+        )}
+
+        {/* Quick Add Floating Trigger on Hover */}
+        {onQuickAdd && isAvailable && (
+          <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+            <Button
+              variant="dark"
+              size="icon"
+              isLoading={isLoading}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onQuickAdd(activeVariant?.id || product.id);
+              }}
+              aria-label={`Tambah ${product.title} ke keranjang`}
+              className="h-9 w-9 rounded-full bg-white text-text-primary shadow-md hover:bg-accent-cognac hover:text-white transition-all duration-200 border-0"
+            >
+              <Plus className="w-4 h-4" />
+            </Button>
+          </div>
+        )}
       </Link>
 
-      {/* Product Content Details */}
-      <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between gap-3">
-        <div>
-          {/* Swatches Pill bar */}
-          {variants.length > 1 && (
-            <div className="flex items-center gap-1.5 mb-2.5 overflow-x-auto pb-1 scrollbar-none">
-              {variants.slice(0, 5).map((v, idx) => {
-                const optValue = v.selectedOptions?.[0]?.value || v.title;
-                const isSelected = idx === selectedVariantIndex;
-                return (
-                  <button
-                    key={v.id}
-                    onClick={() => setSelectedVariantIndex(idx)}
-                    title={optValue}
-                    className={`text-[10px] px-2 py-0.5 rounded-full border transition-all cursor-pointer ${
-                      isSelected
-                        ? 'border-accent-cognac bg-accent-cognac/10 text-accent-cognac font-bold ring-1 ring-accent-cognac'
-                        : 'border-border-subtle bg-canvas text-text-secondary hover:border-text-secondary'
-                    }`}
-                  >
-                    {optValue}
-                  </button>
-                );
-              })}
-              {variants.length > 5 && (
-                <span className="text-[10px] font-mono text-text-muted">
-                  +{variants.length - 5}
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* Title */}
-          <Link
-            to={`/products/${product.handle}`}
-            className="block font-serif text-base sm:text-lg font-medium text-text-primary hover:text-accent-cognac transition-colors line-clamp-2 leading-snug"
-          >
-            {product.title}
-          </Link>
-
-          {/* Reassurance Micro-spec */}
-          <div className="flex items-center gap-1 text-[11px] text-text-muted mt-1">
-            <ShieldCheck className="w-3 h-3 text-accent-brass" />
-            <span>Garansi 1 Tahun</span>
+      {/* Product Content Details - Clean, Spacious, No Box Lines */}
+      <div className="pt-3.5 pb-1 flex flex-col flex-1 justify-between gap-1.5">
+        {/* Variant Swatch Options (Clean dots or minimal pills) */}
+        {variants.length > 1 && (
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
+            {variants.slice(0, 4).map((v, idx) => {
+              const optValue = v.selectedOptions?.[0]?.value || v.title;
+              const isSelected = idx === selectedVariantIndex;
+              return (
+                <button
+                  key={v.id}
+                  onClick={() => setSelectedVariantIndex(idx)}
+                  title={optValue}
+                  className={`text-[10px] px-2 py-0.5 rounded-full transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-text-primary text-white font-medium'
+                      : 'text-text-secondary hover:text-text-primary bg-black/5'
+                  }`}
+                >
+                  {optValue}
+                </button>
+              );
+            })}
+            {variants.length > 4 && (
+              <span className="text-[10px] font-mono text-text-muted">
+                +{variants.length - 4}
+              </span>
+            )}
           </div>
-        </div>
+        )}
 
-        {/* Pricing & Quick Add Button */}
-        <div className="pt-2 border-t border-border-subtle/50 flex items-center justify-between gap-2">
+        {/* Product Title */}
+        <Link
+          to={`/products/${product.handle}`}
+          className="block font-serif text-base sm:text-lg font-normal text-text-primary hover:text-accent-cognac transition-colors line-clamp-1 leading-snug"
+        >
+          {product.title}
+        </Link>
+
+        {/* Pricing - Clean Without Dividing Border Line */}
+        <div className="flex items-center justify-between pt-0.5">
           <Price
             amount={minPrice}
             compareAtAmount={compareAtPrice}
             size="sm"
           />
-
-          {onQuickAdd && isAvailable && (
-            <Button
-              variant="outline"
-              size="icon"
-              isLoading={isLoading}
-              onClick={() => onQuickAdd(activeVariant?.id || product.id)}
-              aria-label={`Tambah ${product.title} ke keranjang`}
-              className="h-8 w-8 rounded-full shrink-0 border-border-strong hover:bg-accent-cognac hover:text-white hover:border-accent-cognac"
-            >
-              <Plus className="w-4 h-4" />
-            </Button>
-          )}
+          <span className="text-[10px] font-mono text-text-muted">
+            100% Cowhide
+          </span>
         </div>
       </div>
     </div>

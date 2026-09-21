@@ -1,10 +1,10 @@
-import React from 'react';
-import {SearchX, MessageCircle, ArrowRight, Sparkles} from 'lucide-react';
+import {SearchX, MessageCircle, ArrowRight} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 
 interface ZeroSearchResultProps {
   query: string;
   onSelectSuggestion: (keyword: string) => void;
+  isDark?: boolean;
 }
 
 const TRENDING_SEARCHES = [
@@ -19,23 +19,42 @@ const TRENDING_SEARCHES = [
 export function ZeroSearchResult({
   query,
   onSelectSuggestion,
+  isDark = false,
 }: ZeroSearchResultProps) {
   return (
     <div className="py-8 px-4 text-center">
-      <div className="w-12 h-12 rounded-full bg-surface-elevated border border-border-subtle flex items-center justify-center mx-auto mb-3 text-text-tertiary">
+      <div
+        className={`w-12 h-12 rounded-full border flex items-center justify-center mx-auto mb-3 ${
+          isDark
+            ? 'bg-white/[0.05] border-white/10 text-[#C29B4A]'
+            : 'bg-surface-elevated border-border-subtle text-text-tertiary'
+        }`}
+      >
         <SearchX className="w-6 h-6" />
       </div>
 
-      <h3 className="font-serif text-lg text-text-primary font-normal mb-1">
+      <h3
+        className={`font-serif text-lg font-normal mb-1 ${
+          isDark ? 'text-[#F8F5F0]' : 'text-text-primary'
+        }`}
+      >
         Tidak Ditemukan Hasil
       </h3>
-      <p className="text-xs text-text-secondary max-w-sm mx-auto mb-5 font-light">
+      <p
+        className={`text-xs max-w-sm mx-auto mb-5 font-light ${
+          isDark ? 'text-neutral-400' : 'text-text-secondary'
+        }`}
+      >
         Tidak ada produk atau koleksi kulit yang cocok dengan kata kunci &ldquo;{query}&rdquo;. Coba periksa ejaan atau gunakan saran pencarian populer di bawah ini.
       </p>
 
       {/* Trending Search Chips */}
       <div className="mb-6">
-        <span className="text-[11px] uppercase tracking-wider font-semibold text-text-tertiary block mb-2.5">
+        <span
+          className={`text-[10px] uppercase tracking-wider font-semibold block mb-2.5 font-mono ${
+            isDark ? 'text-[#C29B4A]' : 'text-text-tertiary'
+          }`}
+        >
           Pencarian Populer:
         </span>
         <div className="flex flex-wrap items-center justify-center gap-2">
@@ -44,9 +63,12 @@ export function ZeroSearchResult({
               key={keyword}
               type="button"
               onClick={() => onSelectSuggestion(keyword)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs bg-surface-elevated text-text-secondary hover:text-accent-cognac hover:border-accent-cognac border border-border-subtle transition-all cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer border ${
+                isDark
+                  ? 'bg-white/[0.05] border-white/10 text-neutral-300 hover:text-white hover:border-[#C29B4A]/50'
+                  : 'bg-surface-elevated text-text-secondary hover:text-accent-cognac hover:border-accent-cognac border-border-subtle'
+              }`}
             >
-              <Sparkles className="w-3 h-3 text-accent-cognac" />
               <span>{keyword}</span>
             </button>
           ))}
@@ -54,15 +76,27 @@ export function ZeroSearchResult({
       </div>
 
       {/* Direct WhatsApp Customer Care Handoff */}
-      <div className="pt-4 border-t border-border-subtle/70 max-w-sm mx-auto">
-        <p className="text-xs text-text-tertiary mb-2 font-light">
+      <div
+        className={`pt-4 border-t max-w-sm mx-auto ${
+          isDark ? 'border-white/10' : 'border-border-subtle/70'
+        }`}
+      >
+        <p
+          className={`text-xs mb-2 font-light ${
+            isDark ? 'text-neutral-400' : 'text-text-tertiary'
+          }`}
+        >
           Mencari model atau ukuran kustom tertentu?
         </p>
         <a
           href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20mencari%20produk%20kulit%20dengan%20spesifikasi%20khusus"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-emerald-600/10 text-emerald-700 hover:bg-emerald-600/20 text-xs font-semibold border border-emerald-600/20 transition-colors"
+          className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+            isDark
+              ? 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 border-emerald-500/30'
+              : 'bg-emerald-600/10 text-emerald-700 hover:bg-emerald-600/20 border-emerald-600/20'
+          }`}
         >
           <MessageCircle className="w-4 h-4" />
           <span>Tanyakan ke CS WhatsApp Reven Leather</span>

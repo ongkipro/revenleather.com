@@ -53,42 +53,40 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CrA0SGbeYCwd0VRCrAAo2kRIlZvxTASiaMEkBGApBfsg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CrH9JqqsJoPx0jCCrAAoz7eDFEgUVtQ86jsUNXfVodHg.jpg"
 seo:
-  title: "Reven Mahawira Mini Pouch - Reven Leather Official"
-  description: "Minipouch pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Mahawira Mini Pouch Kulit Sapi Asli - Reven Leather"
+  description: "Reven Mahawira Mini Pouch menggunakan material 100% kulit sapi asli pilihan. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Mahawira Mini Pouch
-
-### Mahawira Mini Pouch by Reven Leather
-
-Material: NAPPA WOVEN LEATHER // 100% FULL GRAIN LEATHER
+### Reven Mahawira Mini Pouch by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Nappa Woven Leather)**
 
 Mahawira Mini Pouch adalah dompet eksklusif dengan desain elegan dan fungsional, terbuat dari kulit sapi asli berkualitas tinggi. Tekstur anyaman pada bagian luar memberikan kesan berkelas dan kokoh, sementara bagian dalam dilapisi dengan kulit Nappa yang lembut untuk kenyamanan premium.
 
-### Features
-
-- 19 slot kartu presisi untuk kebutuhan sehari-hari
-- 4 slot uang kertas luas agar tetap rapi
-- 1 slot beresleting untuk koin atau barang kecil
+### Fitur & Keunggulan Utama
+- slot kartu presisi untuk kebutuhan sehari-hari
+- slot uang kertas luas agar tetap rapi
+- slot beresleting untuk koin atau barang kecil
 - Hand grip ergonomis yang nyaman digenggam
 - Resleting YKK yang kuat dan awet
+- **Bahan**: Kulit Sapi Asli – Tekstur Anyaman luar, Nappa bagian dalam
+- **Ukuran**: P 20 cm x T 11 cm
+- **Warna**: Coklat dan Hitam
+- **Detail**: Resleting YKK, hand grip nyaman
+- **Panjang**: 20 cm
+- **Tinggi**: 11 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Nappa Woven Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Asli – Tekstur Anyaman luar, Nappa bagian dalam
-- Ukuran: P 20 cm x T 11 cm
-- Warna: Coklat dan Hitam
-- Detail: Resleting YKK, hand grip nyaman
+### Paket Pembelian & Kelengkapan
+- 1x Reven Mahawira Mini Pouch Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Sertifikat Leather
-- Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 20 cm
-- Tinggi: 11 cm
-
-Mahawira Mini Pouch adalah jawaban bagi pria modern yang membutuhkan dompet multifungsi tanpa mengorbankan gaya. Dengan banyak slot kartu, ruang uang yang luas, hingga desain elegan dengan hand grip, pouch ini praktis dipakai untuk berbagai acara, baik formal maupun kasual. Hadir dalam warna hitam dan coklat, Mahawira siap melengkapi gaya Anda dengan sentuhan elegan dan maskulin.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

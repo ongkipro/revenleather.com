@@ -83,7 +83,7 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeKqZ3DRTrhjf1TCeK6KeiCEZHvx8jS3uh26EKFJwcQ.jpg"
 seo:
   title: "Reven Gatot Kaca Genuine Leather Belt - Reven Leather"
-  description: "Ikat pinggang pria kulit sapi asli ukuran ekstra 150 cm (XL). Kepala gesper solid antikarat dan bergaransi resmi 1 tahun."
+  description: "Reven Gatot Kaca Genuine Leather Belt berbahan 100% kulit sapi asli pilihan. Gesper logam solid tahan lama untuk pemakaian harian. Bergaransi resmi 1 tahun."
 ---
 # Reven Gatot Kaca Genuine Leather Belt
 
@@ -117,3 +117,4 @@ Gatot Kaca Belt adalah ikat pinggang kulit sapi asli kualitas premium yang diran
 
 ### Jaminan Garansi Resmi 1 Tahun
 Garansi Resmi 1 Tahun untuk keutuhan kulit dan ketahanan kepala gesper logam. Jaminan 100% uang kembali jika bukan kulit sapi asli.
+

@@ -88,47 +88,45 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpraHjdqHC19kCcpJGCjMHXOQIQDQrfIQREA5mcPg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpuASucCuXLfWlCcpJGBK9YcARViTCMyMW2lmc1Q.jpg"
 seo:
-  title: "Reven Lisbon Handbag - Reven Leather Official"
-  description: "Handbag pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Lisbon Handbag Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Lisbon Handbag terbuat dari 100% kulit sapi asli premium yang tahan lama. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Lisbon Handbag
-
-### Lisbon Handbag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Lisbon Handbag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Lisbon adalah produk terbaru dari Reven Leather yang hadir sebagai handbag pria dengan desain kekinian. Cocok digunakan oleh kalangan anak muda hingga dewasa, baik di acara formal maupun santai. Handbag ini tidak hanya menonjolkan fungsi, tetapi juga menghadirkan gaya stylish dengan karakter warna yang kuat.Lisbon bisa digunakan dengan 2 model pemakaian: ditenteng sebagai handbag atau menggunakan strap tangan untuk tampilan lebih fleksibel.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Desain kekinian, compact, dan stylish.
-- Bisa digunakan dengan 2 gaya: handbag & strap tangan.
-- 3 kompartemen utama untuk barang harian.
+- **Bisa digunakan dengan 2 gaya**: handbag & strap tangan.
+- kompartemen utama untuk barang harian.
 - Ruang dalam dilengkapi 6 slot kartu, 1 ruang beresleting, dan 1 ruang rahasia.
-- 1 ruang bagian depan + 1 ruang bagian belakang.
+- ruang bagian depan + 1 ruang bagian belakang.
 - Pegangan belakang yang ergonomis.
 - Detail aksesoris smooth zipper + texture zing alloy premium.
 - Hand grip nyaman dan tidak bikin pegal.
+- **Bahan**: Kulit Sapi Asli Crazy Horse Premium
+- **Bahan Dalam**: Suede
+- **Ukuran**: P 25 cm x L 4,5 cm x T 16 cm
+- **Warna**: Hijau, Hitam, Cokelat, Tan
+- **Model**: Handbag Pria Multi Style
+- **Panjang**: 25 cm
+- **Lebar**: 4,5 cm
+- **Tinggi**: 16 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown, Tan, Green, Dark Tan
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Asli Crazy Horse Premium
-- Bahan Dalam: Suede
-- Ukuran: P 25 cm x L 4,5 cm x T 16 cm
-- Warna: Hijau, Hitam, Cokelat, Tan
-- Model: Handbag Pria Multi Style
+### Paket Pembelian & Kelengkapan
+- 1x Reven Lisbon Handbag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 25 cm
-- Lebar: 4,5 cm
-- Tinggi: 16 cm
-
-Lisbon Handbag adalah pilihan tepat bagi pria yang ingin tampil rapi dan modern. Dengan 3 kompartemen utama dan slot kartu di bagian dalam, tas ini tidak hanya stylish tapi juga fungsional. Warna-warna unik seperti Tan, Hijau, Cokelat, dan Hitam memberikan karakter berbeda yang bisa menyesuaikan gaya personalmu.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

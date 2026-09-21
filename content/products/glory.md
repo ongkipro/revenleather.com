@@ -83,44 +83,42 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpBA7yYtsOsi6FCcpZIPktzQG5X87QOWR5ehFZwadag.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyaUa5sbmVaC0ZCcpZAspED1vfXdRRNOjY23kkYmCA.jpg"
 seo:
-  title: "Reven Glory Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Glory Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Glory Wallet terbuat dari 100% kulit sapi asli premium yang tahan lama. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Glory Wallet
-
-### Glory Wallet by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Glory Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Glory Wallet adalah dompet premium pria yang dibuat dari kulit sapi asli jenis Crazy Horse. Kulit ini terkenal memiliki karakter unik yang semakin lama dipakai justru akan terlihat lebih keren dan vintage. Dengan desain tanggung yang praktis, Glory Wallet dirancang untuk menyimpan uang, kartu, hingga dokumen kecil dengan aman. Cocok untuk pria modern yang menginginkan dompet kulit asli elegan, fungsional, dan tahan lama.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kulit sapi asli Crazy Horse dengan tekstur premium
-- 1 kantong uang utama
-- 1 kantong resleting untuk koin atau dokumen kecil
-- 9 slot kartu multifungsi
-- 1 slot foto transparan
+- kantong uang utama
+- kantong resleting untuk koin atau dokumen kecil
+- slot kartu multifungsi
+- slot foto transparan
 - Tekstur kulit mudah dibersihkan, cukup diusap bila tergores
+- **Bahan**: 100% Kulit Sapi Asli Crazy Horse
+- **Ukuran**: P 9 cm x T 13 cm x L 3 cm
+- **Warna**: Tan & Brown
+- **Model**: Dompet Lipat Premium
+- **Panjang**: 9 cm
+- **Tinggi**: 13 cm
+- **Lebar**: 3 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Black, Tan, Woxy Walnut, Woxy Brown
+- **Model Penggunaan**: Dompet & Wallet
 
-- Bahan: 100% Kulit Sapi Asli Crazy Horse
-- Ukuran: P 9 cm x T 13 cm x L 3 cm
-- Warna: Tan & Brown
-- Model: Dompet Lipat Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Glory Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Box Regular
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 9 cm
-- Tinggi: 13 cm
-- Lebar: 3 cm
-
-Glory Wallet adalah dompet kulit asli yang elegan sekaligus fungsional, menjadikan setiap pemakainya tampil lebih percaya diri. Dengan bahan kulit Crazy Horse premium, dompet ini tahan lama, stylish, dan semakin keren seiring waktu pemakaian.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

@@ -1,132 +1,136 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useRef} from 'react';
 import {Link} from 'react-router';
-import {ArrowRight, ShieldCheck, Award} from 'lucide-react';
+import {ArrowRight, Play, Pause} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 
-const HERO_SLIDES = [
-  {
-    title: 'Mahakarya Kulit Sapi Asli Indonesia',
-    subtitle:
-      'Dibuat dengan tangan dari 100% kulit sapi pilihan berkarakter tangguh. Perlindungan penuh bergaransi resmi 1 tahun.',
-    ctaText: 'Jelajahi Koleksi',
-    ctaLink: '/collections/handbag-clutch',
-    badge: 'Flagship Edition 2026',
-    image:
-      'https://cdn.shopify.com/s/files/1/0779/4281/6822/files/reven_adam_clutch_bag_01.webp?v=1726920000',
-  },
-  {
-    title: 'Karakter Tangguh Crazy Horse Leather',
-    subtitle:
-      'Membentuk guratan patina autentik yang semakin eksotis seiring pemakaian harian. Simbol prestise pria berkelas.',
-    ctaText: 'Lihat Sling Bag Pria',
-    ctaLink: '/collections/sling-bag',
-    badge: 'Authentic Patina Craft',
-    image:
-      'https://cdn.shopify.com/s/files/1/0779/4281/6822/files/reven_bima_sling_bag_01.webp?v=1726920000',
-  },
-];
-
 export const HeroBanner: React.FC = () => {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 7000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const slide = HERO_SLIDES[activeSlide];
+  const togglePlayback = () => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
 
   return (
-    <section className="relative w-full min-h-[620px] lg:min-h-[720px] bg-surface-dark flex items-center overflow-hidden">
-      {/* Background Image Container with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-r from-surface-dark/95 via-surface-dark/70 to-surface-dark/30 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface-dark via-transparent to-transparent z-10" />
-        <img
-          src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1920&q=85"
-          alt="Reven Leather Artisan Workshop"
-          loading="eager"
-          className="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out"
-        />
+    <section className="relative w-full h-[calc(100dvh-2rem)] sm:h-[calc(100dvh-2.25rem)] min-h-[580px] flex items-center justify-center bg-[#0E0C0A] text-white overflow-hidden select-none">
+      {/* 1. Full-Width Uncropped Video Background */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/videos/reven-hero-bg-poster.jpg"
+          className="w-full h-full object-cover object-center scale-[1.01] transition-transform duration-1000"
+          aria-label="Reven Leather - Time to Explore Outdoor Expedition Heritage Video"
+        >
+          <source src="/videos/reven-hero-bg.mp4" type="video/mp4" />
+        </video>
+
+        {/* Dual Cinematic Scrim Overlays - Lighter & crystal clear for video appreciation */}
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0E0C0A]/85 via-transparent to-[#0E0C0A]/80" />
       </div>
 
-      {/* Hero Content Container */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-        <div className="max-w-2xl space-y-6">
-          {/* Trust Pill */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-accent-brass text-xs font-semibold tracking-wider uppercase">
-            <Award className="w-3.5 h-3.5" />
-            <span>{slide.badge}</span>
-          </div>
+      {/* 2. Ambient Motion Control (Bottom Left - Refined Glass Capsule) */}
+      <div className="absolute bottom-5 left-5 lg:bottom-8 lg:left-8 z-20">
+        <button
+          onClick={togglePlayback}
+          aria-label={isPlaying ? 'Jeda video latar' : 'Putar video latar'}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-b from-white/[0.10] to-black/50 hover:from-white/[0.16] hover:to-black/70 backdrop-blur-xl border border-white/10 hover:border-[#C29B4A]/40 text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-all cursor-pointer shadow-lg"
+        >
+          {isPlaying ? (
+            <>
+              <Pause className="w-3 h-3 text-[#C29B4A]" />
+              <span className="hidden sm:inline">Gerak Sinematik</span>
+            </>
+          ) : (
+            <>
+              <Play className="w-3 h-3 text-[#C29B4A]" />
+              <span className="hidden sm:inline">Putar Gerak</span>
+            </>
+          )}
+        </button>
+      </div>
 
-          {/* Headline */}
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-normal tracking-tight leading-[1.06]">
-            {slide.title}
-          </h1>
+      {/* 3. Foreground Content Container (Responsive Vertical Balance) */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-16 text-center flex flex-col items-center justify-center">
+        {/* Vintage Hallmark Kicker - Pure Crisp Typography */}
+        <div className="text-[#C29B4A] text-[10px] sm:text-xs font-mono tracking-[0.35em] uppercase font-medium mb-5 sm:mb-7">
+          <span>Handcrafted Leathercraft • Est. 2018</span>
+        </div>
 
-          {/* Subtitle */}
-          <p className="text-neutral-300 text-base sm:text-lg md:text-xl font-sans font-light leading-relaxed max-w-xl">
-            {slide.subtitle}
-          </p>
+        {/* Main Headline */}
+        <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight leading-[1.06] sm:leading-[1.04] text-[#F8F5F0] mb-6 sm:mb-9 max-w-4xl">
+          Dibuat Presisi. <br />
+          <span className="italic font-light text-[#E5BA82]">Menua dengan Karakter.</span>
+        </h1>
 
-          {/* Action CTAs */}
-          <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <Button
-              asChild
-              variant="primary"
-              size="lg"
-              className="bg-accent-cognac hover:bg-accent-cognac/90 text-white rounded-full px-8 shadow-lg"
-            >
-              <Link to={slide.ctaLink} className="inline-flex items-center justify-center gap-2">
-                <span>{slide.ctaText}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
-
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-white/30 text-white hover:bg-white/10 hover:text-white rounded-full px-6"
-            >
-              <Link to="/products/grafir-nama">
-                Layanan Grafir Nama Laser
-              </Link>
-            </Button>
-          </div>
-
-          {/* Micro Reassurance Guarantees */}
-          <div className="pt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/15 text-xs text-neutral-300">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-accent-brass shrink-0" />
-              <span>Garansi Resmi 1 Tahun</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent-brass shrink-0" />
-              <span>100% Genuine Cowhide</span>
-            </div>
-            <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
-              <span className="w-2 h-2 rounded-full bg-accent-brass shrink-0" />
-              <span>Gratis Ongkir se-Indonesia</span>
-            </div>
-          </div>
+        {/* Single Refined Action CTA */}
+        <div className="flex items-center justify-center">
+          <Button
+            asChild
+            variant="primary"
+            size="lg"
+            className="bg-[#8F4820] hover:bg-[#783915] text-white font-medium rounded-full px-8 sm:px-10 h-12 sm:h-13 shadow-2xl hover:scale-105 transition-all text-xs sm:text-sm tracking-widest uppercase cursor-pointer"
+          >
+            <Link to="/collections/handbag-clutch" className="inline-flex items-center justify-center gap-3">
+              <span>Jelajahi Koleksi</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
         </div>
       </div>
 
-      {/* Slide Position Indicator */}
-      <div className="absolute bottom-6 right-6 z-20 hidden md:flex items-center gap-2">
-        {HERO_SLIDES.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setActiveSlide(idx)}
-            aria-label={`Pindah ke slide ${idx + 1}`}
-            className={`h-1.5 transition-all rounded-full cursor-pointer ${
-              idx === activeSlide ? 'w-8 bg-accent-brass' : 'w-2 bg-white/40'
-            }`}
-          />
-        ))}
+      {/* 4. Floating Discreet Atelier Spotlight (Bottom Right - Precision Atelier Plaque) */}
+      <div className="absolute bottom-5 right-5 lg:bottom-8 lg:right-8 z-20 hidden md:block">
+        <Link
+          to="/products/osiris-backpack"
+          className="inline-flex items-center gap-3.5 bg-[#0E0C0A]/85 backdrop-blur-2xl p-2.5 pr-4 rounded-xl border border-white/[0.12] hover:border-[#C29B4A]/60 shadow-[0_12px_36px_rgba(0,0,0,0.6)] hover:bg-[#0E0C0A]/95 transition-all duration-300 group select-none"
+        >
+          <div className="w-12 h-14 rounded-lg overflow-hidden bg-neutral-900 border border-white/10 shrink-0">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837"
+              alt="Reven Osiris Backpack Crazy Horse Leather"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+              loading="eager"
+            />
+          </div>
+          <div className="text-left space-y-0.5">
+            <div className="flex items-center gap-2">
+              <span className="text-[9px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
+                In Film
+              </span>
+              <span className="text-white/20 text-[10px]">•</span>
+              <span className="text-[11px] font-mono text-[#E5BA82] font-semibold">
+                Rp 1.380.000
+              </span>
+            </div>
+            <h4 className="font-serif text-sm font-normal text-[#F8F5F0] group-hover:text-[#E5BA82] transition-colors leading-tight">
+              Osiris Backpack
+            </h4>
+            <p className="text-[10px] text-neutral-400 font-light">
+              100% Crazy Horse Cowhide
+            </p>
+          </div>
+          <ArrowRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-white group-hover:translate-x-1 transition-all ml-1.5 shrink-0" />
+        </Link>
+      </div>
+
+      {/* 5. Scroll to Explore Hint */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-2 pointer-events-none opacity-70">
+        <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-neutral-400">
+          Gulir untuk Menjelajahi
+        </span>
+        <div className="w-px h-6 bg-gradient-to-b from-[#C29B4A] to-transparent animate-pulse" />
       </div>
     </section>
   );

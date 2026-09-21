@@ -56,45 +56,43 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpDmkR4jHzNCY3Ccp519JASjkLJ7FSB2DMzqcly1UMg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcprmMu6Fig2LwcCcp51D12DKvglgLT6qiOaG93305AQ.jpg"
 seo:
-  title: "Reven Jason Man Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Jason Man Wallet Dompet Kulit Asli - Reven Leather"
+  description: "Reven Jason Man Wallet menggunakan material 100% kulit sapi asli pilihan. Desain ramping dan nyaman disimpan di saku pakaian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Jason Man Wallet
-
-### Jason Wallet by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Jason Man Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Jason Wallet adalah dompet pria terbaru dari Reven Leather yang dirancang khusus untuk memenuhi kebutuhan gaya hidup modern. Dengan desain simple & slim, dompet ini menghadirkan kombinasi sempurna antara kepraktisan, gaya maskulin, dan ketahanan premium.Dibuat dari kulit sapi asli jenis Crazy Horse, Jason Wallet memiliki karakteristik yang semakin menarik seiring pemakaian. Bagian dalam dan luar dilapisi kulit asli berkualitas tinggi dengan finishing suede di bagian dalam, menambah kelembutan sekaligus daya tahan.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari kulit sapi asli jenis Crazy Horse
 - Desain slim & simple, mudah dibawa tanpa ribet
 - Embos tulisan Reven di bagian dalam
 - Logo Reven di bagian depan, memberikan sentuhan eksklusif
 - Bahan dalam kulit suede lembut & premium
+- **Bahan**: Kulit Sapi Asli – Crazy Horse Full Grain
+- **Ukuran**: P 11,5 cm x T 9 cm x L 1 cm (dalam keadaan tertutup)
+- **Warna**: Brown (Coklat Tua), Tan Gosong (Coklat Muda)
+- **Model**: Dompet Lipat Slim Pria
+- ruang utama untuk uang kertas
+- slot kartu
+- **Panjang**: 11,5 cm
+- **Tinggi**: 9 cm
+- **Lebar**: 1 cm (tertutup)
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Tan
+- **Model Penggunaan**: Dompet & Wallet
 
-- Bahan: Kulit Sapi Asli – Crazy Horse Full Grain
-- Ukuran: P 11,5 cm x T 9 cm x L 1 cm (dalam keadaan tertutup)
-- Warna: Brown (Coklat Tua), Tan Gosong (Coklat Muda)
-- Model: Dompet Lipat Slim Pria
+### Paket Pembelian & Kelengkapan
+- 1x Reven Jason Man Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Size & Compartments
-
-- 1 ruang utama untuk uang kertas
-- 6 slot kartu
-- Panjang: 11,5 cm
-- Tinggi: 9 cm
-- Lebar: 1 cm (tertutup)
-
-Jason Wallet adalah dompet kulit asli yang compact namun fungsional, ideal untuk pria aktif yang tetap ingin tampil elegan, praktis, dan stylish. Dengan material premium Crazy Horse dan desain slim, dompet ini menjadi aksesori wajib untuk gaya modern Anda.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

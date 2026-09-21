@@ -77,44 +77,30 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Lv0dYX5r8Ft0liLv0BzWEbLSSSWNtRa6aPl9V4Puudg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Lv0WYfd51WgOf1ULv0STyA47rPek2ZS82BJwI4gqPDFQ.jpg"
 seo:
-  title: "Reven Arcen Multi-Pocket Totebag - Reven Leather Official"
-  description: "Arcen Multi Pocket Tote Bag dirancang untuk pria modern yang mengutamakan kepraktisan tanpa meninggalkan gaya. Dibuat dari kulit sapi asli pilihan dengan f"
+  title: "Reven Arcen Multi-Pocket Totebag Kulit Asli - Reven Leather"
+  description: "Reven Arcen Multi-Pocket Totebag terbuat dari 100% kulit sapi asli premium. Ruang lega memuat laptop dan dokumen kerja harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Arcen Multi-Pocket Totebag
+### Reven Arcen Multi-Pocket Totebag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Cattivo Italian Inspired Leather)**
 
 Arcen Multi Pocket Tote Bag dirancang untuk pria modern yang mengutamakan kepraktisan tanpa meninggalkan gaya. Dibuat dari kulit sapi asli pilihan dengan finishing cattivo, tas ini memberikan kesan elegan, eksklusif, sekaligus maskulin. Desainnya cukup besar, cocok untuk aktivitas profesional sehari-hari maupun acara santai.Dengan material ringan namun kuat, Arcen menawarkan kenyamanan mobilitas tanpa mengorbankan daya tahan. Inovasi desainnya menghadirkan kombinasi fungsionalitas dan kepraktisan, sehingga pas digunakan sebagai daily carry premium untuk pria dinamis.
+Terbuat dari kulit sapi asli full grain dengan finishing cattivo leather
 
-Material: CATTIVO // 100% FULL GRAIN LEATHER
+### Fitur & Keunggulan Utama
 
-### Features
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Cattivo Italian Inspired Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: P 39 cm x L 18 cm x T 34 cm
+- **Pilihan Warna**: Black, Brown, Tan, Walnut Brown
+- **Model Penggunaan**: Totebag
 
-- Terbuat dari kulit sapi asli full grain dengan finishing cattivo leather
-- Pin Reven eksklusif di bagian depan
-- Extra strap dengan panjang adjustable up to 112 cm
-- Interior polyester lembut untuk kesan premium
-- Soft padding protection untuk kenyamanan & keamanan isi tas
-- 1 kompartemen utama dengan tambahan 1 kompartemen mini dibagian dalam serta 1 kompartemen untuk laptop
-- 2 pocket di bagian depan
-- Mini kompartemen di bagian belakang
+### Paket Pembelian & Kelengkapan
+- 1x Reven Arcen Multi-Pocket Totebag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
 
-### Overview
-
-- Bahan: Kulit Sapi Natural Full Grain + Cattivo Leather
-- Bahan Dalam: Polyester Premium
-- Ukuran: P 39 cm x L 18 cm x T 34 cm
-- Model: Totebag Pria Premium
-
-### Include / Kelengkapan
-
-- Extra strap dengan panjang adjustable up to 112 cm
-- Box Reguler
-- Free Dompet STNK Eksklusif
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 39 cm
-- Lebar: 18 cm
-- Tinggi: 34 cm
-
-Arcen Multi Pocket Totebag bukan sekadar tas, tapi sebuah investasi jangka panjang. Dengan desain cattivo elegan, ruang penyimpanan fungsional, dan material kulit asli premium, Arcen adalah simbol gaya, kualitas, dan kepercayaan diri untuk pria modern yang aktif.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

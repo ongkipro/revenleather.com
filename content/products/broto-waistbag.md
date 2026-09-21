@@ -76,47 +76,45 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyvF1B00aTATh4ACcy6DMnTUO844XFSxnbWfKNHPuA.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyDEqZA1RhxLf3Ccy6DPy41DduQuuQOi6zk4vBxyMgQ.jpg"
 seo:
-  title: "Reven Broto Waist Bag - Reven Leather Official"
-  description: "Waistbag pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Broto Waist Bag Waist Bag Kulit Asli - Reven Leather"
+  description: "Reven Broto Waist Bag berbahan material 100% kulit sapi asli kualitas terbaik. Nyaman dipakai di pinggang atau dada untuk esensial. Bergaransi resmi 1 tahun."
 ---
 # Reven Broto Waist Bag
-
-### Broto Waistbag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Broto Waist Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Broto Waistbag hadir dengan desain praktis dan material berkualitas tinggi. Terbuat dari kulit sapi asli dengan finishing Crazy Horse, tas ini memiliki karakter unik pada setiap produk, menjadikannya istimewa sekaligus elegan.Dengan ukuran ideal, Broto Waistbag memadukan fungsi dan gaya maskulin. Bagian dalam dilapisi polyester atau suede (dikirim random) yang kokoh dan lembut, menjaga barang-barang tetap aman.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kulit sapi asli premium dengan finishing Crazy Horse.
 - Interior berbahan polyester/suede (Dalam masa transisi Brand)
 - Resleting corn teeth berkualitas.
 - Pin Reven eksklusif berbahan zinc alloy.
-- 1 ruang utama luas dengan 1 ruang tambahan di dalamnya.
-- 1 ruang depan dengan pengancing magnet.
-- 1 ruang kecil depan beresleting.
-- 1 ruang belakang beresleting untuk keamanan ekstra.
+- ruang utama luas dengan 1 ruang tambahan di dalamnya.
+- ruang depan dengan pengancing magnet.
+- ruang kecil depan beresleting.
+- ruang belakang beresleting untuk keamanan ekstra.
+- **Bahan**: Kulit Sapi Asli Crazy Horse Premium
+- **Ukuran**: Panjang Atas 24 cm | Panjang Bawah 21 cm | Tinggi 16 cm | Lebar 5 cm
+- **Warna**: Tan & Coklat Elegan
+- **Model**: Waistbag Kulit Pria
+- **Panjang Atas**: 24 cm
+- **Panjang Bawah**: 21 cm
+- **Tinggi**: 16 cm
+- **Lebar**: 5 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Tan, Green, Black
+- **Model Penggunaan**: Waist Bag
 
-- Bahan: Kulit Sapi Asli Crazy Horse Premium
-- Ukuran: Panjang Atas 24 cm | Panjang Bawah 21 cm | Tinggi 16 cm | Lebar 5 cm
-- Warna: Tan & Coklat Elegan
-- Model: Waistbag Kulit Pria
+### Paket Pembelian & Kelengkapan
+- 1x Reven Broto Waist Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang Atas: 24 cm
-- Panjang Bawah: 21 cm
-- Tinggi: 16 cm
-- Lebar: 5 cm
-
-Broto Waistbag adalah tas kulit premium yang menggabungkan praktis, fungsional, dan elegan. Dengan banyak ruang penyimpanan dan detail eksklusif seperti pin zinc alloy Reven, waistbag ini cocok untuk menemani aktivitas harian maupun acara santai dengan gaya yang tetap berkelas.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

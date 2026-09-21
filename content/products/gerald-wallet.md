@@ -63,43 +63,41 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeTAHVNnPXZ7fjYCekCV3w4gTSoa5wSS6vG8r7kaXjqQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeTK6u3UmW3GL9RCekCVD1CQLLQP4EQPeS179MnGJF4g.jpg"
 seo:
-  title: "Reven Gerald Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Gerald Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Gerald Wallet berbahan material 100% kulit sapi asli kualitas terbaik. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Gerald Wallet
-
-### Gerald Wallet by Reven Leather
-
-Material:  PULL-UP LEATHER // 100% FULL GRAIN LEATHER
+### Reven Gerald Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Pull-Up Leather)**
 
 Gerald Wallet adalah dompet pria eksklusif yang terbuat dari bahan 100% kulit sapi asli berkualitas premium. Dibuat dengan desain elegan dan maskulin, dompet ini tidak hanya awet digunakan hingga bertahun-tahun, tetapi juga memberikan kesan mewah setiap kali digunakan.Dengan ukuran pas dan kapasitas luas, Gerald Wallet menjadi pilihan tepat bagi pria modern yang membutuhkan dompet praktis, stylish, sekaligus tahan lama.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari kulit sapi asli premium yang tahan lama.
 - Desain eksklusif sehingga terlihat elegan & berkelas.
-- Ukuran ideal: 10,5 x 14 cm, muat lebih banyak uang dengan rapi.
-- 2 ruang uang yang luas untuk menyimpan cash dengan aman.
-- 9 slot kartu fungsional, rapi & praktis.
+- **Ukuran ideal**: 10,5 x 14 cm, muat lebih banyak uang dengan rapi.
+- ruang uang yang luas untuk menyimpan cash dengan aman.
+- slot kartu fungsional, rapi & praktis.
 - Jahitan presisi dengan detail premium.
+- **Bahan**: Kulit Sapi Asli Premium
+- **Ukuran**: P 10,5 cm x T 14 cm
+- **Warna**: Hitam, Coklat, Tan
+- **Model**: Dompet Pria Elegan & Fungsional
+- **Panjang**: 10,5 cm
+- **Tinggi**: 14 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Pull-Up Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Tan, Brown
+- **Model Penggunaan**: Dompet & Wallet
 
-- Bahan: Kulit Sapi Asli Premium
-- Ukuran: P 10,5 cm x T 14 cm
-- Warna: Hitam, Coklat, Tan
-- Model: Dompet Pria Elegan & Fungsional
+### Paket Pembelian & Kelengkapan
+- 1x Reven Gerald Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 10,5 cm
-- Tinggi: 14 cm
-
-Gerald Wallet adalah dompet kulit asli premium dengan desain eksklusif, ukuran pas, serta ruang penyimpanan yang lengkap. Dengan 9 slot kartu, 2 ruang uang, dan material kulit asli yang tahan lama, dompet ini adalah pilihan tepat untuk pria modern yang ingin tampil rapi, elegan, sekaligus maskulin.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

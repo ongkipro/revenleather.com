@@ -10,17 +10,17 @@ interface VariantSelectorProps {
   onSelectVariant: (variant: VariantNode) => void;
 }
 
-const COLOR_MAP: Record<string, {hex: string; border: string}> = {
-  black: {hex: '#1C1917', border: '#44403C'},
-  hitam: {hex: '#1C1917', border: '#44403C'},
-  brown: {hex: '#582F0E', border: '#7F4F24'},
-  cokelat: {hex: '#582F0E', border: '#7F4F24'},
-  coklat: {hex: '#582F0E', border: '#7F4F24'},
-  tan: {hex: '#A35D2E', border: '#C08552'},
-  walnut: {hex: '#3B2314', border: '#5C3821'},
-  navy: {hex: '#1E293B', border: '#334155'},
-  green: {hex: '#14532D', border: '#166534'},
-  hijau: {hex: '#14532D', border: '#166534'},
+const COLOR_MAP: Record<string, {hex: string}> = {
+  black: {hex: '#1C1917'},
+  hitam: {hex: '#1C1917'},
+  brown: {hex: '#582F0E'},
+  cokelat: {hex: '#582F0E'},
+  coklat: {hex: '#582F0E'},
+  tan: {hex: '#A35D2E'},
+  walnut: {hex: '#3B2314'},
+  navy: {hex: '#1E293B'},
+  green: {hex: '#14532D'},
+  hijau: {hex: '#14532D'},
 };
 
 export function VariantSelector({
@@ -28,7 +28,6 @@ export function VariantSelector({
   selectedVariant,
   onSelectVariant,
 }: VariantSelectorProps) {
-  // If only 1 default variant, render minimal info
   const hasMultipleVariants = variants.length > 1;
 
   const getColorMeta = (title: string) => {
@@ -36,12 +35,12 @@ export function VariantSelector({
     for (const [key, meta] of Object.entries(COLOR_MAP)) {
       if (lower.includes(key)) return meta;
     }
-    return {hex: '#78716C', border: '#A8A29E'};
+    return {hex: '#78716C'};
   };
 
   return (
     <div className="space-y-4 my-6">
-      {/* Variant Selection (e.g. Warna Kulit) */}
+      {/* Variant Selection (Warna Kulit) - Clean Minimal Without Clunky Borders */}
       {hasMultipleVariants && (
         <div>
           <div className="flex items-center justify-between text-xs mb-2.5">
@@ -53,7 +52,7 @@ export function VariantSelector({
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {variants.map((v) => {
               const isSelected = v.id === selectedVariant.id;
               const isAvailable = v.availableForSale;
@@ -65,22 +64,21 @@ export function VariantSelector({
                   type="button"
                   disabled={!isAvailable}
                   onClick={() => onSelectVariant(v)}
-                  className={`group relative flex items-center gap-2.5 px-4 py-2.5 rounded-full border text-xs font-medium transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                  className={`group relative flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                     isSelected
-                      ? 'border-accent-cognac bg-surface ring-2 ring-accent-cognac/30 shadow-xs text-text-primary font-semibold'
-                      : 'border-border-strong bg-surface text-text-secondary hover:border-accent-cognac hover:text-text-primary'
+                      ? 'bg-text-primary text-white shadow-xs'
+                      : 'bg-surface-elevated text-text-secondary hover:text-text-primary hover:bg-black/10'
                   }`}
                 >
                   {/* Swatch Color Dot */}
                   <span
-                    className="w-4 h-4 rounded-full border shrink-0 flex items-center justify-center transition-transform group-hover:scale-110"
+                    className="w-3.5 h-3.5 rounded-full shrink-0 flex items-center justify-center transition-transform group-hover:scale-110 shadow-xs"
                     style={{
                       backgroundColor: colorMeta.hex,
-                      borderColor: colorMeta.border,
                     }}
                   >
                     {isSelected && (
-                      <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
+                      <Check className="w-2 h-2 text-white stroke-[3]" />
                     )}
                   </span>
 

@@ -56,19 +56,16 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CculLnuJIZ19iqeCcDuqjVZjNnwgavRsK23MhRkXMdkA.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDII6BdaU9jHtYCcDusuxGsVohAU3QN66DeZ6cciAfg.jpg"
 seo:
-  title: "Reven Ammar Sling Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Ammar Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Ammar Sling Bag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Ammar Sling Bag
-
-Ammar Bag by Reven Leather
-
-Material:  CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER.
+### Reven Ammar Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Ammar Bag adalah tas selempang pria eksklusif yang dibuat dari kulit sapi asli berkualitas premium. Dengan desain elegan dan ukuran yang pas, tas ini menawarkan ruang multifungsi untuk menyimpan barang-barang penting sehari-hari, mulai dari dompet, tablet, hingga gadget. Tekstur kulitnya yang natural dan tidak glossy membuat tas ini tahan terhadap goresan sekaligus memberi kesan mewah dan maskulin
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Dibuat dari bahan kulit sapi asli berkualitas premium, awet dan tahan lama.
 - Desain elegan & stylish, cocok untuk penggunaan sehari-hari.
 - Ukuran proporsional 30 x 23 cm, dapat menyimpan barang dengan aman.
@@ -77,16 +74,19 @@ Ammar Bag adalah tas selempang pria eksklusif yang dibuat dari kulit sapi asli b
 - Tahan air dan tahan api berkat material kulit asli berkualitas.
 - Tahan goresan, menjaga tampilan tetap keren meski sering dipakai.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: P 23cm x T 30cm
+- **Pilihan Warna**: Coklat & Tan (Coklat Muda)
+- **Model Penggunaan**: Tas Selempang Multifungsi
 
-- Bahan: Kulit Sapi Asli Natural Premium
-- Ukuran: P 23cm x T 30cm
-- Warna: Coklat & Tan (Coklat Muda)
-- Model: Tas Selempang Multifungsi
+### Paket Pembelian & Kelengkapan
+- 1x Reven Ammar Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

@@ -5,7 +5,7 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from '~/components/ui/Accordion';
-import {ShieldCheck, Sparkles, Layers, Box, CheckCircle2} from 'lucide-react';
+import {ShieldCheck, Layers, Box, CheckCircle2} from 'lucide-react';
 
 interface ProductAccordionsProps {
   productTitle?: string;
@@ -72,7 +72,7 @@ export function ProductAccordions({
         <AccordionItem value="capacity">
           <AccordionTrigger className="text-sm font-semibold text-text-primary">
             <span className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-accent-cognac" />
+              <Layers className="w-4 h-4 text-accent-cognac" />
               Kompartemen & Kapasitas
             </span>
           </AccordionTrigger>

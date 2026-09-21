@@ -55,45 +55,41 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDIazk5Pc1tCC3CcDBXDUZlXAlKSmOopXMVgX2TJw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcD7OcIHURkICnvCcDBXtz5wvmkzUbQdOuTvQorSyRcg.jpg"
 seo:
-  title: "Reven Vintage Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Vintage Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Vintage Wallet berbahan material 100% kulit sapi asli kualitas terbaik. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Vintage Wallet
-
-### Vintage Wallet by Reven Leather
-
-Material:  CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER.
+### Reven Vintage Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Reven Vintage Wallet dibuat dari bahan kulit sapi asli berkualitas premium jenis Crazy Horse. Kulit ini dikenal dengan karakteristiknya yang semakin lama dipakai justru semakin berkelas dan macho. Dengan desain eksklusif, dompet ini tidak hanya fungsional tetapi juga menghadirkan kesan elegan dan mewah setiap kali digunakan.
 
-### Features
-
-- 2 ruang uang luas untuk menyimpan lebih banyak uang tanpa harus dilipat
-- 6 slot kartu untuk kartu ATM, kartu identitas, dan lainnya
-- 1 ruang khusus untuk koin / nota agar tetap rapi
+### Fitur & Keunggulan Utama
+- ruang uang luas untuk menyimpan lebih banyak uang tanpa harus dilipat
+- slot kartu untuk kartu ATM, kartu identitas, dan lainnya
+- ruang khusus untuk koin / nota agar tetap rapi
 - Jahitan rapi dan presisi oleh pengrajin berpengalaman
 - Resleting kuat dan kunci pengaman yang kokoh
 - Dilengkapi tali rantai berbahan kulit untuk tampilan maskulin
 - Tahan air dan tahan api berkat material kulit asli premium
+- **Bahan**: 100% Kulit Sapi Asli Premium (Crazy Horse)
+- **Ukuran**: P 18 cm x L 9 cm
+- **Warna**: Coklat & Tan
+- **Panjang**: 18 cm
+- **Lebar**: 9 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Tan
+- **Model Penggunaan**: Dompet & Wallet
 
-- Bahan: 100% Kulit Sapi Asli Premium (Crazy Horse)
-- Ukuran: P 18 cm x L 9 cm
-- Warna: Coklat & Tan
+### Paket Pembelian & Kelengkapan
+- 1x Reven Vintage Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Regular
-- Sertifikat Leather
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 18 cm
-- Lebar: 9 cm
-
-Reven Vintage Wallet adalah dompet pria kulit asli dengan desain klasik nan berkelas. Kombinasi ruang yang luas, slot kartu yang rapi, serta bahan kulit Crazy Horse membuat dompet ini tidak hanya fungsional tetapi juga meningkatkan gaya maskulin penggunanya. Cocok digunakan sehari-hari, kerja, maupun acara formal.
-
-WAJIB SERTAKAN VIDEO UNBOXING! SEBAGAI BUKTI APABILA ADA KENDALA TERKAIT PEMESANAN
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

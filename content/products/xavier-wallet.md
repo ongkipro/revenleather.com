@@ -55,43 +55,41 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcuZjxHt8e15LzjCcDDoELxWYFLRTAT3SIggUw9YRhLg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDKcXVzJEqdsstCcDDoNrNlSKcn8SQmOd9iis67lMjg.jpg"
 seo:
-  title: "Reven Xavier Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Xavier Wallet Dompet Pria Kulit Sapi - Reven Leather"
+  description: "Reven Xavier Wallet berbahan material 100% kulit sapi asli kualitas terbaik. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Xavier Wallet
-
-### Xavier Wallet by Reven Leather
-
-Material:  PULL-UP LEATHER // 100% FULL GRAIN LEATHER
+### Reven Xavier Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Pull-Up Leather)**
 
 Xavier Wallet adalah dompet pria premium yang memadukan desain elegan dan fungsi praktis. Dibuat dari kulit sapi Jawa asli berkualitas tinggi, dompet ini memiliki daya tahan luar biasa—tahan air dan api—sekaligus menghadirkan kilauan mewah dari bahan kulitnya yang menambah kesan eksklusif.Dengan desain simpel namun berkelas, Xavier Wallet mampu menunjang penampilan pria agar lebih percaya diri, cocok digunakan sehari-hari maupun acara formal.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kulit asli kualitas premium, tahan lama & elegan.
-- 9 slot kartu yang aman untuk kebutuhan harian.
-- 2 ruang uang yang luas untuk cash dan nota.
+- slot kartu yang aman untuk kebutuhan harian.
+- ruang uang yang luas untuk cash dan nota.
 - Logo Reven elegan di bagian depan.
 - Desain slim, praktis & tetap stylish.
+- **Bahan**: Kulit Sapi Asli Premium (Full Grain Leather)
+- **Ukuran Saat Tertutup**: P 12 cm x T 9,5 cm x L 1 cm
+- **Ukuran Saat Terbuka**: P 23 cm x T 9,5 cm x L 1 cm
+- **Warna**: Hitam & Coklat
+- **Model**: Dompet Pria Slim Elegan
+- **Tertutup**: P 12 x T 9,5 x L 1 cm
+- **Terbuka**: P 23 x T 9,5 x L 1 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Pull-Up Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Black
+- **Model Penggunaan**: Dompet & Wallet
 
-- Bahan: Kulit Sapi Asli Premium (Full Grain Leather)
-- Ukuran Saat Tertutup: P 12 cm x T 9,5 cm x L 1 cm
-- Ukuran Saat Terbuka: P 23 cm x T 9,5 cm x L 1 cm
-- Warna: Hitam & Coklat
-- Model: Dompet Pria Slim Elegan
+### Paket Pembelian & Kelengkapan
+- 1x Reven Xavier Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Tertutup: P 12 x T 9,5 x L 1 cm
-- Terbuka: P 23 x T 9,5 x L 1 cm
-
-Xavier Wallet adalah dompet pria yang menghadirkan kombinasi kemewahan, kekuatan, dan fungsi praktis. Dengan kilauan kulit premium, desain slim, serta ruang penyimpanan yang memadai, dompet ini cocok bagi pria modern yang ingin tampil percaya diri dalam setiap kesempatan.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

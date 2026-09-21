@@ -50,44 +50,42 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeiBGkRFxZ1FfjhCeiNtGzPHJ8PF68SGKj7ZwgG5AxZg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CeiSC3eTzoo6CUbCeiNt1xNMPoLHuSLuCCTwPRlfH1g.jpg"
 seo:
-  title: "Reven Abimana Mini Pouch - Reven Leather Official"
-  description: "Minipouch pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Abimana Mini Pouch Kulit Sapi Asli - Reven Leather"
+  description: "Reven Abimana Mini Pouch menghadirkan material 100% kulit sapi asli berkualitas. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Abimana Mini Pouch
-
-### Abimana Mini Pouch by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Abimana Mini Pouch by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Abimana Mini Pouch adalah rilisan terbaru dari Reven yang dirancang khusus untuk kamu yang ingin membawa uang cash jutaan, smartphone, dan banyak kartu hanya dalam satu genggaman. Terbuat dari kulit sapi asli premium dengan tekstur Crazy Horse, pouch ini menghadirkan kesan klasik, elegan, sekaligus tahan lama.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kompartemen utama dengan resleting untuk menyimpan uang & barang penting.
-- 12 slot kartu untuk kebutuhan harian & bisnis.
+- slot kartu untuk kebutuhan harian & bisnis.
 - Ruang tambahan multifungsi, termasuk untuk smartphone hingga 6,3 inch.
 - Jahitan detail yang kuat dengan resleting YKK original.
 - Praktis, ringan, dan stylish untuk digunakan sehari-hari.
+- **Bahan Kulit**: Crazy Horse Full Grain Leather
+- **Bahan Dalam**: Furing
+- **Resleting**: YKK Original
+- **Warna**: Tan & Cokelat
+- **Fungsi**: Dompet + Pouch serbaguna
+- **Panjang**: 10,5 cm
+- **Tinggi**: 20 cm
+- **Tebal**: 2,5 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Tan, Brown
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan Kulit: Crazy Horse Full Grain Leather
-- Bahan Dalam: Furing
-- Resleting: YKK Original
-- Warna: Tan & Cokelat
-- Fungsi: Dompet + Pouch serbaguna
+### Paket Pembelian & Kelengkapan
+- 1x Reven Abimana Mini Pouch Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Free Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 10,5 cm
-- Tinggi: 20 cm
-- Tebal: 2,5 cm
-
-Abimana Mini Pouch adalah solusi ringkas untuk kamu yang ingin tampil rapi sekaligus praktis. Muat HP, uang cash, hingga 12 kartu tanpa terlihat bulky. Cocok untuk aktivitas sehari-hari, meeting, atau sekadar hangout. Dengan desain compact dan material kulit premium, Abimana Mini Pouch jadi pilihan tepat—nggak ribet, tapi tetap elegan.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

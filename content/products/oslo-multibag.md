@@ -68,44 +68,44 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpurweM3sJIneCcpliaXctY0TIMPSuCaFWxOw7TQ2A.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccp4JEHSiidRf6cCcplsL34HCNY3jhQSWMo3Cl7mSkLQ.jpg"
 seo:
-  title: "Reven Oslo Sling Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Oslo Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Oslo Sling Bag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Oslo Sling Bag
-
-### Oslo Multi Bag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Oslo Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Oslo Multi Bag adalah slingbag compact dengan desain simpel namun tetap stylish. Terbuat dari kulit sapi asli jenis Crazy Horse, tas ini menghadirkan kesan maskulin dengan karakter alami kulit yang unik. Cocok untuk pria aktif yang membutuhkan tas praktis namun tetap elegan digunakan dalam berbagai kesempatan.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Emboss Reven elegan di bagian depan.
 - Bahan dalam menggunakan polyester atau suede (dikirim random).
 - Zipper kuat dan awet untuk pemakaian jangka panjang.
 - Ring selempang yang kokoh.
-- 1 ruang depan praktis untuk akses cepat.
-- 6 slot kartu + 1 ruang kecil di belakang slot kartu.
-- 1 ruang tambahan di depan slot kartu (untuk nota).
+- ruang depan praktis untuk akses cepat.
+- slot kartu + 1 ruang kecil di belakang slot kartu.
+- ruang tambahan di depan slot kartu (untuk nota).
 - Tali panjang adjustable, nyaman dipakai harian.
+- **Bahan**: Kulit Sapi Asli Crazy Horse Premium
+- **Ukuran**: P 23 cm x T 16 cm x L 4,5 cm
+- **Warna**: Tan & Coklat Natural
+- **Model**: Multi Bag Compact
+- **P**: 23 cm
+- **T**: 16 cm
+- **L**: 4,5 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Tan, Black
+- **Model Penggunaan**: Sling Bag
 
-- Bahan: Kulit Sapi Asli Crazy Horse Premium
-- Ukuran: P 23 cm x T 16 cm x L 4,5 cm
-- Warna: Tan & Coklat Natural
-- Model: Multi Bag Compact
+### Paket Pembelian & Kelengkapan
+- 1x Reven Oslo Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Sertifikat Leather
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- P: 23 cm
-- T: 16 cm
-- L: 4,5 cm
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

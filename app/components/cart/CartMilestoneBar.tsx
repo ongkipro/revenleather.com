@@ -1,5 +1,4 @@
-import React from 'react';
-import {Gift, Truck, CheckCircle2, Sparkles} from 'lucide-react';
+import {Gift, Truck, CheckCircle2} from 'lucide-react';
 import {formatIDR} from '~/lib/currency';
 
 interface CartMilestoneBarProps {
@@ -25,7 +24,7 @@ export function CartMilestoneBar({subtotal}: CartMilestoneBarProps) {
       <div className="flex items-center gap-2 mb-2 text-xs">
         {isTier2Unlocked ? (
           <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
-            <Sparkles className="w-4 h-4 text-accent-brass animate-bounce" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>Selamat! Anda Mendapatkan Free Gift & Gratis Ongkir!</span>
           </div>
         ) : isTier1Unlocked ? (

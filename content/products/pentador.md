@@ -40,8 +40,8 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpD5Co00kdiJ0AeCcpNOXiyjg5i65eRnWHmtsEgkdDQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyaFjiVm9YVCCdCcpNODXYUkkC5pOS32XOdqlqUBl0Q.jpg"
 seo:
-  title: "Reven Pentador Phone Bag - Reven Leather"
-  description: "Tas smartphone pria kulit sapi asli Crazy Horse premium. Desain compact multifungsi dengan kompartemen anti-gores dan garansi resmi 1 tahun."
+  title: "Reven Pentador Phone Bag Kulit Sapi Asli - Reven Leather"
+  description: "Reven Pentador Phone Bag berbahan 100% kulit sapi asli kualitas premium. Tampilan elegan untuk kartu identitas kerja harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Pentador Phone Bag
 
@@ -76,3 +76,4 @@ Reven Pentador Phone Bag adalah tas smartphone pria bergaya rugged maskulin yang
 
 ### Jaminan Garansi Resmi 1 Tahun
 Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup perbaikan jahitan lepas, resleting macet, dan kerusakan aksesoris logam. Garansi uang kembali 100% jika produk terbukti bukan kulit sapi asli.
+

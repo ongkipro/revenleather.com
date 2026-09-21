@@ -1,37 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces & Backgrounds */
-  --color-canvas: #FAF8F5;          /* Main warm editorial background */
-  --color-surface: #FFFFFF;         /* Cards, sheets, popovers, dropdowns */
-  --color-surface-elevated: #F3EFEA;/* Subtle secondary backgrounds, filter bars */
-  --color-surface-dark: #0C0D10;    /* Dark mode sections, hero frames, footer */
-  --color-surface-dark-card: #1A1412; /* Elevated card inside dark sections */
+  /* Surfaces & Backgrounds - Modern Vintage Parchment & Antique Noir */
+  --color-canvas: #F8F5F0;          /* Warm vintage oatmeal parchment background */
+  --color-surface: #FFFFFF;         /* Clean elevated surface */
+  --color-surface-elevated: #EFEAE1;/* Aged parchment paper tone */
+  --color-surface-dark: #120F0D;    /* Antique espresso noir */
+  --color-surface-dark-card: #1A1512; /* Rich aged walnut interior */
 
   /* Text & Typography */
-  --color-text-primary: #111215;    /* Headings, titles, high-contrast labels */
-  --color-text-secondary: #5C5E66;  /* Subtitles, specs, body copy, descriptions */
-  --color-text-muted: #8C8E96;      /* Breadcrumbs, disabled states, subtle metadata */
-  --color-text-inverse: #FAF8F5;    /* Text on dark surfaces */
+  --color-text-primary: #1C1917;    /* Deep charcoal black */
+  --color-text-secondary: #57534E;  /* Vintage warm stone gray */
+  --color-text-muted: #8C867E;      /* Aged muted hallmarks */
+  --color-text-inverse: #F8F5F0;    /* Text on antique dark surfaces */
 
-  /* Leathercraft & Hardware Accents */
-  --color-accent-cognac: #A35D2E;   /* Primary luxury brand accent, active swatches */
-  --color-accent-saddle: #C27E47;   /* Secondary accent, warranty seals, hover badges */
-  --color-accent-brass: #C5A059;    /* Metallic accents, rating stars, gold hallmarks */
+  /* Leathercraft & Hardware Accents - Tuscan & Garut Heritage */
+  --color-accent-cognac: #8F4820;   /* Deep burnished saddle cognac */
+  --color-accent-saddle: #A65D2E;   /* Warm tan leather */
+  --color-accent-brass: #C29B4A;    /* Antique cast brass / vintage gold */
 
   /* Borders & Dividers */
-  --color-border-subtle: #EAE5DD;   /* Hairline dividers, card outlines */
-  --color-border-strong: #D1C9BE;   /* Form inputs, active borders, interactive tabs */
+  --color-border-subtle: #E8E2D8;   /* Subtle natural hairline */
+  --color-border-strong: #CEC5B6;   /* Form inputs */
 
   /* Semantic Feedback */
-  --color-status-success: #2D6A4F;  /* Stock availability, free gift unlocked */
-  --color-status-warning: #B45309;  /* Low-stock urgency */
-  --color-status-error: #BE123C;    /* Validation errors, out of stock notice */
+  --color-status-success: #285437;  /* Vintage forest green */
+  --color-status-warning: #9A4608;  /* Aged amber */
+  --color-status-error: #A81B34;
 
-  /* Font Families */
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  /* Font Families - Modern Vintage Old Skool Luxury */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
   /* Spring Physics Timings */
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);

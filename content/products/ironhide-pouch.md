@@ -53,50 +53,44 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyGt9NSIQNr05XCcpz3MIzfcRcx0cQ3GpF8xSuwN8dw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpraHjdqHC19kCcpz4fSDtTkzkxRY6tEiIvcJTg.jpg"
 seo:
-  title: "Reven Ironhide Pouch - Reven Leather Official"
-  description: "Handbag pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Ironhide Pouch Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Ironhide Pouch terbuat dari 100% kulit sapi asli premium yang tahan lama. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Ironhide Pouch
-
-### Ironhide Pouch by Reven Leather
-
-Material: MILL FINISHING NATURAL LEATHER // 100% FULL GRAIN LEATHER
+### Reven Ironhide Pouch by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Full Grain Cowhide Leather)**
 
 Ironhide Pouch adalah tas kulit pria eksklusif yang memadukan fungsi dan gaya dalam satu desain compact. Terbuat dari kulit sapi asli dengan karakteristik mill finishing, pouch ini menghadirkan tampilan elegan dan maskulin. Cocok untuk pria modern yang peduli pada penampilan sekaligus kenyamanan.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Desain compact namun luas, muat ponsel, uang, dan kartu.
 - Dilengkapi 6 slot kartu untuk kebutuhan harian.
-- 1 ruang utama + 2 sub ruang tambahan di dalam.
-- 1 ruang tambahan di bagian luar belakang.
+- ruang utama + 2 sub ruang tambahan di dalam.
+- ruang tambahan di bagian luar belakang.
 - Tali clutch premium kulit sapi asli, bisa dipakai sebagai tas genggam atau pouch.
 - Ringan dan ergonomis, nyaman digunakan harian maupun acara formal.
 - Resleting YKK yang smooth + pin logo Reven di bagian depan.
+- **Bahan**: Kulit Sapi Asli dengan karakteristik Mill Finishing
+- **Bahan Dalam**: Furing Reven
+- **Resleting**: YKK Original
+- **Warna**: Elegan Maskulin (Hitam & Coklat)
+- **Model**: Tas Pouch Pria MultifungsI
+- **P**: 22 cm
+- **L**: 7 cm
+- **T**: 13 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Full Grain Cowhide Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Black
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Asli dengan karakteristik Mill Finishing
-- Bahan Dalam: Furing Reven
-- Resleting: YKK Original
-- Warna: Elegan Maskulin (Hitam & Coklat)
-- Model: Tas Pouch Pria MultifungsI
+### Paket Pembelian & Kelengkapan
+- 1x Reven Ironhide Pouch Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- P: 22 cm
-- L: 7 cm
-- T: 13 cm
-
-Ironhide Pouch adalah solusi sempurna bagi pria yang ingin tampil elegan sekaligus praktis. Dengan desain compact namun multifungsi, pouch ini bisa menemani aktivitas harian, meeting, hingga acara formal. Kesan maskulin dipertegas oleh kulit sapi asli premium dengan finishing khas, menjadikan Ironhide Pouch bukan hanya sekadar tas tangan pria, melainkan aksesori stylish yang mendukung gaya hidup modern.
-
-NB : toleransi ukuran 1-2cm // Dibuat dengan tangan pengrajin yang berbeda.
-
-WARNING: SEDIAKAN VIDEO UNBOXING
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

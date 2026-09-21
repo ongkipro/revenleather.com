@@ -70,34 +70,41 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LfUIXrkoPhsJHXHLfUkKI5onRFMk1fS1yTLDKsQiynHA.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/LfUIXrkoPhsJHXHLfUOt1fVGbsgUZrSVakU7UGbYQXpA.jpg"
 seo:
-  title: "Reven Orion Padel Racket Bag - Reven Leather Official"
-  description: "Tas Padel maskulin dengan bahan berkualitas premium"
+  title: "Reven Orion Padel Racket Bag Kulit Sapi Asli - Reven Leather"
+  description: "Reven Orion Padel Racket Bag terbuat dari 100% kulit sapi asli premium. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Orion Padel Racket Bag
+### Reven Orion Padel Racket Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Full Grain Cowhide Leather)**
 
 Paddle Bag adalah tas terbaru dari Reven Leather untuk mendukung olahraga Padel, dilengkapi dengan 100% kulit sapi asli yang tahan air dan tahan api sehingga sangat fungsional untuk penggunaan outdoor dan mobilitas yang tinggi.
-
 Material : Natural Croco Leather // 100% FULL GRAIN LEATHER
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Desain kekinian, compact, dan stylish.
-- Bisa digunakan dengan 2 gaya: handbag & strap tangan.
-- 1 kompartemen untuk melindungi raket Padel.
+- **Bisa digunakan dengan 2 gaya**: handbag & strap tangan.
+- kompartemen untuk melindungi raket Padel.
 - Dilengkapi dengan pin logo Reven di bagian depan.
 - Memakai Strap dengan logo Reven tapi tetap memberikan kesan exclusive.
 - Detail aksesoris smooth zipper
-
-### Overview
-
-- Bahan: Kulit Sapi Asli Natural mix Croco & Tikar
-- Bahan Dalam: Furing
-- Ukuran: P 52 cm x L 2 cm x T 42 cm
-- Warna: Hitam Croco, Hitam Tikar, Coklat Tikar
-- Model: Padel Bag
-
-### Include / Kelengkapan
-
+- **Bahan**: Kulit Sapi Asli Natural mix Croco & Tikar
+- **Bahan Dalam**: Furing
+- **Ukuran**: P 52 cm x L 2 cm x T 42 cm
+- **Warna**: Hitam Croco, Hitam Tikar, Coklat Tikar
+- **Model**: Padel Bag
 - Free Bonus Kulit Sapi Asli
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
+
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Full Grain Cowhide Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown, Black Croco
+- **Model Penggunaan**: Sling Bag
+
+### Paket Pembelian & Kelengkapan
+- 1x Reven Orion Padel Racket Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

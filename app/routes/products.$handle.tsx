@@ -16,7 +16,6 @@ import {Badge} from '~/components/ui/Badge';
 import {
   ChevronRight,
   ShoppingBag,
-  Sparkles,
   ShieldCheck,
   Check,
 } from 'lucide-react';
@@ -427,14 +426,15 @@ export default function ProductDetailRoute() {
 
           {/* Right Column: Product Info & Commerce Controls (5 cols on lg) */}
           <div className="lg:col-span-5 flex flex-col">
-            {/* Brand & Genuine Cowhide Badge */}
+            {/* Brand & Genuine Cowhide Metadata - Clean No Box Badges */}
             <div className="flex items-center gap-2 mb-2">
-              <Badge variant="cognac" size="sm">
+              <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-accent-cognac font-medium">
                 100% Genuine Cowhide
-              </Badge>
-              <Badge variant="outline" size="sm">
-                Garansi 1 Tahun
-              </Badge>
+              </span>
+              <span className="text-neutral-300">•</span>
+              <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-text-muted">
+                Garansi Servis 1 Tahun
+              </span>
             </div>
 
             {/* Product Title */}

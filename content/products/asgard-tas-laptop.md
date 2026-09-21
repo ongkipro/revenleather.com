@@ -93,46 +93,46 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDO7S0PF7dzf3iCcDQwK6iXTeq07RJKbTe7PfAJp0Q.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDISFvfUlc6CosCcDQp11gHJwzKYJTpiWn4kz8Xtcw.jpg"
 seo:
-  title: "Reven Asgard Leather Laptop Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Asgard Leather Laptop Bag Kulit Sapi - Reven Leather"
+  description: "Reven Asgard Leather Laptop Bag terbuat dari 100% kulit sapi asli premium. Kapasitas optimal untuk gadget dan perlengkapan harian. Bergaransi resmi 1 tahun."
 ---
 # Reven Asgard Leather Laptop Bag
-
-Asgard Bag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Asgard Leather Laptop Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Tas laptop kulit terbaru dari Reven ini hadir dengan desain minimalis, slim, namun tetap kokoh. Dibuat dari kulit sapi asli jenis Crazy Horse, tas ini memberikan kesan elegan dan profesional. Cocok digunakan oleh eksekutif muda, pria maupun wanita, untuk aktivitas kerja maupun meeting formal.Dengan kapasitas ruang yang luas, tas ini mampu menyimpan berbagai jenis laptop kekinian, mulai dari ukuran 13 inch hingga 15 inch. Dilengkapi strap kulit adjustable, membuatnya bisa dijinjing maupun diselempang dengan nyaman.
 
-### Features
-
-- 100% kulit sapi asli (premium leather).
+### Fitur & Keunggulan Utama
+- % kulit sapi asli (premium leather).
 - Strap berbahan kulit yang kuat & adjustable.
 - Bisa digunakan sebagai jinjingan atau selempang.
 - Jahitan rapi dengan detail elegan.
-- 2 ruang depan praktis untuk barang kecil.
+- ruang depan praktis untuk barang kecil.
 - Kunci magnet untuk keamanan ekstra.
 - Resleting premium yang kuat & awet.
 - Kompartemen khusus laptop.
 - Kapasitas ruang luas & kokoh.
+- **Material**: Kulit Sapi Asli Crazy Horse Premium
+- **Model**: Tas Laptop Slim & Elegant
+- **Feature**: Adjustable Strap Kulit Premium
+- **Ukuran 13 Inch**: P 33 cm x T 26 cm x L 6 cm
+- **Ukuran 15 Inch**: P 38 cm x T 28,5 cm x L 6,5 cm
+- **Warna**: Tan, Coklat
+- **Inch**: P 33 x T 26 x L 6 cm
+- **Inch**: P 38 x T 28,5 x L 6,5 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Tan / 13 inci, Tan / 15 inci, Brown / 13 inci, Brown / 15 inci, Dark Tan / 13 inci, Dark Tan / 15 inci
+- **Model Penggunaan**: Sling Bag
 
-- Material: Kulit Sapi Asli Crazy Horse Premium
-- Model: Tas Laptop Slim & Elegant
-- Feature: Adjustable Strap Kulit Premium
-- Ukuran 13 Inch: P 33 cm x T 26 cm x L 6 cm
-- Ukuran 15 Inch: P 38 cm x T 28,5 cm x L 6,5 cm
-- Warna: Tan, Coklat
+### Paket Pembelian & Kelengkapan
+- 1x Reven Asgard Leather Laptop Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- 13 Inch: P 33 x T 26 x L 6 cm
-- 15 Inch: P 38 x T 28,5 x L 6,5 cm
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

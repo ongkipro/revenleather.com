@@ -1,83 +1,16 @@
-import React, {useState, useEffect} from 'react';
-import {ShieldCheck, Sparkles, Truck, ChevronLeft, ChevronRight} from 'lucide-react';
-
-const ANNOUNCEMENTS = [
-  {
-    icon: ShieldCheck,
-    text: 'Garansi Resmi 1 Tahun Kulit Sapi Asli',
-    highlight: 'Klaim Mudah 1x24 Jam',
-  },
-  {
-    icon: Sparkles,
-    text: '100% Full Grain & Crazy Horse Genuine Leather',
-    highlight: 'Garansi Uang Kembali',
-  },
-  {
-    icon: Truck,
-    text: 'Gratis Ongkir Seluruh Indonesia & Layanan Grafir Nama',
-    highlight: 'Spesial Pesanan Hari Ini',
-  },
-];
+import React from 'react';
 
 export const AnnouncementBar: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    if (isPaused) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [isPaused]);
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length);
-  };
-
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
-  };
-
-  const CurrentIcon = ANNOUNCEMENTS[currentIndex].icon;
-
   return (
     <aside
       role="region"
-      aria-label="Pengumuman Toko"
-      aria-live="polite"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
-      className="bg-surface-dark text-text-inverse border-b border-white/10 text-xs py-2 px-4 transition-colors relative z-40 overflow-hidden select-none"
+      aria-label="Informasi Atelier"
+      className="bg-[#0E0C0A] text-[#C29B4A] text-[10px] sm:text-[11px] font-mono tracking-[0.22em] uppercase px-4 select-none relative z-50 h-8 sm:h-9 flex items-center justify-center border-b border-white/[0.06]"
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <button
-          onClick={prevSlide}
-          aria-label="Pengumuman sebelumnya"
-          className="text-text-muted hover:text-white transition-colors p-0.5 rounded focus-visible:ring-1 focus-visible:ring-accent-brass outline-none"
-        >
-          <ChevronLeft className="w-3.5 h-3.5" />
-        </button>
-
-        <div className="flex-1 flex items-center justify-center gap-2 text-center px-4 overflow-hidden">
-          <CurrentIcon className="w-3.5 h-3.5 text-accent-brass shrink-0 animate-pulse" />
-          <span className="truncate tracking-wide font-sans">
-            {ANNOUNCEMENTS[currentIndex].text}{' '}
-            <span className="text-accent-brass font-medium ml-1 hidden sm:inline">
-              • {ANNOUNCEMENTS[currentIndex].highlight}
-            </span>
-          </span>
-        </div>
-
-        <button
-          onClick={nextSlide}
-          aria-label="Pengumuman berikutnya"
-          className="text-text-muted hover:text-white transition-colors p-0.5 rounded focus-visible:ring-1 focus-visible:ring-accent-brass outline-none"
-        >
-          <ChevronRight className="w-3.5 h-3.5" />
-        </button>
+      <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center truncate">
+        <span>
+          EST. 2018 <span className="text-white/20 mx-2">•</span> 100% GENUINE COWHIDE <span className="text-white/20 mx-2">•</span> GARANSI SERVIS 1 TAHUN <span className="text-white/20 mx-2 hidden sm:inline">•</span> <span className="hidden sm:inline">LAYANAN GRAFIR INISIAL LASER</span> <span className="text-white/20 mx-2 hidden md:inline">•</span> <span className="hidden md:inline">GRATIS ONGKIR SE-INDONESIA</span>
+        </span>
       </div>
     </aside>
   );

@@ -58,48 +58,46 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccpa70zTAKaIfpwCcpcyeKMHpi7kJCT1etOaBB8FUeZg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccp6vuJvpdvggCCcpcpTguRMLuzmQQeNImUkRomejQ.jpg"
 seo:
-  title: "Reven Mahesa Multibag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Mahesa Multibag Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Mahesa Multibag terbuat dari 100% kulit sapi asli premium yang tahan lama. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Mahesa Multibag
-
-### Mahesa Bag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Mahesa Multibag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Pernah bingung cari tas multifungsi yang cocok untuk semua situasi? Mahesa Bag jawabannya. Dibuat dari kulit sapi asli berkualitas tinggi dengan tekstur woven yang khas, tas ini hadir dengan desain elegan sekaligus praktis. Cocok dipakai untuk jalan santai, nongkrong, kerja, hingga acara formal.Kelebihannya, Mahesa bisa digunakan dengan berbagai gaya: crossbody, handbag pria, atau clutch bag elegan. Tinggal atur dan lepas talinya sesuai kebutuhan. Desain simpel namun stylish membuat Mahesa Bag jadi teman setia pria modern yang aktif.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kulit sapi asli Crazy Horse dengan woven texture.
-- 3 kompartemen (depan, utama, belakang) dengan ruang luas.
-- 2 ruang tambahan di kompartemen utama: 6 slot kartu + 1 ruang eksklusif.
+- kompartemen (depan, utama, belakang) dengan ruang luas.
+- **ruang tambahan di kompartemen utama**: 6 slot kartu + 1 ruang eksklusif.
 - Resleting berkualitas tinggi dengan finishing brush.
 - Emboss Reven elegan di bagian depan.
 - Bahan dalam kombinasi suede & kulit premium.
 - Soft padding protection untuk kenyamanan & keamanan isi tas.
-- 2 model tali: tali selempang adjustable & tali clutch.
+- **model tali**: tali selempang adjustable & tali clutch.
+- **Bahan**: Kulit Sapi Crazy Horse Full Grain + Woven Texture
+- **Resleting**: Premium Finishing Brush
+- **Bahan Dalam**: Kombinasi Suede & Kulit
+- **Warna**: Tan & Coklat
+- **Model**: Multi Style (Crossbody, Handbag, Clutch)
+- Tali (Selempang Adjustable + Tali Clutch)
+- **Panjang**: 25 cm
+- **Lebar**: 6,5 cm
+- **Tinggi**: 15,5 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Tan
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Crazy Horse Full Grain + Woven Texture
-- Resleting: Premium Finishing Brush
-- Bahan Dalam: Kombinasi Suede & Kulit
-- Warna: Tan & Coklat
-- Model: Multi Style (Crossbody, Handbag, Clutch)
+### Paket Pembelian & Kelengkapan
+- 1x Reven Mahesa Multibag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- 2 Tali (Selempang Adjustable + Tali Clutch)
-- Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 25 cm
-- Lebar: 6,5 cm
-- Tinggi: 15,5 cm
-
-Mahesa Bag adalah tas multifungsi yang nggak cuma keren tapi juga praktis. Dengan 3 kompartemen utama plus tambahan slot kartu, semua kebutuhan harianmu bisa tertata rapi. Desain maskulin, bahan premium, dan fleksibilitas gaya bikin Mahesa Bag jadi investasi tepat buat pria modern.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

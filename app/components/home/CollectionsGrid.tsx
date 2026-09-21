@@ -6,60 +6,70 @@ import {COLLECTIONS_NAV} from '~/lib/navigation';
 
 export const CollectionsGrid: React.FC = () => {
   return (
-    <section className="py-20 bg-canvas border-b border-border-subtle">
+    <section className="py-20 lg:py-28 bg-canvas select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <span className="text-xs uppercase tracking-widest text-accent-cognac font-bold">
-              Kurasi Mahakarya Kulit
+        {/* Section Header with Vintage Editorial Hallmark */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6">
+          <div className="space-y-3">
+            <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-cognac font-medium">
+              Catalogue Archive • Series 2026
             </span>
-            <Heading variant="h2" className="mt-1">
-              Koleksi Berdasarkan Kategori
+            <Heading variant="h2" className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-text-primary">
+              Koleksi Pilihan Atelier
             </Heading>
           </div>
-          <p className="text-text-secondary text-sm max-w-md">
-            Setiap kategori dibuat dengan spesifikasi ketebalan dan karakter kulit yang disesuaikan untuk fungsi optimal dan ketahanan bertahun-tahun.
+          <p className="text-text-secondary text-sm sm:text-base max-w-md font-light leading-relaxed">
+            Setiap kategori dirancang dari grade kulit sapi murni pilihan dengan ketebalan dan karakter spesifik untuk ketahanan puluhan tahun.
           </p>
         </div>
 
-        {/* 10-Tile Bento Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {/* Modern Vintage Collection Grid - Clean Borderless with Aspect Ratio Simplicity */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
           {COLLECTIONS_NAV.map((col, idx) => {
-            const isFeatured = idx === 0 || idx === 1; // Handbag & Sling Bag take prominent cards
+            const archiveNumber = String(idx + 1).padStart(2, '0');
 
             return (
               <Link
                 key={col.handle}
                 to={`/collections/${col.handle}`}
-                className={`group relative rounded-2xl overflow-hidden border border-border-subtle hover:border-border-strong hover:shadow-lg transition-all duration-300 flex flex-col justify-end p-6 min-h-[260px] sm:min-h-[300px] bg-surface-elevated ${
-                  isFeatured ? 'lg:col-span-2' : ''
-                }`}
+                className="group flex flex-col bg-transparent"
               >
-                {/* Visual Ambient Tone */}
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-dark/90 via-surface-dark/40 to-transparent z-10 transition-opacity duration-300 group-hover:from-surface-dark/95" />
+                {/* 1:1 Aspect Ratio Photo Container - Clean Borderless */}
+                <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#F5F2ED] shadow-sm group-hover:shadow-xl transition-all duration-700">
+                  <img
+                    src={col.image}
+                    alt={col.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                  {/* Subtle Natural Tint Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 group-hover:from-black/85" />
 
-                {/* Subdued Texture Pattern */}
-                <div className="absolute inset-0 bg-[radial-gradient(#C27E47_1px,transparent_1px)] [background-size:16px_16px] opacity-15 group-hover:scale-105 transition-transform duration-700" />
-
-                {/* Content Overlay */}
-                <div className="relative z-20 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-accent-brass font-semibold">
-                      {col.count} Produk Aktif
+                  {/* Top Floating Archive Tag */}
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+                    <span className="text-[10px] font-mono tracking-widest text-[#E5BA82] bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full uppercase font-medium">
+                      N° {archiveNumber}
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-accent-cognac group-hover:translate-x-1 transition-all">
-                      <ArrowRight className="w-4 h-4" />
+                    <span className="text-[10px] font-mono tracking-wider text-white/90 bg-white/15 backdrop-blur-md px-2.5 py-1 rounded-full">
+                      {col.count} Produk
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl font-medium text-white tracking-tight group-hover:text-accent-brass transition-colors">
-                    {col.title}
-                  </h3>
+                  {/* Bottom Title & Action Inside Frame */}
+                  <div className="absolute bottom-5 left-5 right-5 z-10 flex items-end justify-between">
+                    <div className="space-y-1">
+                      <h3 className="font-serif text-xl sm:text-2xl font-normal text-white tracking-wide group-hover:text-[#E5BA82] transition-colors">
+                        {col.title}
+                      </h3>
+                      <p className="text-[11px] text-neutral-300 line-clamp-1 font-light">
+                        {col.description}
+                      </p>
+                    </div>
 
-                  <p className="text-xs text-neutral-300 line-clamp-2 leading-relaxed">
-                    {col.description}
-                  </p>
+                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-accent-cognac group-hover:translate-x-1 transition-all shrink-0 ml-2">
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </div>
                 </div>
               </Link>
             );

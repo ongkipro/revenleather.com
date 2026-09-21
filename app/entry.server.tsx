@@ -16,8 +16,8 @@ export default async function handleRequest(
 ) {
   const {nonce, header, NonceProvider} = createContentSecurityPolicy({
     shop: {
-      checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN,
-      storeDomain: context.env.PUBLIC_STORE_DOMAIN,
+      checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN || 'checkout.revenleather.com',
+      storeDomain: context.env.PUBLIC_STORE_DOMAIN || 'revenleather.com',
     },
     styleSrc: [
       "'self'",
@@ -35,6 +35,7 @@ export default async function handleRequest(
       "'self'",
       'https://cdn.shopify.com',
       'https://shopify.com',
+      'https://img.berdu.my.id',
       'data:',
       'blob:',
     ],
@@ -43,6 +44,8 @@ export default async function handleRequest(
       'https://euzdfv-ur.myshopify.com',
       'https://revenleather.com',
       'https://*.revenleather.com',
+      'https://checkout.revenleather.com',
+      'https://account.revenleather.com',
     ],
   });
 

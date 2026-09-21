@@ -62,47 +62,30 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Lv0qae99drijht1Lv0UrVWtDfv0qmSwmjMHi8UthuQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Lv0qon17E9r0i1MLv0UBT5i0z8e9WbQAa5cCIuO5g3Gw.jpg"
 seo:
-  title: "Reven Greyson Handbag Clutch - Reven Leather Official"
-  description: "Greyson Handbag Clutch by Reven Leather\n\nMaterial: CATTIVO // 100% FULL GRAIN LEATHER\n\nGreyson Handbag Clutch dirancang untuk pria modern yang mengutamakan"
+  title: "Reven Greyson Handbag Clutch Kulit Sapi Asli - Reven Leather"
+  description: "Reven Greyson Handbag Clutch menggunakan material 100% kulit sapi asli pilihan. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Greyson Handbag Clutch
-
-### Greyson Handbag Clutch by Reven Leather
-
-Material: CATTIVO // 100% FULL GRAIN LEATHER
+### Reven Greyson Handbag Clutch by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Cattivo Italian Inspired Leather)**
 
 Greyson Handbag Clutch dirancang untuk pria modern yang mengutamakan kepraktisan tanpa meninggalkan gaya. Dibuat dari kulit sapi asli pilihan dengan finishing cattivo, tas ini memberikan kesan elegan, eksklusif, sekaligus maskulin. Desainnya kompak namun tetap luas, cocok untuk aktivitas profesional sehari-hari maupun acara santai.Dengan material ringan namun kuat, Greyson menawarkan kenyamanan mobilitas tanpa mengorbankan daya tahan. Inovasi desainnya menghadirkan kombinasi fungsionalitas dan kepraktisan, sehingga pas digunakan sebagai handbag maupun clutch premium untuk pria dinamis.
+Terbuat dari kulit sapi asli full grain dengan finishing cattivo leather
 
-### Features
+### Fitur & Keunggulan Utama
 
-- Terbuat dari kulit sapi asli full grain dengan finishing cattivo leather
-- Pin Reven eksklusif di bagian depan
-- Resleting berkualitas tinggi dengan finishing brush
-- Interior polyester lembut untuk kesan premium
-- Soft padding protection untuk kenyamanan & keamanan isi tas
-- 1 kompartemen utama dengan tambahan 1 mini kompartemen resleting bagian dalam
-- Desain compact, elegan, dan maskulin
-- Mini kompartemen di bagian belakang
-- Handle clutch dengan panjang 22 cm
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Cattivo Italian Inspired Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: P 29 cm x L 6 cm x T 17 cm
+- **Pilihan Warna**: Black, Brown, Tan
+- **Model Penggunaan**: Handbag & Clutch
 
-### Overview
+### Paket Pembelian & Kelengkapan
+- 1x Reven Greyson Handbag Clutch Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
 
-- Bahan: Kulit Sapi Natural Full Grain + Cattivo Leather
-- Bahan Dalam: Polyester Premium
-- Ukuran: P 29 cm x L 6 cm x T 17 cm
-- Model: Handbag Clutch Pria Premium
-
-### Include / Kelengkapan
-
-- 1 Tali Clutch
-- Box Reguler
-- Free Dompet STNK Eksklusif
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 29 cm
-- Lebar: 6 cm
-- Tinggi: 17 cm
-
-Greyson Handbag Clutch bukan sekadar tas, tapi sebuah investasi jangka panjang. Dengan desain cattivo elegan, ruang penyimpanan fungsional, dan material kulit asli premium, Greyson adalah simbol gaya, kualitas, dan kepercayaan diri untuk pria modern yang aktif.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

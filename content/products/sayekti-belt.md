@@ -77,41 +77,35 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcySknGhb55WwrCcyNEQEbmAKND5nTBWg9YMsODmjJQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyvE3sn6AH0LLwCcyNExEFMjKxtlpSzKwwrtSSrsulQ.jpg"
 seo:
-  title: "Reven Sayekti Genuine Leather Belt - Reven Leather Official"
-  description: "Ikat Pinggang pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Sayekti Genuine Leather Belt - Reven Leather"
+  description: "Reven Sayekti Genuine Leather Belt terbuat dari 100% kulit sapi asli premium. Gesper logam solid tahan lama untuk pemakaian harian. Bergaransi resmi 1 tahun."
 ---
 # Reven Sayekti Genuine Leather Belt
-
-Sayekti & Mahatma Belt by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Sayekti Genuine Leather Belt by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Sayekti dan Mahatma Belt adalah koleksi ikat pinggang terbaru dari Reven Leather yang dibuat dengan kulit sapi asli premium. Dirancang mengikuti tren masa kini, ikat pinggang ini cocok digunakan oleh pria dewasa maupun remaja dalam berbagai aktivitas formal maupun non-formal. Tekstur kulit Crazy Horse dan Nappa memberikan tampilan unik, maskulin, dan tetap elegan.Dengan kekuatan material kulit asli berkualitas tinggi, sabuk ini tahan api, awet digunakan hingga bertahun-tahun, serta dilengkapi emboss logo Reven yang menambah kesan eksklusif.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari kulit sapi asli Crazy Horse dan Nappa premium.
 - Jahitan kuat dan presisi.
 - Emboss logo Reven pada bagian ujung sabuk.
 - Tahan api, awet, dan stylish.
 - Cocok untuk segala suasana formal maupun kasual.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: Sayekti Belt: Panjang 120 cm x Lebar 3 cm x Tebal 0,3 cm
+- **Pilihan Warna**: Cokelat, Tan, Hitam
+- **Model Penggunaan**: Belt Pria – Dewasa & Remaja
 
-- Bahan: Kulit Sapi Asli Premium Crazy Horse & Nappa
-- Ukuran Sayekti Belt (Small): Panjang 120 cm x Lebar 3 cm x Tebal 0,3 cm
-- Warna: Cokelat, Tan, Hitam
-- Model: Belt Pria – Dewasa & Remaja
+### Paket Pembelian & Kelengkapan
+- 1x Reven Sayekti Genuine Leather Belt Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Box Reguler
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Sayekti Belt: Panjang 120 cm x Lebar 3 cm x Tebal 0,3 cm
-
-Sayekti & Mahatma Belt adalah pilihan tepat bagi pria modern yang ingin tampil elegan, simple, dan berkelas. Dengan material kulit asli premium, tekstur unik, dan daya tahan tinggi, ikat pinggang ini siap menjadi pelengkap gaya Anda sehari-hari.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

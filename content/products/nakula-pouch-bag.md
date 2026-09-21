@@ -59,45 +59,43 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDIazk5Pc1tCC3CcDT43kFv4jgYCRumveoFRtEHwg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDISFvfUlc6CosCcDT3A2cThc7DfR2amx2ZEIJGQ.jpg"
 seo:
-  title: "Reven Nakula Pouch Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Nakula Pouch Bag Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Nakula Pouch Bag berbahan material 100% kulit sapi asli kualitas terbaik. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Nakula Pouch Bag
-
-### Nakula Pouch Bag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Nakula Pouch Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Nakula Pouch Bag adalah tas kulit pria stylish yang bisa digunakan dengan 2 style berbeda: sebagai slingbag dengan tali adjustable atau pouch bag yang ringkas digenggam. Dibuat dari kulit sapi asli jenis Crazy Horse, tas ini berdesain simpel namun tetap elegan, cocok untuk pria modern yang mengutamakan kepraktisan tanpa meninggalkan gaya maskulin.
 
-### Features
-
-- Bisa dipakai dalam 2 gaya: Slingbag & Pouch Bag.
+### Fitur & Keunggulan Utama
+- **Bisa dipakai dalam 2 gaya**: Slingbag & Pouch Bag.
 - Bahan kulit Crazy Horse asli dengan karakter khas unik.
-- 2 ruang depan untuk barang kecil agar mudah diakses.
-- 2 ruang utama dengan sekat di dalamnya.
-- 1 ruang tambahan di bagian dalam tas.
+- ruang depan untuk barang kecil agar mudah diakses.
+- ruang utama dengan sekat di dalamnya.
+- ruang tambahan di bagian dalam tas.
 - Tali adjustable nyaman dipakai seharian.
 - Desain simple, elegan, dan praktis untuk dibawa setiap saat.
+- **Bahan**: Kulit Sapi Asli Crazy Horse Premium
+- **Ukuran**: P 25 cm x L 10 cm x T 15 cm
+- **Warna**: Tan & Coklat
+- **Model**: Slingbag & Pouch Bag (2 Style)
+- **Panjang**: 25 cm
+- **Lebar**: 10 cm
+- **Tinggi**: 15 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Tan
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Asli Crazy Horse Premium
-- Ukuran: P 25 cm x L 10 cm x T 15 cm
-- Warna: Tan & Coklat
-- Model: Slingbag & Pouch Bag (2 Style)
+### Paket Pembelian & Kelengkapan
+- 1x Reven Nakula Pouch Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 25 cm
-- Lebar: 10 cm
-- Tinggi: 15 cm
-
-Nakula Pouch Bag adalah solusi praktis untuk kamu yang butuh tas multifungsi tanpa ribet. Dengan karakter kulit Crazy Horse yang unik, setiap tas memiliki tekstur alami yang berbeda—mulai dari bintik, garis, hingga warna tidak merata. Semua itu adalah ciri khas kulit asli, bukan cacat. Bau khas kulit asli juga akan hilang seiring pemakaian. Cocok digunakan sehari-hari, baik formal maupun santai, Nakula Pouch Bag selalu siap menunjang penampilanmu.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

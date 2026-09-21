@@ -65,44 +65,37 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyD4GaoHpASLr8Ccy28EXhfDTgA6RmeMMuaOw3MLRQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyBEIp41f2VsRTCcy28yuDe3jrXRYSsiEdA2ct5fFow.jpg"
 seo:
-  title: "Reven Saka Card Holder - Reven Leather Official"
-  description: "Card Holder simple dan nyaman dibawa kemanapun"
+  title: "Reven Saka Card Holder Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Saka Card Holder menggunakan material 100% kulit sapi asli pilihan. Tampilan elegan untuk kartu identitas kerja harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Saka Card Holder
-
-Saka Cardholder by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Saka Card Holder by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Saka Cardholder adalah jawaban untuk kamu yang sering merasa dompet kebesaran, ribet, dan bikin penuh tas. Dengan desain ramping dan minimalis, card holder ini hadir untuk memudahkan kamu membawa kartu penting tanpa harus repot. Terbuat dari kulit sapi asli jenis Crazy Horse yang premium, cardholder ini tidak hanya awet bertahun-tahun tetapi juga memiliki karakter unik: setiap goresan akan kembali seiring waktu, menjadikannya semakin elegan dipakai.Dengan ukuran compact, Saka Cardholder mampu menampung hingga 6 kartu, termasuk ATM, KTP, SIM, hingga STNK, serta satu slot uang. Desainnya yang simpel membuat cardholder ini bisa dengan mudah dimasukkan ke saku celana, jaket, atau tas kecil. Logo Reven yang tersemat di bagian pengunci menambah kesan eksklusif.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kulit sapi asli jenis Crazy Horse dengan tekstur unik & elegan.
 - Bahan dalam menggunakan kain suede premium.
 - Desain ramping, minimalis, dan fungsional.
 - Slot depan 3 + slot belakang 2 (total 5 slot kartu).
-- 1 slot uang tambahan.
+- slot uang tambahan.
 - Logo Reven eksklusif di bagian pengunci.
 - Awet, tahan lama, dan semakin keren seiring pemakaian.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: P 11 cm x T 8 cm
+- **Pilihan Warna**: Tan, Brown, Hitam
+- **Model Penggunaan**: Cardholder Slim Minimalis
 
-- Bahan: Kulit Sapi Asli Crazy Horse Premium
-- Bahan Dalam: Kain Suede
-- Ukuran: P 11 cm x T 8 cm
-- Warna: Tan, Brown, Hitam
-- Model: Cardholder Slim Minimalis
+### Paket Pembelian & Kelengkapan
+- 1x Reven Saka Card Holder Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- P: 11 cm x T: 8 cm
-
-Saka Cardholder adalah pilihan sempurna untuk pria modern yang ingin tampil simple namun tetap elegan. Dengan sentuhan kulit asli Crazy Horse, cardholder ini bukan hanya sekadar tempat kartu, melainkan aksesoris stylish yang mencerminkan kepribadianmu.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

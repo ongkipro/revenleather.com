@@ -65,44 +65,29 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Lv053G4kmKb4sDkLv0e14kv38z1XSCQpqgGj8V2QECLQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Lv05tyvkQnkhhRTLv0ewYTcvefNZbT1G7ryMcq7BZVQ.jpg"
 seo:
-  title: "Reven Alden Multibag - Reven Leather Official"
-  description: "Alden Multi Bag by Reven Leather\n\nMaterial: CATTIVO: Italian Leather Inspired 100% Full Grain Cow Leather\n\nReven Leather Alden Multi Bag adalah tas selempa"
+  title: "Reven Alden Multibag Tas Selempang Pria - Reven Leather"
+  description: "Reven Alden Multibag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Alden Multibag
-
-### Alden Multi Bag by Reven Leather
-
-Material: CATTIVO: Italian Leather Inspired 100% Full Grain Cow Leather
+### Reven Alden Multibag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Cattivo Italian Inspired Leather)**
 
 Reven Leather Alden Multi Bag adalah tas selempang pria yang memadukan gaya modern dan fungsionalitas tinggi. Dibuat dari kulit sapi asli berkualitas dengan tekstur premium di bagian luar, tas ini memberikan kesan maskulin, elegan, dan tahan lama. Dengan bahan dalam polyester yang lembut serta resleting YKK original yang kuat, Alden Multi Bag memastikan barang-barangmu aman sekaligus terorganisir dengan baik.
+1 ruang utama luas untuk kebutuhan penting (dompet, ponsel, dokumen kecil).
 
-### Features
+### Fitur & Keunggulan Utama
 
-- 1 ruang utama luas untuk kebutuhan penting (dompet, ponsel, dokumen kecil).
-- 1 ruang resleting kecil di bagian dalam.
-- 3 mini kompartemen kecil di bagian dalam.
-- 1 ruang kompartemen kecil di bagian depan.
-- 3 model pemakaian: selempang, shoulder, atau handbag.
-- Tali panjang adjustable hingga 107 cm.
-- Desain fleksibel untuk formal maupun kasual.
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Cattivo Italian Inspired Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown, Tan
+- **Model Penggunaan**: Sling Bag
 
-### Overview
+### Paket Pembelian & Kelengkapan
+- 1x Reven Alden Multibag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
 
-- Bahan Luar: Kulit Sapi Asli dengan finishing Cattivo
-- Bahan Dalam: Polyester- Resleting: YKK Original
-- Model: Multi Fungsi (3 Model Pemakaian)
-- Warna: Maskulin Elegan
-
-### Include / Kelengkapan
-
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- P: 28 cm
-- L: 8 cm
-- T: 15 cm
-- Tali Panjang: 113 cm
-
-Alden Multi Bag adalah tas pria serbaguna yang cocok untuk berbagai kesempatan. Dengan desain fleksibel, tas ini bisa dipakai sebagai sling bag untuk aktivitas harian atau handbag untuk acara semi-formal. Kombinasi kulit sapi asli premium membuat Alden Multi Bag terlihat elegan tanpa meninggalkan sisi maskulin.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

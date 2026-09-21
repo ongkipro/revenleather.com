@@ -56,41 +56,31 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Lf1KZsgTq2gGftNLf1IJFXJtqF48ElS1q2IryRard8hQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Lf1KGdhlFdkcLx9Lf1IJ7BGrIPS6DiQ2afTuThRFnA.jpg"
 seo:
-  title: "Reven Yunus Sling Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Yunus Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Yunus Sling Bag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Yunus Sling Bag
+### Reven Yunus Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Nappa Leather)**
 
 Yunus Sling Bag adalah tas terbaru dari Reven Leather untuk mendukung penampilan profesional dan rapi, dilengkapi dengan 100% kulit sapi asli yang tahan air dan tahan api sehingga sangat fungsional untuk penggunaan outdoor, indoor dan mobilitas yang tinggi.
+Memakai Strap dengan logo Reven tapi tetap memberikan kesan exclusive.
 
-Material: Nappa  Leather // 100% FULL GRAIN LEATHERY
-
-### Features
-
-- Desain kekinian, compact, dan stylish.
-- Dilengkapi dengan strap dengan rogo Reven.
-- 2 Kompartemen depan dan utama
-- Dilengkapi dengan pin logo Reven di bagian depan.
-- Memakai Strap dengan logo Reven tapi tetap memberikan kesan exclusive.
-- Detail aksesoris smooth zipper
-- Terdapat Pin Logo Reven dengan detail yang exclusive.
-- Material anti gores dan anti ngelupas
-
-### Overview
-
-- Bahan: Kulit Sapi Asli Nappa Leather
-- Bahan Dalam: Furing
-- Ukuran: P : 23 x L : 9 x T : 15
-- Warna: Black dan Brown
-- Model: Sling Bag
-
-### Include / Kelengkapan
-
+### Fitur & Keunggulan Utama
 - Free Bonus Kulit Sapi Asli minimal pembelian
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-- Regular Box
 
-NB : toleransi ukuran 1-2cm // Dibuat dengan tangan pengrajin yang berbeda.
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Nappa Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: P : 23 x L : 9 x T : 15
+- **Pilihan Warna**: Black, Brown
+- **Model Penggunaan**: Sling Bag
 
-WARNING: SEDIAKAN VIDEO UNBOXING
+### Paket Pembelian & Kelengkapan
+- 1x Reven Yunus Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

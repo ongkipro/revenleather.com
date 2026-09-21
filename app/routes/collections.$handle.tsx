@@ -9,7 +9,7 @@ import type {FilterValues} from '~/components/collection/FilterDrawer';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {ProductCardFragment} from 'storefrontapi.generated';
-import {ShieldCheck, Truck, Sparkles, Award} from 'lucide-react';
+import {ShieldCheck, Truck, PenTool, Award} from 'lucide-react';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.collection && !data?.isAllProducts) {
@@ -23,7 +23,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const desc =
     data.curatedDescription ||
     data.collection?.description ||
-    `Koleksi mahakarya ${title} 100% kulit sapi asli bergaransi 1 tahun dari Reven Leather.`;
+    `Koleksi ${title} 100% kulit sapi asli pilihan bergaransi servis 1 tahun dari Reven Leather.`;
 
   return [
     {title: `${title} - Reven Leather Genuine Cowhide`},
@@ -328,7 +328,7 @@ export default function CollectionRoute() {
               </p>
             </div>
             <div className="flex flex-col items-center">
-              <Sparkles className="w-6 h-6 text-accent-cognac mb-2" />
+              <PenTool className="w-6 h-6 text-accent-cognac mb-2" />
               <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
                 Layanan Grafir Nama
               </h4>

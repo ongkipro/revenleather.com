@@ -65,49 +65,44 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyDjtbVZvx1fOiCcyap0zNUmGEXooTiObGIyDBhDwTA.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyvE3sn6AH0LLwCcyal6cI63qI1qBQ83AH58QyFQyg.jpg"
 seo:
-  title: "Reven Darius Clutch Bag - Reven Leather Official"
-  description: "Handbag pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Darius Clutch Bag Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Darius Clutch Bag berbahan material 100% kulit sapi asli kualitas terbaik. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Darius Clutch Bag
-
-## Darius Handbag by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Darius Clutch Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Capek bawa ransel besar yang bikin pundak pegal dan penampilan kurang stylish? Darius Handbag hadir sebagai solusi. Dibuat dari kulit sapi asli jenis Crazy Horse berkualitas premium, tas ini menghadirkan kesan maskulin, mewah, dan tetap praktis untuk kebutuhan harian.Dengan ukuran yang pas namun kapasitas luas, Darius Handbag mampu menyimpan dompet, HP, hingga tablet ukuran 11 inch tanpa terlihat bulky. Desainnya maco namun elegan, cocok digunakan untuk acara formal maupun nonformal.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari 100% kulit sapi asli jenis Crazy Horse premium
 - Emboss Reven eksklusif di bagian depan
 - Resleting YKK kuat & halus
 - Strap dari kulit sapi asli
 - Interior dilapisi polyester premium dengan tambahan spon untuk perlindungan ekstra
 - Jahitan rapi & presisi
+- **Bahan**: Kulit Sapi Asli Crazy Horse Premium
+- **Bahan Dalam**: Furing
+- **Ukuran**: P 29,5 cm x T 20 cm
+- **Warna**: Coklat Tua & Tan
+- **Model**: Handbag / Clutch Bag Pria Premium
+- kompartemen utama kecil di bagian depan
+- **kompartemen utama besar berisi**: 6 slot kartu, 1 ruang kecil di belakang slot kartu & 1 ruang kecil beresleting
+- **Panjang**: 29,5 cm
+- **Tinggi**: 20 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Tan, Brown, Black
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Asli Crazy Horse Premium
-- Bahan Dalam: Furing
-- Ukuran: P 29,5 cm x T 20 cm
-- Warna: Coklat Tua & Tan
-- Model: Handbag / Clutch Bag Pria Premium
+### Paket Pembelian & Kelengkapan
+- 1x Reven Darius Clutch Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Detail Compartments
-
-- 1 kompartemen utama kecil di bagian depan
-- 1 kompartemen utama besar berisi: 6 slot kartu, 1 ruang kecil di belakang slot kartu & 1 ruang kecil beresleting
-
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Leather
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 29,5 cm
-- Tinggi: 20 cm
-
-Darius Handbag adalah karya eksklusif Reven Leather yang dibuat langsung oleh pengrajin lokal berpengalaman. Dengan desain maco dan material kulit premium, tas ini jadi pilihan tepat untuk pria modern yang ingin tampil stylish, percaya diri, sekaligus praktis di setiap kesempatan.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

@@ -66,46 +66,39 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccp4ylKaZgh4079CcplswYHeuregk2SS3jW6c7Uj8zw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccp4Z7CcsyuFCJCcplsrx1SWZhOlTTG2feHdgZwlfg.jpg"
 seo:
-  title: "Reven Harier Backpack - Reven Leather Official"
-  description: "Tas Ransel pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Harier Backpack Tas Ransel Kulit Asli - Reven Leather"
+  description: "Reven Harier Backpack menggunakan material 100% kulit sapi asli pilihan. Ruang lapang untuk laptop dan dokumen kerja harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Harier Backpack
-
-Harrier Backpack by Reven Leather
-
-Material: CRAZY HORSE LEATHER // 100% FULL GRAIN LEATHER
+### Reven Harier Backpack by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Crazy Horse Leather)**
 
 Harrier Backpack adalah tas punggung premium yang dirancang untuk memenuhi kebutuhan gaya dan fungsi Anda. Dibuat dari kulit sapi asli jenis Crazy Horse, tas ini memberikan tampilan vintage elegan sekaligus daya tahan tinggi. Dengan slot laptop berkapasitas hingga 15 inci, ruang utama luas, serta berbagai ruang tambahan, Harrier Backpack menjadi pilihan sempurna untuk bekerja, kuliah, maupun traveling.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Slot laptop khusus muat hingga 15 inch.
-- 3 sub ruang tambahan di ruang utama.
-- 2 ruang tambahan multifungsi.
-- 1 ruang tambahan di bagian depan.
+- sub ruang tambahan di ruang utama.
+- ruang tambahan multifungsi.
+- ruang tambahan di bagian depan.
 - Luggage loop praktis untuk koper.
-- 2 tempat botol di sisi kanan & kiri.
+- tempat botol di sisi kanan & kiri.
 - Logo Reven eksklusif di bagian depan.
 - Resleting YKK premium yang kokoh.
 - Bahan dalam suede lembut & elegan.
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Crazy Horse Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Dimensi**: T: 45 cm x P: 30 cm x L: 10,5 cm
+- **Pilihan Warna**: Coklat & Tan
+- **Model Penggunaan**: Backpack dengan desain elegan & fungsional
 
-- Bahan: Kulit Sapi Asli Crazy Horse Premium
-- Bahan Dalam: Suede
-- Resleting: YKK Original Premium
-- Warna: Coklat & Tan
-- Model: Backpack dengan desain elegan & fungsional
+### Paket Pembelian & Kelengkapan
+- 1x Reven Harier Backpack Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Box Regular
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- T: 45 cm x P: 30 cm x L: 10,5 cm
-
-Harrier Backpack adalah tas kulit premium yang menggabungkan ketahanan dan tampilan stylish. Dengan kapasitas luas, slot laptop 15 inci, serta luggage loop untuk koper, tas ini cocok untuk aktivitas harian hingga perjalanan jauh.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

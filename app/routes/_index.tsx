@@ -13,11 +13,11 @@ import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction = () => {
   return [
-    {title: 'Reven Leather - Mahakarya Kulit Sapi Asli Indonesia'},
+    {title: 'Reven Leather - Handcrafted Genuine Leather Goods'},
     {
       name: 'description',
       content:
-        'Koleksi mahakarya tas, clutch, dompet, dan aksesoris 100% kulit sapi asli berkarakter tangguh dengan garansi resmi 1 tahun.',
+        'Koleksi tas, clutch, dompet, dan aksesoris 100% kulit sapi asli pilihan berkarakter tangguh dengan garansi servis resmi 1 tahun.',
     },
   ];
 };

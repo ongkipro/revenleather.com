@@ -54,44 +54,42 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpurweM3sJIneCcpVpqkDNsyRhjSeias2XrZHnABg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpDFisaCPMLiPLCcpVpae9VYkmoQSdiXUd8HMsBzTA.jpg"
 seo:
-  title: "Reven Rama Mini Pouch - Reven Leather Official"
-  description: "Minipouch pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Rama Mini Pouch Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Rama Mini Pouch terbuat dari 100% kulit sapi asli premium yang tahan lama. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Rama Mini Pouch
-
-### Rama Mini Pouch by Reven Leather
-
-### Material:  NATURAL LEATHER // 100% FULL GRAIN LEATHER
+### Reven Rama Mini Pouch by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Full Grain Cowhide Leather)**
 
 Rama Mini Pouch adalah perpaduan sempurna antara fungsi dan estetika elegan. Dibuat dari kulit sapi asli dengan finishing mill, pouch ini memiliki tampilan berkelas sekaligus tahan lama. Bagian dalamnya menggunakan kombinasi bahan polyester dan kulit, menjaga barang-barang tetap aman sekaligus menambah kesan premium.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Terbuat dari kulit sapi asli dengan karakteristik mill.
-- 3 slot luas untuk menyimpan uang atau smartphone.
-- 16 slot kartu untuk kebutuhan harian.
-- 2 slot tersembunyi di belakang slot kartu untuk keamanan ekstra.
+- slot luas untuk menyimpan uang atau smartphone.
+- slot kartu untuk kebutuhan harian.
+- slot tersembunyi di belakang slot kartu untuk keamanan ekstra.
 - Emboss Reven eksklusif di bagian depan.
 - Resleting YKK premium yang halus & tahan lama.
+- **Bahan**: Kulit Sapi Asli Mill Finish + Polyester
+- **Ukuran**: P 11 cm x L 2 cm x T 20 cm
+- **Warna**: Hitam & Coklat Premium
+- **Model**: Mini Pouch Dompet Pria Multifungsi
+- **Panjang**: 11 cm
+- **Lebar**: 2 cm
+- **Tinggi**: 20 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Full Grain Cowhide Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Brown, Black
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Asli Mill Finish + Polyester
-- Ukuran: P 11 cm x L 2 cm x T 20 cm
-- Warna: Hitam & Coklat Premium
-- Model: Mini Pouch Dompet Pria Multifungsi
+### Paket Pembelian & Kelengkapan
+- 1x Reven Rama Mini Pouch Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Box Reguler
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 11 cm
-- Lebar: 2 cm
-- Tinggi: 20 cm
-
-Rama Mini Pouch adalah aksesori stylish yang mengutamakan fungsi, keamanan, dan gaya maskulin. Dengan banyak slot kartu, ruang uang, hingga ruang tambahan tersembunyi, pouch ini cocok untuk pria modern yang ingin tampil elegan sekaligus praktis.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

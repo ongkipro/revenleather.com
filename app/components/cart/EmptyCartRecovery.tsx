@@ -1,5 +1,4 @@
-import React from 'react';
-import {ShoppingBag, Plus, Sparkles} from 'lucide-react';
+import {ShoppingBag, Plus} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 import {formatIDR} from '~/lib/currency';
 
@@ -55,8 +54,7 @@ export function EmptyCartRecovery({
 
       {/* 3 Quick-Add Accessory Cards */}
       <div className="text-left space-y-3 pt-3 border-t border-border-subtle">
-        <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-text-tertiary mb-2">
-          <Sparkles className="w-3 h-3 text-accent-cognac" />
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-text-tertiary mb-2">
           <span>Aksesoris Kulit Terlaris (Quick Add):</span>
         </div>
 

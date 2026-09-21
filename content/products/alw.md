@@ -73,45 +73,43 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDOk51ysffWfECCcDSS24Y8wyKQM9SuKI1tG7Q6BfDw.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccugqz8CWsi6HTJCcDSSZyq3Djv5g6RT2hJm9pAaMGA.jpg"
 seo:
-  title: "Reven Apollo Long Wallet - Reven Leather Official"
-  description: "Dompet pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Apollo Long Wallet Dompet Kulit Asli - Reven Leather"
+  description: "Reven Apollo Long Wallet menggunakan material 100% kulit sapi asli pilihan. Slot kartu tertata rapi dengan kompartemen uang lega. Bergaransi resmi 1 tahun."
 ---
 # Reven Apollo Long Wallet
-
-Apollo Wallet by Reven Leather
-
-Material:  PULL UP LEATHER // 100% FULL GRAIN LEATHER.
+### Reven Apollo Long Wallet by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Pull-Up Leather)**
 
 Apollo Wallet adalah dompet pria eksklusif yang dibuat dari kulit sapi asli premium. Dirancang dengan gaya elegan dan eksklusif, dompet ini memadukan fungsi lengkap dengan kualitas tinggi yang tahan lama. Dibuat oleh pengrajin berpengalaman, Apollo Wallet bukan hanya sekadar dompet, tetapi juga simbol gaya maskulin modern.
 
-### Features
-
-- 15 slot kartu yang rapi dan presisi untuk kebutuhan harian
-- 3 slot penyimpanan uang kertas agar tetap rapi
-- 1 slot foto transparan untuk menyimpan kartu identitas atau foto pribadi
+### Fitur & Keunggulan Utama
+- slot kartu yang rapi dan presisi untuk kebutuhan harian
+- slot penyimpanan uang kertas agar tetap rapi
+- slot foto transparan untuk menyimpan kartu identitas atau foto pribadi
 - Slot tambahan multifungsi (STNK/koin)
 - Hidden slot untuk keamanan ekstra
 - Jahitan presisi dan detail eksklusif, mempertegas kesan mewah
 - Material kulit asli tahan api & air, awet digunakan hingga bertahun-tahun
+- **Bahan**: Kulit Sapi Asli Premium (Full Grain Leather)
+- **Desain**: Slim & Fungsional dengan kapasitas luas
+- **Warna**: Hitam, Coklat, Tan
+- **Model**: Dompet Pria Elegan & Eksklusif
+- **Panjang**: 9 cm
+- **Tinggi**: 17,5 cm
+- **Lebar**: 1,5 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Pull-Up Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown, Tan, Brown Woven
+- **Model Penggunaan**: Dompet & Wallet
 
-- Bahan: Kulit Sapi Asli Premium (Full Grain Leather)
-- Desain: Slim & Fungsional dengan kapasitas luas
-- Warna: Hitam, Coklat, Tan
-- Model: Dompet Pria Elegan & Eksklusif
+### Paket Pembelian & Kelengkapan
+- 1x Reven Apollo Long Wallet Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 9 cm
-- Tinggi: 17,5 cm
-- Lebar: 1,5 cm
-
-Apollo Wallet adalah pilihan tepat untuk pria modern yang ingin tampil percaya diri dengan dompet kulit asli premium. Dengan 15 slot kartu, hidden slot, serta ruang penyimpanan lengkap, dompet ini bukan hanya praktis tetapi juga elegan. Cocok untuk kuliah, kerja, travelling, hingga aktivitas sehari-hari.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

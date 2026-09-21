@@ -38,8 +38,8 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/hEFADdLcDCkIL5vhEFEr3LoPaCLjCjT7CLdRG9fjR9w.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/hEFAtlaOvcfd0VThEFErQvkcdbHFQZuHn2mh954mIw.jpg"
 seo:
-  title: "Reven Premium Leather Balm Care - Reven Leather"
-  description: "Balsam perawatan alami produk kulit asli formula Horse Oil & Citrus. Melindungi dari jamur, melembapkan, dan bergaransi kualitas resmi."
+  title: "Reven Premium Leather Balm Care Kulit Asli - Reven Leather"
+  description: "Balsam perawatan produk kulit asli Reven Leather Balm Care. Menjaga kelembapan, kilau alami, dan keawetan bahan kulit sapi original bergaransi resmi."
 ---
 # Reven Premium Leather Balm Care
 
@@ -69,3 +69,4 @@ Reven Leather Balm adalah formula perawatan kulit eksklusif yang diformulasikan 
 4. Diamkan selama 10–15 menit agar minyak alami meresap sempurna ke dalam serat kulit.
 5. Gosok perlahan dengan kain mikrofiber kering untuk memunculkan kilau mewah alami.
 6. Simpan produk kulit di tempat berventilasi baik dan tidak lembap.
+

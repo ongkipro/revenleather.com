@@ -59,8 +59,8 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcpuYEKdtIN30P8Ccpxlg1OkIU4DHuSgG40Y752zt9RA.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/Ccp4Z7CcsyuFCJCcpxlobLBIsApY1S9uYaT4kln0Ww.jpg"
 seo:
-  title: "Reven Osiris Backpack - Reven Leather"
-  description: "Ransel pria kulit sapi asli Crazy Horse premium muat laptop 14 inci. Tangguh, berwibawa, dan bergaransi resmi 1 tahun keaslian kulit."
+  title: "Reven Osiris Backpack Tas Ransel Kulit Asli - Reven Leather"
+  description: "Reven Osiris Backpack menggunakan material 100% kulit sapi asli pilihan. Ruang lapang untuk laptop dan dokumen kerja harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Osiris Backpack
 
@@ -95,3 +95,4 @@ Reven Osiris Backpack adalah ransel kulit premium yang dirancang bagi pria yang 
 
 ### Jaminan Garansi Resmi 1 Tahun
 Garansi Resmi 1 Tahun Reven Leather untuk seluruh jahitan, resleting YKK, dan kancing/gesper logam. Garansi keaslian bahan 100% kulit sapi asli.
+

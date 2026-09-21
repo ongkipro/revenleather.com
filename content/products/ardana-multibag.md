@@ -55,46 +55,45 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDOcT5NC19C01MCcDtYevbUu23mHIRfamLVnp7XzNpg.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcDOPgYfOwk7hC4CcDtYvjkw74pYSvT6e7XdoETuveYg.jpg"
 seo:
-  title: "Reven Ardana Multibag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Ardana Multibag Kulit Sapi Asli Pria - Reven Leather"
+  description: "Reven Ardana Multibag terbuat dari 100% kulit sapi asli premium yang tahan lama. Kompartemen fungsional untuk esensial harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Ardana Multibag
-
-### Ardana Multibag by Reven Leather
-
-Material: NATURAL LEATHER // 100% FULL GRAIN LEATHER
+### Reven Ardana Multibag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Nappa Woven Leather)**
 
 Ardana Multibag adalah tas kulit pria stylish dan praktis yang dirancang untuk mendukung aktivitas sehari-hari dengan tetap memperhatikan gaya. Dibuat dari kulit sapi asli premium dengan tekstur woven di bagian bawah, tas ini memberikan kesan unik, berkelas, dan tahan lama.Serbaguna, tas ini bisa digunakan sebagai handbag elegan untuk acara formal atau slingbag santai untuk aktivitas harian. Dengan desain minimalis dan ukuran ideal, Ardana Multibag mampu menampung barang-barang penting tanpa berantakan. Cocok dipakai ke rapat kerja, nongkrong santai, hingga traveling.
 
-### Features
-
+### Fitur & Keunggulan Utama
 - Kulit sapi natural full grain dengan woven texture
-- 3 kompartemen (depan, utama, belakang)
-- 1 ruang eksklusif tambahan pada kompartemen utama
+- kompartemen (depan, utama, belakang)
+- ruang eksklusif tambahan pada kompartemen utama
 - Emboss Reven di bagian depan
 - Resleting berkualitas tinggi dengan finishing brush
 - Finishing bagian dalam menggunakan suede
 - Soft padding protection untuk kenyamanan & keamanan
-- Bisa dipakai dalam 2 gaya: slingbag & handbag
+- **Bisa dipakai dalam 2 gaya**: slingbag & handbag
+- **Bahan**: Kulit Sapi Natural Full Grain + Woven Texture
+- **Ukuran**: P 20 cm x L 5 cm x T 12 cm
+- **Warna**: Hitam & Coklat Elegan
+- **Model**: Multibag Pria (Handbag & Slingbag)
+- Tali (1 tali selempang + 1 tali handbag)
+- **Panjang**: 20 cm
+- **Lebar**: 5 cm
+- **Tinggi**: 12 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Nappa Woven Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown
+- **Model Penggunaan**: Handbag & Clutch
 
-- Bahan: Kulit Sapi Natural Full Grain + Woven Texture
-- Ukuran: P 20 cm x L 5 cm x T 12 cm
-- Warna: Hitam & Coklat Elegan
-- Model: Multibag Pria (Handbag & Slingbag)
+### Paket Pembelian & Kelengkapan
+- 1x Reven Ardana Multibag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- 2 Tali (1 tali selempang + 1 tali handbag)
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 20 cm
-- Lebar: 5 cm
-- Tinggi: 12 cm
-
-Ardana Multibag adalah tas kulit pria premium yang menggabungkan fungsi, gaya, dan daya tahan tinggi. Dengan desain elegan sekaligus fleksibel, tas ini siap menjadi pilihan tepat untuk menunjang aktivitas formal maupun santai Anda.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.

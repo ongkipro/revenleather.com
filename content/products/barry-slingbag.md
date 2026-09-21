@@ -59,48 +59,46 @@ images:
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyBx0dDqzoGsodCcypgK14lWS8dTDSrWsS7kvXbAUXQ.jpg"
   - "https://img.berdu.my.id/img/1200/uxm9lsluyiyk8jep/CcyrlGCBmJOzC1WCcypPvd4NvvYk2zT6qw99StajC0A.jpg"
 seo:
-  title: "Reven Barry Sling Bag - Reven Leather Official"
-  description: "Tas pria maskulin dengan bahan berkualitas premium"
+  title: "Reven Barry Sling Bag Tas Selempang Pria - Reven Leather"
+  description: "Reven Barry Sling Bag menggunakan material 100% kulit sapi asli pilihan. Desain multifungsi untuk mendukung aktivitas harian Anda. Bergaransi resmi 1 tahun."
 ---
 # Reven Barry Sling Bag
-
-### Barry Sling Bag by Reven Leather
-
-Material: NATURAL LEATHER // 100% FULL GRAIN LEATHER
+### Reven Barry Sling Bag by Reven Leather
+**Material: 100% Full Grain Genuine Cowhide Leather (Pull-Up Leather)**
 
 Barry Sling Bag Multifungsi adalah pilihan sempurna untuk gaya yang fleksibel. Tas ini dapat digunakan dalam tiga model pemakaian berbeda: clutch, handbag, dan slingbag. Dibuat dari kulit sapi asli berkualitas dengan lapisan dalam berbahan suede, Barry Sling Bag tidak hanya elegan secara tampilan tetapi juga tahan lama untuk penggunaan sehari-hari.
 
-### Features
-
-- Kulit sapi asli dengan dua tipe: Natural bertekstur & Pull Up mengkilap.
+### Fitur & Keunggulan Utama
+- **Kulit sapi asli dengan dua tipe**: Natural bertekstur & Pull Up mengkilap.
 - Logo Reven eksklusif di bagian depan.
 - Resleting corn teeth yang kuat & awet.
 - Handgrip di bagian belakang untuk mode clutch.
 - Tali pendek untuk gaya handbag.
 - Tali panjang adjustable untuk gaya slingbag.
 - Desain simpel namun tetap stylish & premium.
+- **Bahan**: Kulit Sapi Asli Natural & Pull Up Premium
+- **Bahan Dalam**: Suede
+- **Resleting**: Corn Teeth Premium
+- **Warna**: Brown & Hitam
+- **Model**: Multifungsi (Clutch, Handbag, Slingbag)
+- **Panjang**: 23,5 cm
+- **Tinggi**: 14 cm
+- **Lebar**: 7 cm
+- **Tali Pendek**: 20 cm
+- **Tali Panjang**: 132 cm
 
-### Overview
+### Spesifikasi & Dimensi
+- **Bahan Luar**: 100% Kulit Sapi Asli (Pull-Up Leather)
+- **Bahan Dalam**: Furing Suede Poliester Halus & Lembut
+- **Pilihan Warna**: Black, Brown
+- **Model Penggunaan**: Sling Bag
 
-- Bahan: Kulit Sapi Asli Natural & Pull Up Premium
-- Bahan Dalam: Suede
-- Resleting: Corn Teeth Premium
-- Warna: Brown & Hitam
-- Model: Multifungsi (Clutch, Handbag, Slingbag)
+### Paket Pembelian & Kelengkapan
+- 1x Reven Barry Sling Bag Original
+- 1x Box Kemasan Eksklusif Reven Leather
+- 1x Sertifikat Keaslian 100% Kulit Sapi Asli
+- 1x Kartu Garansi Resmi 1 Tahun Reven Leather
+- 1x Bonus Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
 
-### Include / Kelengkapan
-
-- Free Gift Kulit Sapi Asli (Dompet STNK, Card Holder atau Pouch)
-- Box Reguler
-- Sertifikat Keaslian Kulit
-- Kartu Garansi Pemakaian 1 Tahun
-
-### Spesifikasi Ukuran
-
-- Panjang: 23,5 cm
-- Tinggi: 14 cm
-- Lebar: 7 cm
-- Tali Pendek: 20 cm
-- Tali Panjang: 132 cm
-
-Barry Sling Bag Multifungsi adalah tas kulit premium yang menggabungkan gaya, fungsi, dan fleksibilitas. Dengan desain elegan, ukuran compact, dan 3 mode pemakaian, tas ini cocok untuk menemani aktivitas harian hingga acara formal dengan tetap stylish.
+### Jaminan Garansi Resmi 1 Tahun
+Setiap produk Reven Leather dilindungi garansi resmi selama 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting. Produk mendukung layanan grafir nama laser personal.
