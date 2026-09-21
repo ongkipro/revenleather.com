@@ -276,7 +276,9 @@ export async function action({request, context}: ActionFunctionArgs) {
   ]);
 
   const headers = cart.setCartId(result.cart.id);
-  const fullCart = result.cart?.lines?.nodes ? result.cart : await cart.get();
+  const fullCart = result.cart?.lines?.nodes
+    ? result.cart
+    : await cart.get({cartId: result.cart.id});
 
   if (intent === 'buy_now') {
     const checkoutUrl = formatCheckoutUrl(result.cart.checkoutUrl);
