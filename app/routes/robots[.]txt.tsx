@@ -2,6 +2,11 @@ import type {LoaderFunctionArgs} from 'react-router';
 
 export function loader({request}: LoaderFunctionArgs) {
   const url = new URL(request.url);
+  const host = url.host;
+  const baseUrl =
+    host.includes('localhost') || host.includes('127.0.0.1')
+      ? url.origin
+      : 'https://revenleather.com';
 
   const robots = `
 User-agent: *
@@ -11,9 +16,10 @@ Disallow: /orders
 Disallow: /account
 Disallow: /checkout
 Disallow: /*?*filter=*
+Disallow: /search?*
 Allow: /
 
-Sitemap: ${url.origin}/sitemap.xml
+Sitemap: ${baseUrl}/sitemap.xml
 `.trim();
 
   return new Response(robots, {

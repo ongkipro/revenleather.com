@@ -5,20 +5,35 @@ import {ChevronRight, ArrowRight, ShieldCheck, Award, PenTool, Truck, Sparkles} 
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';
 
+import {StructuredData} from '~/components/seo/StructuredData';
+import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
+
 export const meta: MetaFunction = () => {
+  const title = 'Semua Koleksi Mahakarya Kulit Sapi Asli - Reven Leather';
+  const description =
+    'Jelajahi seluruh kurasi koleksi kerajinan 100% kulit sapi asli buatan tangan artisan Reven Leather: clutch, sling bag, dompet, ransel, ikat pinggang, dan aksesoris bergaransi resmi 1 tahun.';
+  const canonicalUrl = 'https://revenleather.com/collections';
+  const ogImage =
+    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+
   return [
-    {title: 'Semua Koleksi Mahakarya Kulit Sapi Asli - Reven Leather'},
-    {
-      name: 'description',
-      content:
-        'Jelajahi seluruh kurasi koleksi kerajinan 100% kulit sapi asli buatan tangan artisan Reven Leather: clutch, sling bag, dompet, ransel, ikat pinggang, dan aksesoris bergaransi resmi 1 tahun.',
-    },
-    {property: 'og:title', content: 'Semua Koleksi - Reven Leather'},
-    {
-      property: 'og:description',
-      content:
-        'Seluruh kurasi kerajinan kulit sapi asli pilihan dari workshop Reven Leather dengan karakter tangguh dan bergaransi resmi 1 tahun.',
-    },
+    {title},
+    {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: description},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:url', content: canonicalUrl},
+    {property: 'og:image', content: ogImage},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    {property: 'og:locale', content: 'id_ID'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    {name: 'twitter:image', content: ogImage},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -52,8 +67,26 @@ export default function CollectionsIndexRoute() {
     return COLLECTIONS_NAV;
   }, [activeTab]);
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: 'Koleksi', url: 'https://revenleather.com/collections'},
+  ]);
+
+  const collectionSchema = generateCollectionPageSchema({
+    name: 'Koleksi Mahakarya Reven Leather',
+    description:
+      'Seluruh kurasi kerajinan 100% kulit sapi asli pilihan dari workshop Reven Leather, dirancang tangguh, berkarakter maskulin, dan bergaransi resmi 1 tahun.',
+    url: 'https://revenleather.com/collections',
+    products: COLLECTIONS_NAV.map((c) => ({
+      name: c.title,
+      url: `https://revenleather.com/collections/${c.handle}`,
+      image: c.image,
+    })),
+  });
+
   return (
     <div className="flex flex-col min-h-screen bg-canvas select-none">
+      <StructuredData schema={[collectionSchema as any, breadcrumbSchema as any]} />
       {/* 1. Page Header & Breadcrumb */}
       <div className="relative bg-[#FAF8F5] border-b border-[#DCD5C8] py-10 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

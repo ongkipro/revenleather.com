@@ -5,6 +5,12 @@ export interface OrganizationSchema {
   url: string;
   logo: string;
   description: string;
+  address?: {
+    '@type': string;
+    addressLocality: string;
+    addressRegion: string;
+    addressCountry: string;
+  };
   contactPoint?: {
     '@type': string;
     telephone: string;
@@ -24,6 +30,12 @@ export function generateOrganizationSchema(): OrganizationSchema {
     logo: 'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png',
     description:
       'Produsen mahakarya kerajinan 100% kulit sapi asli Indonesia bergaransi resmi 1 tahun.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Malang',
+      addressRegion: 'Jawa Timur',
+      addressCountry: 'ID',
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+62-812-3456-7890',
@@ -36,6 +48,23 @@ export function generateOrganizationSchema(): OrganizationSchema {
       'https://www.facebook.com/revenleather',
       'https://www.tiktok.com/@revenleather',
     ],
+  };
+}
+
+export function generateWebSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Reven Leather',
+    url: 'https://revenleather.com',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: 'https://revenleather.com/search?q={search_term_string}',
+      },
+      'query-input': 'required name=search_term_string',
+    },
   };
 }
 
@@ -85,8 +114,8 @@ export function generateProductSchema({
     description:
       description ||
       `Mahakarya ${title} berbahan 100% kulit sapi asli pilihan bergaransi resmi 1 tahun dari Reven Leather.`,
-    image: images,
-    sku: sku || title.toLowerCase().replace(/[^a-z0-9]/g, '-'),
+    image: images.length > 0 ? images : undefined,
+    sku: sku || title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     brand: {
       '@type': 'Brand',
       name: 'Reven Leather',
@@ -108,9 +137,123 @@ export function generateProductSchema({
   };
 }
 
+export interface CollectionPageSchemaProps {
+  name: string;
+  description?: string;
+  url: string;
+  products?: Array<{
+    name: string;
+    url: string;
+    image?: string;
+    price?: number;
+  }>;
+}
+
+export function generateCollectionPageSchema({
+  name,
+  description,
+  url,
+  products = [],
+}: CollectionPageSchemaProps) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description:
+      description ||
+      `Koleksi ${name} kerajinan 100% kulit sapi asli Indonesia pilihan dari workshop Reven Leather.`,
+    url,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: products.length,
+      itemListElement: products.map((prod, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: prod.name,
+        url: prod.url,
+        ...(prod.image ? {image: prod.image} : {}),
+      })),
+    },
+  };
+}
+
+export interface ArticleSchemaProps {
+  title: string;
+  description?: string;
+  url: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+  authorName?: string;
+}
+
+export function generateArticleSchema({
+  title,
+  description,
+  url,
+  image,
+  datePublished,
+  dateModified,
+  authorName = 'Reven Leather',
+}: ArticleSchemaProps) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description:
+      description ||
+      'Catatan kriya, wawasan material kulit sapi asli, dan panduan perawatan produk kulit dari Reven Leather Atelier.',
+    url,
+    ...(image ? {image: [image]} : {}),
+    ...(datePublished ? {datePublished} : {}),
+    dateModified: dateModified || datePublished,
+    author: {
+      '@type': 'Person',
+      name: authorName,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Reven Leather',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png',
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+  };
+}
+
+export interface WebPageSchemaProps {
+  title: string;
+  description?: string;
+  url: string;
+}
+
+export function generateWebPageSchema({
+  title,
+  description,
+  url,
+}: WebPageSchemaProps) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description:
+      description ||
+      'Informasi resmi kerajinan 100% kulit sapi asli Indonesia dari Reven Leather.',
+    url,
+  };
+}
+
 /**
- * Ensures title uses hyphen separator instead of pipes
+ * Ensures clean title format with hyphen separator
  */
 export function formatSeoTitle(title: string): string {
+  if (title.toLowerCase().includes('reven leather')) {
+    return title;
+  }
   return `${title} - Reven Leather Genuine Cowhide`;
 }

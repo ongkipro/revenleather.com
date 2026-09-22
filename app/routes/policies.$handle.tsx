@@ -3,10 +3,37 @@ import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData} from 'react-router';
 import {ShieldCheck} from 'lucide-react';
 
+import {StructuredData} from '~/components/seo/StructuredData';
+import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const handle = data?.handle || '';
+  const rawTitle = data?.title || 'Kebijakan';
+  const title = `${rawTitle} - Reven Leather`;
+  const description =
+    'Kebijakan resmi, jaminan mutu, garansi 1 tahun, dan syarat layanan kerajinan 100% kulit sapi asli Reven Leather.';
+  const canonicalUrl = `https://revenleather.com/policies/${handle}`;
+  const ogImage =
+    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+
   return [
-    {title: `${data?.title || 'Kebijakan'} - Reven Leather`},
-    {name: 'description', content: 'Kebijakan resmi dan syarat layanan Reven Leather.'},
+    {title},
+    {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: description},
+    {property: 'og:type', content: 'article'},
+    {property: 'og:url', content: canonicalUrl},
+    {property: 'og:image', content: ogImage},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    {property: 'og:locale', content: 'id_ID'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    {name: 'twitter:image', content: ogImage},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -175,10 +202,21 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 }
 
 export default function PolicyRoute() {
-  const {title, body} = useLoaderData<typeof loader>();
+  const {title, body, handle} = useLoaderData<typeof loader>();
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: title, url: `https://revenleather.com/policies/${handle}`},
+  ]);
+  const pageSchema = generateWebPageSchema({
+    title,
+    description: `Kebijakan resmi ${title} dari Reven Leather.`,
+    url: `https://revenleather.com/policies/${handle}`,
+  });
 
   return (
     <div className="min-h-screen bg-canvas py-12 md:py-20">
+      <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <div className="w-12 h-12 rounded-none bg-[#FAF8F5] border border-[#DCD5C8] flex items-center justify-center mx-auto mb-4 text-[#8F4820]">

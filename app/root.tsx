@@ -65,9 +65,12 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <meta charSet="utf-8" />
         <meta
           name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover"
         />
         <meta name="theme-color" content="#FAF8F5" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="author" content="Reven Leather" />
+        <meta name="publisher" content="Reven Leather" />
         <Meta />
         <Links />
       </head>

@@ -10,26 +10,50 @@ import {COLLECTIONS_NAV} from '~/lib/navigation';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import {ShieldCheck, Truck, PenTool, Award} from 'lucide-react';
+import {StructuredData} from '~/components/seo/StructuredData';
+import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.collection && !data?.isAllProducts) {
     return [
       {title: 'Koleksi Tidak Ditemukan - Reven Leather'},
       {name: 'description', content: 'Koleksi yang Anda cari tidak ditemukan.'},
+      {name: 'robots', content: 'noindex, follow'},
     ];
   }
 
-  const title = data.collection?.title || 'Semua Produk';
-  const desc =
+  const rawTitle = data.collection?.title || (data.isAllProducts ? 'Semua Produk' : 'Koleksi');
+  const seoTitle =
+    data.collection?.seo?.title || `${rawTitle} - Reven Leather Genuine Cowhide`;
+  const seoDesc =
+    data.collection?.seo?.description ||
     data.curatedDescription ||
     data.collection?.description ||
-    `Koleksi ${title} 100% kulit sapi asli pilihan bergaransi servis 1 tahun dari Reven Leather.`;
+    `Koleksi ${rawTitle} 100% kulit sapi asli pilihan bergaransi servis 1 tahun dari Reven Leather.`;
+
+  const canonicalUrl = `https://revenleather.com/collections/${data.handle}`;
+  const ogImage =
+    data.collection?.image?.url ||
+    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
 
   return [
-    {title: `${title} - Reven Leather Genuine Cowhide`},
-    {name: 'description', content: desc},
-    {property: 'og:title', content: `${title} - Reven Leather`},
-    {property: 'og:description', content: desc},
+    {title: seoTitle},
+    {name: 'description', content: seoDesc},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
+    {property: 'og:title', content: seoTitle},
+    {property: 'og:description', content: seoDesc},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:url', content: canonicalUrl},
+    {property: 'og:image', content: ogImage},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    {property: 'og:locale', content: 'id_ID'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: seoTitle},
+    {name: 'twitter:description', content: seoDesc},
+    {name: 'twitter:image', content: ogImage},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -44,6 +68,10 @@ const COLLECTION_QUERY = `#graphql
       handle
       title
       description
+      seo {
+        title
+        description
+      }
       image {
         id
         url
@@ -136,6 +164,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 
 export default function CollectionRoute() {
   const {
+    handle,
     collection,
     isAllProducts,
     products,
@@ -312,8 +341,29 @@ export default function CollectionRoute() {
     collection?.description ||
     'Koleksi mahakarya berbahan 100% kulit sapi asli pilihan dengan pengerjaan presisi tangan artisan Indonesia.';
 
+  const collectionSchema = generateCollectionPageSchema({
+    name: displayTitle,
+    description: displayDescription,
+    url: `https://revenleather.com/collections/${handle}`,
+    products: products.slice(0, 16).map((p) => ({
+      name: p.title,
+      url: `https://revenleather.com/products/${p.handle}`,
+      image: p.featuredImage?.url || undefined,
+      price: p.priceRange?.minVariantPrice?.amount
+        ? parseFloat(p.priceRange.minVariantPrice.amount)
+        : undefined,
+    })),
+  });
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: 'Koleksi', url: 'https://revenleather.com/collections'},
+    {name: displayTitle, url: `https://revenleather.com/collections/${handle}`},
+  ]);
+
   return (
     <div className="flex flex-col min-h-screen bg-canvas">
+      <StructuredData schema={[collectionSchema as any, breadcrumbSchema as any]} />
       {/* 1. Collection Hero Header */}
       <CollectionHeader
         title={displayTitle}

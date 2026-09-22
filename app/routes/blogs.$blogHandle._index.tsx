@@ -7,24 +7,39 @@ import {
   BookOpen,
 } from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
+import {generateBreadcrumbSchema} from '~/lib/seo';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const blogHandle = data?.blog?.handle || 'jurnal';
+  const rawTitle = data?.blog?.title || 'Jurnal';
   const title =
     data?.blog?.seo?.title ||
-    `${data?.blog?.title || 'Jurnal'} - Catatan Kriya & Karakter Kulit Asli | Reven Leather`;
+    `${rawTitle} - Catatan Kriya & Karakter Kulit Asli | Reven Leather`;
   const description =
     data?.blog?.seo?.description ||
     'Eksplorasi wawasan mendalam seputar anatomi kulit sapi asli (Crazy Horse, Pull-Up, Nappa), tips perawatan bebas jamur, dan etika busana pria dari artisan Reven Leather.';
+  const canonicalUrl = `https://revenleather.com/blogs/${blogHandle}`;
+  const ogImage =
+    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
 
   return [
     {title},
     {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
     {property: 'og:type', content: 'website'},
-    {property: 'twitter:card', content: 'summary_large_image'},
-    {property: 'twitter:title', content: title},
-    {property: 'twitter:description', content: description},
+    {property: 'og:url', content: canonicalUrl},
+    {property: 'og:image', content: ogImage},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    {property: 'og:locale', content: 'id_ID'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    {name: 'twitter:image', content: ogImage},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -169,9 +184,14 @@ export default function BlogIndexRoute() {
     })),
   };
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: blog.title || 'Jurnal', url: `https://revenleather.com/blogs/${blogHandle}`},
+  ]);
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-12 select-none">
-      <StructuredData schema={blogSchema as any} />
+      <StructuredData schema={[blogSchema as any, breadcrumbSchema as any]} />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}

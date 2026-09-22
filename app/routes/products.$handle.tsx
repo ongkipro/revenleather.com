@@ -35,23 +35,60 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     return [
       {title: 'Produk Tidak Ditemukan - Reven Leather'},
       {name: 'description', content: 'Produk kulit asli tidak ditemukan.'},
+      {name: 'robots', content: 'noindex, follow'},
     ];
   }
 
-  const title = data.product.title;
-  const desc =
-    data.product.seo?.description ||
-    `Beli ${title} 100% kulit sapi asli bergaransi resmi 1 tahun dari Reven Leather. Layanan grafir nama laser permanen tersedia.`;
+  const {product} = data;
+  const rawTitle = product.title;
+  // Prioritize Shopify SEO title from admin, fallback to standard brand suffix
+  const seoTitle =
+    product.seo?.title || `${rawTitle} - Reven Leather Genuine Cowhide`;
+
+  // Prioritize Shopify SEO description from admin, fallback to rich editorial copy
+  const seoDesc =
+    product.seo?.description ||
+    `Beli ${rawTitle} 100% kulit sapi asli bergaransi resmi 1 tahun dari workshop Reven Leather. Layanan grafir nama laser permanen & garansi servis resmi.`;
+
+  const canonicalUrl = `https://revenleather.com/products/${product.handle}`;
+  const ogImage =
+    product.featuredImage?.url ||
+    product.images?.nodes?.[0]?.url ||
+    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+  const minPrice = product.priceRange?.minVariantPrice?.amount;
+  const currencyCode =
+    product.priceRange?.minVariantPrice?.currencyCode || 'IDR';
 
   return [
-    {title: `${title} - Reven Leather Genuine Cowhide`},
-    {name: 'description', content: desc},
-    {property: 'og:title', content: `${title} - Reven Leather`},
-    {property: 'og:description', content: desc},
+    {title: seoTitle},
+    {name: 'description', content: seoDesc},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
+    {property: 'og:title', content: seoTitle},
+    {property: 'og:description', content: seoDesc},
+    {property: 'og:type', content: 'product'},
+    {property: 'og:url', content: canonicalUrl},
+    {property: 'og:image', content: ogImage},
+    {property: 'og:image:alt', content: product.featuredImage?.altText || rawTitle},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    {property: 'og:locale', content: 'id_ID'},
+    ...(minPrice
+      ? [
+          {property: 'product:price:amount', content: minPrice},
+          {property: 'product:price:currency', content: currencyCode},
+        ]
+      : []),
     {
-      property: 'og:image',
-      content: data.product.featuredImage?.url || '',
+      property: 'product:availability',
+      content: product.availableForSale ? 'in stock' : 'out of stock',
     },
+    {property: 'product:condition', content: 'new'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: seoTitle},
+    {name: 'twitter:description', content: seoDesc},
+    {name: 'twitter:image', content: ogImage},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -108,6 +145,7 @@ const PRODUCT_DETAIL_QUERY = `#graphql
         nodes {
           id
           title
+          sku
           availableForSale
           price {
             amount
@@ -552,7 +590,9 @@ export default function ProductDetailRoute() {
     description: product.seo?.description || undefined,
     url: `https://revenleather.com/products/${product.handle}`,
     images: images.map((img: any) => img?.url || '').filter(Boolean),
+    sku: selectedVariant.sku || undefined,
     price: priceAmount,
+    currency: selectedVariant.price.currencyCode || 'IDR',
     availableForSale: selectedVariant.availableForSale,
   });
 

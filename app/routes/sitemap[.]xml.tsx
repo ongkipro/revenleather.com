@@ -1,30 +1,117 @@
 import type {LoaderFunctionArgs} from 'react-router';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 
+const SITEMAP_QUERY = `#graphql
+  query SitemapData($country: CountryCode, $language: LanguageCode)
+  @inContext(country: $country, language: $language) {
+    products(first: 100) {
+      nodes {
+        handle
+        updatedAt
+      }
+    }
+    blog(handle: "jurnal") {
+      articles(first: 50) {
+        nodes {
+          handle
+          publishedAt
+        }
+      }
+    }
+  }
+` as const;
+
+interface SitemapEntry {
+  path: string;
+  priority: string;
+  changefreq: string;
+  lastmod?: string;
+}
+
 export async function loader({request, context}: LoaderFunctionArgs) {
   const url = new URL(request.url);
-  const baseUrl = url.origin;
+  const host = url.host;
+  const baseUrl =
+    host.includes('localhost') || host.includes('127.0.0.1')
+      ? url.origin
+      : 'https://revenleather.com';
 
-  const collections = COLLECTIONS_NAV.map((c) => `/collections/${c.handle}`);
-  const staticRoutes = [
-    '',
-    '/collections/all',
-    '/pages/tentang-kami',
-    '/pages/garansi-resmi',
-    '/policies/kebijakan-privasi',
-    '/policies/syarat-ketentuan',
+  const {storefront} = context;
+
+  const staticPages: SitemapEntry[] = [
+    {path: '', priority: '1.0', changefreq: 'daily'},
+    {path: '/collections', priority: '0.9', changefreq: 'daily'},
+    {path: '/collections/all', priority: '0.9', changefreq: 'daily'},
+    {path: '/blogs/jurnal', priority: '0.8', changefreq: 'weekly'},
+    {path: '/pages/tentang-kami', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/kisah-kami', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/keahlian-dan-material', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/garansi-resmi', priority: '0.8', changefreq: 'monthly'},
+    {path: '/pages/hubungi-kami', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/perawatan-kulit', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/faq', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/layanan-kustom', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/pengiriman', priority: '0.7', changefreq: 'monthly'},
+    {path: '/policies/kebijakan-privasi', priority: '0.5', changefreq: 'yearly'},
+    {path: '/policies/syarat-ketentuan', priority: '0.5', changefreq: 'yearly'},
+    {path: '/policies/kebijakan-pengembalian', priority: '0.5', changefreq: 'yearly'},
+    {path: '/policies/kebijakan-pengiriman', priority: '0.5', changefreq: 'yearly'},
   ];
 
-  const allUrls = [...staticRoutes, ...collections];
+  const collectionUrls: SitemapEntry[] = COLLECTIONS_NAV.map((c) => ({
+    path: `/collections/${c.handle}`,
+    priority: '0.8',
+    changefreq: 'weekly',
+  }));
+
+  let productUrls: SitemapEntry[] = [];
+  let articleUrls: SitemapEntry[] = [];
+
+  try {
+    const data = await storefront.query(SITEMAP_QUERY, {
+      variables: {
+        country: storefront.i18n.country,
+        language: storefront.i18n.language,
+      },
+    });
+
+    if (data?.products?.nodes) {
+      productUrls = data.products.nodes.map((p: any) => ({
+        path: `/products/${p.handle}`,
+        priority: '0.9',
+        changefreq: 'weekly',
+        lastmod: p.updatedAt ? p.updatedAt.split('T')[0] : undefined,
+      }));
+    }
+
+    if (data?.blog?.articles?.nodes) {
+      articleUrls = data.blog.articles.nodes.map((a: any) => ({
+        path: `/blogs/jurnal/${a.handle}`,
+        priority: '0.8',
+        changefreq: 'monthly',
+        lastmod: a.publishedAt ? a.publishedAt.split('T')[0] : undefined,
+      }));
+    }
+  } catch (e) {
+    console.error('Error fetching dynamic sitemap entries:', e);
+  }
+
+  const allEntries = [
+    ...staticPages,
+    ...collectionUrls,
+    ...productUrls,
+    ...articleUrls,
+  ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls
+${allEntries
   .map(
-    (path) => `  <url>
-    <loc>${baseUrl}${path}</loc>
-    <changefreq>daily</changefreq>
-    <priority>${path === '' ? '1.0' : '0.8'}</priority>
+    (entry) => `  <url>
+    <loc>${baseUrl}${entry.path}</loc>
+    ${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ''}
+    <changefreq>${entry.changefreq}</changefreq>
+    <priority>${entry.priority}</priority>
   </url>`,
   )
   .join('\n')}
@@ -32,7 +119,7 @@ ${allUrls
 
   return new Response(sitemap, {
     headers: {
-      'Content-Type': 'application/xml',
+      'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'max-age=86400, s-maxage=86400',
     },
   });

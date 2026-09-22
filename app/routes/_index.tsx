@@ -9,18 +9,36 @@ import {PatinaShowcase} from '~/components/home/PatinaShowcase';
 import {JournalSection} from '~/components/home/JournalSection';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
-import {generateOrganizationSchema} from '~/lib/seo';
+import {generateOrganizationSchema, generateWebSiteSchema} from '~/lib/seo';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import type {ArticleItem} from '~/components/home/JournalSection';
 
 export const meta: MetaFunction = () => {
+  const title = 'Reven Leather - Handcrafted Genuine Leather Goods Indonesia';
+  const description =
+    'Produsen mahakarya kerajinan 100% kulit sapi asli pilihan berkarakter tangguh: tas, clutch, dompet, ransel, dan aksesoris dengan garansi servis resmi 1 tahun.';
+  const canonicalUrl = 'https://revenleather.com';
+  const ogImage =
+    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+
   return [
-    {title: 'Reven Leather - Handcrafted Genuine Leather Goods'},
-    {
-      name: 'description',
-      content:
-        'Koleksi tas, clutch, dompet, dan aksesoris 100% kulit sapi asli pilihan berkarakter tangguh dengan garansi servis resmi 1 tahun.',
-    },
+    {title},
+    {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: description},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:url', content: canonicalUrl},
+    {property: 'og:image', content: ogImage},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    {property: 'og:locale', content: 'id_ID'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    {name: 'twitter:image', content: ogImage},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -83,7 +101,12 @@ export default function IndexRoute() {
 
   return (
     <div className="flex flex-col w-full">
-      <StructuredData schema={generateOrganizationSchema() as any} />
+      <StructuredData
+        schema={[
+          generateOrganizationSchema() as any,
+          generateWebSiteSchema() as any,
+        ]}
+      />
       <HeroBanner />
       <CollectionsGrid />
       <BestsellerTabs products={products} />

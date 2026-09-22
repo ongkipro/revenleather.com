@@ -8,9 +8,26 @@ import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const searchTerm = data?.searchTerm || '';
+  const title = searchTerm
+    ? `Pencarian "${searchTerm}" - Reven Leather`
+    : 'Pencarian Produk Kulit Asli - Reven Leather';
+  const description =
+    'Cari dan temukan koleksi kerajinan 100% kulit sapi asli pilihan dari workshop Reven Leather.';
+  const canonicalUrl = 'https://revenleather.com/search';
+
   return [
-    {title: `Pencarian "${data?.searchTerm || ''}" - Reven Leather`},
-    {name: 'description', content: 'Hasil pencarian produk 100% kulit sapi asli Reven Leather.'},
+    {title},
+    {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'noindex, follow'},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: description},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:url', content: canonicalUrl},
+    {name: 'twitter:card', content: 'summary'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
   ];
 };
 

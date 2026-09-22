@@ -26,21 +26,38 @@ import {
   Briefcase,
 } from 'lucide-react';
 
+import {StructuredData} from '~/components/seo/StructuredData';
+import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  const title = data?.seo?.title || `${data?.title || 'Halaman'} - Reven Leather`;
+  const handle = data?.handle || '';
+  const rawTitle = data?.title || 'Halaman';
+  const title = data?.seo?.title || `${rawTitle} - Reven Leather`;
   const description =
     data?.seo?.description ||
     'Pusat kerajinan produk 100% kulit sapi asli Indonesia bergaransi resmi 1 tahun dari Reven Leather.';
+  const canonicalUrl = `https://revenleather.com/pages/${handle}`;
+  const ogImage =
+    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
 
   return [
     {title},
     {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
     {property: 'og:type', content: 'article'},
-    {property: 'twitter:card', content: 'summary_large_image'},
-    {property: 'twitter:title', content: title},
-    {property: 'twitter:description', content: description},
+    {property: 'og:url', content: canonicalUrl},
+    {property: 'og:image', content: ogImage},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    {property: 'og:locale', content: 'id_ID'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    {name: 'twitter:image', content: ogImage},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -161,7 +178,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 }
 
 export default function PageRoute() {
-  const {title, body, handle} = useLoaderData<typeof loader>();
+  const {title, body, handle, seo} = useLoaderData<typeof loader>();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const toggleFaq = (idx: number) => {
@@ -193,8 +210,19 @@ export default function PageRoute() {
     }
   };
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: title, url: `https://revenleather.com/pages/${handle}`},
+  ]);
+  const pageSchema = generateWebPageSchema({
+    title,
+    description: seo?.description || undefined,
+    url: `https://revenleather.com/pages/${handle}`,
+  });
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-12 sm:py-20 select-none">
+      <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
       <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Breadcrumb Navigation - Minimalist & Silent */}
         <nav

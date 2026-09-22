@@ -12,6 +12,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
+import {generateBreadcrumbSchema} from '~/lib/seo';
 import {ProductCard} from '~/components/product/ProductCard';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {ProductCardFragment} from 'storefrontapi.generated';
@@ -36,18 +37,23 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
     {title},
     {name: 'description', content: description},
-    {link: [{rel: 'canonical', href: canonicalUrl}]},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
     {property: 'og:type', content: 'article'},
     {property: 'og:url', content: canonicalUrl},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    {property: 'og:locale', content: 'id_ID'},
     ...(imageUrl ? [{property: 'og:image', content: imageUrl}] : []),
     {property: 'article:published_time', content: article.publishedAt},
     {property: 'article:author', content: article.authorV2?.name || 'Reven Leather Atelier'},
-    {property: 'twitter:card', content: 'summary_large_image'},
-    {property: 'twitter:title', content: title},
-    {property: 'twitter:description', content: description},
-    ...(imageUrl ? [{property: 'twitter:image', content: imageUrl}] : []),
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    ...(imageUrl ? [{name: 'twitter:image', content: imageUrl}] : []),
+    {name: 'author', content: article.authorV2?.name || 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -214,9 +220,15 @@ export default function ArticleRoute() {
     }
   };
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: 'Jurnal', url: `https://revenleather.com/blogs/${blogHandle}`},
+    {name: article.title, url: `https://revenleather.com/blogs/${blogHandle}/${article.handle}`},
+  ]);
+
   return (
     <article className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-12 select-none">
-      <StructuredData schema={articleSchema as any} />
+      <StructuredData schema={[articleSchema as any, breadcrumbSchema as any]} />
 
       {/* 1. NARROW READING CONTAINER - Pure Typography, No Card, No Box Shadow */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
