@@ -1,12 +1,12 @@
 # 📌 Operational Status & Release Truth (STATUS.md)
 ## Project: Reven Leather Headless E-Commerce Flagship (`revenleather.com`)
 
-**Status**: 🟡 **Post-Launch Hardening — Pending Oxygen Re-deploy**  
+**Status**: 🟢 **Production Live — Oxygen Deployed**  
 **Production URL**: [https://revenleather.com](https://revenleather.com)  
 **Shopify Core Store**: `euzdfv-ur.myshopify.com`  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
-**Last Updated**: 2026-09-22  
-**Latest Commit**: `e0f69d3` (pushed to `origin/main`)  
+**Last Updated**: 2026-09-23  
+**Latest Commit**: `5db0e5c` (pushed to `origin/main`)  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---
@@ -17,7 +17,7 @@
 | :--- | :--- | :--- | :--- |
 | **TypeScript Typecheck** | 0 compilation errors across routes & components | `npm run typecheck` | 🟢 **PASS (0 errors)** |
 | **Production Build** | Rolldown/Vite client + Oxygen worker SSR bundle | `npm run build` | 🟢 **PASS (Clean Bundle)** |
-| **Edge Deployment** | Continuous delivery on push to `main` | `shopify hydrogen deploy` | 🟡 **PENDING (CLI auth expired, needs re-login)** |
+| **Edge Deployment** | Continuous delivery on push to `main` | `GitHub Actions (Run 35771602917)` | 🟢 **PASS (Oxygen Live)** |
 | **Dev Server** | HMR active on `localhost:3002` | `shopify hydrogen dev` | 🟢 **RUNNING** |
 | **Live Route Health** | HTTP 200 OK across Home, Collections, PDP, Blog, Pages | `curl -I https://revenleather.com/*` | 🟢 **PASS (HTTP 200)** |
 | **Structured Data** | Schema.org JSON-LD (Product, Article, Collection, Org) | Google Rich Results / Schema Validator | 🟢 **PASS (Valid)** |
@@ -116,9 +116,7 @@
 
 | Priority | Action | Blocker |
 | :--- | :--- | :--- |
-| 🔴 High | Git commit & push Phase 11 changes | Staging and commit pending user approval |
-| 🔴 High | Deploy to Oxygen | Needs interactive `shopify hydrogen deploy` with browser re-auth to `euzdfv-ur.myshopify.com` |
-| 🟢 Low | Lighthouse CI automated audit on production | Post-deploy |
+| 🟢 Low | Lighthouse CI automated audit on production | None |
 | 🟢 Low | Resolve `envFile` deprecation warnings in Hydrogen CLI | Upstream Shopify issue |
 
 ---
@@ -126,8 +124,9 @@
 ## 6. Git State
 
 - **Branch**: `main`
-- **Latest commit**: `e0f69d3` — fix: cart add-to-cart routing, scroll reset, sticky mobile buy bar, quick-add recovery
+- **Latest commit**: `5db0e5c` — feat: pagespeed core web vitals optimization and single-line breadcrumb redesign
 - **Remote sync**: ✅ `origin/main` matches local
+- **Oxygen Edge Deployment**: ✅ Live deployed & verified via GitHub Actions (Run ID `35771602917`)
 - **Local Articles Status**: ✅ All 20 articles validated live on Shopify GraphQL API with images; local `content/articles/` and `images/articles/` deleted from disk.
 - **Environment Security**: ✅ `.env`, `.env.*`, `*.env` strictly ignored by `.gitignore`; confirmed 0 `.env` files tracked or committed in git history.
 
