@@ -1,12 +1,13 @@
 import React, {useState, useMemo} from 'react';
 import type {MetaFunction} from 'react-router';
 import {Link} from 'react-router';
-import {ChevronRight, ArrowRight, ShieldCheck, Award, PenTool, Truck, Sparkles} from 'lucide-react';
+import {Home, ChevronRight, ArrowRight, ShieldCheck, Award, PenTool, Truck, Sparkles} from 'lucide-react';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';
 
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
+import {getOptimizedShopifyImage} from '~/lib/images';
 
 export const meta: MetaFunction = () => {
   const title = 'Semua Koleksi Mahakarya Kulit Sapi Asli - Reven Leather';
@@ -93,16 +94,18 @@ export default function CollectionsIndexRoute() {
           {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-text-tertiary mb-6"
+            className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-6"
           >
             <Link
               to="/"
-              className="hover:text-accent-cognac transition-colors duration-150"
+              className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
+              aria-label="Beranda"
+              title="Beranda"
             >
-              Beranda
+              <Home className="w-3.5 h-3.5 stroke-[1.75]" />
             </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-text-primary font-medium">Koleksi</span>
+            <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
+            <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">Koleksi</span>
           </nav>
 
           {/* Centered Classical Minimalist Header */}
@@ -170,9 +173,12 @@ export default function CollectionsIndexRoute() {
                 {/* 1:1 Aspect Ratio Photo Container - Clean Borderless Flat Luxury */}
                 <div className="relative aspect-square w-full rounded-none overflow-hidden bg-[#F5F2ED] transition-all duration-700">
                   <img
-                    src={col.image}
+                    src={getOptimizedShopifyImage(col.image, 500)}
                     alt={col.title}
-                    loading={idx < 6 ? 'eager' : 'lazy'}
+                    width={500}
+                    height={500}
+                    loading={idx < 4 ? 'eager' : 'lazy'}
+                    decoding="async"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   {/* Subtle Natural Tint Overlay */}

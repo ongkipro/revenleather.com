@@ -9,7 +9,7 @@ import {
 import {ZeroSearchResult} from './ZeroSearchResult';
 import {formatIDR} from '~/lib/currency';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
-import {Image} from '@shopify/hydrogen';
+import {getOptimizedShopifyImage} from '~/lib/images';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -279,10 +279,13 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                         >
                           {/* Real Collection Banner Image */}
                           <img
-                            src={col.image}
+                            src={getOptimizedShopifyImage(col.image, 320)}
                             alt={col.title}
+                            width={320}
+                            height={240}
                             className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                             loading="lazy"
+                            decoding="async"
                           />
 
                           {/* Gradient Scrim for High Typography Contrast */}
@@ -374,14 +377,13 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                     className={`w-12 h-14 sm:w-14 sm:h-16 rounded-none overflow-hidden border shrink-0 ${theme.imgBorder}`}
                                   >
                                     {prod.featuredImage?.url ? (
-                                      <Image
-                                        data={{
-                                          url: prod.featuredImage.url,
-                                          altText:
-                                            prod.featuredImage.altText ||
-                                            prod.title,
-                                        }}
-                                        sizes="60px"
+                                      <img
+                                        src={getOptimizedShopifyImage(prod.featuredImage.url, 120)}
+                                        alt={prod.featuredImage.altText || prod.title}
+                                        width={56}
+                                        height={64}
+                                        loading="lazy"
+                                        decoding="async"
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                       />
                                     ) : (

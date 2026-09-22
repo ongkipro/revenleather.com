@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Link} from 'react-router';
 import {
+  Home,
   ShieldCheck,
   Award,
   ChevronRight,
@@ -224,18 +225,23 @@ export default function PageRoute() {
     <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-12 sm:py-20 select-none">
       <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
       <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Breadcrumb Navigation - Minimalist & Silent */}
+        {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-[11px] font-mono tracking-wider uppercase text-neutral-400 mb-10 sm:mb-14 font-light"
+          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-8 sm:mb-12"
         >
-          <Link to="/" className="hover:text-neutral-900 transition-colors">
-            Beranda
+          <Link
+            to="/"
+            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
+            aria-label="Beranda"
+            title="Beranda"
+          >
+            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
           </Link>
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-400">Atelier Monograph</span>
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-900 font-medium">{title}</span>
+          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
+          <span className="text-[#8C867E] shrink-0">Tentang Kami</span>
+          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
+          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">{title}</span>
         </nav>
 
         {/* Editorial Page Header - Pure Typography, No Frames */}

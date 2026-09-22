@@ -1,7 +1,7 @@
 import React from 'react';
-import {Image} from '@shopify/hydrogen';
 import {Button} from '~/components/ui/Button';
 import {formatIDR} from '~/lib/currency';
+import {getOptimizedShopifyImage} from '~/lib/images';
 import {ShoppingBag} from 'lucide-react';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
@@ -40,12 +40,13 @@ export function StickyMobileBuyBar({
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           {product.featuredImage && (
             <div className="w-11 h-11 rounded-none overflow-hidden border border-[#DCD5C8] bg-[#EFECE6] shrink-0">
-              <Image
-                data={{
-                  url: product.featuredImage.url,
-                  altText: product.featuredImage.altText || product.title,
-                }}
-                sizes="48px"
+              <img
+                src={getOptimizedShopifyImage(product.featuredImage.url, 120)}
+                alt={product.featuredImage.altText || product.title}
+                width={44}
+                height={44}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

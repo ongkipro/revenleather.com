@@ -28,7 +28,7 @@ export const HeroBanner: React.FC = () => {
           loop
           muted
           playsInline
-          poster="/videos/reven-hero-bg-poster.jpg"
+          poster="/videos/reven-hero-bg-poster.webp"
           className="w-full h-full object-cover object-center scale-[1.01] transition-transform duration-1000"
           aria-label="Reven Leather - Time to Explore Outdoor Expedition Heritage Video"
         >
@@ -98,10 +98,12 @@ export const HeroBanner: React.FC = () => {
         >
           <div className="w-12 h-14 rounded-none overflow-hidden bg-neutral-900 shrink-0">
             <img
-              src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837"
+              src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837&width=120&format=webp"
               alt="Reven Osiris Backpack Crazy Horse Leather"
+              width={48}
+              height={56}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              loading="eager"
+              loading="lazy"
             />
           </div>
           <div className="text-left space-y-0.5">

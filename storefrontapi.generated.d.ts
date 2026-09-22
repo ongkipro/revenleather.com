@@ -1033,7 +1033,7 @@ interface GeneratedQueryTypes {
     return: SearchProductsQuery;
     variables: SearchProductsQueryVariables;
   };
-  '#graphql\n  query SitemapData($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    products(first: 100) {\n      nodes {\n        handle\n        updatedAt\n      }\n    }\n    blog(handle: "jurnal") {\n      articles(first: 50) {\n        nodes {\n          handle\n          publishedAt\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query SitemapData($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    products(first: 250) {\n      nodes {\n        handle\n        updatedAt\n      }\n    }\n    blog(handle: "jurnal") {\n      articles(first: 250) {\n        nodes {\n          handle\n          publishedAt\n        }\n      }\n    }\n  }\n': {
     return: SitemapDataQuery;
     variables: SitemapDataQueryVariables;
   };

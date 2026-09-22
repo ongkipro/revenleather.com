@@ -185,7 +185,9 @@ export const ScrollingHeroImages: React.FC = () => {
               <img
                 src={scene.image}
                 alt={`${scene.title} - ${scene.tagline}`}
-                loading="eager"
+                width={1440}
+                height={810}
+                loading="lazy"
                 className="w-full h-full object-cover object-center transform will-change-transform"
                 style={{
                   transform: `scale(${scale.toFixed(4)})`,

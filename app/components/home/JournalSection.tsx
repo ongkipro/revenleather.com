@@ -1,6 +1,7 @@
 import React from 'react';
 import {Link} from 'react-router';
 import {ArrowRight} from 'lucide-react';
+import {getOptimizedShopifyImage} from '~/lib/images';
 
 export interface ArticleItem {
   id: string;
@@ -70,8 +71,10 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
                 >
                   {article.image ? (
                     <img
-                      src={article.image.url}
+                      src={getOptimizedShopifyImage(article.image.url, 600)}
                       alt={article.image.altText || article.title}
+                      width={600}
+                      height={375}
                       loading="lazy"
                       className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />

@@ -13,6 +13,7 @@ import {Price} from '~/components/ui/Price';
 import {Button} from '~/components/ui/Button';
 import {Badge} from '~/components/ui/Badge';
 import {
+  Home,
   ChevronRight,
   ShieldCheck,
   Check,
@@ -29,6 +30,7 @@ import {trackProductView, trackAddToCart} from '~/lib/analytics';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
+import {getOptimizedShopifyImage} from '~/lib/images';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -90,6 +92,17 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {name: 'twitter:image', content: ogImage},
     {name: 'author', content: 'Reven Leather'},
     {name: 'publisher', content: 'Reven Leather'},
+    ...(ogImage && ogImage.includes('cdn.shopify.com')
+      ? [
+          {
+            tagName: 'link' as const,
+            rel: 'preload',
+            as: 'image',
+            href: getOptimizedShopifyImage(ogImage, 700),
+            type: 'image/webp',
+          },
+        ]
+      : []),
   ];
 };
 
@@ -478,11 +491,8 @@ export default function ProductDetailRoute() {
     window.scrollTo(0, 0);
   }, [product.id]);
 
-  // Gallery Expand & Dynamic Sticky Column Logic
+  // Gallery Expand state
   const [isGalleryExpanded, setIsGalleryExpanded] = useState(false);
-  const leftColRef = useRef<HTMLDivElement>(null);
-  const rightColRef = useRef<HTMLDivElement>(null);
-  const [stickyColumn, setStickyColumn] = useState<'left' | 'right'>('left');
 
   // Sticky Mobile Buy Bar: show when buy box scrolls out of viewport
   const buyBoxRef = useRef<HTMLDivElement>(null);
@@ -499,26 +509,6 @@ export default function ProductDetailRoute() {
     observer.observe(el);
     return () => observer.disconnect();
   }, [product.id]);
-
-  useEffect(() => {
-    const updateSticky = () => {
-      if (typeof window === 'undefined' || window.innerWidth < 1024) return;
-      if (leftColRef.current && rightColRef.current) {
-        const leftH = leftColRef.current.offsetHeight;
-        const rightH = rightColRef.current.offsetHeight;
-        // The shorter column becomes sticky while the longer column scrolls naturally
-        setStickyColumn(leftH <= rightH ? 'left' : 'right');
-      }
-    };
-
-    updateSticky();
-    const timer = setTimeout(updateSticky, 200);
-    window.addEventListener('resize', updateSticky);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', updateSticky);
-    };
-  }, [isGalleryExpanded, images.length]);
 
   useEffect(() => {
     trackProductView({
@@ -654,23 +644,25 @@ export default function ProductDetailRoute() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 sm:py-6 select-none">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-[#8C867E]"
+          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden"
         >
           <Link
             to="/"
-            className="hover:text-[#8F4820] transition-colors duration-150"
+            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
+            aria-label="Beranda"
+            title="Beranda"
           >
-            Beranda
+            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#C29B4A]" />
+          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
           <Link
             to={`/collections/${relatedCollection.handle}`}
-            className="hover:text-[#8F4820] transition-colors duration-150 font-medium"
+            className="hover:text-[#8F4820] transition-colors duration-150 font-medium shrink-0 truncate max-w-[110px] sm:max-w-[200px] md:max-w-none"
           >
             {relatedCollection.title}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#C29B4A]" />
-          <span className="text-[#1A1614] font-medium truncate max-w-[220px] sm:max-w-md">
+          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
+          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">
             {product.title}
           </span>
         </nav>
@@ -680,14 +672,7 @@ export default function ProductDetailRoute() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative">
           {/* Left Column: Gallery (7 cols on lg) */}
-          <div
-            ref={leftColRef}
-            className={`lg:col-span-7 flex flex-col transition-all duration-300 ${
-              stickyColumn === 'left'
-                ? 'lg:sticky lg:top-24 lg:self-start'
-                : 'relative'
-            }`}
-          >
+          <div className="lg:col-span-7 flex flex-col relative">
             <ProductGallery
               images={images}
               title={product.title}
@@ -698,15 +683,8 @@ export default function ProductDetailRoute() {
             />
           </div>
 
-          {/* Right Column: Product Info & Commerce Controls (5 cols on lg) */}
-          <div
-            ref={rightColRef}
-            className={`lg:col-span-5 flex flex-col transition-all duration-300 ${
-              stickyColumn === 'right'
-                ? 'lg:sticky lg:top-24 lg:self-start'
-                : 'relative'
-            }`}
-          >
+          {/* Right Column: Product Info & Commerce Controls (5 cols on lg - CSS Sticky) */}
+          <div className="lg:col-span-5 flex flex-col space-y-6 pt-1 lg:pt-0 lg:sticky lg:top-24 lg:self-start">
             {/* Brand Heritage Kicker (Strictly 1 line on mobile & desktop) */}
             <div className="flex items-center gap-1.5 sm:gap-2 mb-2 whitespace-nowrap overflow-hidden">
               <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-accent-cognac font-medium shrink-0">

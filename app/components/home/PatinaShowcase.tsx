@@ -27,6 +27,30 @@ export const PatinaShowcase: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [parallaxOffset, setParallaxOffset] = useState(0);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  // Lazy-load video payload when approaching viewport
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      {rootMargin: '300px'},
+    );
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (shouldLoadVideo && videoRef.current) {
+      videoRef.current.load();
+      videoRef.current.play().catch(() => {});
+    }
+  }, [shouldLoadVideo]);
 
   // Gentle Parallax effect on scroll
   useEffect(() => {
@@ -85,6 +109,7 @@ export const PatinaShowcase: React.FC = () => {
           muted
           loop
           playsInline
+          preload="none"
           poster="/videos/patina-aging-poster.webp"
           className="w-full h-full object-cover object-center scale-105 will-change-transform"
           style={{
@@ -93,7 +118,9 @@ export const PatinaShowcase: React.FC = () => {
           }}
           aria-label="Reven Leather - Proses Penuaan Patina Kulit Asli"
         >
-          <source src="/videos/patina-aging-bg.mp4" type="video/mp4" />
+          {shouldLoadVideo && (
+            <source src="/videos/patina-aging-bg.mp4" type="video/mp4" />
+          )}
         </video>
 
         {/* Ultra-Light Scrim - Video is bright, colorful & vividly visible! */}

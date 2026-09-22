@@ -4,6 +4,7 @@ import {Plus} from 'lucide-react';
 import {Price} from '~/components/ui/Price';
 import {Badge} from '~/components/ui/Badge';
 import {Button} from '~/components/ui/Button';
+import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export interface ProductCardProps {
@@ -79,18 +80,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {primaryImage ? (
           <>
             <img
-              src={primaryImage}
+              src={getOptimizedShopifyImage(primaryImage, 500)}
+              srcSet={getShopifySrcSet(primaryImage, [300, 500])}
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
               alt={product.title}
+              width={500}
+              height={500}
               loading={loading}
               // @ts-ignore
               fetchpriority={fetchPriority}
+              decoding="async"
               className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
             {secondaryImage && secondaryImage !== primaryImage && (
               <img
-                src={secondaryImage}
+                src={getOptimizedShopifyImage(secondaryImage, 500)}
+                srcSet={getShopifySrcSet(secondaryImage, [300, 500])}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 alt={`${product.title} - Alternatif`}
+                width={500}
+                height={500}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-center transition-opacity duration-500 ease-out absolute inset-0 opacity-0 group-hover:opacity-100"
               />
             )}

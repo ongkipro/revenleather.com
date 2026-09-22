@@ -34,8 +34,15 @@ export function links() {
     {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
     {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' as const},
     {
-      rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
+      rel: 'preload',
+      as: 'style',
+      href: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap',
+    },
+    {
+      rel: 'preload',
+      as: 'image',
+      href: '/videos/reven-hero-bg-poster.webp',
+      type: 'image/webp',
     },
     {rel: 'icon', type: 'image/x-icon', href: '/favicon.ico'},
     {rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon.png'},
@@ -73,6 +80,12 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <meta name="publisher" content="Reven Leather" />
         <Meta />
         <Links />
+        <noscript>
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+          />
+        </noscript>
       </head>
       <body className="bg-canvas text-text-primary antialiased selection:bg-accent-cognac selection:text-white min-h-screen flex flex-col font-sans">
         {children}
@@ -90,6 +103,18 @@ export default function App() {
   );
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+  // Non-blocking Google Fonts loading post-hydration to guarantee 0 hydration mismatch & 0 render-blocking
+  useEffect(() => {
+    const fontHref =
+      'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
+    if (!document.querySelector(`link[href="${fontHref}"]`)) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = fontHref;
+      document.head.appendChild(link);
+    }
+  }, []);
 
   // Sync state whenever root loader updates
   useEffect(() => {

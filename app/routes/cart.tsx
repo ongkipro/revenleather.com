@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
 import {useLoaderData, useFetcher, Link} from 'react-router';
 import {
+  Home,
   Lock,
   ArrowRight,
   ShieldCheck,
@@ -225,16 +226,21 @@ export default function CartRoute() {
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-10 sm:py-16 select-none">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Breadcrumb Navigation - Minimalist & Silent */}
+        {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-[11px] font-mono tracking-wider uppercase text-neutral-400 mb-8 sm:mb-12 font-light"
+          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-8 sm:mb-12"
         >
-          <Link to="/" className="hover:text-neutral-900 transition-colors">
-            Beranda
+          <Link
+            to="/"
+            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
+            aria-label="Beranda"
+            title="Beranda"
+          >
+            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
           </Link>
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-900 font-medium">Tas Belanja Atelier</span>
+          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
+          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">Tas Belanja</span>
         </nav>
 
         {/* Editorial Cart Header - Pure Typography, No Frames */}

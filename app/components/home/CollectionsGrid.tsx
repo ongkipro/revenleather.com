@@ -3,6 +3,7 @@ import {Link} from 'react-router';
 import {ArrowRight} from 'lucide-react';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';
+import {getOptimizedShopifyImage} from '~/lib/images';
 
 interface CollectionCardProps {
   collection: CollectionNavItem;
@@ -21,9 +22,12 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
       {/* 1:1 Aspect Ratio Photo Container - Clean Borderless Flat Luxury */}
       <div className="relative aspect-square w-full rounded-none overflow-hidden bg-[#F5F2ED] transition-all duration-700">
         <img
-          src={collection.image}
+          src={getOptimizedShopifyImage(collection.image, 500)}
           alt={collection.title}
+          width={500}
+          height={500}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
         />
         {/* Subtle Natural Tint Overlay */}

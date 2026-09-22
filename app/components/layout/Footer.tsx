@@ -120,8 +120,9 @@ export const Footer: React.FC = () => {
               <img
                 src="/logo-header-white.webp?v=white"
                 alt="Reven Leather"
-                width={895}
-                height={1161}
+                width={240}
+                height={312}
+                loading="lazy"
                 className="h-28 sm:h-36 lg:h-44 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
               />
             </Link>

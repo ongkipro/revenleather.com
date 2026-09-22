@@ -37,8 +37,8 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
               product={p}
               onQuickAdd={onQuickAdd}
               isLoading={isLoading}
-              loading={idx < 4 ? 'eager' : 'lazy'}
-              fetchPriority={idx < 2 ? 'high' : 'auto'}
+              loading="lazy"
+              fetchPriority="auto"
             />
           ))}
         </div>

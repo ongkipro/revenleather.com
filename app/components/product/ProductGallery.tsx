@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useRef} from 'react';
-import {Image} from '@shopify/hydrogen';
 import {ZoomIn, ChevronLeft, ChevronRight, ChevronUp, X} from 'lucide-react';
 import {Dialog, DialogPortal, DialogOverlay, DialogClose} from '~/components/ui/Dialog';
+import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 
 export interface GalleryImage {
   id?: string | null;
@@ -143,17 +143,17 @@ export function ProductGallery({
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
-          <Image
-            data={{
-              id: currentImage.id,
-              url: currentImage.url,
-              altText: currentImage.altText || `${title} foto ${selectedIndex + 1}`,
-              width: 1000,
-              height: 1000,
-            }}
-            sizes="100vw"
+          <img
+            src={getOptimizedShopifyImage(currentImage.url, 700)}
+            srcSet={getShopifySrcSet(currentImage.url, [360, 540, 720])}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            alt={currentImage.altText || `${title} foto ${selectedIndex + 1}`}
+            width={700}
+            height={700}
             loading="eager"
-            fetchPriority="high"
+            // @ts-ignore
+            fetchpriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center pointer-events-none select-none"
           />
 
@@ -203,16 +203,13 @@ export function ProductGallery({
                         isActive ? 'opacity-100' : 'opacity-40 hover:opacity-80'
                       }`}
                     >
-                      <Image
-                        data={{
-                          id: img.id,
-                          url: img.url,
-                          altText: img.altText || `${title} thumbnail ${idx + 1}`,
-                          width: 140,
-                          height: 140,
-                        }}
-                        sizes="70px"
+                      <img
+                        src={getOptimizedShopifyImage(img.url, 160)}
+                        alt={img.altText || `${title} thumbnail ${idx + 1}`}
+                        width={140}
+                        height={140}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-center pointer-events-none"
                       />
                     </div>
@@ -271,17 +268,17 @@ export function ProductGallery({
                 }
               >
                 {/* Product Photo - 1:1 Crop */}
-                <Image
-                  data={{
-                    id: img.id,
-                    url: img.url,
-                    altText: img.altText || `${title} foto ${idx + 1}`,
-                    width: 800,
-                    height: 800,
-                  }}
-                  sizes="(min-width: 1024px) 25vw, 50vw"
-                  loading={idx < 4 ? 'eager' : 'lazy'}
-                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                <img
+                  src={getOptimizedShopifyImage(img.url, 700)}
+                  srcSet={getShopifySrcSet(img.url, [350, 500, 700])}
+                  sizes="(min-width: 1024px) 30vw, 50vw"
+                  alt={img.altText || `${title} foto ${idx + 1}`}
+                  width={700}
+                  height={700}
+                  loading={idx < 2 ? 'eager' : 'lazy'}
+                  // @ts-ignore
+                  fetchpriority={idx === 0 ? 'high' : 'auto'}
+                  decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
 
@@ -376,16 +373,12 @@ export function ProductGallery({
 
               {/* Main Lightbox Viewport */}
               <div className="rounded-none overflow-hidden max-h-[82vh] bg-neutral-900 shadow-2xl flex items-center justify-center">
-                <Image
-                  data={{
-                    id: currentZoomImage.id,
-                    url: currentZoomImage.url,
-                    altText: currentZoomImage.altText || `${title} zoomed`,
-                    width: 1600,
-                    height: 1600,
-                  }}
-                  sizes="100vw"
-                  className="max-h-[82vh] w-auto object-contain"
+                <img
+                  src={getOptimizedShopifyImage(currentZoomImage.url, 1400)}
+                  alt={currentZoomImage.altText || `${title} zoomed`}
+                  width={1400}
+                  height={1400}
+                  className="max-h-[82vh] w-auto object-contain select-none"
                 />
               </div>
 

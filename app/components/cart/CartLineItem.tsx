@@ -1,7 +1,7 @@
 import React from 'react';
-import {Image} from '@shopify/hydrogen';
 import {Minus, Plus, Trash2} from 'lucide-react';
 import {formatIDR} from '~/lib/currency';
+import {getOptimizedShopifyImage} from '~/lib/images';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 
 type CartLine = NonNullable<CartApiQueryFragment['lines']>['nodes'][number];
@@ -40,12 +40,13 @@ export function CartLineItem({
         isDark ? 'bg-white/5' : 'bg-black/[0.03]'
       }`}>
         {image ? (
-          <Image
-            data={{
-              url: image.url,
-              altText: image.altText || product.title,
-            }}
-            sizes="90px"
+          <img
+            src={getOptimizedShopifyImage(image.url, 160)}
+            alt={image.altText || product.title}
+            width={80}
+            height={96}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         ) : (

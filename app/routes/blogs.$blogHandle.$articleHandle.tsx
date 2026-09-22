@@ -2,6 +2,7 @@ import React, {useState, useEffect, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Link} from 'react-router';
 import {
+  Home,
   Calendar,
   Clock,
   ChevronRight,
@@ -18,6 +19,7 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {generateBreadcrumbSchema} from '~/lib/seo';
 import {ProductCard} from '~/components/product/ProductCard';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
+import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -312,20 +314,25 @@ export default function ArticleRoute() {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-[11px] font-mono text-neutral-400 mb-6 sm:mb-8 flex-wrap"
+          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-6 sm:mb-8"
         >
-          <Link to="/" className="hover:text-neutral-900 transition-colors">
-            Beranda
+          <Link
+            to="/"
+            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
+            aria-label="Beranda"
+            title="Beranda"
+          >
+            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
           </Link>
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
+          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
           <Link
             to={`/blogs/${blogHandle}`}
-            className="hover:text-neutral-900 transition-colors"
+            className="hover:text-[#8F4820] transition-colors duration-150 shrink-0 font-medium"
           >
             Jurnal
           </Link>
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-900 font-medium truncate max-w-[160px] sm:max-w-md">
+          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
+          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">
             {article.title}
           </span>
         </nav>
@@ -464,10 +471,17 @@ export default function ArticleRoute() {
           <figure className="mb-8 sm:mb-10">
             <div className="rounded-none overflow-hidden bg-[#F5F2ED] aspect-[16/10]">
               <img
-                src={article.image.url}
+                src={getOptimizedShopifyImage(article.image.url, 800)}
+                srcSet={getShopifySrcSet(article.image.url, [400, 700, 900])}
+                sizes="(max-width: 768px) 100vw, 700px"
                 alt={article.image.altText || article.title}
-                className="w-full h-full object-cover"
+                width={700}
+                height={438}
                 loading="eager"
+                // @ts-ignore
+                fetchpriority="high"
+                decoding="async"
+                className="w-full h-full object-cover"
               />
             </div>
             {article.image.altText && (
@@ -639,10 +653,13 @@ export default function ArticleRoute() {
                   >
                     {rel.image ? (
                       <img
-                        src={rel.image.url}
+                        src={getOptimizedShopifyImage(rel.image.url, 400)}
                         alt={rel.image.altText || rel.title}
+                        width={400}
+                        height={250}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-neutral-200 text-neutral-400">

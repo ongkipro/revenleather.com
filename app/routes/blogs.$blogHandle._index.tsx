@@ -2,12 +2,14 @@ import React, {useState, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Link} from 'react-router';
 import {
+  Home,
   ChevronRight,
   ArrowRight,
   BookOpen,
 } from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateBreadcrumbSchema} from '~/lib/seo';
+import {getOptimizedShopifyImage} from '~/lib/images';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const blogHandle = data?.blog?.handle || 'jurnal';
@@ -197,13 +199,18 @@ export default function BlogIndexRoute() {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-[11px] font-mono text-neutral-400 mb-6 sm:mb-8"
+          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-6 sm:mb-8"
         >
-          <Link to="/" className="hover:text-neutral-900 transition-colors">
-            Beranda
+          <Link
+            to="/"
+            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
+            aria-label="Beranda"
+            title="Beranda"
+          >
+            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
           </Link>
-          <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-900 font-medium">Jurnal Atelier</span>
+          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
+          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">Jurnal Atelier</span>
         </nav>
 
         {/* Minimalist Editorial Header - No Frame, No Card */}
@@ -324,9 +331,12 @@ export default function BlogIndexRoute() {
                     >
                       {article.image ? (
                         <img
-                          src={article.image.url}
+                          src={getOptimizedShopifyImage(article.image.url, 360)}
                           alt={article.image.altText || article.title}
+                          width={176}
+                          height={128}
                           loading={idx < 3 ? 'eager' : 'lazy'}
+                          decoding="async"
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                         />
                       ) : (

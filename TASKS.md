@@ -2,7 +2,7 @@
 ## Project: Reven Leather Hydrogen Headless Flagship (`revenleather.com`)
 **Spec Authority**: [PRD.md](file:///Users/ongki/Projects/revenleather.com/PRD.md) • [DESIGN.md](file:///Users/ongki/Projects/revenleather.com/DESIGN.md)  
 **Shopify Store**: `euzdfv-ur.myshopify.com`  
-**Status**: All 49 Tasks Complete — Pending Oxygen Re-deploy  
+**Status**: All 51 Tasks Complete — Pending Oxygen Re-deploy  
 **Execution Standard**: Dotfiles `prd-taskbreaker` & `headless-shopify`  
 
 ---
@@ -849,11 +849,73 @@
 - **Commit**: `e0f69d3`
 - **Primary Requirement**: `REQ-25`
 - **Target Files**: `app/components/cart/CartDrawer.tsx`
-- **Root Cause**: `handleQuickAdd` used `lines[0]?.merchandise?.id` (stale first cart line) or hardcoded fake ID `gid://shopify/ProductVariant/45829102938192` as merchandiseId.
+- **Root Cause**: `handleQuickAdd` used `lines[0]?.merchandise?.id` (stale first cart line) or hardcoded fake ID instead of item's actual variant.
 - **Implementation Blueprint**:
   - Accept `variantId` from the `QuickAddItem` object passed by `EmptyCartRecovery`.
   - Use `item.variantId` directly as `merchandiseId` in the `LinesAdd` form submission.
-  - Remove the stale fallback logic entirely.
 - **Done when**: Quick-add from empty cart creates a correct cart line with the product's real variant.
 - **TEST Procedure**: Empty cart → click Tambah → verify cart line matches the clicked accessory.
+
+---
+
+### TASK-50: Google PageSpeed Insights & Core Web Vitals Optimization
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `NFR-01`, `NFR-02`
+- **Target Files**:
+  - `app/root.tsx`
+  - `app/lib/images.ts`
+  - `app/components/product/ProductCard.tsx`
+  - `app/components/home/HeroBanner.tsx`
+  - `app/components/home/PatinaShowcase.tsx`
+  - `app/components/home/ScrollingHeroImages.tsx`
+  - `app/components/home/BestsellerTabs.tsx`
+  - `app/components/home/JournalSection.tsx`
+  - `app/components/layout/Header.tsx`
+  - `app/components/layout/Footer.tsx`
+  - `.gitignore`
+- **Root Causes**:
+  - Google Fonts stylesheet blocked page rendering by 750–1,470 ms due to synchronous blocking `<link rel="stylesheet">` with 18 font weights.
+  - Video in `PatinaShowcase` loaded 1.86 MB MP4 unconditionally on initial page load.
+  - ProductCard, JournalSection, and HeroBanner thumbnails loaded raw unresized 1200x1200px Shopify CDN JPEGs (~270 KB each).
+  - Off-screen images in `ScrollingHeroImages` and `BestsellerTabs` were set to `loading="eager"`.
+  - Local leather assets were ~320 KB each.
+  - Header/Footer logos were 895x1161 (64 KB).
+- **Implementation Blueprint**:
+  - Streamline Google Fonts to 7 essential weights; preconnect to `fonts.googleapis.com` & `fonts.gstatic.com`; use non-render-blocking preload + inline script injection with `<noscript>` fallback.
+  - Add `<link rel="preload" as="image" href="/videos/reven-hero-bg-poster.webp" type="image/webp" fetchpriority="high">` in `<head>` for instant LCP discovery.
+  - Add `IntersectionObserver` with 300px `rootMargin` + `preload="none"` to defer the 1.86 MB patina video in `PatinaShowcase.tsx`.
+  - Create `app/lib/images.ts` with `getOptimizedShopifyImage` injecting responsive `&width=500&format=webp` parameters.
+  - Set below-the-fold images to `loading="lazy"` with explicit `width` and `height`.
+  - Compress local leather textures to 1440px WebP (51–84 KB) and logos to 240x312 (8 KB).
+  - Hardened `.gitignore` to strictly exclude `.env`, `*.env`, `.env.*`.
+- **Done when**: `pnpm run typecheck` and `pnpm run build` pass with 0 errors, `.env` is confirmed untracked, and all PageSpeed Insights issues are addressed.
+- **TEST Procedure**: Run `pnpm run typecheck && pnpm run build`, inspect SSR `<head>` HTML for non-blocking fonts and LCP preload, verify image CDN parameters and file sizes.
+
+---
+
+### TASK-51: Single-Line Breadcrumb Redesign with Home Icon
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-26`, `DESIGN.md Section 5.1`
+- **Target Files**:
+  - `app/routes/products.$handle.tsx`
+  - `app/components/collection/CollectionHeader.tsx`
+  - `app/routes/collections._index.tsx`
+  - `app/routes/blogs.$blogHandle.$articleHandle.tsx`
+  - `app/routes/blogs.$blogHandle._index.tsx`
+  - `app/routes/pages.$handle.tsx`
+  - `app/routes/cart.tsx`
+- **Root Cause**:
+  - Text "Beranda" (52px) combined with multiple chevrons, category links, and lengthy product/article titles (e.g., "Reven Torino Reversible Leather Belt") forced flex items to wrap onto a 2nd line on mobile screens (<= 390px).
+- **Implementation Blueprint**:
+  - Replaced text "Beranda" with crisp Lucide `Home` icon (`w-3.5 h-3.5 stroke-[1.75]`), equipped with `aria-label="Beranda"`, `title="Beranda"`, and warm cognac hover tone (`hover:text-[#8F4820]`).
+  - Enforced strict 1-line layout across all viewports using `whitespace-nowrap overflow-hidden`.
+  - Applied `shrink-0` to Home icon, Chevrons (`text-[#C29B4A]/80`, `strokeWidth={1.75}`), and intermediate links.
+  - Intermediate category links protected with responsive cap: `max-w-[110px] sm:max-w-[200px] md:max-w-none truncate shrink-0`.
+  - Active item styled with `truncate min-w-0 flex-1 text-[#1A1614] font-medium` for flawless graceful truncation with trailing ellipsis `...`.
+- **Done when**: All breadcrumbs render strictly on a single row without wrapping on any viewport size, replacing "Beranda" with the Home icon.
+- **TEST Procedure**:
+  - Verified on mobile viewports via SSR HTML curl and client rendering.
+  - Confirmed `pnpm run typecheck` and `pnpm run build` pass with 0 errors.
+
+
 

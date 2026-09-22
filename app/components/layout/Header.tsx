@@ -141,8 +141,8 @@ export const Header: React.FC<HeaderProps> = ({
             <img
               src={isHome ? '/logo-header-white.webp?v=white' : '/logo-header.webp'}
               alt="Reven Leather"
-              width={895}
-              height={1161}
+              width={240}
+              height={312}
               className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
                 isHome ? 'brightness-0 invert' : ''
               } ${
