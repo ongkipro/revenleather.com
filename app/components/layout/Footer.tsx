@@ -12,8 +12,13 @@ import {
 
 const COLLECTION_LINKS = [
   {
+    to: '/collections',
+    label: 'Semua Koleksi Kategori',
+    isHighlight: true,
+  },
+  {
     to: '/collections/all',
-    label: 'Semua Koleksi Atelier',
+    label: 'Semua Produk (Katalog)',
     isHighlight: true,
   },
   {

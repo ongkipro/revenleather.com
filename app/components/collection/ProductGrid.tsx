@@ -56,7 +56,11 @@ export function ProductGrid({
 
           <button
             type="button"
-            onClick={onLoadMore}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onLoadMore?.();
+            }}
             disabled={isLoadingMore}
             className="group inline-flex items-center gap-2.5 py-3 px-6 text-xs font-mono uppercase tracking-[0.25em] text-[#1A1614] hover:text-[#8F4820] bg-transparent border-0 border-none transition-all duration-300 cursor-pointer select-none active:scale-[0.98] disabled:opacity-60"
           >

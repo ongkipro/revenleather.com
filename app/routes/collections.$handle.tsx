@@ -148,18 +148,23 @@ export default function CollectionRoute() {
 
   // Read active filter states from URL search params
   const activeSort = searchParams.get('sort') || 'terlaris';
-  const activeLeather = searchParams.get('leather')
-    ? searchParams.get('leather')!.split(',').filter(Boolean)
-    : [];
-  const activeColors = searchParams.get('color')
-    ? searchParams.get('color')!.split(',').filter(Boolean)
-    : [];
+  const leatherParam = searchParams.get('leather') || '';
+  const colorParam = searchParams.get('color') || '';
   const minPrice = searchParams.get('minPrice')
     ? parseInt(searchParams.get('minPrice')!, 10)
     : 15000;
   const maxPrice = searchParams.get('maxPrice')
     ? parseInt(searchParams.get('maxPrice')!, 10)
     : 2500000;
+
+  const activeLeather = React.useMemo(
+    () => (leatherParam ? leatherParam.split(',').filter(Boolean) : []),
+    [leatherParam],
+  );
+  const activeColors = React.useMemo(
+    () => (colorParam ? colorParam.split(',').filter(Boolean) : []),
+    [colorParam],
+  );
 
   const filters: FilterValues = React.useMemo(
     () => ({
@@ -275,10 +280,16 @@ export default function CollectionRoute() {
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
   const [isLoadingMore, setIsLoadingMore] = React.useState(false);
 
-  // Reset pagination when filters change
+  // Reset pagination ONLY when filter parameters actually change, not on internal re-renders
+  const filterKey = `${leatherParam}|${colorParam}|${minPrice}|${maxPrice}|${activeSort}`;
+  const prevFilterKeyRef = React.useRef(filterKey);
+
   React.useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [filters]);
+    if (prevFilterKeyRef.current !== filterKey) {
+      prevFilterKeyRef.current = filterKey;
+      setVisibleCount(PAGE_SIZE);
+    }
+  }, [filterKey]);
 
   const visibleProducts = React.useMemo(() => {
     return filteredProducts.slice(0, visibleCount);
@@ -291,7 +302,7 @@ export default function CollectionRoute() {
     setTimeout(() => {
       setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filteredProducts.length));
       setIsLoadingMore(false);
-    }, 250);
+    }, 150);
   };
 
   const displayTitle =
