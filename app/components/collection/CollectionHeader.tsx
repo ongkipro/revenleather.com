@@ -1,12 +1,11 @@
 import React from 'react';
 import {Link} from 'react-router';
 import {ChevronRight} from 'lucide-react';
-import {Badge} from '~/components/ui/Badge';
 
 interface CollectionHeaderProps {
   title: string;
   description?: string;
-  productCount: number;
+  productCount?: number;
 }
 
 export function CollectionHeader({
@@ -41,14 +40,11 @@ export function CollectionHeader({
           </span>
         </nav>
 
-        {/* Title and Count Badge */}
-        <div className="flex flex-wrap items-center gap-3 md:gap-4 mb-3">
+        {/* Title */}
+        <div className="mb-3">
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-text-primary font-normal tracking-tight">
             {title}
           </h1>
-          <Badge variant="cognac" size="md">
-            {productCount} Produk
-          </Badge>
         </div>
 
         {/* Curated Editorial Description */}
