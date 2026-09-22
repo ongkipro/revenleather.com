@@ -29,9 +29,12 @@ export function CollectionHeader({
             Beranda
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="hover:text-accent-cognac transition-colors duration-150">
+          <Link
+            to="/collections"
+            className="hover:text-accent-cognac transition-colors duration-150"
+          >
             Koleksi
-          </span>
+          </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-text-primary font-medium truncate max-w-[200px]">
             {title}

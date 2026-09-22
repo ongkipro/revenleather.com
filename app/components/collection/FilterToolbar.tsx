@@ -10,6 +10,7 @@ import {formatIDR} from '~/lib/currency';
 interface FilterToolbarProps {
   totalCount: number;
   filteredCount: number;
+  visibleCount?: number;
   filters: FilterValues;
   onFilterChange: (filters: FilterValues) => void;
   onReset: () => void;
@@ -18,6 +19,7 @@ interface FilterToolbarProps {
 export function FilterToolbar({
   totalCount,
   filteredCount,
+  visibleCount,
   filters,
   onFilterChange,
   onReset,
@@ -81,11 +83,11 @@ export function FilterToolbar({
           {/* Product Count Display */}
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1A1614] font-medium">
-              Menampilkan {filteredCount} Produk
+              Menampilkan {visibleCount && visibleCount < filteredCount ? `${visibleCount} dari ${filteredCount}` : filteredCount} Produk
             </span>
             {hasActiveFilters && (
               <span className="font-mono text-[11px] text-[#A69B89]">
-                (dari total {totalCount})
+                (total {totalCount})
               </span>
             )}
           </div>

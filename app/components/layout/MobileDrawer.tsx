@@ -137,7 +137,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             </Link>
 
             <Link
-              to="/collections/all"
+              to="/collections"
               onClick={onClose}
               className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-100 ${theme.primaryLink}`}
             >
@@ -145,7 +145,20 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.pillBadge}`}
               >
-                Archive
+                Kategori
+              </span>
+            </Link>
+
+            <Link
+              to="/collections/all"
+              onClick={onClose}
+              className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-125 ${theme.primaryLink}`}
+            >
+              <span>Semua Produk</span>
+              <span
+                className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.pillBadge}`}
+              >
+                Katalog
               </span>
             </Link>
 

@@ -107,7 +107,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             </h3>
           </div>
           <Link
-            to="/collections/handbag-clutch"
+            to="/collections/all"
             onClick={onClose}
             className={`inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase font-semibold transition-all group ${theme.allLink}`}
           >

@@ -51,7 +51,7 @@ const COLLECTION_QUERY = `#graphql
         width
         height
       }
-      products(first: 50) {
+      products(first: 100) {
         nodes {
           ...ProductCard
         }
@@ -66,7 +66,7 @@ const ALL_PRODUCTS_QUERY = `#graphql
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
-    products(first: 50, sortKey: BEST_SELLING) {
+    products(first: 100, sortKey: BEST_SELLING) {
       nodes {
         ...ProductCard
       }
@@ -273,6 +273,7 @@ export default function CollectionRoute() {
 
   const PAGE_SIZE = 8;
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
+  const [isLoadingMore, setIsLoadingMore] = React.useState(false);
 
   // Reset pagination when filters change
   React.useEffect(() => {
@@ -286,7 +287,11 @@ export default function CollectionRoute() {
   const hasMore = visibleCount < filteredProducts.length;
 
   const handleLoadMore = () => {
-    setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filteredProducts.length));
+    setIsLoadingMore(true);
+    setTimeout(() => {
+      setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filteredProducts.length));
+      setIsLoadingMore(false);
+    }, 250);
   };
 
   const displayTitle =
@@ -309,6 +314,7 @@ export default function CollectionRoute() {
       <FilterToolbar
         totalCount={products.length}
         filteredCount={filteredProducts.length}
+        visibleCount={visibleProducts.length}
         filters={filters}
         onFilterChange={handleFilterChange}
         onReset={handleResetFilters}
@@ -323,6 +329,7 @@ export default function CollectionRoute() {
             products={visibleProducts}
             totalCount={filteredProducts.length}
             hasMore={hasMore}
+            isLoadingMore={isLoadingMore}
             onLoadMore={handleLoadMore}
           />
         )}

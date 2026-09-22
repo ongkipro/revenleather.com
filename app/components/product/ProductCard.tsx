@@ -70,7 +70,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     : product.availableForSale;
 
   return (
-    <div className="group flex flex-col bg-transparent select-none">
+    <div className="group flex flex-col bg-transparent select-none animate-fade-in-cards">
       {/* 1:1 Aspect Ratio Image Frame - Clean Sharp No Border */}
       <Link
         to={`/products/${product.handle}`}
