@@ -274,8 +274,15 @@ export default function ArticleRoute() {
           {/* Author Row - Fluid Mobile Layout (No Overlap) */}
           <div className="pt-4 border-t border-neutral-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-none bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-sm font-bold shrink-0">
-                R
+              <div className="w-10 h-10 rounded-none overflow-hidden bg-[#582F0E] shrink-0 border border-neutral-300/60 shadow-xs">
+                <img
+                  src="/images/artisan-portrait.jpg"
+                  alt={article.authorV2?.name || 'Artisan Reven Leather'}
+                  width={40}
+                  height={40}
+                  loading="eager"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
               <div className="space-y-0.5 min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -358,8 +365,15 @@ export default function ArticleRoute() {
         {/* Author Bio - Flat Minimalist Luxury */}
         <div className="mt-10 p-6 rounded-none bg-neutral-100/70 border border-neutral-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-none bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-lg font-bold shrink-0">
-              R
+            <div className="w-12 h-12 rounded-none overflow-hidden bg-[#582F0E] shrink-0 border border-neutral-300/60 shadow-xs">
+              <img
+                src="/images/artisan-portrait.jpg"
+                alt="Tim Artisan Reven Leather"
+                width={48}
+                height={48}
+                loading="lazy"
+                className="w-full h-full object-cover object-center"
+              />
             </div>
             <div className="space-y-0.5">
               <div className="font-serif text-sm sm:text-base font-normal text-neutral-900">

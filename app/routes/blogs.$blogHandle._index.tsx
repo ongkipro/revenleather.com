@@ -263,8 +263,15 @@ export default function BlogIndexRoute() {
                 >
                   {/* Author & Meta Row */}
                   <div className="flex items-center gap-2 text-xs text-neutral-500 font-light mb-2.5 flex-wrap">
-                    <div className="w-5 h-5 rounded-none bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-[10px] font-bold shrink-0">
-                      R
+                    <div className="w-5 h-5 rounded-none overflow-hidden bg-[#582F0E] shrink-0 border border-neutral-300/50">
+                      <img
+                        src="/images/artisan-portrait.jpg"
+                        alt={article.authorV2?.name || 'Reven Artisan'}
+                        width={20}
+                        height={20}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center"
+                      />
                     </div>
                     <span className="font-mono text-[11px] text-neutral-800 font-medium">
                       {article.authorV2?.name || 'Reven Artisan'}
