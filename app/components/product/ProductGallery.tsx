@@ -89,11 +89,9 @@ export function ProductGallery({
   // Touch swipe support for mobile full-width image
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
-  const isSwipedRef = useRef(false);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
-    isSwipedRef.current = false;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -104,7 +102,6 @@ export function ProductGallery({
     if (touchStartX.current === null || touchEndX.current === null) return;
     const diff = touchStartX.current - touchEndX.current;
     if (Math.abs(diff) > 35) {
-      isSwipedRef.current = true;
       if (diff > 35) {
         handleNext();
       } else {
@@ -113,13 +110,6 @@ export function ProductGallery({
     }
     touchStartX.current = null;
     touchEndX.current = null;
-  };
-
-  const handleMainImageClick = () => {
-    if (!isSwipedRef.current) {
-      setZoomIndex(selectedIndex);
-      setIsZoomOpen(true);
-    }
   };
 
   // Auto-scroll active thumbnail into view on mobile
@@ -144,12 +134,11 @@ export function ProductGallery({
 
   return (
     <div className="w-full">
-      {/* 1. MOBILE VIEW: Full-Width Main Image + Mini Thumbnail Slider Row */}
-      <div className="block lg:hidden -mx-4 sm:-mx-6 mb-6 select-none">
-        {/* Full-Width Main Image Container (Edge-to-Edge 100vw flush) */}
+      {/* 1. MOBILE VIEW: Full-Width Main Image (No Badges, No Zoom) + Frameless Thumbnail Slider with Active Underline */}
+      <div className="block lg:hidden -mx-4 sm:-mx-6 mb-5 select-none">
+        {/* Full-Width Main Image Container (Edge-to-Edge 100vw, Touch Swipe Only, No Zoom on Click) */}
         <div
-          className="relative w-full aspect-square bg-[#F5F2ED] overflow-hidden group touch-pan-y cursor-pointer"
-          onClick={handleMainImageClick}
+          className="relative w-full aspect-square bg-[#F5F2ED] overflow-hidden group touch-pan-y"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -165,55 +154,33 @@ export function ProductGallery({
             sizes="100vw"
             loading="eager"
             fetchPriority="high"
-            className="w-full h-full object-cover object-center transition-transform duration-500 ease-out"
+            className="w-full h-full object-cover object-center pointer-events-none select-none"
           />
 
-          {/* Top Left: Archive Index Pill */}
-          <div className="absolute top-4 left-4 z-10">
-            <span className="text-[10px] font-mono tracking-widest text-[#E5BA82] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-none uppercase font-medium">
-              N° {String(selectedIndex + 1).padStart(2, '0')} / {String(displayImages.length).padStart(2, '0')}
-            </span>
-          </div>
-
-          {/* Top Right: Tap to Zoom Button */}
-          <div className="absolute top-4 right-4 z-10">
-            <button
-              type="button"
-              onClick={() => {
-                setZoomIndex(selectedIndex);
-                setIsZoomOpen(true);
-              }}
-              className="p-2.5 rounded-none bg-black/60 text-white backdrop-blur-md hover:bg-black/80 active:scale-95 transition-all cursor-pointer shadow-sm"
-              aria-label="Perbesar foto produk"
-            >
-              <ZoomIn className="w-4 h-4 text-[#E5BA82]" />
-            </button>
-          </div>
-
-          {/* Side Chevrons (Only if multiple images) */}
+          {/* Side Chevrons: Icon only, no frame, no border, subtle opacity */}
           {displayImages.length > 1 && (
             <>
               <button
                 type="button"
                 onClick={handlePrev}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-black/40 text-white backdrop-blur-md hover:bg-black/70 active:scale-90 transition-all cursor-pointer z-10"
+                className="absolute left-2 top-1/2 -translate-y-1/2 p-2 text-white/50 hover:text-white/90 active:scale-90 transition-all cursor-pointer z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] bg-transparent border-0 outline-none"
                 aria-label="Foto sebelumnya"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-6 h-6 stroke-[1.5]" />
               </button>
               <button
                 type="button"
                 onClick={handleNext}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-black/40 text-white backdrop-blur-md hover:bg-black/70 active:scale-90 transition-all cursor-pointer z-10"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-white/50 hover:text-white/90 active:scale-90 transition-all cursor-pointer z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] bg-transparent border-0 outline-none"
                 aria-label="Foto berikutnya"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-6 h-6 stroke-[1.5]" />
               </button>
             </>
           )}
         </div>
 
-        {/* Mini Thumbnail Slider Strip Below Main Image */}
+        {/* Mini Thumbnail Slider Strip Below Main Image: Frameless with Active Underline */}
         {displayImages.length > 1 && (
           <div className="mt-3 px-4 sm:px-6">
             <div className="flex items-center gap-2.5 overflow-x-auto scrollbar-none snap-x snap-mandatory touch-pan-x py-1">
@@ -226,25 +193,35 @@ export function ProductGallery({
                     ref={(el) => (thumbnailRefs.current[idx] = el)}
                     type="button"
                     onClick={() => handleSelectImage(idx)}
-                    className={`relative shrink-0 w-16 h-16 sm:w-18 sm:h-18 aspect-square rounded-none overflow-hidden snap-start transition-all duration-200 cursor-pointer select-none ${
-                      isActive
-                        ? 'ring-2 ring-[#C29B4A] ring-offset-2 ring-offset-[#FAF8F5] opacity-100'
-                        : 'opacity-50 hover:opacity-100 border border-[#E8E2D8] bg-[#F5F2ED]'
-                    }`}
+                    className="flex flex-col items-center shrink-0 cursor-pointer select-none bg-transparent border-0 p-0 outline-none group snap-start"
                     aria-label={`Pilih foto ${idx + 1} dari ${displayImages.length}`}
                     aria-current={isActive ? 'true' : undefined}
                   >
-                    <Image
-                      data={{
-                        id: img.id,
-                        url: img.url,
-                        altText: img.altText || `${title} thumbnail ${idx + 1}`,
-                        width: 160,
-                        height: 160,
-                      }}
-                      sizes="80px"
-                      loading="lazy"
-                      className="w-full h-full object-cover object-center pointer-events-none"
+                    {/* Frameless Thumbnail Photo */}
+                    <div
+                      className={`w-14 h-14 sm:w-16 sm:h-16 aspect-square overflow-hidden transition-opacity duration-200 ${
+                        isActive ? 'opacity-100' : 'opacity-40 hover:opacity-80'
+                      }`}
+                    >
+                      <Image
+                        data={{
+                          id: img.id,
+                          url: img.url,
+                          altText: img.altText || `${title} thumbnail ${idx + 1}`,
+                          width: 140,
+                          height: 140,
+                        }}
+                        sizes="70px"
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center pointer-events-none"
+                      />
+                    </div>
+
+                    {/* Active Accent Underline (Line bawah tepat untuk active thumbnail) */}
+                    <div
+                      className={`w-full h-[2px] mt-1.5 transition-all duration-200 ${
+                        isActive ? 'bg-[#C29B4A]' : 'bg-transparent'
+                      }`}
                     />
                   </button>
                 );
