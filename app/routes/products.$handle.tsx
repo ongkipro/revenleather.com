@@ -572,7 +572,7 @@ export default function ProductDetailRoute() {
     <div className="min-h-screen bg-white">
       <StructuredData schema={[productSchema as any, breadcrumbSchema as any]} />
       {/* Breadcrumb Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 sm:py-6 select-none">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 text-xs text-[#8C867E]"
