@@ -62,7 +62,21 @@ export const CollectionsGrid: React.FC = () => {
   const marqueeCollections = [...COLLECTIONS_NAV, ...COLLECTIONS_NAV];
 
   return (
-    <section id="collections-grid" className="py-6 sm:py-8 lg:py-12 bg-canvas select-none overflow-hidden">
+    <section id="collections-grid" className="py-12 sm:py-16 lg:py-20 bg-canvas select-none overflow-hidden">
+      {/* Centered Clean Minimalist Header */}
+      <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 px-4 sm:px-6">
+        <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-[#8F4820] font-semibold block mb-2">
+          Koleksi Pilihan
+        </span>
+        <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#1A1614]">
+          Lengkapi Gaya Klasik Anda
+        </h2>
+        <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3 mb-3.5" />
+        <p className="text-xs sm:text-sm text-[#57534E] font-light max-w-lg mx-auto leading-relaxed">
+          Karya kerajinan kulit sapi asli pilihan dari workshop Reven Leather dengan karakter tangguh dan bergaransi resmi.
+        </p>
+      </div>
+
       {/* 1. DESKTOP VIEW: Continuous Horizontal Infinite Marquee (1 Line) */}
       <div className="hidden md:block relative w-full overflow-hidden group/marquee">
         {/* Soft Left & Right Vignette Gradients */}

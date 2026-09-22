@@ -22,52 +22,38 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
   }, [products]);
 
   return (
-    <section className="py-16 lg:py-24 bg-canvas">
+    <section className="py-16 lg:py-24 bg-canvas select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header - Simple & Clean */}
-        <div className="flex items-end justify-between mb-8 sm:mb-10 gap-4">
-          <div className="space-y-1">
-            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-accent-cognac font-medium block">
-              Best Seller
-            </span>
-            <Heading
-              variant="h2"
-              className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-text-primary"
-            >
-              Karya Paling Diminati
-            </Heading>
-          </div>
-
+        {/* Centered Clean Minimalist Header */}
+        <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
+          <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-[#8F4820] font-semibold block mb-2">
+            Best Seller
+          </span>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-[#1A1614]">
+            Karya Paling Diminati
+          </h2>
+          <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3 mb-3.5" />
           <Link
             to="/collections/all"
-            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-text-primary hover:text-accent-cognac transition-colors pb-0.5 border-b border-text-primary/20 hover:border-accent-cognac shrink-0"
+            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#1A1614] hover:text-[#8F4820] transition-colors duration-300"
           >
             <span>Semua Koleksi</span>
-            <ArrowRight className="w-3.5 h-3.5 text-accent-cognac transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] group-hover:translate-x-1.5 transition-transform duration-300" />
           </Link>
         </div>
 
         {/* 4 Focused Best Seller Cards Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-          {bestSellerProducts.map((p) => (
+          {bestSellerProducts.map((p, idx) => (
             <ProductCard
               key={p.id}
               product={p}
               onQuickAdd={onQuickAdd}
               isLoading={isLoading}
+              loading={idx < 4 ? 'eager' : 'lazy'}
+              fetchPriority={idx < 2 ? 'high' : 'auto'}
             />
           ))}
-        </div>
-
-        {/* Mobile View All CTA */}
-        <div className="mt-8 sm:mt-10 flex justify-center md:hidden">
-          <Link
-            to="/collections/all"
-            className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-none bg-[#1C1917] text-white text-xs font-mono uppercase tracking-[0.2em] hover:bg-accent-cognac transition-all duration-300 shadow-sm"
-          >
-            <span>Lihat Semua Koleksi</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#E5BA82] transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
         </div>
       </div>
     </section>
