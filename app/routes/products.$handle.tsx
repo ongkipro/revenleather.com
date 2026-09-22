@@ -819,16 +819,12 @@ export default function ProductDetailRoute() {
       {relatedProducts.length > 0 && (
         <section className="border-t border-neutral-200/60 bg-[#FAF9F6] py-16 sm:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
-              <span className="text-[11px] font-mono tracking-[0.25em] uppercase text-accent-cognac font-medium mb-1">
-                Koleksi Pilihan
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-text-primary font-normal tracking-tight">
+            {/* Centered Clean Minimalist Header */}
+            <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-[#1A1614]">
                 Lengkapi Gaya Klasik Anda
               </h2>
-              <p className="text-xs sm:text-sm text-text-secondary mt-2 max-w-md">
-                Karya kerajinan kulit sapi asli pilihan dari workshop Reven Leather dengan karakter tangguh dan bergaransi resmi.
-              </p>
+              <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
