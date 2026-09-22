@@ -339,15 +339,15 @@ export default function ArticleRoute() {
           <div dangerouslySetInnerHTML={{__html: article.contentHtml}} />
         </div>
 
-        {/* Tags Row */}
+        {/* Tags Row - Pure Clean Typography, No Frame, No Border, No BG */}
         {article.tags && article.tags.length > 0 && (
-          <div className="mt-10 pt-6 border-t border-neutral-200/60 flex items-center gap-1.5 flex-wrap">
+          <div className="mt-8 flex items-center gap-3 flex-wrap">
             <span className="text-xs font-mono text-neutral-400">Topik:</span>
             {article.tags.map((tag: string) => (
               <Link
                 key={tag}
                 to={`/blogs/${blogHandle}`}
-                className="px-3 py-1 rounded-none bg-neutral-200/60 hover:bg-neutral-900 hover:text-white text-neutral-700 text-xs font-mono transition-colors"
+                className="text-xs font-mono text-neutral-600 hover:text-accent-cognac transition-colors"
               >
                 #{tag}
               </Link>
