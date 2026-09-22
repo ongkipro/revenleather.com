@@ -4,8 +4,10 @@ node_modules
 /build
 /dist
 /public/build
-/.mf
 .env
+.env.*
+!.env.example
+*.env
 .shopify
 .react-router
 scratch/
