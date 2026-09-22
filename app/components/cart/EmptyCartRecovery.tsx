@@ -3,36 +3,41 @@ import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {Button} from '~/components/ui/Button';
 import {formatIDR} from '~/lib/currency';
 
+interface QuickAddItem {
+  title: string;
+  category: string;
+  price: number;
+  handle: string;
+  variantId: string;
+}
+
 interface EmptyCartRecoveryProps {
-  onQuickAdd: (item: {title: string; price: number; handle: string}) => void;
+  onQuickAdd: (item: QuickAddItem) => void;
   isAdding?: boolean;
   isDark?: boolean;
 }
 
-const CURATED_ACCESSORIES = [
+const CURATED_ACCESSORIES: QuickAddItem[] = [
   {
     title: 'Reven Saka Card Holder',
     category: 'Card Wallet Kulit',
-    price: 125000,
+    price: 170100,
     handle: 'saka-card-holder',
-    image:
-      'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-card-holder.webp',
+    variantId: 'gid://shopify/ProductVariant/47810912616502',
   },
   {
-    title: 'Reven Batara ID Card Lanyard',
+    title: 'Reven Batara ID Card Holder',
     category: 'ID Card Holder',
-    price: 95000,
+    price: 190100,
     handle: 'batara-id-card',
-    image:
-      'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-id-card.webp',
+    variantId: 'gid://shopify/ProductVariant/47810898722870',
   },
   {
-    title: 'Reven Premium Leather Care Balm',
+    title: 'Reven Premium Leather Balm Care',
     category: 'Perawatan Kulit',
-    price: 65000,
-    handle: 'leather-care-balm',
-    image:
-      'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-balm.webp',
+    price: 140100,
+    handle: 'leather-balm',
+    variantId: 'gid://shopify/ProductVariant/47810914648118',
   },
 ];
 

@@ -28,6 +28,7 @@ import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {trackProductView, trackAddToCart} from '~/lib/analytics';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl} from '~/lib/domain';
+import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -459,6 +460,7 @@ export default function ProductDetailRoute() {
   // useState initializers only run on mount; when React Router reuses
   // this component for a different product, stale variant/quantity state
   // persists — causing the wrong merchandiseId to be sent to cart.addLines.
+  // ScrollRestoration doesn't reset scroll when the route pattern is the same.
   useEffect(() => {
     const firstVariant = variants[0] || {
       id: '',
@@ -473,6 +475,7 @@ export default function ProductDetailRoute() {
     setEngravingEnabled(false);
     setEngravedName('');
     setShowAddedFeedback(false);
+    window.scrollTo(0, 0);
   }, [product.id]);
 
   // Gallery Expand & Dynamic Sticky Column Logic
@@ -480,6 +483,22 @@ export default function ProductDetailRoute() {
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const [stickyColumn, setStickyColumn] = useState<'left' | 'right'>('left');
+
+  // Sticky Mobile Buy Bar: show when buy box scrolls out of viewport
+  const buyBoxRef = useRef<HTMLDivElement>(null);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
+  useEffect(() => {
+    const el = buyBoxRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowStickyBar(!entry.isIntersecting),
+      {threshold: 0},
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [product.id]);
 
   useEffect(() => {
     const updateSticky = () => {
@@ -731,7 +750,7 @@ export default function ProductDetailRoute() {
             </div>
 
             {/* Primary Buy Box Container */}
-            <div className="pt-4 space-y-3">
+            <div ref={buyBoxRef} className="pt-4 space-y-3">
               {/* Row 1: Quantity Capsule + Tambahkan ke Keranjang */}
               <div className="flex items-center gap-2.5 sm:gap-3">
                 {/* Quantity Capsule */}
@@ -855,6 +874,15 @@ export default function ProductDetailRoute() {
           </div>
         </section>
       )}
+
+      {/* Sticky Mobile Buy Bar — appears when buy box scrolls out of view */}
+      <StickyMobileBuyBar
+        product={product}
+        selectedVariant={selectedVariant}
+        isVisible={showStickyBar}
+        onAddToCart={handleAddToCart}
+        isLoading={isAdding}
+      />
     </div>
   );
 }

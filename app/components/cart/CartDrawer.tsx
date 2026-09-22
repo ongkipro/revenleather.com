@@ -97,16 +97,13 @@ export function CartDrawer({
   };
 
   // Handle quick add from empty state
-  const handleQuickAdd = (item: {title: string; price: number; handle: string}) => {
-    const sampleVariantId =
-      lines[0]?.merchandise?.id || 'gid://shopify/ProductVariant/45829102938192';
-
+  const handleQuickAdd = (item: {title: string; price: number; handle: string; variantId: string}) => {
     fetcher.submit(
       {
         action: 'LinesAdd',
         lines: JSON.stringify([
           {
-            merchandiseId: sampleVariantId,
+            merchandiseId: item.variantId,
             quantity: 1,
           },
         ]),
