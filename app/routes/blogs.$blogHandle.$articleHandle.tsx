@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Link} from 'react-router';
 import {
@@ -10,6 +10,9 @@ import {
   Share2,
   Check,
   BookOpen,
+  Heart,
+  Copy,
+  MessageCircle,
 } from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateBreadcrumbSchema} from '~/lib/seo';
@@ -168,6 +171,10 @@ export default function ArticleRoute() {
   const {article, relatedArticles, randomProducts, blogHandle} =
     useLoaderData<typeof loader>();
   const [copied, setCopied] = useState(false);
+  const [applauseCount, setApplauseCount] = useState(38);
+  const [hasApplauded, setHasApplauded] = useState(false);
+  const [readingProgress, setReadingProgress] = useState(0);
+  const [shareUrl, setShareUrl] = useState('');
 
   const dateFormatted = new Date(article.publishedAt).toLocaleDateString(
     'id-ID',
@@ -175,6 +182,82 @@ export default function ArticleRoute() {
   );
 
   const primaryTag = article.tags?.[0] || 'Kriya Kulit';
+
+  // Dynamic Reading Time (words / 200 wpm)
+  const readingTimeMinutes = useMemo(() => {
+    if (!article.contentHtml) return 3;
+    const cleanText = article.contentHtml.replace(/<[^>]*>/g, ' ');
+    const words = cleanText.trim().split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.ceil(words / 200));
+  }, [article.contentHtml]);
+
+  // Scroll Reading Progress (Fixed Bar at Top)
+  useEffect(() => {
+    const updateProgress = () => {
+      const totalHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        const progress = Math.min(
+          100,
+          Math.max(0, (window.scrollY / totalHeight) * 100),
+        );
+        setReadingProgress(progress);
+      }
+    };
+    window.addEventListener('scroll', updateProgress, {passive: true});
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
+
+  // Client-safe URL and Local Appreciation State
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setShareUrl(window.location.href);
+      const saved = localStorage.getItem(`applause_${article.handle}`);
+      if (saved) {
+        setApplauseCount(parseInt(saved, 10));
+        setHasApplauded(true);
+      }
+    }
+  }, [article.handle]);
+
+  const handleApplaud = () => {
+    const newCount = applauseCount + 1;
+    setApplauseCount(newCount);
+    setHasApplauded(true);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(`applause_${article.handle}`, newCount.toString());
+    }
+  };
+
+  const currentUrl =
+    shareUrl ||
+    `https://revenleather.com/blogs/${blogHandle}/${article.handle}`;
+  const encodedUrl = encodeURIComponent(currentUrl);
+  const encodedTitle = encodeURIComponent(article.title);
+  const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodedTitle}%0A${encodedUrl}`;
+  const twitterShareUrl = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+
+  const handleCopyLink = () => {
+    if (typeof window !== 'undefined') {
+      navigator.clipboard.writeText(currentUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
+  };
+
+  const handleNativeShare = () => {
+    if (typeof window !== 'undefined' && navigator.share) {
+      navigator
+        .share({
+          title: article.title,
+          text: article.excerpt || article.title,
+          url: currentUrl,
+        })
+        .catch(() => {});
+    } else {
+      handleCopyLink();
+    }
+  };
 
   // Schema.org Article Structured Data
   const articleSchema = {
@@ -204,22 +287,6 @@ export default function ArticleRoute() {
     },
   };
 
-  const handleShare = () => {
-    if (typeof window !== 'undefined' && navigator.share) {
-      navigator
-        .share({
-          title: article.title,
-          text: article.excerpt || '',
-          url: window.location.href,
-        })
-        .catch(() => {});
-    } else if (typeof window !== 'undefined') {
-      navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    }
-  };
-
   const breadcrumbSchema = generateBreadcrumbSchema([
     {name: 'Beranda', url: 'https://revenleather.com'},
     {name: 'Jurnal', url: `https://revenleather.com/blogs/${blogHandle}`},
@@ -227,11 +294,21 @@ export default function ArticleRoute() {
   ]);
 
   return (
-    <article className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-12 select-none">
+    <article className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-12 select-none relative">
       <StructuredData schema={[articleSchema as any, breadcrumbSchema as any]} />
 
-      {/* 1. NARROW READING CONTAINER - Pure Typography, No Card, No Box Shadow */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      {/* Reading Progress Indicator (Fixed 2.5px Top Bar) */}
+      <div
+        className="fixed top-0 left-0 h-[2.5px] bg-[#8F4820] z-50 transition-all duration-150 ease-out"
+        style={{width: `${readingProgress}%`}}
+        role="progressbar"
+        aria-valuenow={Math.round(readingProgress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      />
+
+      {/* 1. NARROW READING CONTAINER - Medium Ergonomic Measure max-w-[700px] */}
+      <div className="max-w-[700px] mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
@@ -272,7 +349,7 @@ export default function ArticleRoute() {
           )}
 
           {/* Author Row - Fluid Mobile Layout (No Overlap) */}
-          <div className="pt-4 border-t border-neutral-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="pt-4 border-t border-neutral-200/60 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-none overflow-hidden bg-[#582F0E] shrink-0 border border-neutral-300/60 shadow-xs">
                 <img
@@ -296,29 +373,89 @@ export default function ArticleRoute() {
                 <div className="flex items-center gap-2 text-xs text-neutral-400 font-light">
                   <time dateTime={article.publishedAt}>{dateFormatted}</time>
                   <span>•</span>
-                  <span>4 menit baca</span>
+                  <span>{readingTimeMinutes} menit baca</span>
                 </div>
               </div>
             </div>
+          </div>
 
+          {/* Story Action Bar (Top) - Medium Signature Toolbar */}
+          <div className="pt-3 pb-3 border-y border-neutral-200/70 flex items-center justify-between gap-3 text-xs font-mono text-neutral-600">
+            {/* Left: Interactive Claps / Appreciation */}
             <button
               type="button"
-              onClick={handleShare}
-              aria-label="Bagikan artikel"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-none border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer bg-white self-start sm:self-auto"
+              onClick={handleApplaud}
+              aria-label="Apresiasi artikel"
+              className="group inline-flex items-center gap-1.5 hover:text-red-600 transition-colors cursor-pointer"
             >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  <span className="text-emerald-600">Tersalin!</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="w-3.5 h-3.5" />
-                  <span>Bagikan</span>
-                </>
-              )}
+              <Heart
+                className={`w-4 h-4 transition-transform group-hover:scale-110 ${
+                  hasApplauded
+                    ? 'fill-red-500 text-red-500'
+                    : 'text-neutral-400 group-hover:text-red-500'
+                }`}
+              />
+              <span className="font-semibold">{applauseCount}</span>
             </button>
+
+            {/* Right: Sharing Suite (WhatsApp, X, Copy Link, Native Share) */}
+            <div className="flex items-center gap-1 sm:gap-2">
+              <a
+                href={whatsappShareUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Bagikan ke WhatsApp"
+                className="inline-flex items-center justify-center w-7 h-7 rounded-none hover:bg-emerald-50 hover:text-emerald-600 text-neutral-500 transition-colors"
+                title="Bagikan ke WhatsApp"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+              </a>
+
+              <a
+                href={twitterShareUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Bagikan ke X"
+                className="inline-flex items-center justify-center w-7 h-7 rounded-none hover:bg-neutral-100 hover:text-neutral-900 text-neutral-500 transition-colors"
+                title="Bagikan ke X"
+              >
+                <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                aria-label="Salin tautan"
+                className="inline-flex items-center gap-1 px-2 h-7 rounded-none hover:bg-neutral-100 hover:text-neutral-900 text-neutral-500 transition-colors cursor-pointer"
+                title="Salin tautan artikel"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="text-emerald-600 font-semibold text-[10px]">
+                      Tersalin
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" />
+                    <span className="text-[10px] hidden sm:inline">Salin</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNativeShare}
+                aria-label="Buka menu bagikan"
+                className="inline-flex items-center justify-center w-7 h-7 rounded-none hover:bg-neutral-100 hover:text-neutral-900 text-neutral-500 transition-colors cursor-pointer"
+                title="Opsi bagikan lainnya"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </header>
 
@@ -342,8 +479,76 @@ export default function ArticleRoute() {
         )}
 
         {/* Medium-Grade Body Content - Directly on Canvas, No Wrapper Card */}
-        <div className="prose prose-neutral max-w-none break-words overflow-hidden [&_table]:w-full [&_table]:overflow-x-auto [&_table]:block [&_img]:max-w-full [&_img]:h-auto prose-p:font-serif prose-p:text-[17px] sm:prose-p:text-[19px] prose-p:leading-[1.85] prose-p:text-neutral-800 prose-p:font-light prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-neutral-900 prose-h2:tracking-tight prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-neutral-900 prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:border-l-2 prose-blockquote:border-accent-cognac prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg sm:prose-blockquote:text-xl prose-blockquote:text-neutral-700 prose-blockquote:my-8 prose-li:font-serif prose-li:text-[17px] sm:prose-li:text-[19px] prose-li:leading-relaxed prose-li:text-neutral-800 prose-img:rounded-none">
+        <div className="prose prose-neutral max-w-none break-words overflow-hidden [&_table]:w-full [&_table]:overflow-x-auto [&_table]:block [&_img]:max-w-full [&_img]:h-auto prose-p:font-serif prose-p:text-[17px] sm:prose-p:text-[19px] prose-p:leading-[1.85] prose-p:text-neutral-800 prose-p:font-light prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-neutral-900 prose-h2:tracking-tight prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-neutral-900 prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:border-l-2 prose-blockquote:border-accent-cognac prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg sm:prose-blockquote:text-xl prose-blockquote:text-neutral-700 prose-blockquote:my-8 prose-li:font-serif prose-li:text-[17px] sm:prose-li:text-[19px] prose-li:leading-relaxed prose-li:text-neutral-800 prose-img:rounded-none prose-a:text-[#8F4820] prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-[#582F0E]">
           <div dangerouslySetInnerHTML={{__html: article.contentHtml}} />
+        </div>
+
+        {/* Bottom Story Action & Share Bar (Signature Medium Feature) */}
+        <div className="mt-12 pt-6 pb-6 border-y border-neutral-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleApplaud}
+              aria-label="Apresiasi artikel ini"
+              className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none border border-neutral-300 hover:border-accent-cognac text-neutral-700 hover:text-accent-cognac text-xs font-mono transition-all cursor-pointer bg-white"
+            >
+              <Heart
+                className={`w-4 h-4 transition-transform group-hover:scale-110 ${
+                  hasApplauded ? 'fill-red-500 text-red-500' : 'text-neutral-500'
+                }`}
+              />
+              <span className="font-semibold">{applauseCount}</span>
+              <span className="text-neutral-400 font-light">Apresiasi</span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs font-mono text-neutral-600 flex-wrap">
+            <span className="text-neutral-400 mr-1">Bagikan:</span>
+            <a
+              href={whatsappShareUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Bagikan ke WhatsApp"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-neutral-300 hover:border-emerald-600 hover:text-emerald-600 text-neutral-700 transition-colors bg-white cursor-pointer"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              href={twitterShareUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Bagikan ke X"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-neutral-300 hover:border-neutral-900 hover:text-neutral-900 text-neutral-700 transition-colors bg-white cursor-pointer"
+            >
+              <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              <span>X</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              aria-label="Salin tautan artikel"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 transition-colors bg-white cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-emerald-600 font-semibold text-xs">
+                    Tersalin!
+                  </span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-neutral-500" />
+                  <span className="text-xs">Salin Tautan</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Tags Row - Pure Clean Typography, No Frame, No Border, No BG */}

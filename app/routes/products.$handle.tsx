@@ -449,6 +449,32 @@ export default function ProductDetailRoute() {
   const images = product.images?.nodes || [];
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
+  // Laser Engraving State
+  const [engravingEnabled, setEngravingEnabled] = useState(false);
+  const [engravedName, setEngravedName] = useState('');
+
+  const [showAddedFeedback, setShowAddedFeedback] = useState(false);
+
+  // Reset all product-specific state on client-side navigation.
+  // useState initializers only run on mount; when React Router reuses
+  // this component for a different product, stale variant/quantity state
+  // persists — causing the wrong merchandiseId to be sent to cart.addLines.
+  useEffect(() => {
+    const firstVariant = variants[0] || {
+      id: '',
+      title: 'Default',
+      availableForSale: true,
+      price: {amount: '0', currencyCode: 'IDR'},
+    };
+    setSelectedVariant(firstVariant);
+    setQuantity(1);
+    setActiveImageIndex(0);
+    setIsGalleryExpanded(false);
+    setEngravingEnabled(false);
+    setEngravedName('');
+    setShowAddedFeedback(false);
+  }, [product.id]);
+
   // Gallery Expand & Dynamic Sticky Column Logic
   const [isGalleryExpanded, setIsGalleryExpanded] = useState(false);
   const leftColRef = useRef<HTMLDivElement>(null);
@@ -475,10 +501,6 @@ export default function ProductDetailRoute() {
     };
   }, [isGalleryExpanded, images.length]);
 
-  // Laser Engraving State
-  const [engravingEnabled, setEngravingEnabled] = useState(false);
-  const [engravedName, setEngravedName] = useState('');
-
   useEffect(() => {
     trackProductView({
       id: product.id,
@@ -502,8 +524,6 @@ export default function ProductDetailRoute() {
       }
     }
   };
-
-  const [showAddedFeedback, setShowAddedFeedback] = useState(false);
 
   // Redirect to checkout when Buy Now completes, or open Cart Drawer on Add to Cart
   useEffect(() => {
