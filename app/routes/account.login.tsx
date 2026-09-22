@@ -6,8 +6,8 @@ import {Button} from '~/components/ui/Button';
 export default function AccountLoginRoute() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center py-12 px-4 bg-canvas">
-      <div className="max-w-md w-full bg-surface p-8 rounded-2xl border border-border-subtle text-center shadow-xs">
-        <div className="w-12 h-12 rounded-full bg-accent-cognac/10 text-accent-cognac flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md w-full bg-surface p-8 rounded-none border border-border-subtle text-center shadow-xs">
+        <div className="w-12 h-12 rounded-none border border-border-subtle bg-accent-cognac/10 text-accent-cognac flex items-center justify-center mx-auto mb-4">
           <Lock className="w-6 h-6" />
         </div>
         <h1 className="font-serif text-2xl text-text-primary mb-2 font-normal">

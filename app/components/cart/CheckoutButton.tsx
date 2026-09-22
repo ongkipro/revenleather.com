@@ -41,10 +41,10 @@ export function CheckoutButton({
         onClick={handleCheckout}
         variant="primary"
         size="lg"
-        className={`w-full font-semibold rounded-full shadow-lg h-13 text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98] ${
+        className={`w-full font-mono tracking-[0.15em] text-xs sm:text-sm uppercase rounded-none shadow-md h-13 flex items-center justify-center gap-2.5 cursor-pointer transition-all active:scale-[0.98] ${
           isDark
             ? 'bg-[#C29B4A] hover:bg-[#D4AC5B] text-[#0E0C0A] shadow-[#C29B4A]/20'
-            : 'bg-accent-cognac hover:bg-accent-cognac/90 text-white shadow-accent-cognac/20'
+            : 'bg-accent-cognac hover:bg-[#783915] text-white shadow-accent-cognac/20'
         }`}
       >
         <Lock className="w-4 h-4" />
@@ -54,8 +54,8 @@ export function CheckoutButton({
 
       {/* Security & Payment Methods */}
       <div className="text-center">
-        <div className={`flex items-center justify-center gap-1.5 text-[11px] mb-2 ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
-          <ShieldCheck className={`w-3.5 h-3.5 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
+        <div className={`flex items-center justify-center gap-1.5 text-[11px] font-mono mb-2 ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
+          <ShieldCheck className={`w-3.5 h-3.5 ${isDark ? 'text-emerald-400' : 'text-[#C29B4A]'}`} />
           <span>Enkripsi SSL 256-Bit Resmi Shopify Checkout</span>
         </div>
 
@@ -63,7 +63,7 @@ export function CheckoutButton({
           {PAYMENT_BADGES.map((badge) => (
             <span
               key={badge}
-              className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+              className={`px-2 py-0.5 rounded-none font-mono text-[9px] uppercase tracking-wider ${
                 isDark
                   ? 'bg-white/5 text-neutral-300'
                   : 'bg-black/[0.04] text-text-secondary'

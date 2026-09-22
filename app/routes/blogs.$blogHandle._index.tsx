@@ -209,10 +209,10 @@ export default function BlogIndexRoute() {
                   key={tag}
                   type="button"
                   onClick={() => handleTagSelect(tag)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer shrink-0 ${
+                  className={`px-3.5 py-1.5 rounded-none text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer shrink-0 ${
                     isActive
                       ? 'bg-neutral-900 text-white'
-                      : 'bg-neutral-200/50 hover:bg-neutral-200 text-neutral-700'
+                      : 'bg-neutral-200/60 hover:bg-neutral-200 text-neutral-700'
                   }`}
                 >
                   {tag === 'Semua' ? 'Semua Topik' : `#${tag}`}
@@ -243,7 +243,7 @@ export default function BlogIndexRoute() {
                 >
                   {/* Author & Meta Row */}
                   <div className="flex items-center gap-2 text-xs text-neutral-500 font-light mb-2.5 flex-wrap">
-                    <div className="w-5 h-5 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-[10px] font-bold shrink-0">
+                    <div className="w-5 h-5 rounded-none bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-[10px] font-bold shrink-0">
                       R
                     </div>
                     <span className="font-mono text-[11px] text-neutral-800 font-medium">
@@ -293,7 +293,7 @@ export default function BlogIndexRoute() {
                     {/* Right Thumbnail Image - No border, no box shadow */}
                     <Link
                       to={`/blogs/${blogHandle}/${article.handle}`}
-                      className="w-24 h-20 sm:w-36 sm:h-28 lg:w-44 lg:h-32 shrink-0 rounded-2xl overflow-hidden bg-[#F5F2ED] block group-hover:opacity-95 transition-opacity"
+                      className="w-24 h-20 sm:w-36 sm:h-28 lg:w-44 lg:h-32 shrink-0 rounded-none overflow-hidden bg-[#F5F2ED] block group-hover:opacity-95 transition-opacity"
                     >
                       {article.image ? (
                         <img
@@ -321,7 +321,7 @@ export default function BlogIndexRoute() {
             <button
               type="button"
               onClick={() => setVisibleCount((c) => c + 10)}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-neutral-900 hover:bg-accent-cognac text-white text-xs font-mono uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-none bg-neutral-900 hover:bg-accent-cognac text-white text-xs font-mono uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer shadow-xs"
             >
               <span>Muat Tulisan Lainnya</span>
               <span className="text-[#E5BA82] font-semibold">({remainingCount})</span>

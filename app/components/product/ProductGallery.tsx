@@ -78,7 +78,7 @@ export function ProductGallery({
                   if (onSelectImage) onSelectImage(idx);
                 }
               }}
-              className="group relative aspect-square w-full rounded-2xl overflow-hidden bg-[#FAFAFA] border border-neutral-200/70 shadow-xs cursor-pointer select-none transition-all duration-300 hover:shadow-md hover:border-neutral-300"
+              className="group relative aspect-square w-full rounded-none overflow-hidden bg-[#FAFAFA] border border-neutral-200/70 shadow-xs cursor-pointer select-none transition-all duration-300 hover:shadow-md hover:border-neutral-300"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -113,7 +113,7 @@ export function ProductGallery({
 
               {/* Discrete Zoom Hint Badge (on regular images when hovered) */}
               {!isFourthWithOverlay && (
-                <div className="absolute top-3 right-3 p-2 rounded-full bg-white/90 text-neutral-800 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-sm pointer-events-none">
+                <div className="absolute top-3 right-3 p-2 rounded-none bg-white/90 text-neutral-800 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-sm pointer-events-none">
                   <ZoomIn className="w-3.5 h-3.5 text-accent-cognac" />
                 </div>
               )}
@@ -177,7 +177,7 @@ export function ProductGallery({
                     e.stopPropagation();
                     prevZoom();
                   }}
-                  className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/50 text-white hover:bg-white hover:text-black transition-all cursor-pointer z-10"
+                  className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 p-2.5 rounded-none border border-white/20 bg-black/50 text-white hover:bg-white hover:text-black transition-all cursor-pointer z-10"
                   aria-label="Foto sebelumnya"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -192,7 +192,7 @@ export function ProductGallery({
                     e.stopPropagation();
                     nextZoom();
                   }}
-                  className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/50 text-white hover:bg-white hover:text-black transition-all cursor-pointer z-10"
+                  className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 p-2.5 rounded-none border border-white/20 bg-black/50 text-white hover:bg-white hover:text-black transition-all cursor-pointer z-10"
                   aria-label="Foto berikutnya"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -200,7 +200,7 @@ export function ProductGallery({
               )}
 
               {/* Main Lightbox Viewport */}
-              <div className="rounded-2xl overflow-hidden max-h-[82vh] bg-neutral-900 shadow-2xl flex items-center justify-center">
+              <div className="rounded-none overflow-hidden max-h-[82vh] bg-neutral-900 shadow-2xl flex items-center justify-center">
                 <Image
                   data={{
                     id: currentZoomImage.id,

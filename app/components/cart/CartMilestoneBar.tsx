@@ -55,9 +55,9 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
       </div>
 
       {/* Slender Hairline Progress Track (Flat, No AI Slop) */}
-      <div className={`relative h-1 w-full rounded-full overflow-hidden ${isDark ? 'bg-white/10' : 'bg-neutral-200/80'}`}>
+      <div className={`relative h-1 w-full rounded-none overflow-hidden ${isDark ? 'bg-white/10' : 'bg-neutral-200/80'}`}>
         <div
-          className="h-full bg-[#C29B4A] transition-all duration-500 rounded-full"
+          className="h-full bg-[#C29B4A] transition-all duration-500 rounded-none"
           style={{width: `${progressPercent}%`}}
         />
       </div>
@@ -79,7 +79,7 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
           {isTier1Unlocked ? (
             <Check className="w-3 h-3 text-[#C29B4A] stroke-[2.5]" />
           ) : (
-            <span className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
+            <span className={`w-1.5 h-1.5 rotate-45 ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
           )}
           <span>Hadiah Kriya (≥ Rp 500rb)</span>
         </div>
@@ -99,7 +99,7 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
           {isTier2Unlocked ? (
             <Check className="w-3 h-3 text-[#C29B4A] stroke-[2.5]" />
           ) : (
-            <span className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
+            <span className={`w-1.5 h-1.5 rotate-45 ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
           )}
           <span>Gratis Ongkir (≥ Rp 750rb)</span>
         </div>

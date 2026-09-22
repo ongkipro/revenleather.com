@@ -190,7 +190,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
                   key={item.title}
                   to={`/collections/${item.handle}`}
                   onClick={onClose}
-                  className={`group block p-2.5 rounded-xl transition-all ${theme.cardBg}`}
+                  className={`group block p-2.5 rounded-none border border-border-subtle/30 transition-all ${theme.cardBg}`}
                 >
                   <span className={`font-serif text-sm font-normal ${theme.hoverAccent} transition-colors block`}>
                     {item.title}
@@ -208,9 +208,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             <Link
               to="/products/osiris-backpack"
               onClick={onClose}
-              className={`group block p-3.5 rounded-2xl transition-all overflow-hidden ${theme.spotlightCardBg}`}
+              className={`group block p-3.5 rounded-none transition-all overflow-hidden ${theme.spotlightCardBg}`}
             >
-              <div className={`aspect-[4/3] rounded-xl overflow-hidden mb-3 ${theme.spotlightImgBg}`}>
+              <div className={`aspect-[4/3] rounded-none overflow-hidden mb-3 ${theme.spotlightImgBg}`}>
                 <img
                   src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837"
                   alt="Reven Osiris Backpack"
@@ -244,7 +244,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             </span>
             <span className="text-current/30 hidden sm:inline">•</span>
             <span className="flex items-center gap-2">
-              <span className={`w-1.5 h-1.5 rounded-full ${theme.dotAccent}`} />
+              <span className={`w-1.5 h-1.5 rotate-45 ${theme.dotAccent}`} />
               <span>100% Genuine Cowhide Guaranteed</span>
             </span>
             <span className="text-current/30 hidden sm:inline">•</span>

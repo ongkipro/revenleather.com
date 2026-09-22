@@ -73,11 +73,11 @@ export default function SearchRoute() {
               name="q"
               defaultValue={searchTerm}
               placeholder="Cari clutch, sling bag, dompet, jenis kulit..."
-              className="w-full bg-surface border border-border-strong rounded-full pl-12 pr-28 py-3.5 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-cognac focus:border-accent-cognac shadow-sm"
+              className="w-full bg-surface border border-neutral-300 rounded-none pl-12 pr-28 py-3.5 text-xs font-mono text-text-primary focus:outline-none focus:border-accent-cognac shadow-xs"
             />
             <button
               type="submit"
-              className="absolute right-2 px-5 py-2 rounded-full bg-accent-cognac text-white text-xs font-semibold hover:bg-accent-cognac/90 transition-colors cursor-pointer"
+              className="absolute right-2 px-5 py-2 rounded-none bg-accent-cognac text-white font-mono uppercase tracking-wider text-xs hover:bg-[#783915] transition-colors cursor-pointer"
             >
               Cari
             </button>

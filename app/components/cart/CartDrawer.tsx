@@ -153,12 +153,12 @@ export function CartDrawer({
         {/* 1. Header: Symmetrical Atelier Luxury Top Bar (Frameless) */}
         <div className={`flex items-center justify-between px-5 sm:px-6 py-4 backdrop-blur-md sticky top-0 z-20 shrink-0 ${theme.headerBg}`}>
           <div className="flex items-center gap-2.5">
-            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${theme.iconWrap}`}>
+            <div className={`w-8 h-8 rounded-none flex items-center justify-center shrink-0 ${theme.iconWrap}`}>
               <AtelierBagIcon className="w-4 h-4" />
             </div>
             <DrawerTitle className={`font-serif text-base sm:text-lg font-normal flex items-center gap-2 ${theme.title}`}>
               <span>Tas Belanja Atelier</span>
-              <span className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full ${theme.badge}`}>
+              <span className={`text-[9px] font-mono font-medium px-1.5 py-0.5 rounded-none ${theme.badge}`}>
                 {totalQuantity}
               </span>
             </DrawerTitle>
@@ -168,7 +168,7 @@ export function CartDrawer({
             <button
               type="button"
               aria-label="Tutup keranjang"
-              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 active:rotate-90 cursor-pointer outline-none ${theme.closeBtn}`}
+              className={`w-9 h-9 rounded-none flex items-center justify-center transition-all duration-200 active:scale-90 active:rotate-90 cursor-pointer outline-none ${theme.closeBtn}`}
             >
               <X className="w-4 h-4" />
             </button>

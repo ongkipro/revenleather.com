@@ -270,7 +270,7 @@ export default function CartRoute() {
         {lines.length === 0 ? (
           <div className="space-y-16 sm:space-y-24 py-8">
             <div className="max-w-xl mx-auto text-center space-y-6">
-              <div className="w-16 h-16 rounded-full bg-[#C29B4A]/10 text-[#8F4820] flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-none border border-neutral-300 bg-[#C29B4A]/10 text-[#8F4820] flex items-center justify-center mx-auto">
                 <AtelierBagIcon className="w-8 h-8" />
               </div>
 
@@ -286,10 +286,10 @@ export default function CartRoute() {
               <div className="pt-2">
                 <Link
                   to="/collections/all"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-accent-cognac hover:bg-[#783915] text-white text-xs font-mono tracking-widest uppercase transition-colors rounded-full shadow-md"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-accent-cognac hover:bg-[#783915] text-white text-xs font-mono tracking-widest uppercase transition-colors rounded-none shadow-sm"
                 >
                   <span>Jelajahi Katalog Lengkap</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 text-[#C29B4A]" />
                 </Link>
               </div>
             </div>
@@ -365,7 +365,7 @@ export default function CartRoute() {
 
               {/* RIGHT COLUMN: Order Summary & Checkout (5 cols on lg - Sticky) */}
               <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-                <div className="border border-[#E8E2D8] bg-white/60 p-6 sm:p-8 rounded-2xl space-y-6">
+                <div className="border border-[#E8E2D8] bg-white/60 p-6 sm:p-8 rounded-none space-y-6">
                   <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal border-b border-[#E8E2D8] pb-4">
                     Ringkasan Pesanan
                   </h2>
@@ -430,18 +430,18 @@ export default function CartRoute() {
                           e.preventDefault();
                         }
                       }}
-                      className={`w-full h-14 bg-accent-cognac hover:bg-[#783915] text-white font-semibold rounded-full shadow-lg text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                      className={`w-full h-14 bg-accent-cognac hover:bg-[#783915] text-white font-mono tracking-[0.15em] uppercase rounded-none shadow-md text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer ${
                         isMutating || !formattedCheckoutUrl
                           ? 'opacity-40 pointer-events-none'
                           : 'active:scale-[0.98]'
                       }`}
                     >
-                      <Lock className="w-4 h-4" />
+                      <Lock className="w-4 h-4 text-[#C29B4A]" />
                       <span>Lanjut ke Pembayaran Resmi</span>
                       <ArrowRight className="w-4 h-4" />
                     </a>
 
-                    <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500 text-center">
+                    <div className="flex items-center justify-center gap-1.5 text-[11px] font-mono text-neutral-500 text-center">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                       <span>Enkripsi SSL 256-Bit Resmi Shopify Checkout</span>
                     </div>
@@ -474,7 +474,7 @@ export default function CartRoute() {
                     </span>
                     <div className="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono text-neutral-600">
                       {['QRIS', 'BCA', 'Mandiri', 'BRI', 'BNI', 'Visa', 'Mastercard', 'COD'].map((method) => (
-                        <span key={method} className="px-2 py-0.5 rounded bg-black/[0.04]">
+                        <span key={method} className="px-2 py-0.5 rounded-none font-mono text-[9px] uppercase tracking-wider bg-black/[0.04]">
                           {method}
                         </span>
                       ))}

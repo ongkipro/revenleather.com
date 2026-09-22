@@ -16,8 +16,8 @@ const POPULAR_COLLECTIONS = [
 
 export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
   return (
-    <div className="text-center py-16 md:py-24 px-4 bg-surface rounded-2xl border border-dashed border-border-subtle my-8 max-w-2xl mx-auto">
-      <div className="w-14 h-14 mx-auto rounded-full bg-surface-elevated border border-border-subtle flex items-center justify-center text-text-tertiary mb-5">
+    <div className="text-center py-16 md:py-24 px-4 bg-surface rounded-none border border-border-subtle my-8 max-w-2xl mx-auto">
+      <div className="w-14 h-14 mx-auto rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center text-text-tertiary mb-5">
         <SlidersHorizontal className="w-6 h-6" />
       </div>
 
@@ -33,7 +33,7 @@ export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
           onClick={onReset}
           variant="primary"
           size="md"
-          className="w-full sm:w-auto"
+          className="w-full sm:w-auto rounded-none font-mono uppercase tracking-widest text-xs"
         >
           <RotateCcw className="w-4 h-4 mr-2" />
           Reset Semua Filter
@@ -42,7 +42,7 @@ export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
 
       {/* Quick Category Chips */}
       <div className="pt-6 border-t border-border-subtle/60">
-        <p className="text-xs uppercase tracking-wider text-text-tertiary font-semibold mb-3">
+        <p className="text-[10px] uppercase font-mono tracking-widest text-text-tertiary font-semibold mb-3">
           Atau Jelajahi Kategori Populer
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
@@ -50,7 +50,7 @@ export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
             <Link
               key={col.handle}
               to={`/collections/${col.handle}`}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface-elevated text-text-secondary hover:text-accent-cognac hover:border-accent-cognac border border-border-subtle transition-all duration-150"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none text-[10px] font-mono uppercase tracking-wider bg-surface-elevated text-text-secondary hover:text-accent-cognac hover:border-accent-cognac border border-border-subtle transition-all duration-150"
             >
               <span>{col.title}</span>
               <ArrowRight className="w-3 h-3" />

@@ -58,10 +58,10 @@ export function OrderNotes({
             onBlur={handleBlur}
             rows={3}
             placeholder="Tuliskan instruksi pengiriman khusus atau pesan ucapan kado untuk penerima..."
-            className={`w-full text-xs p-3 rounded-xl resize-none transition-colors border-none focus:outline-none ${
+            className={`w-full text-xs p-3 rounded-none resize-none transition-colors border focus:outline-none ${
               isDark
-                ? 'bg-white/5 text-white placeholder:text-neutral-500 focus:ring-1 focus:ring-[#C29B4A]'
-                : 'bg-black/[0.04] text-text-primary placeholder:text-text-tertiary focus:ring-1 focus:ring-accent-cognac'
+                ? 'bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[#C29B4A]'
+                : 'bg-black/[0.02] border-neutral-300 text-text-primary placeholder:text-text-tertiary focus:border-accent-cognac'
             }`}
           />
 

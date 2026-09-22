@@ -87,7 +87,7 @@ export function FilterToolbar({
                   onChange={(e) =>
                     onFilterChange({...filters, sort: e.target.value})
                   }
-                  className="appearance-none bg-surface border border-border-strong text-text-primary text-xs sm:text-sm font-medium rounded-full pl-3.5 pr-8 py-2 hover:border-accent-cognac focus:outline-none focus:ring-1 focus:ring-accent-cognac cursor-pointer transition-colors"
+                  className="appearance-none bg-surface border border-border-strong text-text-primary text-xs font-mono uppercase tracking-wider rounded-none pl-3.5 pr-8 py-2 hover:border-accent-cognac focus:outline-none focus:border-accent-cognac cursor-pointer transition-colors"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>
@@ -104,7 +104,7 @@ export function FilterToolbar({
         {/* Active Filter Badges Pill Bar */}
         {hasActiveFilters && (
           <div className="flex flex-wrap items-center gap-2 pt-3 mt-2 border-t border-border-subtle/50 text-xs">
-            <span className="text-text-tertiary font-medium">Filter Aktif:</span>
+            <span className="text-text-tertiary font-mono text-[10px] uppercase tracking-wider">Filter Aktif:</span>
 
             {/* Leather badges */}
             {filters.leatherTypes.map((type) => (
@@ -112,7 +112,7 @@ export function FilterToolbar({
                 key={type}
                 type="button"
                 onClick={() => removeLeather(type)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-elevated border border-border-strong text-text-primary hover:border-accent-cognac transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none font-mono text-[10px] uppercase tracking-wider bg-surface-elevated border border-border-strong text-text-primary hover:border-accent-cognac transition-colors cursor-pointer"
               >
                 <span>{type}</span>
                 <X className="w-3 h-3 text-text-tertiary hover:text-text-primary" />
@@ -125,7 +125,7 @@ export function FilterToolbar({
                 key={color}
                 type="button"
                 onClick={() => removeColor(color)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-elevated border border-border-strong text-text-primary hover:border-accent-cognac transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none font-mono text-[10px] uppercase tracking-wider bg-surface-elevated border border-border-strong text-text-primary hover:border-accent-cognac transition-colors cursor-pointer"
               >
                 <span>{color}</span>
                 <X className="w-3 h-3 text-text-tertiary hover:text-text-primary" />
@@ -137,7 +137,7 @@ export function FilterToolbar({
               <button
                 type="button"
                 onClick={resetPrice}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-elevated border border-border-strong text-text-primary hover:border-accent-cognac transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none font-mono text-[10px] uppercase tracking-wider bg-surface-elevated border border-border-strong text-text-primary hover:border-accent-cognac transition-colors cursor-pointer"
               >
                 <span>
                   {formatIDR(filters.priceRange[0])} - {formatIDR(filters.priceRange[1])}

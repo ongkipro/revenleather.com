@@ -262,7 +262,7 @@ export default function ArticleRoute() {
           {/* Author Row - Fluid Mobile Layout (No Overlap) */}
           <div className="pt-4 border-t border-neutral-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-sm font-bold shrink-0">
+              <div className="w-10 h-10 rounded-none bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-sm font-bold shrink-0">
                 R
               </div>
               <div className="space-y-0.5 min-w-0">
@@ -270,7 +270,7 @@ export default function ArticleRoute() {
                   <span className="font-mono text-xs font-semibold text-neutral-900">
                     {article.authorV2?.name || 'Reven Leather Atelier'}
                   </span>
-                  <span className="px-1.5 py-0.2 rounded-full bg-[#C29B4A]/15 text-accent-cognac text-[9px] font-mono uppercase tracking-wider font-semibold">
+                  <span className="px-1.5 py-0.5 rounded-none bg-[#C29B4A]/15 text-accent-cognac text-[9px] font-mono uppercase tracking-wider font-semibold">
                     Artisan
                   </span>
                 </div>
@@ -286,7 +286,7 @@ export default function ArticleRoute() {
               type="button"
               onClick={handleShare}
               aria-label="Bagikan artikel"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer bg-white self-start sm:self-auto"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-none border border-neutral-300 hover:border-neutral-900 text-neutral-700 hover:text-neutral-900 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer bg-white self-start sm:self-auto"
             >
               {copied ? (
                 <>
@@ -306,7 +306,7 @@ export default function ArticleRoute() {
         {/* Featured Image */}
         {article.image && (
           <figure className="mb-8 sm:mb-10">
-            <div className="rounded-2xl overflow-hidden bg-[#F5F2ED] aspect-[16/10]">
+            <div className="rounded-none overflow-hidden bg-[#F5F2ED] aspect-[16/10]">
               <img
                 src={article.image.url}
                 alt={article.image.altText || article.title}
@@ -323,7 +323,7 @@ export default function ArticleRoute() {
         )}
 
         {/* Medium-Grade Body Content - Directly on Canvas, No Wrapper Card */}
-        <div className="prose prose-neutral max-w-none break-words overflow-hidden [&_table]:w-full [&_table]:overflow-x-auto [&_table]:block [&_img]:max-w-full [&_img]:h-auto prose-p:font-serif prose-p:text-[17px] sm:prose-p:text-[19px] prose-p:leading-[1.85] prose-p:text-neutral-800 prose-p:font-light prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-neutral-900 prose-h2:tracking-tight prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-neutral-900 prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:border-l-2 prose-blockquote:border-accent-cognac prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg sm:prose-blockquote:text-xl prose-blockquote:text-neutral-700 prose-blockquote:my-8 prose-li:font-serif prose-li:text-[17px] sm:prose-li:text-[19px] prose-li:leading-relaxed prose-li:text-neutral-800 prose-img:rounded-2xl">
+        <div className="prose prose-neutral max-w-none break-words overflow-hidden [&_table]:w-full [&_table]:overflow-x-auto [&_table]:block [&_img]:max-w-full [&_img]:h-auto prose-p:font-serif prose-p:text-[17px] sm:prose-p:text-[19px] prose-p:leading-[1.85] prose-p:text-neutral-800 prose-p:font-light prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:text-neutral-900 prose-h2:tracking-tight prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:text-neutral-900 prose-h3:mt-8 prose-h3:mb-3 prose-blockquote:border-l-2 prose-blockquote:border-accent-cognac prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:font-serif prose-blockquote:text-lg sm:prose-blockquote:text-xl prose-blockquote:text-neutral-700 prose-blockquote:my-8 prose-li:font-serif prose-li:text-[17px] sm:prose-li:text-[19px] prose-li:leading-relaxed prose-li:text-neutral-800 prose-img:rounded-none">
           <div dangerouslySetInnerHTML={{__html: article.contentHtml}} />
         </div>
 
@@ -335,7 +335,7 @@ export default function ArticleRoute() {
               <Link
                 key={tag}
                 to={`/blogs/${blogHandle}`}
-                className="px-3 py-1 rounded-full bg-neutral-200/60 hover:bg-neutral-900 hover:text-white text-neutral-700 text-xs font-mono transition-colors"
+                className="px-3 py-1 rounded-none bg-neutral-200/60 hover:bg-neutral-900 hover:text-white text-neutral-700 text-xs font-mono transition-colors"
               >
                 #{tag}
               </Link>
@@ -344,9 +344,9 @@ export default function ArticleRoute() {
         )}
 
         {/* Author Bio - Flat Minimalist Luxury */}
-        <div className="mt-10 p-6 rounded-2xl bg-neutral-100/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="mt-10 p-6 rounded-none bg-neutral-100/70 border border-neutral-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-full bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-lg font-bold shrink-0">
+            <div className="w-12 h-12 rounded-none bg-[#582F0E] text-[#E5BA82] flex items-center justify-center font-serif text-lg font-bold shrink-0">
               R
             </div>
             <div className="space-y-0.5">
@@ -361,7 +361,7 @@ export default function ArticleRoute() {
 
           <Link
             to="/pages/tentang-kami"
-            className="px-4 py-2 rounded-full border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors text-xs font-mono uppercase tracking-wider shrink-0"
+            className="px-4 py-2 rounded-none border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors text-xs font-mono uppercase tracking-wider shrink-0"
           >
             Profil Atelier
           </Link>
@@ -406,7 +406,7 @@ export default function ArticleRoute() {
                 >
                   <Link
                     to={`/blogs/${blogHandle}/${rel.handle}`}
-                    className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F5F2ED] block mb-3"
+                    className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#F5F2ED] block mb-3"
                   >
                     {rel.image ? (
                       <img
@@ -421,7 +421,7 @@ export default function ArticleRoute() {
                       </div>
                     )}
                     <div className="absolute top-3 left-3 z-10">
-                      <span className="text-[10px] font-mono tracking-wider text-[#E5BA82] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full uppercase font-medium">
+                      <span className="text-[10px] font-mono tracking-wider text-[#E5BA82] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-none uppercase font-medium">
                         #{primaryRelTag}
                       </span>
                     </div>

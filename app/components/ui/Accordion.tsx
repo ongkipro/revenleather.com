@@ -27,7 +27,7 @@ export const AccordionTrigger = React.forwardRef<
       ref={ref}
       className={twMerge(
         clsx(
-          'flex flex-1 items-center justify-between py-4 font-sans font-medium text-sm text-text-primary transition-all hover:text-accent-cognac text-left [&[data-state=open]>svg]:rotate-180 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-accent-cognac rounded-sm',
+          'flex flex-1 items-center justify-between py-4 font-sans font-medium text-sm text-text-primary transition-all hover:text-accent-cognac text-left [&[data-state=open]>svg]:rotate-180 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac rounded-none',
           className,
         ),
       )}

@@ -160,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenSearch}
             aria-label="Cari produk kulit"
-            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-all active:scale-90 duration-150 cursor-pointer inline-flex items-center`}
+            className={`p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer inline-flex items-center`}
           >
             <Search className="w-5 h-5" />
           </button>
@@ -169,7 +169,7 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href={ACCOUNT_URL}
             aria-label="Akun Pelanggan Reven Leather"
-            className={`hidden md:inline-flex p-2 ${iconColor} ${iconHoverBg} rounded-full transition-all active:scale-90 duration-150 cursor-pointer items-center group`}
+            className={`hidden md:inline-flex p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer items-center group`}
           >
             <User className="w-5 h-5 group-hover:scale-105 transition-transform" />
           </a>
@@ -177,11 +177,11 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onOpenCart}
             aria-label={`Keranjang belanja (${cartQuantity} item)`}
-            className={`p-2 ${iconColor} ${iconHoverBg} rounded-full transition-all active:scale-90 duration-150 cursor-pointer relative`}
+            className={`p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer relative`}
           >
             <AtelierBagIcon className="w-5 h-5" />
             {cartQuantity > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 bg-[#8F4820] text-white text-[9px] font-mono font-bold w-4 h-4 rounded-full flex items-center justify-center animate-scale-in shadow-xs ring-2 ring-white dark:ring-[#0E0C0A]">
+              <span className="absolute -top-0.5 -right-0.5 bg-[#8F4820] text-white text-[9px] font-mono font-bold min-w-4 h-4 px-1 rounded-none flex items-center justify-center animate-scale-in shadow-xs ring-1 ring-white/60 dark:ring-[#0E0C0A]">
                 {cartQuantity > 99 ? '99+' : cartQuantity}
               </span>
             )}

@@ -27,7 +27,7 @@ export function LaserEngravingCustomizer({
   };
 
   return (
-    <div className="rounded-2xl bg-[#FAFAFA] border border-neutral-200/80 p-4 sm:p-5 transition-all duration-200">
+    <div className="rounded-none bg-canvas border border-neutral-200 p-4 sm:p-5 transition-all duration-200">
       {/* Toggle Checkbox Row */}
       <div className="flex items-start justify-between gap-3">
         <label className="flex items-start gap-3 cursor-pointer select-none flex-1">
@@ -39,13 +39,13 @@ export function LaserEngravingCustomizer({
               className="sr-only"
             />
             <div
-              className={`w-5 h-5 rounded-md transition-all duration-150 flex items-center justify-center ${
+              className={`w-4 h-4 rounded-none border transition-all duration-150 flex items-center justify-center ${
                 enabled
-                  ? 'bg-accent-cognac text-white shadow-xs'
-                  : 'bg-black/10 hover:bg-black/20'
+                  ? 'bg-accent-cognac border-accent-cognac text-white shadow-xs'
+                  : 'bg-white border-neutral-300 hover:border-neutral-500'
               }`}
             >
-              {enabled && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+              {enabled && <Check className="w-3 h-3 stroke-[3]" />}
             </div>
           </div>
 
@@ -54,7 +54,7 @@ export function LaserEngravingCustomizer({
               <span className="text-sm font-semibold text-text-primary">
                 Layanan Grafir Inisial Laser
               </span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-accent-cognac/10 text-accent-cognac">
+              <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
                 +{formatIDR(ENGRAVING_FEE)}
               </span>
             </div>
@@ -67,16 +67,16 @@ export function LaserEngravingCustomizer({
 
       {/* Expanded Customizer Area */}
       {enabled && (
-        <div className="mt-4 pt-4 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="mt-4 pt-4 border-t border-neutral-200/60 space-y-4 animate-in fade-in duration-200">
           <div>
             <div className="flex items-center justify-between text-xs mb-1.5">
               <label
                 htmlFor="engraving-name"
-                className="font-medium text-text-secondary"
+                className="font-mono text-[11px] uppercase tracking-wider text-text-secondary"
               >
                 Tuliskan Nama / Inisial (Maks. 15 Karakter):
               </label>
-              <span className="text-text-tertiary font-mono">
+              <span className="text-text-tertiary font-mono text-[11px]">
                 {engravedName.length}/15
               </span>
             </div>
@@ -89,7 +89,7 @@ export function LaserEngravingCustomizer({
                 onChange={handleInputChange}
                 placeholder="CONTOH: RADITYA O."
                 maxLength={15}
-                className="w-full uppercase font-mono tracking-widest px-4 py-2.5 rounded-xl bg-white border border-neutral-300 text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-accent-cognac/50 transition-all placeholder:text-text-tertiary"
+                className="w-full uppercase font-mono tracking-widest px-4 py-2.5 rounded-none bg-white border border-neutral-300 text-text-primary text-xs focus:outline-none focus:border-accent-cognac transition-all placeholder:text-text-tertiary"
               />
             </div>
             <p className="text-[11px] text-text-tertiary mt-1.5 flex items-start gap-1.5 leading-relaxed">
@@ -99,12 +99,12 @@ export function LaserEngravingCustomizer({
           </div>
 
           {/* Real-time Debossed Leather Surface Mockup Preview - Clean No Clunky Borders */}
-          <div className="rounded-xl overflow-hidden bg-surface p-3.5">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-text-tertiary block mb-2">
+          <div className="rounded-none bg-surface border border-neutral-200/60 p-3.5">
+            <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-text-tertiary block mb-2">
               Simulasi Tampilan Grafir Laser di Kulit:
             </span>
 
-            <div className="relative h-16 sm:h-20 rounded-lg overflow-hidden flex items-center justify-center bg-gradient-to-r from-[#4A2810] via-[#5C3214] to-[#4A2810]">
+            <div className="relative h-16 sm:h-20 rounded-none overflow-hidden flex items-center justify-center bg-gradient-to-r from-[#4A2810] via-[#5C3214] to-[#4A2810]">
               {/* Debossed burned laser typography */}
               <div className="relative z-10 px-4 text-center">
                 <span

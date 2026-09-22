@@ -31,12 +31,23 @@
   /* Font Families - Modern Vintage Old Skool Luxury */
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
   /* Spring Physics Timings */
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Sharp Atelier Geometry - Zero Border Radius Across All Devices */
+  --radius: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-full: 0px;
 }
 
 @layer base {
@@ -159,3 +170,36 @@
 .animate-collections-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Luxury Atelier Editorial Callout / Marginalia */
+.prose .bg-neutral-50.border.border-neutral-200 {
+  background-color: transparent !important;
+  border-width: 0 0 0 2px !important;
+  border-color: var(--color-accent-brass) !important;
+  border-radius: 0 !important;
+  padding: 0.5rem 0 0.5rem 1.25rem !important;
+  margin-top: 2rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.prose .bg-neutral-50.border.border-neutral-200 h3 {
+  font-family: var(--font-mono) !important;
+  font-size: 0.6875rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.25em !important;
+  color: var(--color-accent-brass) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.375rem !important;
+}
+
+.prose .bg-neutral-50.border.border-neutral-200 p {
+  font-family: var(--font-serif) !important;
+  font-style: italic !important;
+  font-size: 1.0625rem !important;
+  line-height: 1.75 !important;
+  color: var(--color-text-primary) !important;
+  font-weight: 400 !important;
+  margin: 0 !important;
+}
+

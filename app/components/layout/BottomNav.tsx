@@ -51,7 +51,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         >
           <ShoppingBag className="w-5 h-5" />
           {cartQuantity > 0 && (
-            <span className="absolute -top-1 -right-2 bg-accent-cognac text-white text-[9px] font-mono font-bold w-4 h-4 rounded-full flex items-center justify-center">
+            <span className="absolute -top-1 -right-2 bg-accent-cognac text-white text-[9px] font-mono font-bold min-w-4 h-4 px-1 rounded-none flex items-center justify-center shadow-xs">
               {cartQuantity > 99 ? '99+' : cartQuantity}
             </span>
           )}

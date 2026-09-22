@@ -35,7 +35,7 @@ export function links() {
     {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' as const},
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
     },
     {rel: 'icon', type: 'image/x-icon', href: '/favicon.ico'},
     {rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon.png'},
@@ -165,7 +165,7 @@ export function ErrorBoundary() {
 
   return (
     <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-6 text-center">
-      <div className="w-16 h-16 rounded-full bg-surface-elevated border border-border-subtle flex items-center justify-center mb-6 text-accent-cognac font-serif text-2xl font-bold">
+      <div className="w-16 h-16 rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center mb-6 text-accent-cognac font-serif text-2xl font-bold">
         RL
       </div>
       <h1 className="font-serif text-4xl text-text-primary mb-3">
@@ -178,7 +178,7 @@ export function ErrorBoundary() {
       </p>
       <a
         href="/"
-        className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-accent-cognac text-white font-medium text-sm hover:bg-accent-cognac/90 transition-colors shadow-sm"
+        className="inline-flex items-center justify-center px-6 py-3 rounded-none font-mono uppercase tracking-widest text-xs bg-accent-cognac text-white font-medium hover:bg-[#783915] transition-colors shadow-sm"
       >
         Kembali ke Beranda Utama
       </a>

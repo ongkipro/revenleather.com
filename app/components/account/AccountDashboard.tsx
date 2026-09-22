@@ -80,9 +80,9 @@ export function AccountDashboard() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
       {/* Account Profile Header */}
-      <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 shadow-xs">
+      <div className="bg-surface rounded-none border border-border-subtle p-6 sm:p-8 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 shadow-xs">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-surface-elevated border border-accent-cognac/30 text-accent-cognac flex items-center justify-center font-serif text-2xl font-bold">
+          <div className="w-16 h-16 rounded-none bg-surface-elevated border border-accent-cognac/30 text-accent-cognac flex items-center justify-center font-serif text-2xl font-bold">
             PO
           </div>
           <div>
@@ -106,7 +106,7 @@ export function AccountDashboard() {
             href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20butuh%20bantuan%20terkait%20akun%20saya"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border-strong hover:border-emerald-600 text-xs font-semibold text-text-primary hover:text-emerald-700 bg-surface transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-none border border-border-strong hover:border-emerald-600 text-xs font-mono uppercase tracking-wider text-text-primary hover:text-emerald-700 bg-surface transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
             <span>Bantuan CS WhatsApp</span>
@@ -119,7 +119,7 @@ export function AccountDashboard() {
         <button
           type="button"
           onClick={() => setActiveTab('orders')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-none font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
             activeTab === 'orders'
               ? 'bg-accent-cognac text-white font-semibold'
               : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated'
@@ -132,7 +132,7 @@ export function AccountDashboard() {
         <button
           type="button"
           onClick={() => setActiveTab('addresses')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-none font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
             activeTab === 'addresses'
               ? 'bg-accent-cognac text-white font-semibold'
               : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated'
@@ -145,7 +145,7 @@ export function AccountDashboard() {
         <button
           type="button"
           onClick={() => setActiveTab('warranty')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-none font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
             activeTab === 'warranty'
               ? 'bg-accent-cognac text-white font-semibold'
               : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated'
@@ -162,7 +162,7 @@ export function AccountDashboard() {
           {SAMPLE_ORDERS.map((order) => (
             <div
               key={order.id}
-              className="bg-surface rounded-2xl border border-border-subtle p-5 sm:p-6"
+              className="bg-surface rounded-none border border-border-subtle p-5 sm:p-6"
             >
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-border-subtle">
                 <div>
@@ -249,7 +249,7 @@ export function AccountDashboard() {
 
       {/* Tab Content 2: Addresses */}
       {activeTab === 'addresses' && (
-        <div className="bg-surface rounded-2xl border border-border-subtle p-6 animate-in fade-in duration-200">
+        <div className="bg-surface rounded-none border border-border-subtle p-6 animate-in fade-in duration-200">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-serif text-lg text-text-primary font-normal">
               Alamat Pengiriman Utama
@@ -270,7 +270,7 @@ export function AccountDashboard() {
 
       {/* Tab Content 3: Warranty */}
       {activeTab === 'warranty' && (
-        <div className="bg-surface rounded-2xl border border-border-subtle p-6 animate-in fade-in duration-200">
+        <div className="bg-surface rounded-none border border-border-subtle p-6 animate-in fade-in duration-200">
           <div className="flex items-center gap-3 mb-3">
             <ShieldCheck className="w-6 h-6 text-accent-cognac" />
             <h3 className="font-serif text-lg text-text-primary font-normal">
@@ -284,7 +284,7 @@ export function AccountDashboard() {
             href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20ingin%20klaim%20garansi%20produk%20nomor%20pesanan%20%23RL-89421"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-cognac text-white text-xs font-semibold hover:bg-accent-cognac/90 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none font-mono text-xs uppercase tracking-wider bg-accent-cognac text-white font-semibold hover:bg-accent-cognac/90 transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Ajukan Klaim Garansi via WhatsApp</span>

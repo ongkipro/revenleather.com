@@ -36,7 +36,7 @@ export function CartLineItem({
   return (
     <div className="flex gap-3 sm:gap-4 py-3 group transition-colors">
       {/* 3:4 Aspect Ratio Thumbnail (Frameless) */}
-      <div className={`w-20 h-24 rounded-xl overflow-hidden shrink-0 ${
+      <div className={`w-20 h-24 rounded-none overflow-hidden shrink-0 ${
         isDark ? 'bg-white/5' : 'bg-black/[0.03]'
       }`}>
         {image ? (
@@ -85,7 +85,7 @@ export function CartLineItem({
 
           {/* Laser Engraving Attribute Pill (Frameless) */}
           {engravingAttr?.value && (
-            <div className={`mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono ${
+            <div className={`mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-mono ${
               isDark
                 ? 'bg-[#C29B4A]/15 text-[#E5BA82]'
                 : 'bg-accent-cognac/10 text-accent-cognac'
@@ -98,8 +98,8 @@ export function CartLineItem({
         {/* Stepper & Line Price */}
         <div className="flex items-center justify-between mt-3">
           {/* Quantity Stepper (Frameless Capsule) */}
-          <div className={`flex items-center rounded-full ${
-            isDark ? 'bg-white/10' : 'bg-black/[0.05]'
+          <div className={`flex items-center rounded-none border ${
+            isDark ? 'bg-white/10 border-white/10' : 'bg-black/[0.04] border-black/10'
           }`}>
             <button
               type="button"

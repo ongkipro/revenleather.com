@@ -10,27 +10,27 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 export const baseButtonStyles =
-  'inline-flex items-center justify-center font-medium rounded-full transition-all duration-200 select-none outline-none focus-visible:ring-2 focus-visible:ring-accent-cognac focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer';
+  'inline-flex items-center justify-center font-mono uppercase tracking-wider text-xs rounded-none transition-all duration-200 select-none outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac disabled:opacity-50 disabled:pointer-events-none active:scale-[0.99] cursor-pointer';
 
 export const buttonVariants = {
   primary:
-    'bg-accent-cognac text-white hover:bg-accent-cognac/90 shadow-sm hover:shadow active:bg-accent-cognac/95',
+    'bg-text-primary text-text-inverse hover:bg-accent-cognac transition-colors',
   secondary:
-    'bg-surface text-text-primary border border-border-strong hover:bg-surface-elevated active:bg-border-subtle',
+    'bg-surface text-text-primary border border-border-strong hover:bg-surface-elevated transition-colors',
   outline:
-    'border border-border-subtle bg-transparent text-text-primary hover:border-accent-cognac hover:text-accent-cognac',
+    'border border-border-subtle bg-transparent text-text-primary hover:border-text-primary hover:text-text-primary transition-colors',
   ghost:
-    'bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface-elevated',
+    'bg-transparent text-text-secondary hover:text-text-primary hover:bg-black/5 transition-colors',
   dark:
-    'bg-surface-dark text-text-inverse hover:bg-surface-dark-card border border-border-subtle/20',
+    'bg-surface-dark text-text-inverse hover:bg-accent-cognac border border-white/10 transition-colors',
   brass:
-    'bg-accent-brass text-text-primary hover:bg-accent-brass/90 font-semibold shadow-sm',
+    'bg-accent-brass text-text-primary hover:bg-[#b38a38] font-medium transition-colors',
 };
 
 export const buttonSizes = {
-  sm: 'text-xs px-3.5 py-1.5 h-8 gap-1.5',
-  md: 'text-sm px-5 py-2.5 h-11 gap-2',
-  lg: 'text-base px-7 py-3.5 h-13 gap-2.5',
+  sm: 'text-[11px] px-3.5 py-2 h-9 gap-1.5',
+  md: 'text-xs px-6 py-3 h-11 gap-2',
+  lg: 'text-xs sm:text-sm px-8 py-3.5 h-12 gap-2.5',
   icon: 'h-10 w-10 p-0',
 };
 

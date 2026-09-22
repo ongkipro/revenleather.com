@@ -143,7 +143,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
         kickerColor: 'text-[#C29B4A]',
         titleColor: 'text-white',
         productCard:
-          'hover:bg-white/[0.05] border border-transparent hover:border-white/[0.08] rounded-xl text-[#F8F5F0]',
+          'hover:bg-white/[0.05] border border-transparent hover:border-white/[0.08] rounded-none text-[#F8F5F0]',
         imgBorder: 'border-white/10 bg-neutral-900',
         priceColor: 'text-[#E5BA82]',
         footerText: 'text-neutral-400 border-t border-white/[0.06]',
@@ -161,7 +161,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
         kickerColor: 'text-accent-cognac',
         titleColor: 'text-text-primary',
         productCard:
-          'hover:bg-[#F5F2ED] border border-transparent hover:border-border-subtle rounded-xl text-text-primary',
+          'hover:bg-[#F5F2ED] border border-transparent hover:border-border-subtle rounded-none text-text-primary',
         imgBorder: 'border-border-subtle bg-surface-elevated',
         priceColor: 'text-accent-cognac',
         footerText: 'text-text-secondary border-t border-border-subtle',
@@ -215,7 +215,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                     [ESC]
                   </span>
                   <div
-                    className={`w-8 h-8 sm:w-auto sm:h-auto rounded-full flex items-center justify-center transition-colors ${
+                    className={`w-8 h-8 sm:w-auto sm:h-auto rounded-none flex items-center justify-center transition-colors ${
                       isHome
                         ? 'bg-white/10 sm:bg-transparent text-white'
                         : 'bg-neutral-200/70 sm:bg-transparent text-neutral-800'
@@ -256,7 +256,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                       <span
                         className={`text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] font-semibold block ${theme.kickerColor}`}
                       >
-                        Koleksi Unggulan Atelier
+                         Koleksi Unggulan Atelier
                       </span>
                       <Link
                         to="/collections/handbag-clutch"
@@ -275,7 +275,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                           key={col.handle}
                           type="button"
                           onClick={() => handleSelectLink(`/collections/${col.handle}`)}
-                          className={`group relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden text-left border cursor-pointer active:scale-[0.98] transition-all duration-150 ${theme.cardBorder}`}
+                          className={`group relative aspect-[16/10] sm:aspect-[4/3] rounded-none overflow-hidden text-left border cursor-pointer active:scale-[0.98] transition-all duration-150 ${theme.cardBorder}`}
                         >
                           {/* Real Collection Banner Image */}
                           <img
@@ -334,7 +334,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                     `/collections/${col.handle}`,
                                   )
                                 }
-                                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] border border-white/[0.08] hover:border-[#C29B4A]/50 text-neutral-300 hover:text-white transition-all active:scale-95 duration-150 cursor-pointer"
+                                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none text-xs font-mono uppercase tracking-wider bg-white/[0.04] border border-white/[0.08] hover:border-[#C29B4A]/50 text-neutral-300 hover:text-white transition-all active:scale-95 duration-150 cursor-pointer"
                               >
                                 <span>{col.title}</span>
                                 <ArrowRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5" />
@@ -371,7 +371,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                   className={`w-full flex items-center gap-3.5 p-2.5 transition-all active:scale-[0.98] duration-150 text-left cursor-pointer group ${theme.productCard}`}
                                 >
                                   <div
-                                    className={`w-12 h-14 sm:w-14 sm:h-16 rounded-lg overflow-hidden border shrink-0 ${theme.imgBorder}`}
+                                    className={`w-12 h-14 sm:w-14 sm:h-16 rounded-none overflow-hidden border shrink-0 ${theme.imgBorder}`}
                                   >
                                     {prod.featuredImage?.url ? (
                                       <Image
@@ -436,7 +436,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                   </span>
                 </div>
                 <span className="hidden sm:inline">
-                  Tekan <kbd className="px-1.5 py-0.5 text-[10px] font-mono rounded bg-white/5 border border-white/10">ESC</kbd> untuk menutup
+                  Tekan <kbd className="px-1.5 py-0.5 text-[10px] font-mono rounded-none bg-white/5 border border-white/10">ESC</kbd> untuk menutup
                 </span>
               </div>
             </div>

@@ -39,7 +39,7 @@ export function StickyMobileBuyBar({
         {/* Left: Thumbnail & Details */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           {product.featuredImage && (
-            <div className="w-11 h-11 rounded-lg overflow-hidden border border-neutral-200 bg-neutral-50 shrink-0">
+            <div className="w-11 h-11 rounded-none overflow-hidden border border-neutral-200 bg-neutral-50 shrink-0">
               <Image
                 data={{
                   url: product.featuredImage.url,
@@ -52,14 +52,14 @@ export function StickyMobileBuyBar({
           )}
 
           <div className="min-w-0 flex-1">
-            <h4 className="text-xs font-semibold text-text-primary truncate">
+            <h4 className="text-xs font-serif font-normal text-text-primary truncate">
               {product.title}
             </h4>
             <div className="flex items-center gap-1.5 text-xs">
-              <span className="font-bold text-accent-cognac">
+              <span className="font-mono font-semibold text-accent-cognac">
                 {formatIDR(priceAmount)}
               </span>
-              <span className="text-[10px] text-text-tertiary truncate">
+              <span className="text-[10px] font-mono text-text-tertiary truncate">
                 • {selectedVariant.title}
               </span>
             </div>
@@ -74,10 +74,10 @@ export function StickyMobileBuyBar({
           onClick={onAddToCart}
           variant="primary"
           size="sm"
-          className="rounded-full px-4 h-10 shrink-0 bg-accent-cognac text-white font-semibold text-xs shadow-md"
+          className="rounded-none px-4 h-10 shrink-0 bg-accent-cognac text-white font-mono tracking-wider text-xs uppercase shadow-sm"
         >
           <ShoppingBag className="w-3.5 h-3.5 mr-1.5" />
-          <span>{isAvailable ? 'Beli Sekarang' : 'Habis'}</span>
+          <span>{isAvailable ? 'Beli' : 'Habis'}</span>
         </Button>
       </div>
     </div>

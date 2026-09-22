@@ -88,7 +88,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
                 {/* Image Frame - 16:10 Minimal Borderless */}
                 <Link
                   to={`/blogs/${blogHandle}/${article.handle}`}
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F5F2ED] block mb-4"
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#F5F2ED] block mb-4"
                 >
                   {article.image ? (
                     <img
@@ -105,7 +105,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
 
                   {/* Subtle Floating Category Tag */}
                   <div className="absolute top-3 left-3 z-10">
-                    <span className="text-[10px] font-mono tracking-wider text-[#E5BA82] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full uppercase font-medium">
+                    <span className="text-[10px] font-mono tracking-wider text-[#E5BA82] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-none uppercase font-medium">
                       #{primaryTag}
                     </span>
                   </div>
@@ -156,7 +156,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
         <div className="mt-8 sm:mt-10 flex justify-center md:hidden">
           <Link
             to={`/blogs/${blogHandle}`}
-            className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#1C1917] text-white text-xs font-mono uppercase tracking-widest hover:bg-accent-cognac transition-all duration-300 shadow-sm"
+            className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-none bg-[#1C1917] text-white text-xs font-mono uppercase tracking-[0.2em] hover:bg-accent-cognac transition-all duration-300 shadow-sm"
           >
             <span>Buka Seluruh Jurnal</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#E5BA82] transition-transform duration-300 group-hover:translate-x-1" />

@@ -558,13 +558,13 @@ export default function ProductDetailRoute() {
               {/* Row 1: Quantity Capsule + Tambahkan ke Keranjang */}
               <div className="flex items-center gap-2.5 sm:gap-3">
                 {/* Quantity Capsule */}
-                <div className="flex items-center justify-between w-28 sm:w-32 h-12 sm:h-13 px-2 rounded-full border border-neutral-300 bg-neutral-50/80 text-text-primary select-none shrink-0">
+                <div className="flex items-center justify-between w-28 sm:w-32 h-12 sm:h-13 px-2 rounded-none border border-neutral-300 bg-canvas text-text-primary select-none shrink-0">
                   <button
                     type="button"
                     disabled={quantity <= 1 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Kurangi jumlah"
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -576,7 +576,7 @@ export default function ProductDetailRoute() {
                     disabled={quantity >= 99 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.min(99, q + 1))}
                     aria-label="Tambah jumlah"
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -590,7 +590,7 @@ export default function ProductDetailRoute() {
                   onClick={handleAddToCart}
                   variant="outline"
                   size="lg"
-                  className="group flex-1 h-12 sm:h-13 rounded-full border border-neutral-900 bg-white text-neutral-900 hover:bg-neutral-900 hover:text-white hover:border-neutral-900 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs"
+                  className="group flex-1 h-12 sm:h-13 rounded-none border border-neutral-900 bg-white text-neutral-900 hover:bg-neutral-900 hover:text-white hover:border-neutral-900 font-mono tracking-[0.15em] text-xs uppercase flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs"
                 >
                   <AtelierBagIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
                   <span>Tambahkan ke Keranjang</span>
@@ -605,9 +605,9 @@ export default function ProductDetailRoute() {
                 onClick={handleBuyNow}
                 variant="primary"
                 size="lg"
-                className="w-full h-12 sm:h-13 bg-accent-cognac hover:bg-[#783915] text-white font-semibold rounded-full shadow-md hover:shadow-lg text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full h-12 sm:h-13 bg-accent-cognac hover:bg-[#783915] text-white font-mono tracking-[0.15em] text-xs uppercase rounded-none shadow-md hover:shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <Lock className="w-4 h-4" />
+                <Lock className="w-4 h-4 text-[#C29B4A]" />
                 <span>
                   {isAvailable ? 'Beli Sekarang' : 'Stok Habis Sementara'}
                 </span>
@@ -617,7 +617,7 @@ export default function ProductDetailRoute() {
               {showAddedFeedback && (
                 <div className="py-2.5 px-0 flex items-center justify-between text-xs font-mono text-neutral-800 animate-in fade-in duration-300">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-full bg-[#C29B4A]/20 text-[#8F4820] flex items-center justify-center shrink-0">
+                    <span className="w-4 h-4 rounded-none bg-[#C29B4A]/20 text-[#8F4820] flex items-center justify-center shrink-0">
                       <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                     </span>
                     <span className="font-light tracking-wide text-neutral-700">

@@ -63,7 +63,7 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
         <div className="mt-8 sm:mt-10 flex justify-center md:hidden">
           <Link
             to="/collections/all"
-            className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#1C1917] text-white text-xs font-mono uppercase tracking-widest hover:bg-accent-cognac transition-all duration-300 shadow-sm"
+            className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-none bg-[#1C1917] text-white text-xs font-mono uppercase tracking-[0.2em] hover:bg-accent-cognac transition-all duration-300 shadow-sm"
           >
             <span>Lihat Semua Koleksi</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#E5BA82] transition-transform duration-300 group-hover:translate-x-1" />

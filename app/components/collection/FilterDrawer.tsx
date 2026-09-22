@@ -121,12 +121,12 @@ export function FilterDrawer({
       <DrawerTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-border-strong bg-surface text-text-primary text-xs sm:text-sm font-medium hover:border-accent-cognac transition-colors duration-150 relative cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-none border border-border-strong bg-surface text-text-primary text-xs font-mono uppercase tracking-wider hover:border-accent-cognac transition-colors duration-150 relative cursor-pointer"
         >
           <SlidersHorizontal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-cognac" />
           <span>Filter & Urutkan</span>
           {activeCount > 0 && (
-            <span className="w-5 h-5 rounded-full bg-accent-cognac text-white text-[10px] font-bold flex items-center justify-center -ml-0.5">
+            <span className="min-w-4 h-4 px-1 rounded-none bg-accent-cognac text-white text-[9px] font-mono font-bold flex items-center justify-center -ml-0.5">
               {activeCount}
             </span>
           )}
@@ -144,7 +144,7 @@ export function FilterDrawer({
           <DrawerClose asChild>
             <button
               type="button"
-              className="p-1.5 rounded-full text-text-tertiary hover:text-text-primary hover:bg-surface-elevated transition-colors cursor-pointer"
+              className="p-1.5 rounded-none text-text-tertiary hover:text-text-primary hover:bg-surface-elevated transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -155,7 +155,7 @@ export function FilterDrawer({
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {/* 1. Urutkan Berdasarkan (Sort) */}
           <div>
-            <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary mb-3">
+            <h4 className="text-xs uppercase font-mono tracking-wider font-semibold text-text-primary mb-3">
               Urutkan Berdasarkan
             </h4>
             <div className="grid grid-cols-1 gap-2">
@@ -166,7 +166,7 @@ export function FilterDrawer({
                   onClick={() =>
                     setLocalFilters((prev) => ({...prev, sort: opt.id}))
                   }
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm text-left transition-all duration-150 cursor-pointer ${
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-none border text-xs sm:text-sm text-left transition-all duration-150 cursor-pointer ${
                     localFilters.sort === opt.id
                       ? 'border-accent-cognac bg-accent-cognac/5 font-medium text-text-primary'
                       : 'border-border-subtle bg-surface hover:bg-surface-elevated text-text-secondary'
@@ -183,7 +183,7 @@ export function FilterDrawer({
 
           {/* 2. Jenis Kulit (Leather Type) */}
           <div className="pt-4 border-t border-border-subtle/70">
-            <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary mb-3">
+            <h4 className="text-xs uppercase font-mono tracking-wider font-semibold text-text-primary mb-3">
               Jenis Kulit Asli
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -194,7 +194,7 @@ export function FilterDrawer({
                     key={type}
                     type="button"
                     onClick={() => toggleLeather(type)}
-                    className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all duration-150 cursor-pointer ${
+                    className={`px-3.5 py-2 rounded-none text-xs font-mono uppercase tracking-wider border transition-all duration-150 cursor-pointer ${
                       isSelected
                         ? 'border-accent-cognac bg-accent-cognac text-white shadow-xs'
                         : 'border-border-strong bg-surface text-text-secondary hover:border-accent-cognac hover:text-text-primary'
@@ -209,7 +209,7 @@ export function FilterDrawer({
 
           {/* 3. Pilihan Warna (Color Swatches) */}
           <div className="pt-4 border-t border-border-subtle/70">
-            <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary mb-3">
+            <h4 className="text-xs uppercase font-mono tracking-wider font-semibold text-text-primary mb-3">
               Pilihan Warna
             </h4>
             <div className="grid grid-cols-2 gap-2.5">
@@ -220,14 +220,14 @@ export function FilterDrawer({
                     key={col.label}
                     type="button"
                     onClick={() => toggleColor(col.label)}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-xl border text-xs text-left transition-all duration-150 cursor-pointer ${
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-none border text-xs text-left transition-all duration-150 cursor-pointer ${
                       isSelected
                         ? 'border-accent-cognac bg-accent-cognac/5 font-medium text-text-primary ring-1 ring-accent-cognac'
                         : 'border-border-subtle bg-surface hover:bg-surface-elevated text-text-secondary'
                     }`}
                   >
                     <span
-                      className="w-4 h-4 rounded-full shrink-0 border"
+                      className="w-3.5 h-3.5 rounded-none shrink-0 border"
                       style={{
                         backgroundColor: col.hex,
                         borderColor: col.border,

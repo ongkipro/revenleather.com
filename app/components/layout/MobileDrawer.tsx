@@ -118,7 +118,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             type="button"
             onClick={onClose}
             aria-label="Tutup menu navigasi"
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-90 active:rotate-90 duration-200 cursor-pointer outline-none ${theme.closeBtn}`}
+            className={`w-9 h-9 rounded-none flex items-center justify-center transition-all active:scale-90 active:rotate-90 duration-200 cursor-pointer outline-none ${theme.closeBtn}`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -143,7 +143,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             >
               <span>Semua Koleksi</span>
               <span
-                className={`text-[10px] font-mono tracking-widest uppercase px-3 py-1 rounded-full font-semibold ${theme.pillBadge}`}
+                className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.pillBadge}`}
               >
                 Archive
               </span>
@@ -156,7 +156,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             >
               <span>Layanan Grafir Laser</span>
               <span
-                className={`text-[10px] font-mono tracking-widest uppercase px-3 py-1 rounded-full font-semibold ${theme.goldBadge}`}
+                className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.goldBadge}`}
               >
                 Personal
               </span>
@@ -244,11 +244,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
           <a
             href={ACCOUNT_URL}
             onClick={onClose}
-            className={`flex items-center justify-between p-3.5 rounded-full transition-all active:scale-[0.98] duration-150 group select-none ${theme.accountCapsule}`}
+            className={`flex items-center justify-between p-3.5 rounded-none border border-white/10 dark:border-white/10 transition-all active:scale-[0.98] duration-150 group select-none ${theme.accountCapsule}`}
           >
             <div className="flex items-center gap-3 min-w-0">
               <div
-                className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform ${theme.accountAvatar}`}
+                className={`w-9 h-9 rounded-none flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform ${theme.accountAvatar}`}
               >
                 <User className="w-4 h-4" />
               </div>
@@ -258,7 +258,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
                     Akun Pelanggan
                   </span>
                   <span
-                    className={`text-[9px] font-mono font-medium px-2 py-0.5 rounded-full uppercase tracking-wider ${theme.accountBadge}`}
+                    className={`text-[9px] font-mono font-medium px-2 py-0.5 rounded-none uppercase tracking-wider ${theme.accountBadge}`}
                   >
                     Member
                   </span>

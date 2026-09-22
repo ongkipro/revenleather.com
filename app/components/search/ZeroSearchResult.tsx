@@ -24,7 +24,7 @@ export function ZeroSearchResult({
   return (
     <div className="py-8 px-4 text-center">
       <div
-        className={`w-12 h-12 rounded-full border flex items-center justify-center mx-auto mb-3 ${
+        className={`w-12 h-12 rounded-none border flex items-center justify-center mx-auto mb-3 ${
           isDark
             ? 'bg-white/[0.05] border-white/10 text-[#C29B4A]'
             : 'bg-surface-elevated border-border-subtle text-text-tertiary'
@@ -63,7 +63,7 @@ export function ZeroSearchResult({
               key={keyword}
               type="button"
               onClick={() => onSelectSuggestion(keyword)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer border ${
                 isDark
                   ? 'bg-white/[0.05] border-white/10 text-neutral-300 hover:text-white hover:border-[#C29B4A]/50'
                   : 'bg-surface-elevated text-text-secondary hover:text-accent-cognac hover:border-accent-cognac border-border-subtle'
@@ -92,7 +92,7 @@ export function ZeroSearchResult({
           href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20mencari%20produk%20kulit%20dengan%20spesifikasi%20khusus"
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+          className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-none font-mono text-xs uppercase tracking-wider border transition-colors ${
             isDark
               ? 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 border-emerald-500/30'
               : 'bg-emerald-600/10 text-emerald-700 hover:bg-emerald-600/20 border-emerald-600/20'

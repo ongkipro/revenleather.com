@@ -67,19 +67,19 @@ export function VariantSelector({
                   type="button"
                   disabled={!isAvailable}
                   onClick={() => onSelectVariant(v)}
-                  className={`group relative h-9 px-3.5 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer select-none flex items-center gap-2 border ${
+                  className={`group relative h-9 px-3.5 rounded-none text-xs font-mono uppercase tracking-wider transition-all duration-150 cursor-pointer select-none flex items-center gap-2.5 border ${
                     isSelected
                       ? 'bg-neutral-900 border-neutral-900 text-white shadow-xs'
-                      : 'bg-white border-neutral-200/90 text-neutral-800 hover:border-neutral-900 hover:text-neutral-900 hover:bg-neutral-50'
+                      : 'bg-white border-neutral-300 text-neutral-800 hover:border-neutral-900 hover:text-neutral-900 hover:bg-neutral-50'
                   } disabled:opacity-35 disabled:cursor-not-allowed`}
                 >
-                  {/* Swatch Dot */}
+                  {/* Square Leather Swatch Chip */}
                   <span
-                    className="w-3 h-3 rounded-full shrink-0 ring-1 ring-inset ring-black/10 flex items-center justify-center transition-transform group-hover:scale-105"
+                    className="w-3.5 h-3.5 rounded-none shrink-0 ring-1 ring-inset ring-black/15 flex items-center justify-center transition-transform group-hover:scale-105"
                     style={{backgroundColor: colorMeta.hex}}
                   >
                     {isSelected && (
-                      <Check className="w-2 h-2 text-white stroke-[3.5]" />
+                      <Check className="w-2.5 h-2.5 text-white stroke-[3.5]" />
                     )}
                   </span>
 
@@ -100,13 +100,13 @@ export function VariantSelector({
       {/* Workshop Availability Status - Refined Atelier Quiet Tone */}
       <div className="flex items-center gap-2 pt-1 select-none">
         {selectedVariant.availableForSale ? (
-          <div className="inline-flex items-center gap-2 text-xs text-neutral-600">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#285437] shrink-0" />
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-neutral-600">
+            <span className="w-1.5 h-1.5 rotate-45 bg-[#285437] shrink-0" />
             <span>Tersedia (Siap Kirim dari Workshop)</span>
           </div>
         ) : (
-          <div className="inline-flex items-center gap-2 text-xs text-neutral-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 shrink-0" />
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400">
+            <span className="w-1.5 h-1.5 rotate-45 bg-neutral-300 shrink-0" />
             <span>Stok Habis Sementara</span>
           </div>
         )}

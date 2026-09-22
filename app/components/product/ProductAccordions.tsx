@@ -117,7 +117,7 @@ export function ProductAccordions({
                   <ul className="space-y-1.5 pl-0 list-none">
                     {parsed.packageItems.map((pkg, idx) => (
                       <li key={idx} className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent-cognac shrink-0" />
+                        <span className="w-1.5 h-1.5 rotate-45 bg-accent-cognac shrink-0" />
                         <span>{pkg}</span>
                       </li>
                     ))}

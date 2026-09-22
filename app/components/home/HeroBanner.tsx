@@ -45,7 +45,7 @@ export const HeroBanner: React.FC = () => {
         <button
           onClick={togglePlayback}
           aria-label={isPlaying ? 'Jeda video latar' : 'Putar video latar'}
-          className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#0E0C0A]/85 hover:bg-[#0E0C0A]/95 backdrop-blur-2xl text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-300 hover:text-[#E5BA82] transition-all duration-300 cursor-pointer shadow-[0_16px_40px_rgba(0,0,0,0.65)] select-none group"
+          className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-none bg-[#0E0C0A]/85 hover:bg-[#0E0C0A]/95 border border-white/15 hover:border-[#C29B4A] backdrop-blur-2xl text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-300 hover:text-[#E5BA82] transition-all duration-300 cursor-pointer shadow-lg select-none group"
         >
           {isPlaying ? (
             <>
@@ -80,11 +80,11 @@ export const HeroBanner: React.FC = () => {
             asChild
             variant="primary"
             size="lg"
-            className="bg-[#8F4820] hover:bg-[#783915] text-white font-medium rounded-full px-8 sm:px-10 h-12 sm:h-13 shadow-2xl hover:scale-105 transition-all text-xs sm:text-sm tracking-widest uppercase cursor-pointer"
+            className="bg-[#8F4820] hover:bg-[#783915] text-white font-medium rounded-none px-8 sm:px-10 h-12 sm:h-13 tracking-[0.2em] font-mono text-xs uppercase cursor-pointer transition-all duration-300 shadow-xl"
           >
             <Link to="/collections/handbag-clutch" className="inline-flex items-center justify-center gap-3">
               <span>Jelajahi Koleksi</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-[#C29B4A]" />
             </Link>
           </Button>
         </div>
@@ -94,13 +94,13 @@ export const HeroBanner: React.FC = () => {
       <div className="absolute bottom-5 right-5 lg:bottom-8 lg:right-8 z-20 hidden md:block">
         <Link
           to="/products/osiris-backpack"
-          className="inline-flex items-center gap-3.5 bg-[#0E0C0A]/85 backdrop-blur-2xl p-2.5 pr-4 rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] hover:bg-[#0E0C0A]/95 transition-all duration-300 group select-none"
+          className="inline-flex items-center gap-3.5 bg-[#0E0C0A]/90 border border-white/10 backdrop-blur-2xl p-2.5 pr-4 rounded-none shadow-2xl hover:border-[#C29B4A]/50 transition-all duration-300 group select-none"
         >
-          <div className="w-12 h-14 rounded-lg overflow-hidden bg-neutral-900 shrink-0">
+          <div className="w-12 h-14 rounded-none overflow-hidden bg-neutral-900 shrink-0">
             <img
               src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837"
               alt="Reven Osiris Backpack Crazy Horse Leather"
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
               loading="eager"
             />
           </div>
@@ -125,7 +125,7 @@ export const HeroBanner: React.FC = () => {
         </Link>
       </div>
 
-      {/* 5. Interactive Scroll Indicator (Mobile & Desktop - Atelier Mouse Capsule & Arrow) */}
+      {/* 5. Interactive Scroll Indicator (Mobile & Desktop - Atelier Horizon Line & Indicator) */}
       <button
         type="button"
         onClick={() => {
@@ -137,16 +137,16 @@ export const HeroBanner: React.FC = () => {
           }
         }}
         aria-label="Gulir ke bawah untuk menjelajahi koleksi atelier"
-        className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 cursor-pointer group outline-none select-none transition-transform duration-300 hover:translate-y-0.5"
+        className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 cursor-pointer group outline-none select-none transition-transform duration-300 hover:translate-y-0.5"
       >
-        {/* Minimalist Mouse Capsule with sliding gold wheel dot */}
-        <div className="w-[18px] h-[29px] sm:w-5 sm:h-8 rounded-full border border-white/35 group-hover:border-[#C29B4A] flex items-start justify-center pt-1.5 backdrop-blur-xs bg-black/25 shadow-sm transition-colors">
-          <div className="w-1 h-1.5 sm:h-2 rounded-full bg-[#C29B4A] animate-scroll-wheel" />
+        {/* Minimalist Architectural Hairline Indicator */}
+        <div className="w-px h-7 bg-white/25 group-hover:bg-[#C29B4A] transition-colors relative overflow-hidden">
+          <div className="w-full h-2.5 bg-[#C29B4A] animate-scroll-wheel" />
         </div>
 
-        {/* Text & Down Arrow Indicator */}
+        {/* Text & Down Indicator */}
         <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
-          <span className="text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.24em] uppercase text-neutral-300 group-hover:text-white transition-colors">
+          <span className="text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.28em] uppercase text-neutral-300 group-hover:text-white transition-colors">
             Gulir Jelajahi
           </span>
           <ChevronDown className="w-3 h-3 text-[#C29B4A] animate-gentle-bounce shrink-0" />

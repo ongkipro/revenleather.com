@@ -17,12 +17,12 @@ export const Slider = React.forwardRef<
     )}
     {...props}
   >
-    <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-border-subtle">
+    <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-none bg-border-subtle">
       <SliderPrimitive.Range className="absolute h-full bg-accent-cognac" />
     </SliderPrimitive.Track>
-    <SliderPrimitive.Thumb className="block h-5 w-5 rounded-full border-2 border-accent-cognac bg-white shadow-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cognac disabled:pointer-events-none disabled:opacity-50 cursor-grab active:cursor-grabbing" />
+    <SliderPrimitive.Thumb className="block h-5 w-5 rounded-none border-2 border-accent-cognac bg-white shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac disabled:pointer-events-none disabled:opacity-50 cursor-grab active:cursor-grabbing" />
     {((props.value && props.value.length > 1) || (props.defaultValue && props.defaultValue.length > 1)) && (
-      <SliderPrimitive.Thumb className="block h-5 w-5 rounded-full border-2 border-accent-cognac bg-white shadow-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cognac disabled:pointer-events-none disabled:opacity-50 cursor-grab active:cursor-grabbing" />
+      <SliderPrimitive.Thumb className="block h-5 w-5 rounded-none border-2 border-accent-cognac bg-white shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac disabled:pointer-events-none disabled:opacity-50 cursor-grab active:cursor-grabbing" />
     )}
   </SliderPrimitive.Root>
 ));

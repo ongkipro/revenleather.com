@@ -44,8 +44,8 @@ export function EmptyCartRecovery({
   return (
     <div className="py-6 px-2 text-center">
       {/* Empty State Hero (Frameless) */}
-      <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 ${
-        isDark ? 'bg-white/5 text-[#C29B4A]' : 'bg-black/[0.04] text-accent-cognac'
+      <div className={`w-16 h-16 rounded-none flex items-center justify-center mx-auto mb-4 border ${
+        isDark ? 'bg-white/5 border-white/10 text-[#C29B4A]' : 'bg-black/[0.04] border-black/10 text-accent-cognac'
       }`}>
         <AtelierBagIcon className="w-7 h-7" />
       </div>
@@ -66,20 +66,20 @@ export function EmptyCartRecovery({
         {CURATED_ACCESSORIES.map((item) => (
           <div
             key={item.handle}
-            className={`flex items-center justify-between p-3 rounded-2xl transition-colors ${
+            className={`flex items-center justify-between p-3 rounded-none border transition-colors ${
               isDark
-                ? 'bg-white/[0.04] hover:bg-white/[0.08]'
-                : 'bg-black/[0.03] hover:bg-black/[0.05]'
+                ? 'bg-white/[0.04] border-white/10 hover:bg-white/[0.08]'
+                : 'bg-black/[0.02] border-neutral-200 hover:bg-black/[0.04]'
             }`}
           >
             <div className="min-w-0 flex-1 pr-2">
-              <span className={`text-[10px] font-medium block ${isDark ? 'text-[#E5BA82]' : 'text-accent-cognac'}`}>
+              <span className={`text-[10px] font-mono uppercase tracking-wider font-medium block ${isDark ? 'text-[#E5BA82]' : 'text-accent-cognac'}`}>
                 {item.category}
               </span>
-              <h4 className={`text-xs font-semibold truncate ${isDark ? 'text-white' : 'text-text-primary'}`}>
+              <h4 className={`text-xs font-serif font-normal truncate ${isDark ? 'text-white' : 'text-text-primary'}`}>
                 {item.title}
               </h4>
-              <span className={`text-xs font-bold font-mono ${isDark ? 'text-white' : 'text-text-primary'}`}>
+              <span className={`text-xs font-semibold font-mono ${isDark ? 'text-white' : 'text-text-primary'}`}>
                 {formatIDR(item.price)}
               </span>
             </div>
@@ -90,10 +90,10 @@ export function EmptyCartRecovery({
               variant="outline"
               disabled={isAdding}
               onClick={() => onQuickAdd(item)}
-              className={`rounded-full px-3 py-1 h-8 text-xs shrink-0 cursor-pointer border-none shadow-xs ${
+              className={`rounded-none px-3 py-1 h-8 text-[10px] font-mono uppercase tracking-wider shrink-0 cursor-pointer border shadow-xs ${
                 isDark
-                  ? 'bg-white/10 text-neutral-200 hover:text-[#0E0C0A] hover:bg-[#C29B4A]'
-                  : 'bg-black/[0.06] text-neutral-800 hover:bg-accent-cognac hover:text-white'
+                  ? 'bg-white/10 border-white/20 text-neutral-200 hover:text-[#0E0C0A] hover:bg-[#C29B4A] hover:border-[#C29B4A]'
+                  : 'bg-black/[0.06] border-neutral-300 text-neutral-800 hover:bg-accent-cognac hover:border-accent-cognac hover:text-white'
               }`}
             >
               <Plus className="w-3.5 h-3.5 mr-1" />

@@ -67,10 +67,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   return (
     <div className="group flex flex-col bg-transparent select-none">
-      {/* 1:1 Aspect Ratio Image Frame - Clean No Border */}
+      {/* 1:1 Aspect Ratio Image Frame - Clean Sharp No Border */}
       <Link
         to={`/products/${product.handle}`}
-        className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#F5F2ED] block"
+        className="relative aspect-square w-full overflow-hidden rounded-none bg-[#F5F2ED] block"
       >
         {primaryImage ? (
           <>
@@ -101,7 +101,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <Badge
               variant="warning"
               size="sm"
-              className="bg-black/75 text-white backdrop-blur-md border-0 text-[10px]"
+              className="bg-black/85 text-white border-0 text-[10px] rounded-none"
             >
               Stok Habis
             </Badge>
@@ -121,7 +121,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 onQuickAdd(activeVariant?.id || product.id);
               }}
               aria-label={`Tambah ${product.title} ke keranjang`}
-              className="h-9 w-9 rounded-full bg-white text-text-primary shadow-md hover:bg-accent-cognac hover:text-white transition-all duration-200 border-0 cursor-pointer"
+              className="h-9 w-9 rounded-none bg-text-primary text-text-inverse hover:bg-accent-cognac transition-colors border-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
             </Button>
@@ -150,7 +150,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           />
         </div>
 
-        {/* 3. Modern Color Dots - Positioned at the very bottom (Center) */}
+        {/* 3. Modern Leather Swatch Chips (Square cut sample chips) */}
         {hasMultipleColors && (
           <div className="flex items-center justify-center gap-2 pt-1 w-full">
             <div className="flex items-center justify-center gap-1.5">
@@ -170,10 +170,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     onMouseEnter={() => setSelectedVariantIndex(idx)}
                     title={v.title}
                     aria-label={`Pilih warna ${v.title}`}
-                    className={`w-3.5 h-3.5 rounded-full transition-all duration-150 cursor-pointer relative ${
+                    className={`w-3.5 h-3.5 rounded-none transition-all duration-150 cursor-pointer relative ${
                       isSelected
-                        ? 'ring-1.5 ring-offset-1.5 ring-neutral-900 scale-105'
-                        : 'ring-1 ring-inset ring-black/15 hover:scale-115 opacity-80 hover:opacity-100'
+                        ? 'ring-1.5 ring-offset-1 ring-neutral-900 scale-105'
+                        : 'ring-1 ring-inset ring-black/15 hover:scale-110 opacity-80 hover:opacity-100'
                     }`}
                     style={{backgroundColor: colorHex}}
                   />

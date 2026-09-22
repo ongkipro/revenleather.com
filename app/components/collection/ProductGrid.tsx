@@ -37,7 +37,7 @@ export function ProductGrid({
             isLoading={isLoadingMore}
             variant="outline"
             size="lg"
-            className="rounded-full px-8 border-border-strong hover:border-accent-cognac text-text-primary"
+            className="rounded-none px-8 font-mono tracking-widest text-xs uppercase border-border-strong hover:border-accent-cognac text-text-primary"
           >
             <ArrowDown className="w-4 h-4 mr-2" />
             Muat Lebih Banyak Produk
