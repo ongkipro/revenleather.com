@@ -1,111 +1,88 @@
 import React from 'react';
-import {Heading} from '~/components/ui/Heading';
-import {ShieldCheck, Layers, PenTool, Gift} from 'lucide-react';
 import {Link} from 'react-router';
-
-const COMMITMENTS = [
-  {
-    code: '01',
-    category: 'Garansi Servis',
-    title: 'Garansi Servis Resmi 1 Tahun',
-    desc: 'Perbaikan tanpa biaya jasa untuk jahitan lepas, resleting macet, serta kerusakan pada kait dan gesper logam kuningan. Layanan purna jual resmi bergaransi.',
-    icon: ShieldCheck,
-    footerText: 'Jasa Servis & Penggantian Sparepart',
-  },
-  {
-    code: '02',
-    category: 'Keaslian Material',
-    title: '100% Kulit Sapi Murni',
-    desc: 'Garansi uang kembali penuh jika terbukti bukan kulit sapi asli. Menggunakan kulit alami yang tidak akan pernah retak atau mengelupas seperti sintetis.',
-    icon: Layers,
-    footerText: 'Uji Bakar & Air Terverifikasi',
-  },
-  {
-    code: '03',
-    category: 'Personalisasi',
-    title: 'Layanan Grafir Inisial Laser',
-    desc: 'Ukir nama atau inisial personal secara permanen dengan presisi mesin fiber laser. Pilihan tepat untuk identitas eksklusif atau bingkisan istimewa.',
-    icon: PenTool,
-    link: {
-      to: '/products/grafir-nama',
-      text: 'Lihat Contoh Grafir Laser →',
-    },
-  },
-  {
-    code: '04',
-    category: 'Pengemasan',
-    title: 'Kemasan Hardbox & Hadiah Kriya',
-    desc: 'Setiap tas utama dikirimkan dalam hardbox kokoh lengkap dengan kartu garansi resmi dan complimentary dompet gantungan kunci STNK kulit asli.',
-    icon: Gift,
-    footerText: 'Siap Langsung Dijadikan Bingkisan',
-  },
-];
 
 export const TrustBento: React.FC = () => {
   return (
-    <section id="features" className="py-20 lg:py-28 bg-canvas select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-cognac font-medium">
-            Jaminan &amp; Standar Layanan
-          </span>
-          <Heading
-            variant="h2"
-            className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-text-primary"
-          >
-            Empat Komitmen Kriya Reven
-          </Heading>
-          <p className="text-text-secondary text-sm sm:text-base font-light leading-relaxed">
-            Setiap karya yang keluar dari workshop kami didukung oleh standar integritas material murni dan perlindungan purna jual seumur pakai.
-          </p>
-        </div>
+    <section id="features" className="py-16 sm:py-20 bg-[#F5F2EB] select-none text-[#1A1614]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Vintage Atelier Charter Frame - Double Hairline Certificate Border */}
+        <div className="border border-[#DCD5C8] p-2 bg-[#FAF8F4]">
+          <div className="border border-[#DCD5C8] p-8 sm:p-12 lg:p-14 relative">
+            {/* Cartographic Coordinates in 4 Corners */}
+            <span className="absolute top-2.5 left-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
+              08°05'S • 112°38'E
+            </span>
+            <span className="absolute top-2.5 right-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
+              BULULAWANG, JAWA TIMUR
+            </span>
+            <span className="absolute bottom-2.5 left-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
+              REVEN LEATHERCRAFT
+            </span>
+            <span className="absolute bottom-2.5 right-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
+              EST. 2018
+            </span>
 
-        {/* 4-Pillar Architectural Ledger Grid - Flat, Frameless, Hairline Dividers */}
-        <div className="border-y border-border-subtle grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle">
-          {COMMITMENTS.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 hover:bg-black/[0.015] transition-colors duration-200"
-              >
-                <div className="space-y-4">
-                  {/* Ledger Header: Mono Code & Minimalist Clean Icon */}
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-accent-brass font-medium tracking-widest">
-                      {item.code} / {item.category.toUpperCase()}
-                    </span>
-                    <Icon className="w-4 h-4 text-text-muted/80 stroke-[1.5]" />
-                  </div>
+            {/* Header: Pure Classical Title */}
+            <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#1A1614]">
+                Empat Komitmen Kriya Reven
+              </h2>
+              <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
+            </div>
 
-                  <h3 className="font-serif text-2xl font-normal text-text-primary leading-snug">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-text-secondary text-xs sm:text-sm leading-relaxed font-light">
-                    {item.desc}
-                  </p>
-                </div>
-
-                {/* Ledger Footer Note / Action */}
-                <div className="pt-4 border-t border-border-subtle/50 text-[11px] font-mono">
-                  {item.link ? (
-                    <Link
-                      to={item.link.to}
-                      className="text-accent-cognac hover:underline font-medium inline-flex items-center gap-1"
-                    >
-                      {item.link.text}
-                    </Link>
-                  ) : (
-                    <span className="text-text-muted">
-                      • {item.footerText}
-                    </span>
-                  )}
-                </div>
+            {/* 4 Pillars: Clean Classical Roman Ledger */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 lg:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-[#E2DACD] pt-2">
+              {/* Pillar I */}
+              <div className="space-y-2.5 pt-6 sm:pt-0 sm:px-4 first:pl-0">
+                <span className="font-serif text-lg text-[#8F4820] italic block">I.</span>
+                <h3 className="font-serif text-lg font-normal text-[#1A1614] leading-snug">
+                  Garansi Servis 1 Tahun
+                </h3>
+                <p className="text-xs text-[#5E564E] leading-relaxed font-light">
+                  Bebas biaya perbaikan resmi untuk jahitan lepas, resleting macet, serta kerusakan kait logam kuningan solid.
+                </p>
               </div>
-            );
-          })}
+
+              {/* Pillar II */}
+              <div className="space-y-2.5 pt-6 sm:pt-0 sm:px-4">
+                <span className="font-serif text-lg text-[#8F4820] italic block">II.</span>
+                <h3 className="font-serif text-lg font-normal text-[#1A1614] leading-snug">
+                  100% Kulit Sapi Murni
+                </h3>
+                <p className="text-xs text-[#5E564E] leading-relaxed font-light">
+                  Garansi uang kembali penuh jika bukan kulit asli. Menggunakan kulit murni yang tidak akan pernah retak atau mengelupas.
+                </p>
+              </div>
+
+              {/* Pillar III */}
+              <div className="space-y-2.5 pt-6 sm:pt-0 sm:px-4">
+                <span className="font-serif text-lg text-[#8F4820] italic block">III.</span>
+                <h3 className="font-serif text-lg font-normal text-[#1A1614] leading-snug">
+                  Grafir Inisial Laser
+                </h3>
+                <p className="text-xs text-[#5E564E] leading-relaxed font-light">
+                  Ukir nama atau inisial personal secara permanen dengan presisi mesin fiber laser untuk identitas eksklusif.
+                </p>
+                <Link
+                  to="/products/grafir-nama"
+                  className="text-[11px] font-mono text-[#8F4820] hover:underline inline-block pt-1"
+                >
+                  Pesan Grafir →
+                </Link>
+              </div>
+
+              {/* Pillar IV */}
+              <div className="space-y-2.5 pt-6 sm:pt-0 sm:px-4 last:pr-0">
+                <span className="font-serif text-lg text-[#8F4820] italic block">IV.</span>
+                <h3 className="font-serif text-lg font-normal text-[#1A1614] leading-snug">
+                  Hardbox & Hadiah Kriya
+                </h3>
+                <p className="text-xs text-[#5E564E] leading-relaxed font-light">
+                  Setiap tas dikirim dalam hardbox kaku kokoh, lengkap dengan kartu garansi dan complimentary dompet STNK kulit.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

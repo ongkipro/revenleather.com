@@ -40,22 +40,22 @@ export const HeroBanner: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0E0C0A]/85 via-transparent to-[#0E0C0A]/80" />
       </div>
 
-      {/* 2. Ambient Motion Control (Bottom Left - Borderless Flat Smoked Glass Capsule) */}
+      {/* 2. Ambient Motion Control (Bottom Left - Borderless Flat Smoked Glass) */}
       <div className="absolute bottom-5 left-5 lg:bottom-8 lg:left-8 z-20">
         <button
           onClick={togglePlayback}
           aria-label={isPlaying ? 'Jeda video latar' : 'Putar video latar'}
-          className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-none bg-[#0E0C0A]/85 hover:bg-[#0E0C0A]/95 border border-white/15 hover:border-[#C29B4A] backdrop-blur-2xl text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-300 hover:text-[#E5BA82] transition-all duration-300 cursor-pointer shadow-lg select-none group"
+          className="inline-flex items-center gap-2 px-3 py-2 bg-black/40 hover:bg-black/60 backdrop-blur-md text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-neutral-300 hover:text-[#E5BA82] transition-colors duration-300 cursor-pointer select-none group"
         >
           {isPlaying ? (
             <>
-              <Pause className="w-3.5 h-3.5 text-[#C29B4A] group-hover:scale-110 transition-transform" />
-              <span className="hidden sm:inline">Gerak Sinematik</span>
+              <Pause className="w-3 h-3 text-[#C29B4A] group-hover:text-[#E5BA82] transition-colors" />
+              <span>Pause</span>
             </>
           ) : (
             <>
-              <Play className="w-3.5 h-3.5 text-[#C29B4A] group-hover:scale-110 transition-transform" />
-              <span className="hidden sm:inline">Putar Gerak</span>
+              <Play className="w-3 h-3 text-[#C29B4A] group-hover:text-[#E5BA82] transition-colors translate-x-0.5" />
+              <span>Play</span>
             </>
           )}
         </button>
@@ -94,7 +94,7 @@ export const HeroBanner: React.FC = () => {
       <div className="absolute bottom-5 right-5 lg:bottom-8 lg:right-8 z-20 hidden md:block">
         <Link
           to="/products/osiris-backpack"
-          className="inline-flex items-center gap-3.5 bg-[#0E0C0A]/90 border border-white/10 backdrop-blur-2xl p-2.5 pr-4 rounded-none shadow-2xl hover:border-[#C29B4A]/50 transition-all duration-300 group select-none"
+          className="inline-flex items-center gap-3.5 bg-black/40 hover:bg-black/60 backdrop-blur-md p-2.5 pr-4 rounded-none transition-all duration-300 group select-none"
         >
           <div className="w-12 h-14 rounded-none overflow-hidden bg-neutral-900 shrink-0">
             <img
@@ -121,7 +121,7 @@ export const HeroBanner: React.FC = () => {
               100% Crazy Horse Cowhide
             </p>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-white group-hover:translate-x-1 transition-all ml-1.5 shrink-0" />
+          <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#E5BA82] transform group-hover:translate-x-1 transition-all duration-300 ml-1.5 shrink-0" />
         </Link>
       </div>
 

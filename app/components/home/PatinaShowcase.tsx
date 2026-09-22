@@ -1,156 +1,172 @@
-import React from 'react';
-import {Heading} from '~/components/ui/Heading';
-import {Check} from 'lucide-react';
+import React, {useRef, useState, useEffect} from 'react';
+import {Pause, Play} from 'lucide-react';
 
-const PATINA_STAGES = [
+const PATINA_PHASES = [
   {
-    code: '01',
-    duration: 'Bulan 01 — 03',
-    title: 'Karakter Awal Penyamakan',
-    desc: 'Permukaan matte bertekstur lilin penyamakan murni. Setiap goresan pemakaian pertama merekam awal mula petualangan barang kulit Anda.',
+    roman: 'I',
+    duration: 'BULAN 01 — 03',
+    name: 'Matte & Waxed',
+    desc: 'Permukaan bertekstur lilin penyamakan asli. Tekstur matte merekam goresan petualangan pertama Anda.',
   },
   {
-    code: '02',
-    duration: 'Bulan 06 — 12',
-    title: 'Transisi Serat & Penggelapan',
-    desc: 'Serat kulit semakin lemas dan lentur mengikuti kebiasaan genggaman. Minyak alami tangan mematangkan warna di lipatan dan sudut utama.',
+    roman: 'II',
+    duration: 'BULAN 06 — 12',
+    name: 'Transisi Hangat',
+    desc: 'Serat melemas mengikuti lekuk genggaman. Minyak alami tangan mematangkan rona warna lipatan.',
   },
   {
-    code: '03',
-    duration: '2 Tahun ke Atas',
-    title: 'Patina Matang Sempurna',
-    desc: 'Warna semakin pekat dan mengilap alami (amber glow). Menghasilkan karakter vintage eksklusif yang mustahil ditiru material sintetis.',
-  },
-];
-
-const REVIEWS = [
-  {
-    author: 'Dimas Prasetyo',
-    location: 'Jakarta',
-    product: 'Reven Adam Clutch Bag',
-    duration: '14 Bulan Pemakaian',
-    quote:
-      'Sudah 14 bulan dipakai meeting harian. Kulit Crazy Horse-nya semakin matang, warnanya jadi lebih pekat dan ada kilau alaminya. Resleting logamnya sangat lancar tanpa kendala.',
-  },
-  {
-    author: 'Rian Wijaya',
-    location: 'Bandung',
-    product: 'Reven Bima Sling Bag',
-    duration: '8 Bulan Pemakaian',
-    quote:
-      'Dipakai harian dan touring motor. Saat kena debu atau gerimis cukup dioles leather balm, teksturnya langsung pulih dan makin kokoh. Kualitas pengerjaannya sangat memuaskan.',
-  },
-  {
-    author: 'Nadia Salsabila',
-    location: 'Surabaya',
-    product: 'Reven Predator Wallet (Grafir Nama)',
-    duration: '6 Bulan Pemakaian',
-    quote:
-      'Pesan untuk hadiah suami dengan ukiran inisial namanya. Kemasan hardbox-nya rapi, aromanya khas kulit sapi asli yang wangi, dan jahitannya sangat presisi.',
+    roman: 'III',
+    duration: '2 TAHUN KE ATAS',
+    name: 'Kilau Amber Antik',
+    desc: 'Warna semakin gelap dan mengilap alami (amber sheen). Menjadi pusaka personal yang menua semakin mewah.',
   },
 ];
 
 export const PatinaShowcase: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [parallaxOffset, setParallaxOffset] = useState(0);
+
+  // Gentle Parallax effect on scroll
+  useEffect(() => {
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (sectionRef.current) {
+            const rect = sectionRef.current.getBoundingClientRect();
+            const windowH = window.innerHeight;
+            // When section is in view
+            if (rect.top < windowH && rect.bottom > 0) {
+              const progress = (windowH - rect.top) / (windowH + rect.height);
+              // Subtle vertical parallax drift (-20px to +20px)
+              const offset = (progress - 0.5) * 40;
+              setParallaxOffset(offset);
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, {passive: true});
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const togglePlayback = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
   return (
-    <section className="py-20 lg:py-28 bg-canvas select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section 1: Patina Evolution Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 lg:mb-16 space-y-3">
-          <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-cognac font-medium">
-            Karakter Patina &amp; Daya Tahan
-          </span>
-          <Heading
-            variant="h2"
-            className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-text-primary"
-          >
-            Semakin Matang Seiring Waktu
-          </Heading>
-          <p className="text-text-secondary text-sm sm:text-base font-light leading-relaxed">
-            Kulit sapi asli tidak rusak karena usia, melainkan berevolusi membentuk patina alami yang mengabadikan perjalanan hidup pemiliknya.
-          </p>
+    <section
+      ref={sectionRef}
+      id="patina-evolution"
+      className="relative py-20 sm:py-28 bg-[#0E0C0A] text-[#F8F5F0] select-none overflow-hidden"
+    >
+      {/* 1. Full-Width Responsive Cinematic Video Background with Subtle Parallax */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/videos/patina-aging-poster.webp"
+          className="w-full h-full object-cover object-center scale-105 will-change-transform"
+          style={{
+            transform: `translate3d(0, ${parallaxOffset.toFixed(1)}px, 0) scale(1.06)`,
+            transition: 'transform 0.1s ease-out',
+          }}
+          aria-label="Reven Leather - Proses Penuaan Patina Kulit Asli"
+        >
+          <source src="/videos/patina-aging-bg.mp4" type="video/mp4" />
+        </video>
+
+        {/* Ultra-Light Scrim - Video is bright, colorful & vividly visible! */}
+        <div className="absolute inset-0 bg-black/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0A]/80 via-transparent to-[#0E0C0A]/60" />
+      </div>
+
+      {/* 2. Floating Video Motion Toggle (Discreet Minimalist) */}
+      <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-20">
+        <button
+          onClick={togglePlayback}
+          aria-label={isPlaying ? 'Jeda video patina' : 'Putar video patina'}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-black/40 hover:bg-black/60 backdrop-blur-md text-[9px] font-mono uppercase tracking-[0.22em] text-neutral-300 hover:text-[#E5BA82] transition-colors duration-300 cursor-pointer select-none group"
+        >
+          {isPlaying ? (
+            <>
+              <Pause className="w-2.5 h-2.5 text-[#C29B4A]" />
+              <span>Pause</span>
+            </>
+          ) : (
+            <>
+              <Play className="w-2.5 h-2.5 text-[#C29B4A] translate-x-0.5" />
+              <span>Play</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* 3. Foreground Content Container */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        {/* Header: Pure Classical Title */}
+        <div className="mb-10 sm:mb-14">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+            Menua Mulia Seiring Waktu
+          </h2>
+          <div className="w-12 h-px bg-[#C29B4A] mx-auto mt-3 shadow-sm" />
         </div>
 
-        {/* Linear Patina Progression Timeline (Architectural Horizon) */}
-        <div className="relative pt-6 pb-4">
-          {/* Subtle Horizontal Track (Desktop) */}
-          <div className="hidden md:block absolute top-[35px] left-[15%] right-[15%] h-[1px] bg-border-subtle" />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
-            {PATINA_STAGES.map((stage, idx) => (
-              <div key={idx} className="relative flex flex-col items-center md:items-start text-center md:text-left space-y-4">
-                {/* Node Diamond with Duration */}
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rotate-45 bg-accent-brass ring-4 ring-canvas shrink-0 relative z-10" />
-                  <span className="font-mono text-xs text-accent-brass uppercase tracking-wider font-medium">
-                    {stage.code} • {stage.duration}
-                  </span>
+        {/* Vintage Horizon Timeline - 3 Steps with Pure Hairline & Diamonds (Frameless) */}
+        <div className="relative mb-12 sm:mb-14">
+          <div className="hidden sm:block absolute top-3 left-[15%] right-[15%] h-px bg-white/25" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
+            {PATINA_PHASES.map((phase) => (
+              <div
+                key={phase.roman}
+                className="flex flex-col items-center space-y-2.5"
+              >
+                {/* Vintage Diamond Node */}
+                <div className="w-6 h-6 flex items-center justify-center bg-black/40 backdrop-blur-xs relative z-10">
+                  <div className="w-2.5 h-2.5 rotate-45 bg-[#C29B4A]" />
                 </div>
 
-                <div className="space-y-2 max-w-sm">
-                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-text-primary leading-snug">
-                    {stage.title}
-                  </h3>
-                  <p className="text-text-secondary text-xs sm:text-sm leading-relaxed font-light">
-                    {stage.desc}
-                  </p>
-                </div>
+                <span className="font-mono text-[10px] tracking-[0.25em] text-[#E5BA82] uppercase font-semibold drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                  {phase.roman} • {phase.duration}
+                </span>
+
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                  {phase.name}
+                </h3>
+
+                <p className="text-xs text-neutral-200 leading-relaxed font-light max-w-xs drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                  {phase.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Section Divider */}
-        <div className="border-t border-border-subtle my-16 lg:my-20" />
-
-        {/* Section 2: Editorial Customer Ledger */}
-        <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
-          <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-accent-brass font-medium">
-            Catatan Pengguna
-          </span>
-          <h3 className="font-serif text-2xl sm:text-3xl font-normal text-text-primary">
-            Suara Pemilik Produk Reven
-          </h3>
-          <p className="text-xs sm:text-sm text-text-secondary font-light">
-            Pengalaman nyata kepemilikan kriya kulit Reven dalam aktivitas harian.
+        {/* Vintage Single-Line Epigram */}
+        <div className="pt-6 border-t border-white/20 max-w-lg mx-auto">
+          <p className="font-serif italic text-sm sm:text-base text-[#E5BA82] font-light drop-shadow-md">
+            “Kulit sintetis menua rusak, kulit murni menua berharga.”
           </p>
-        </div>
-
-        {/* 3-Column Editorial Quotes Ledger (Frameless, Hairline Dividers) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-border-subtle pt-2">
-          {REVIEWS.map((rev, idx) => (
-            <div
-              key={idx}
-              className={`flex flex-col justify-between space-y-6 ${
-                idx > 0 ? 'pt-8 md:pt-0 md:pl-8 lg:pl-12' : ''
-              }`}
-            >
-              <div className="space-y-3">
-                <span className="font-serif text-4xl text-accent-brass/50 leading-none block select-none">
-                  “
-                </span>
-                <p className="font-serif italic text-base sm:text-lg text-text-primary leading-relaxed font-normal">
-                  {rev.quote}
-                </p>
-              </div>
-
-              {/* Verified Owner Signature */}
-              <div className="pt-4 border-t border-border-subtle/50 flex items-end justify-between text-xs">
-                <div>
-                  <h4 className="font-sans font-semibold text-text-primary flex items-center gap-1.5">
-                    {rev.author}
-                    <Check className="w-3.5 h-3.5 text-accent-brass stroke-[2.5]" />
-                  </h4>
-                  <p className="text-text-muted text-[11px] font-light">
-                    {rev.location} — {rev.product}
-                  </p>
-                </div>
-
-                <span className="font-mono text-[10px] text-accent-cognac tracking-wider shrink-0">
-                  {rev.duration}
-                </span>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

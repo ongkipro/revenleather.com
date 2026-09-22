@@ -3,7 +3,7 @@ import {useLoaderData} from 'react-router';
 import {HeroBanner} from '~/components/home/HeroBanner';
 import {CollectionsGrid} from '~/components/home/CollectionsGrid';
 import {BestsellerTabs} from '~/components/home/BestsellerTabs';
-import {CraftsmanshipSection} from '~/components/home/CraftsmanshipSection';
+import {ScrollingHeroImages} from '~/components/home/ScrollingHeroImages';
 import {TrustBento} from '~/components/home/TrustBento';
 import {PatinaShowcase} from '~/components/home/PatinaShowcase';
 import {JournalSection} from '~/components/home/JournalSection';
@@ -87,7 +87,7 @@ export default function IndexRoute() {
       <HeroBanner />
       <CollectionsGrid />
       <BestsellerTabs products={products} />
-      <CraftsmanshipSection />
+      <ScrollingHeroImages />
       <TrustBento />
       <PatinaShowcase />
       <JournalSection articles={articles} blogHandle={blogHandle} />

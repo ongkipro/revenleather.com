@@ -36,6 +36,7 @@ export default async function handleRequest(
       'https://cdn.shopify.com',
       'https://shopify.com',
       'https://img.berdu.my.id',
+      'https://images.unsplash.com',
       'data:',
       'blob:',
     ],

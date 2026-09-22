@@ -18,8 +18,8 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
       to={`/collections/${collection.handle}`}
       className="group flex flex-col bg-transparent"
     >
-      {/* 1:1 Aspect Ratio Photo Container - Clean Borderless Luxury */}
-      <div className="relative aspect-square w-full rounded-none overflow-hidden bg-[#F5F2ED] group-hover:shadow-lg transition-all duration-700">
+      {/* 1:1 Aspect Ratio Photo Container - Clean Borderless Flat Luxury */}
+      <div className="relative aspect-square w-full rounded-none overflow-hidden bg-[#F5F2ED] transition-all duration-700">
         <img
           src={collection.image}
           alt={collection.title}
@@ -47,8 +47,9 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
             </p>
           </div>
 
-          <div className="w-8 h-8 rounded-none border border-white/30 flex items-center justify-center text-white group-hover:bg-accent-cognac group-hover:border-accent-cognac group-hover:translate-x-1 transition-all shrink-0 ml-1">
-            <ArrowRight className="w-3.5 h-3.5" />
+          {/* Clean Frameless Arrow with Subtle Hover Animation */}
+          <div className="flex items-center text-white/70 group-hover:text-[#E5BA82] transition-colors duration-300 shrink-0 ml-2 mb-1">
+            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300 ease-out" />
           </div>
         </div>
       </div>
