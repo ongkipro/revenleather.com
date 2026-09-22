@@ -4,9 +4,9 @@
 **Platform**: Shopify Hydrogen (React Router + Oxygen Edge Runtime)  
 **Shopify Core Store**: `euzdfv-ur.myshopify.com`  
 **Target Market**: Indonesia & Southeast Asia (Domestic & Cross-Border Retail)  
-**Document Status**: Approved Specification  
-**Version**: 2.0.0  
-**Last Updated**: 2026-09-21  
+**Document Status**: Approved Specification (Production Live)  
+**Version**: 2.1.0  
+**Last Updated**: 2026-09-22  
 
 ---
 
@@ -101,6 +101,16 @@ Re-architect **Reven Leather** into Indonesia's flagship digital-native luxury l
 
 ### 4.6 Predictive Autocomplete Search Modal
 - **REQ-26** (Event-driven): When the buyer presses `⌘K` or clicks the search icon, the system shall open an accessible modal dialog executing predictive queries against products and collections with sub-100ms debounced results.
+
+### 4.7 Editorial Craftsmanship Journal & Reading Suite (`/blogs/jurnal/*`)
+- **REQ-27** (Ubiquitous): The system shall render educational craftsmanship journal articles at `/blogs/:blogHandle/:articleHandle` using Medium-standard reading ergonomics (`max-w-[700px]`, 65–75 CPL) with fixed top reading progress indicator (`h-[2.5px] bg-[#8F4820]`).
+- **REQ-28** (Event-driven): The journal page shall calculate dynamic reading duration derived from word count (`Math.ceil(words / 200)`), provide interactive story claps/appreciation with local persistence (`localStorage`), and provide top/bottom social sharing bars (WhatsApp, X, Copy Link, Web Share).
+- **REQ-29** (Ubiquitous): The journal author attribution shall showcase authentic Indonesian leather artisan photography from Bululawang, Malang, reinforcing maison credibility.
+
+### 4.8 Institutional Atelier Pages & Technical SEO Engine
+- **REQ-30** (Ubiquitous): The system shall render 9 institutional atelier pages (`/pages/:handle`) for brand heritage, workshop provenance, materials science, and official 1-year warranty policies.
+- **REQ-31** (Ubiquitous): The system shall generate dynamic XML sitemaps at `/sitemap.xml` indexing all active products, collections, and articles with accurate `<lastmod>` timestamps, alongside compliant `/robots.txt` crawler directives.
+- **REQ-32** (Ubiquitous): The system shall render complete JSON-LD Structured Data (`Product`, `CollectionPage`, `Article`, `Organization`, `WebSite`, `BreadcrumbList`) across all routes.
 
 ---
 

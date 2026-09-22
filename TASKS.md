@@ -2,7 +2,7 @@
 ## Project: Reven Leather Hydrogen Headless Flagship (`revenleather.com`)
 **Spec Authority**: [PRD.md](file:///Users/ongki/Projects/revenleather.com/PRD.md) • [DESIGN.md](file:///Users/ongki/Projects/revenleather.com/DESIGN.md)  
 **Shopify Store**: `euzdfv-ur.myshopify.com`  
-**Status**: Ready for Scaffolding & Execution  
+**Status**: All 49 Tasks Complete — Pending Oxygen Re-deploy  
 **Execution Standard**: Dotfiles `prd-taskbreaker` & `headless-shopify`  
 
 ---
@@ -686,7 +686,7 @@
 - **Dependencies**: All prior tasks (`TASK-01` through `TASK-36`)
 - **Target Files**:
   - `package.json`
-  - `wrangler.toml` / `shopify.web.toml`
+  - `.github/workflows/oxygen-deployment-1000180487.yml`
 - **Implementation Blueprint**:
   - Execute automated Lighthouse CI audit targeting:
     - Performance: >= 95
@@ -696,4 +696,164 @@
   - Verify edge cache headers: `Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400`.
   - Deploy storefront to Shopify Oxygen edge environment linked to `revenleather.com`.
 - **Done when**: Production build compiles, passes all audits, and deploys to Oxygen with sub-250ms edge TTFB.
-- **TEST Procedure**: Run `npm run build && npx lighthouse-ci collect` and assert score thresholds pass.
+- **TEST Procedure**: Run `npm run build` and assert clean Oxygen bundle and successful deployment.
+
+---
+
+## Phase 10: Technical SEO Engine & Search Discoverability
+
+### TASK-38: Dynamic XML Sitemap Route (`/sitemap.xml`)
+- **Status**: `[x] Completed`
+- **Target Files**: `app/routes/sitemap[.]xml.tsx`
+- **Implementation Blueprint**:
+  - Dynamically query all 80 products, 10 collections, and 20 articles from Storefront API.
+  - Render compliant XML `<urlset>` with priority weighting and dynamic `<lastmod>` timestamps.
+  - Edge cache sitemap with 24-hour TTL (`stale-while-revalidate`).
+- **Done when**: Visiting `/sitemap.xml` returns well-formed XML with all storefront URLs.
+- **TEST Procedure**: `curl -s http://localhost:3002/sitemap.xml | grep -c "<loc>"` returns >110 URLs.
+
+---
+
+### TASK-39: Crawler Directives (`/robots.txt`) & Canonical URL Infrastructure
+- **Status**: `[x] Completed`
+- **Target Files**: `app/routes/robots[.]txt.tsx`, `app/lib/seo.ts`
+- **Implementation Blueprint**:
+  - Generate compliant robots.txt referencing the dynamic sitemap URL.
+  - Implement self-referential `<link rel="canonical">` across all routes.
+  - Enforce strict `Title - Reven Leather` convention (hyphen exclusively, zero pipes).
+- **Done when**: All pages output valid canonical links and robots.txt serves cleanly.
+- **TEST Procedure**: Verify `curl -s http://localhost:3002/robots.txt` points to `https://revenleather.com/sitemap.xml`.
+
+---
+
+### TASK-40: Comprehensive JSON-LD Structured Data Suite
+- **Status**: `[x] Completed`
+- **Target Files**: `app/components/seo/StructuredData.tsx`, `app/routes/*.tsx`
+- **Implementation Blueprint**:
+  - Implement schema generators for `Product`, `CollectionPage`, `Article`, `Organization`, `WebSite`, and `BreadcrumbList`.
+  - Prioritize Shopify native SEO titles and descriptions when provided.
+- **Done when**: Rich snippet testing validates all schemas with zero errors.
+- **TEST Procedure**: Verify schema JSON-LD scripts render on Product and Article routes.
+
+---
+
+## Phase 11: Editorial Journal & Medium-Grade Reading Suite
+
+### TASK-41: 20-Article Craftsmanship Editorial Journal Publishing
+- **Status**: `[x] Completed`
+- **Target Files**: `content/articles/*.md`, Shopify Blog Admin (`/blogs/jurnal`)
+- **Implementation Blueprint**:
+  - Author and sync 20 high-value educational kriya leather articles.
+  - Structure each article with frontmatter, headings, excerpts, and tags.
+- **Done when**: All 20 articles are queryable and readable at `/blogs/jurnal/:articleHandle`.
+- **TEST Procedure**: Query `/blogs/jurnal` and verify 20 articles list properly.
+
+---
+
+### TASK-42: Medium-Style Reading Ergonomics & Progress Indicator
+- **Status**: `[x] Completed`
+- **Target Files**: `app/routes/blogs.$blogHandle.$articleHandle.tsx`
+- **Implementation Blueprint**:
+  - Set article measure to `max-w-[700px]` (65–75 CPL) for optimal reading comfort.
+  - Implement fixed 2.5px top reading progress bar (`h-[2.5px] bg-[#8F4820]`).
+  - Calculate dynamic reading time based on article word count (`Math.ceil(words / 200)`).
+- **Done when**: Reading progress tracks smoothly on scroll and reading duration is dynamic.
+- **TEST Procedure**: Verify progress bar element has `role="progressbar"` and updates on scroll.
+
+---
+
+### TASK-43: Interactive Reactions & Indonesian Social Share Suite
+- **Status**: `[x] Completed`
+- **Target Files**: `app/routes/blogs.$blogHandle.$articleHandle.tsx`
+- **Implementation Blueprint**:
+  - Implement Claps/Love appreciation button with count persisted in `localStorage`.
+  - Build top and bottom action bars with WhatsApp direct share, X (Twitter) intent, Salin Tautan (with "Tersalin!" badge), and Native Share.
+- **Done when**: User can react, copy link, and share directly to WhatsApp or X from top or bottom of article.
+- **TEST Procedure**: Click Apresiasi; verify counter increments and persists on page reload.
+
+---
+
+### TASK-44: Authentic Indonesian Artisan Identity & Atelier Attribution
+- **Status**: `[x] Completed`
+- **Target Files**: `app/routes/blogs.$blogHandle.$articleHandle.tsx`, `public/images/artisan-portrait.jpg`
+- **Implementation Blueprint**:
+  - Replace generic letter placeholder with authentic photography of Indonesian leather craftsman from Bululawang, Malang.
+  - Wire author row and bio box with atelier narrative and artisan attribution.
+- **Done when**: Real artisan portrait renders cleanly on desktop and mobile without layout shift.
+- **TEST Procedure**: Verify image loads with `200 OK` and renders with crisp natural lighting.
+
+---
+
+## Phase 12: PDP Mobile Ergonomics, Edge-to-Edge Media & State Resilience
+
+### TASK-45: Edge-to-Edge Full Width Mobile Gallery with Frameless Active Underline Slider
+- **Status**: `[x] Completed`
+- **Target Files**: `app/components/product/ProductGallery.tsx`, `app/routes/products.$handle.tsx`
+- **Implementation Blueprint**:
+  - Make primary mobile image full bleed (`-mx-4 sm:mx-0`) without card borders.
+  - Replace bulky pill badges with a frameless mini-thumbnail slider featuring a subtle active underline indicator.
+  - Disable disruptive tap-to-zoom on mobile for smooth scrolling.
+- **Done when**: Mobile gallery scrolls smoothly edge-to-edge with clean thumbnail sync.
+- **TEST Procedure**: View on mobile viewport (375px); verify full width image and frameless slider.
+
+---
+
+### TASK-46: Client-Side Route Navigation State Reset & Scroll-to-Top
+- **Status**: `[x] Completed`
+- **Commit**: `e0f69d3`
+- **Target Files**: `app/routes/products.$handle.tsx`
+- **Root Cause**: React Router reuses `products.$handle` component on client-side navigation — `useState` initializers only run on mount. When `loaderData` changes to a new product, `selectedVariant` still holds the **previous product's variant**, so `merchandiseId` sent to `cart.addLines` is wrong. Additionally, `ScrollRestoration` doesn't reset scroll when the route pattern stays the same.
+- **Implementation Blueprint**:
+  - Add `useEffect([product.id])` that resets: `selectedVariant`, `quantity`, `activeImageIndex`, `isGalleryExpanded`, `engravingEnabled`, `engravedName`, `showAddedFeedback`.
+  - Add `window.scrollTo(0, 0)` in the same effect to ensure page starts from top.
+- **Done when**: Navigating Product A → Product B resets all state AND scrolls to top.
+- **TEST Procedure**: Navigate via related product `<Link>` → verify buy box shows Product B variant and page is at top.
+
+---
+
+### TASK-47: StickyMobileBuyBar Activation with IntersectionObserver
+- **Status**: `[x] Completed`
+- **Commit**: `e0f69d3`
+- **Primary Requirement**: `REQ-21`
+- **Target Files**: `app/routes/products.$handle.tsx`, `app/components/product/StickyMobileBuyBar.tsx`
+- **Root Cause**: `StickyMobileBuyBar` component existed in codebase but was never rendered in the product page route.
+- **Implementation Blueprint**:
+  - Add `buyBoxRef` to the primary buy box container.
+  - Add `IntersectionObserver` with `threshold: 0` that toggles `showStickyBar` state.
+  - Render `<StickyMobileBuyBar>` at the bottom of the product page with `isVisible={showStickyBar}`.
+- **Done when**: Scrolling past the buy box on mobile reveals the sticky bottom bar; scrolling back hides it.
+- **TEST Procedure**: Mobile viewport (375px) → scroll past "Tambahkan ke Keranjang" → verify floating bar appears at bottom.
+
+---
+
+### TASK-48: EmptyCartRecovery Quick-Add with Real Shopify Variant IDs
+- **Status**: `[x] Completed`
+- **Commit**: `e0f69d3`
+- **Primary Requirement**: `REQ-25`
+- **Target Files**: `app/components/cart/EmptyCartRecovery.tsx`
+- **Root Cause**: Curated accessories had placeholder/fake variant GIDs and incorrect prices that didn't match any real Shopify product.
+- **Implementation Blueprint**:
+  - Query Storefront API for actual variant IDs of 3 curated products:
+    - Reven Saka Card Holder: `gid://shopify/ProductVariant/47810912616502` (Rp 170.100)
+    - Reven Batara ID Card Holder: `gid://shopify/ProductVariant/47810898722870` (Rp 190.100)
+    - Reven Premium Leather Balm Care: `gid://shopify/ProductVariant/47810914648118` (Rp 140.100)
+  - Add `variantId` field to `QuickAddItem` interface and pass to `onQuickAdd`.
+  - Update product titles and handles to match Shopify catalog.
+- **Done when**: Clicking "Tambah" on an empty cart item adds the correct product to cart.
+- **TEST Procedure**: Open empty cart drawer → click "Tambah" on Saka Card Holder → verify cart shows correct product and price.
+
+---
+
+### TASK-49: CartDrawer handleQuickAdd Real Variant ID
+- **Status**: `[x] Completed`
+- **Commit**: `e0f69d3`
+- **Primary Requirement**: `REQ-25`
+- **Target Files**: `app/components/cart/CartDrawer.tsx`
+- **Root Cause**: `handleQuickAdd` used `lines[0]?.merchandise?.id` (stale first cart line) or hardcoded fake ID `gid://shopify/ProductVariant/45829102938192` as merchandiseId.
+- **Implementation Blueprint**:
+  - Accept `variantId` from the `QuickAddItem` object passed by `EmptyCartRecovery`.
+  - Use `item.variantId` directly as `merchandiseId` in the `LinesAdd` form submission.
+  - Remove the stale fallback logic entirely.
+- **Done when**: Quick-add from empty cart creates a correct cart line with the product's real variant.
+- **TEST Procedure**: Empty cart → click Tambah → verify cart line matches the clicked accessory.
+

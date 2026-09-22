@@ -4,14 +4,14 @@ import {COLLECTIONS_NAV} from '~/lib/navigation';
 const SITEMAP_QUERY = `#graphql
   query SitemapData($country: CountryCode, $language: LanguageCode)
   @inContext(country: $country, language: $language) {
-    products(first: 100) {
+    products(first: 250) {
       nodes {
         handle
         updatedAt
       }
     }
     blog(handle: "jurnal") {
-      articles(first: 50) {
+      articles(first: 250) {
         nodes {
           handle
           publishedAt
@@ -52,6 +52,10 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     {path: '/pages/faq', priority: '0.7', changefreq: 'monthly'},
     {path: '/pages/layanan-kustom', priority: '0.7', changefreq: 'monthly'},
     {path: '/pages/pengiriman', priority: '0.7', changefreq: 'monthly'},
+    {path: '/policies/privacy-policy', priority: '0.5', changefreq: 'yearly'},
+    {path: '/policies/terms-of-service', priority: '0.5', changefreq: 'yearly'},
+    {path: '/policies/refund-policy', priority: '0.5', changefreq: 'yearly'},
+    {path: '/policies/shipping-policy', priority: '0.5', changefreq: 'yearly'},
     {path: '/policies/kebijakan-privasi', priority: '0.5', changefreq: 'yearly'},
     {path: '/policies/syarat-ketentuan', priority: '0.5', changefreq: 'yearly'},
     {path: '/policies/kebijakan-pengembalian', priority: '0.5', changefreq: 'yearly'},
@@ -120,7 +124,8 @@ ${allEntries
   return new Response(sitemap, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'max-age=86400, s-maxage=86400',
+      'Cache-Control':
+        'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
     },
   });
 }
