@@ -271,6 +271,24 @@ export default function CollectionRoute() {
     return result;
   }, [products, filters]);
 
+  const PAGE_SIZE = 8;
+  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
+
+  // Reset pagination when filters change
+  React.useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [filters]);
+
+  const visibleProducts = React.useMemo(() => {
+    return filteredProducts.slice(0, visibleCount);
+  }, [filteredProducts, visibleCount]);
+
+  const hasMore = visibleCount < filteredProducts.length;
+
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filteredProducts.length));
+  };
+
   const displayTitle =
     collection?.title || curatedTitle || (isAllProducts ? 'Semua Produk' : 'Koleksi Kulit');
   const displayDescription =
@@ -301,47 +319,52 @@ export default function CollectionRoute() {
         {filteredProducts.length === 0 ? (
           <EmptyFilterState onReset={handleResetFilters} />
         ) : (
-          <ProductGrid products={filteredProducts} />
+          <ProductGrid
+            products={visibleProducts}
+            totalCount={filteredProducts.length}
+            hasMore={hasMore}
+            onLoadMore={handleLoadMore}
+          />
         )}
       </div>
 
       {/* 4. Bottom Assurance Ticker */}
-      <div className="bg-surface border-t border-border-subtle py-8">
+      <div className="bg-[#FAF8F5] border-t border-[#DCD5C8] py-10 select-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="flex flex-col items-center">
-              <ShieldCheck className="w-6 h-6 text-accent-cognac mb-2" />
-              <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+              <ShieldCheck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
+              <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
                 Garansi 1 Tahun
               </h4>
-              <p className="text-xs text-text-secondary mt-1 font-light">
+              <p className="text-xs text-[#57534E] mt-1 font-light">
                 Perbaikan gratis jahitan & resleting
               </p>
             </div>
             <div className="flex flex-col items-center">
-              <Award className="w-6 h-6 text-accent-cognac mb-2" />
-              <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+              <Award className="w-5 h-5 text-[#C29B4A] mb-2.5" />
+              <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
                 100% Genuine Leather
               </h4>
-              <p className="text-xs text-text-secondary mt-1 font-light">
+              <p className="text-xs text-[#57534E] mt-1 font-light">
                 Garansi uang kembali jika sintetis
               </p>
             </div>
             <div className="flex flex-col items-center">
-              <PenTool className="w-6 h-6 text-accent-cognac mb-2" />
-              <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+              <PenTool className="w-5 h-5 text-[#C29B4A] mb-2.5" />
+              <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
                 Layanan Grafir Nama
               </h4>
-              <p className="text-xs text-text-secondary mt-1 font-light">
+              <p className="text-xs text-[#57534E] mt-1 font-light">
                 Ukiran laser CNC permanen eksklusif
               </p>
             </div>
             <div className="flex flex-col items-center">
-              <Truck className="w-6 h-6 text-accent-cognac mb-2" />
-              <h4 className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+              <Truck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
+              <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
                 Pengiriman Terpercaya
               </h4>
-              <p className="text-xs text-text-secondary mt-1 font-light">
+              <p className="text-xs text-[#57534E] mt-1 font-light">
                 JNE, SiCepat & J&T Express
               </p>
             </div>

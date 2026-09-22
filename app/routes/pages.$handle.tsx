@@ -1177,10 +1177,10 @@ export default function PageRoute() {
           </div>
           <Link
             to="/collections/all"
-            className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] uppercase text-neutral-900 hover:text-[#8F4820] font-semibold border-b border-neutral-900 hover:border-[#8F4820] pb-1 transition-colors shrink-0"
+            className="group inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-[#1A1614] hover:text-[#8F4820] font-medium transition-colors shrink-0"
           >
             <span>Buka Katalog Koleksi</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </section>
       </div>

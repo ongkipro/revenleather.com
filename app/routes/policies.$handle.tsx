@@ -181,16 +181,17 @@ export default function PolicyRoute() {
     <div className="min-h-screen bg-canvas py-12 md:py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <div className="w-12 h-12 rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center mx-auto mb-4 text-accent-cognac">
-            <ShieldCheck className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-none bg-[#FAF8F5] border border-[#DCD5C8] flex items-center justify-center mx-auto mb-4 text-[#8F4820]">
+            <ShieldCheck className="w-6 h-6 text-[#C29B4A]" />
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl text-text-primary font-normal">
+          <h1 className="font-serif text-3xl sm:text-4xl text-[#1A1614] font-normal">
             {title}
           </h1>
+          <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
         </div>
 
         <div
-          className="prose prose-sm sm:prose text-text-secondary max-w-none leading-relaxed bg-surface p-6 sm:p-10 rounded-none border border-border-subtle shadow-xs space-y-4"
+          className="prose prose-sm sm:prose max-w-none text-[#5E564E] leading-relaxed bg-[#FAF8F5] p-6 sm:p-10 rounded-none border border-[#DCD5C8] space-y-4"
           dangerouslySetInnerHTML={{__html: body}}
         />
       </div>

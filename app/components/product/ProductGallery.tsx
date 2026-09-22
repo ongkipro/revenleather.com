@@ -11,11 +11,13 @@ export interface GalleryImage {
   height?: number | null;
 }
 
-interface ProductGalleryProps {
+export interface ProductGalleryProps {
   images: GalleryImage[];
   title: string;
   activeImageIndex?: number;
   onSelectImage?: (index: number) => void;
+  isExpanded?: boolean;
+  onToggleExpand?: (expanded: boolean) => void;
 }
 
 export function ProductGallery({
@@ -23,10 +25,20 @@ export function ProductGallery({
   title,
   activeImageIndex = 0,
   onSelectImage,
+  isExpanded: controlledExpanded,
+  onToggleExpand,
 }: ProductGalleryProps) {
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoomIndex, setZoomIndex] = useState(activeImageIndex);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [localExpanded, setLocalExpanded] = useState(false);
+
+  const isExpanded =
+    controlledExpanded !== undefined ? controlledExpanded : localExpanded;
+
+  const handleToggleExpand = (val: boolean) => {
+    setLocalExpanded(val);
+    onToggleExpand?.(val);
+  };
 
   // Fallback if product has no images
   const displayImages: GalleryImage[] =
@@ -70,7 +82,7 @@ export function ProductGallery({
               key={img.id || idx}
               onClick={() => {
                 if (isFourthWithOverlay) {
-                  setIsExpanded(true);
+                  handleToggleExpand(true);
                   if (onSelectImage) onSelectImage(3);
                 } else {
                   setZoomIndex(idx);
@@ -84,7 +96,7 @@ export function ProductGallery({
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   if (isFourthWithOverlay) {
-                    setIsExpanded(true);
+                    handleToggleExpand(true);
                   } else {
                     setZoomIndex(idx);
                     setIsZoomOpen(true);
@@ -108,6 +120,7 @@ export function ProductGallery({
                 }}
                 sizes="(min-width: 1024px) 25vw, 50vw"
                 loading={idx < 4 ? 'eager' : 'lazy'}
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
               />
 
@@ -141,13 +154,13 @@ export function ProductGallery({
           <div className="col-span-2 pt-4 pb-2 flex justify-center animate-in fade-in duration-300">
             <button
               type="button"
-              onClick={() => setIsExpanded(false)}
-              className="inline-flex items-center gap-2 py-2 text-[11px] font-mono uppercase tracking-[0.25em] text-neutral-500 hover:text-accent-cognac transition-all duration-300 cursor-pointer select-none group"
+              onClick={() => handleToggleExpand(false)}
+              className="inline-flex items-center gap-2 py-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#8C867E] hover:text-[#8F4820] transition-all duration-300 cursor-pointer select-none group"
             >
               <span className="group-hover:tracking-[0.28em] transition-all duration-300">
                 Ringkas Galeri
               </span>
-              <ChevronUp className="w-3.5 h-3.5 text-accent-cognac group-hover:-translate-y-0.5 transition-transform duration-200" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#C29B4A] group-hover:-translate-y-0.5 transition-transform duration-200" />
             </button>
           </div>
         )}

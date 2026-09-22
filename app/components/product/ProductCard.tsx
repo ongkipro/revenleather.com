@@ -10,6 +10,8 @@ export interface ProductCardProps {
   product: ProductCardFragment;
   onQuickAdd?: (variantId: string) => void;
   isLoading?: boolean;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 const COLOR_MAP: Record<string, string> = {
@@ -38,6 +40,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onQuickAdd,
   isLoading = false,
+  loading = 'lazy',
+  fetchPriority = 'auto',
 }) => {
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
   const variants = product.variants?.nodes || [];
@@ -77,7 +81,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <img
               src={primaryImage}
               alt={product.title}
-              loading="lazy"
+              loading={loading}
+              // @ts-ignore
+              fetchpriority={fetchPriority}
               className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
             {secondaryImage && secondaryImage !== primaryImage && (

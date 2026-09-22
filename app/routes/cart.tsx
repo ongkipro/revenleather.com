@@ -286,7 +286,7 @@ export default function CartRoute() {
               <div className="pt-2">
                 <Link
                   to="/collections/all"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-accent-cognac hover:bg-[#783915] text-white text-xs font-mono tracking-widest uppercase transition-colors rounded-none shadow-sm"
+                  className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#1A1614] hover:bg-[#8F4820] text-white text-xs font-mono tracking-[0.2em] uppercase transition-all duration-300 rounded-none shadow-xs active:scale-[0.99]"
                 >
                   <span>Jelajahi Katalog Lengkap</span>
                   <ArrowRight className="w-4 h-4 text-[#C29B4A]" />
@@ -430,7 +430,7 @@ export default function CartRoute() {
                           e.preventDefault();
                         }
                       }}
-                      className={`w-full h-14 bg-accent-cognac hover:bg-[#783915] text-white font-mono tracking-[0.15em] uppercase rounded-none shadow-md text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer ${
+                      className={`w-full h-14 bg-[#8F4820] hover:bg-[#783915] text-white font-mono tracking-[0.2em] uppercase rounded-none shadow-xs text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-all duration-300 cursor-pointer ${
                         isMutating || !formattedCheckoutUrl
                           ? 'opacity-40 pointer-events-none'
                           : 'active:scale-[0.98]'

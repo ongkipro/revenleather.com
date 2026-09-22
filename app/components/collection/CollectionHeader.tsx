@@ -15,10 +15,7 @@ export function CollectionHeader({
   productCount,
 }: CollectionHeaderProps) {
   return (
-    <div className="relative bg-surface border-b border-border-subtle py-8 md:py-14 overflow-hidden">
-      {/* Subtle luxury ambient glow */}
-      <div className="absolute top-0 right-1/4 -translate-y-1/2 w-96 h-96 bg-accent-cognac/5 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="relative bg-[#FAF8F5] border-b border-[#DCD5C8] py-8 md:py-14 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Breadcrumb Navigation */}
         <nav

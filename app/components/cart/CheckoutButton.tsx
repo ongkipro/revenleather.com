@@ -41,13 +41,13 @@ export function CheckoutButton({
         onClick={handleCheckout}
         variant="primary"
         size="lg"
-        className={`w-full font-mono tracking-[0.15em] text-xs sm:text-sm uppercase rounded-none shadow-md h-13 flex items-center justify-center gap-2.5 cursor-pointer transition-all active:scale-[0.98] ${
+        className={`w-full font-mono tracking-[0.2em] text-xs sm:text-sm uppercase rounded-none shadow-xs h-13 flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-300 active:scale-[0.98] ${
           isDark
-            ? 'bg-[#C29B4A] hover:bg-[#D4AC5B] text-[#0E0C0A] shadow-[#C29B4A]/20'
-            : 'bg-accent-cognac hover:bg-[#783915] text-white shadow-accent-cognac/20'
+            ? 'bg-[#C29B4A] hover:bg-[#D4AC5B] text-[#0E0C0A]'
+            : 'bg-[#8F4820] hover:bg-[#783915] text-white'
         }`}
       >
-        <Lock className="w-4 h-4" />
+        <Lock className="w-4 h-4 text-[#C29B4A]" />
         <span>Lanjut ke Checkout Aman</span>
         <ArrowRight className="w-4 h-4" />
       </Button>

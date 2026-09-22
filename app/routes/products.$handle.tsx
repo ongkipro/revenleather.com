@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
 import {useLoaderData, useFetcher, Link} from 'react-router';
 import {ProductGallery} from '~/components/product/ProductGallery';
@@ -66,8 +66,16 @@ const PRODUCT_DETAIL_QUERY = `#graphql
       title
       handle
       vendor
+      productType
       descriptionHtml
       availableForSale
+      collections(first: 5) {
+        nodes {
+          id
+          title
+          handle
+        }
+      }
       priceRange {
         minVariantPrice {
           amount
@@ -147,8 +155,16 @@ const FALLBACK_PRODUCT_QUERY = `#graphql
         title
         handle
         vendor
+        productType
         descriptionHtml
         availableForSale
+        collections(first: 5) {
+          nodes {
+            id
+            title
+            handle
+          }
+        }
         priceRange {
           minVariantPrice {
             amount
@@ -315,6 +331,61 @@ export async function action({request, context}: ActionFunctionArgs) {
   );
 }
 
+export function resolveProductCollection(product: {
+  title?: string;
+  handle?: string;
+  productType?: string;
+  collections?: {nodes?: Array<{title: string; handle: string}>};
+}) {
+  // 1. If product has explicit collections from Shopify, pick the specific one
+  if (product.collections?.nodes?.length) {
+    const specific = product.collections.nodes.find(
+      (c) =>
+        c.handle !== 'all' &&
+        c.handle !== 'frontpage' &&
+        c.handle !== 'semua-produk' &&
+        !c.title.toLowerCase().includes('all') &&
+        !c.title.toLowerCase().includes('semua'),
+    );
+    if (specific) {
+      return {title: specific.title, handle: specific.handle};
+    }
+  }
+
+  // 2. Resolve matching category collection based on keywords
+  const text = `${product.title || ''} ${product.handle || ''} ${product.productType || ''}`.toLowerCase();
+
+  if (text.includes('clutch') || text.includes('handbag') || text.includes('hand bag')) {
+    return {title: 'Handbag & Clutch', handle: 'handbag-clutch'};
+  }
+  if (text.includes('sling') || text.includes('selempang') || text.includes('crossbody')) {
+    return {title: 'Sling Bag', handle: 'sling-bag'};
+  }
+  if (text.includes('dompet') || text.includes('wallet') || text.includes('bifold') || text.includes('card holder') || text.includes('cardholder')) {
+    return {title: 'Dompet & Wallet', handle: 'dompet-wallet'};
+  }
+  if (text.includes('ransel') || text.includes('backpack') || text.includes('carrier') || text.includes('osiris') || text.includes('daypack')) {
+    return {title: 'Backpack / Tas Ransel', handle: 'backpack-tas-ransel'};
+  }
+  if (text.includes('waist') || text.includes('tas pinggang') || text.includes('chest bag')) {
+    return {title: 'Waist Bag', handle: 'waist-bag'};
+  }
+  if (text.includes('ikat pinggang') || text.includes('belt') || text.includes('gesper') || text.includes('sabuk')) {
+    return {title: 'Ikat Pinggang / Belt', handle: 'ikat-pinggang-belt'};
+  }
+  if (text.includes('laptop') || text.includes('sleeve') || text.includes('macbook')) {
+    return {title: 'Laptop Sleeve', handle: 'laptop-sleeve'};
+  }
+  if (text.includes('tote') || text.includes('totebag')) {
+    return {title: 'Totebag', handle: 'totebag'};
+  }
+  if (text.includes('id card') || text.includes('gantungan') || text.includes('balm') || text.includes('perawatan')) {
+    return {title: 'Aksesoris Kulit', handle: 'aksesoris-kulit'};
+  }
+
+  return {title: 'Semua Koleksi', handle: 'all'};
+}
+
 export default function ProductDetailRoute() {
   const {product, relatedProducts = []} = useLoaderData<typeof loader>();
   const fetcher = useFetcher<{
@@ -322,6 +393,8 @@ export default function ProductDetailRoute() {
     cart?: any;
     redirectTo?: string;
   }>();
+
+  const relatedCollection = resolveProductCollection(product as any);
 
   const [quantity, setQuantity] = useState(1);
 
@@ -338,10 +411,35 @@ export default function ProductDetailRoute() {
   const images = product.images?.nodes || [];
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
+  // Gallery Expand & Dynamic Sticky Column Logic
+  const [isGalleryExpanded, setIsGalleryExpanded] = useState(false);
+  const leftColRef = useRef<HTMLDivElement>(null);
+  const rightColRef = useRef<HTMLDivElement>(null);
+  const [stickyColumn, setStickyColumn] = useState<'left' | 'right'>('left');
+
+  useEffect(() => {
+    const updateSticky = () => {
+      if (typeof window === 'undefined' || window.innerWidth < 1024) return;
+      if (leftColRef.current && rightColRef.current) {
+        const leftH = leftColRef.current.offsetHeight;
+        const rightH = rightColRef.current.offsetHeight;
+        // The shorter column becomes sticky while the longer column scrolls naturally
+        setStickyColumn(leftH <= rightH ? 'left' : 'right');
+      }
+    };
+
+    updateSticky();
+    const timer = setTimeout(updateSticky, 200);
+    window.addEventListener('resize', updateSticky);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', updateSticky);
+    };
+  }, [isGalleryExpanded, images.length]);
+
   // Laser Engraving State
   const [engravingEnabled, setEngravingEnabled] = useState(false);
   const [engravedName, setEngravedName] = useState('');
-
 
   useEffect(() => {
     trackProductView({
@@ -460,7 +558,10 @@ export default function ProductDetailRoute() {
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     {name: 'Beranda', url: 'https://revenleather.com'},
-    {name: 'Koleksi', url: 'https://revenleather.com/collections/all'},
+    {
+      name: relatedCollection.title,
+      url: `https://revenleather.com/collections/${relatedCollection.handle}`,
+    },
     {
       name: product.title,
       url: `https://revenleather.com/products/${product.handle}`,
@@ -471,26 +572,26 @@ export default function ProductDetailRoute() {
     <div className="min-h-screen bg-white">
       <StructuredData schema={[productSchema as any, breadcrumbSchema as any]} />
       {/* Breadcrumb Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 select-none">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-text-tertiary"
+          className="flex items-center gap-1.5 text-xs text-[#8C867E]"
         >
           <Link
             to="/"
-            className="hover:text-accent-cognac transition-colors duration-150"
+            className="hover:text-[#8F4820] transition-colors duration-150"
           >
             Beranda
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#C29B4A]" />
           <Link
-            to="/collections/all"
-            className="hover:text-accent-cognac transition-colors duration-150"
+            to={`/collections/${relatedCollection.handle}`}
+            className="hover:text-[#8F4820] transition-colors duration-150 font-medium"
           >
-            Koleksi
+            {relatedCollection.title}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-text-primary font-medium truncate max-w-[220px]">
+          <ChevronRight className="w-3.5 h-3.5 text-[#C29B4A]" />
+          <span className="text-[#1A1614] font-medium truncate max-w-[220px] sm:max-w-md">
             {product.title}
           </span>
         </nav>
@@ -498,19 +599,35 @@ export default function ProductDetailRoute() {
 
       {/* Main PDP Grid: Gallery (Left) & Buy Box (Right) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Gallery (7 cols on lg - natural fluid vertical scroll) */}
-          <div className="lg:col-span-7 flex flex-col">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative">
+          {/* Left Column: Gallery (7 cols on lg) */}
+          <div
+            ref={leftColRef}
+            className={`lg:col-span-7 flex flex-col transition-all duration-300 ${
+              stickyColumn === 'left'
+                ? 'lg:sticky lg:top-24 lg:self-start'
+                : 'relative'
+            }`}
+          >
             <ProductGallery
               images={images}
               title={product.title}
               activeImageIndex={activeImageIndex}
               onSelectImage={setActiveImageIndex}
+              isExpanded={isGalleryExpanded}
+              onToggleExpand={setIsGalleryExpanded}
             />
           </div>
 
           {/* Right Column: Product Info & Commerce Controls (5 cols on lg) */}
-          <div className="lg:col-span-5 flex flex-col">
+          <div
+            ref={rightColRef}
+            className={`lg:col-span-5 flex flex-col transition-all duration-300 ${
+              stickyColumn === 'right'
+                ? 'lg:sticky lg:top-24 lg:self-start'
+                : 'relative'
+            }`}
+          >
             {/* Brand Heritage Kicker (Strictly 1 line on mobile & desktop) */}
             <div className="flex items-center gap-1.5 sm:gap-2 mb-2 whitespace-nowrap overflow-hidden">
               <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-accent-cognac font-medium shrink-0">
@@ -558,13 +675,13 @@ export default function ProductDetailRoute() {
               {/* Row 1: Quantity Capsule + Tambahkan ke Keranjang */}
               <div className="flex items-center gap-2.5 sm:gap-3">
                 {/* Quantity Capsule */}
-                <div className="flex items-center justify-between w-28 sm:w-32 h-12 sm:h-13 px-2 rounded-none border border-neutral-300 bg-canvas text-text-primary select-none shrink-0">
+                <div className="flex items-center justify-between w-28 sm:w-32 h-12 sm:h-13 px-2 rounded-none border border-[#DCD5C8] bg-[#FAF8F5] text-[#1A1614] select-none shrink-0">
                   <button
                     type="button"
                     disabled={quantity <= 1 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Kurangi jumlah"
-                    className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-[#EFECE6] transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -576,7 +693,7 @@ export default function ProductDetailRoute() {
                     disabled={quantity >= 99 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.min(99, q + 1))}
                     aria-label="Tambah jumlah"
-                    className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-[#EFECE6] transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -590,7 +707,7 @@ export default function ProductDetailRoute() {
                   onClick={handleAddToCart}
                   variant="outline"
                   size="lg"
-                  className="group flex-1 h-12 sm:h-13 rounded-none border border-neutral-900 bg-white text-neutral-900 hover:bg-neutral-900 hover:text-white hover:border-neutral-900 font-mono tracking-[0.15em] text-xs uppercase flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs"
+                  className="group flex-1 h-12 sm:h-13 rounded-none border border-[#1A1614] bg-transparent text-[#1A1614] hover:bg-[#1A1614] hover:text-[#FAF8F5] font-mono tracking-[0.2em] text-xs uppercase flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs active:scale-[0.99]"
                 >
                   <AtelierBagIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
                   <span>Tambahkan ke Keranjang</span>
@@ -605,7 +722,7 @@ export default function ProductDetailRoute() {
                 onClick={handleBuyNow}
                 variant="primary"
                 size="lg"
-                className="w-full h-12 sm:h-13 bg-accent-cognac hover:bg-[#783915] text-white font-mono tracking-[0.15em] text-xs uppercase rounded-none shadow-md hover:shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full h-12 sm:h-13 bg-[#8F4820] hover:bg-[#783915] text-white font-mono tracking-[0.2em] text-xs uppercase rounded-none shadow-xs flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.99]"
               >
                 <Lock className="w-4 h-4 text-[#C29B4A]" />
                 <span>

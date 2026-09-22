@@ -209,10 +209,10 @@ export default function BlogIndexRoute() {
                   key={tag}
                   type="button"
                   onClick={() => handleTagSelect(tag)}
-                  className={`px-3.5 py-1.5 rounded-none text-xs font-mono uppercase tracking-wider transition-all duration-200 cursor-pointer shrink-0 ${
+                  className={`px-3.5 py-1.5 rounded-none text-xs font-mono uppercase tracking-[0.18em] transition-all duration-300 cursor-pointer shrink-0 border ${
                     isActive
-                      ? 'bg-neutral-900 text-white'
-                      : 'bg-neutral-200/60 hover:bg-neutral-200 text-neutral-700'
+                      ? 'bg-[#1A1614] text-[#FAF8F5] border-[#1A1614]'
+                      : 'bg-[#FAF8F5] text-neutral-700 border-[#DCD5C8] hover:border-[#1A1614]'
                   }`}
                 >
                   {tag === 'Semua' ? 'Semua Topik' : `#${tag}`}
@@ -282,10 +282,10 @@ export default function BlogIndexRoute() {
                         <span className="text-neutral-300">•</span>
                         <Link
                           to={`/blogs/${blogHandle}/${article.handle}`}
-                          className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-neutral-900 group-hover:text-accent-cognac transition-colors font-medium"
+                          className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#1A1614] group-hover:text-[#8F4820] transition-colors font-medium"
                         >
-                          <span>Baca</span>
-                          <ArrowRight className="w-3 h-3 text-accent-cognac" />
+                          <span>Baca Catatan</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
                       </div>
                     </div>
@@ -293,7 +293,7 @@ export default function BlogIndexRoute() {
                     {/* Right Thumbnail Image - No border, no box shadow */}
                     <Link
                       to={`/blogs/${blogHandle}/${article.handle}`}
-                      className="w-24 h-20 sm:w-36 sm:h-28 lg:w-44 lg:h-32 shrink-0 rounded-none overflow-hidden bg-[#F5F2ED] block group-hover:opacity-95 transition-opacity"
+                      className="w-24 h-20 sm:w-36 sm:h-28 lg:w-44 lg:h-32 shrink-0 rounded-none overflow-hidden bg-[#F5F2ED] border border-[#DCD5C8] block group-hover:opacity-95 transition-opacity"
                     >
                       {article.image ? (
                         <img
@@ -321,11 +321,11 @@ export default function BlogIndexRoute() {
             <button
               type="button"
               onClick={() => setVisibleCount((c) => c + 10)}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-none bg-neutral-900 hover:bg-accent-cognac text-white text-xs font-mono uppercase tracking-[0.16em] transition-all duration-300 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-none border border-[#1A1614] bg-transparent hover:bg-[#1A1614] text-[#1A1614] hover:text-[#FAF8F5] text-xs font-mono uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer shadow-xs active:scale-[0.99]"
             >
               <span>Muat Tulisan Lainnya</span>
-              <span className="text-[#E5BA82] font-semibold">({remainingCount})</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#E5BA82]" />
+              <span className="text-[#8F4820] group-hover:text-[#C29B4A] font-semibold">({remainingCount})</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A]" />
             </button>
             <span className="text-[11px] font-mono text-neutral-400 mt-2.5">
               Menampilkan {displayedArticles.length} dari {filteredArticles.length} esai kriya

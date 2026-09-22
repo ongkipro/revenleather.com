@@ -10,21 +10,21 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 export const baseButtonStyles =
-  'inline-flex items-center justify-center font-mono uppercase tracking-wider text-xs rounded-none transition-all duration-200 select-none outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac disabled:opacity-50 disabled:pointer-events-none active:scale-[0.99] cursor-pointer';
+  'inline-flex items-center justify-center font-mono uppercase tracking-[0.2em] text-xs rounded-none transition-all duration-300 select-none outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer';
 
 export const buttonVariants = {
   primary:
-    'bg-text-primary text-text-inverse hover:bg-accent-cognac transition-colors',
+    'bg-[#1C1917] text-white hover:bg-accent-cognac transition-colors',
   secondary:
-    'bg-surface text-text-primary border border-border-strong hover:bg-surface-elevated transition-colors',
+    'bg-[#FAF8F5] text-text-primary border border-[#DCD5C8] hover:border-[#1C1917] transition-colors',
   outline:
-    'border border-border-subtle bg-transparent text-text-primary hover:border-text-primary hover:text-text-primary transition-colors',
+    'border border-[#1C1917] bg-transparent text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF8F5] transition-all duration-300',
   ghost:
     'bg-transparent text-text-secondary hover:text-text-primary hover:bg-black/5 transition-colors',
   dark:
-    'bg-surface-dark text-text-inverse hover:bg-accent-cognac border border-white/10 transition-colors',
+    'bg-[#0E0C0A] text-white hover:bg-accent-cognac border border-white/15 transition-colors',
   brass:
-    'bg-accent-brass text-text-primary hover:bg-[#b38a38] font-medium transition-colors',
+    'bg-[#C29B4A] text-[#1C1917] hover:bg-[#D4AC5B] font-medium transition-colors',
 };
 
 export const buttonSizes = {

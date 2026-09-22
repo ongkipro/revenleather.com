@@ -361,7 +361,7 @@ export default function ArticleRoute() {
 
           <Link
             to="/pages/tentang-kami"
-            className="px-4 py-2 rounded-none border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors text-xs font-mono uppercase tracking-wider shrink-0"
+            className="px-5 py-2.5 rounded-none border border-[#1A1614] text-[#1A1614] hover:bg-[#1A1614] hover:text-[#FAF8F5] transition-all duration-300 text-xs font-mono uppercase tracking-[0.2em] shrink-0"
           >
             Profil Atelier
           </Link>
@@ -370,23 +370,21 @@ export default function ArticleRoute() {
 
       {/* 2. RELATED ARTICLES SECTION - 3 Articles Styled Exactly Like Homepage */}
       {relatedArticles.length > 0 && (
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20 pt-10 sm:pt-14 border-t border-neutral-200/60">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20 pt-10 sm:pt-14 border-t border-[#DCD5C8]/80">
           <div className="flex items-end justify-between mb-8 sm:mb-10 gap-4">
             <div className="space-y-1">
-              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-accent-cognac font-medium block">
-                Journal &amp; Chronicles • Further Reading
-              </span>
               <h3 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-neutral-900">
                 Bacaan Kriya Terkait
               </h3>
+              <div className="w-10 h-px bg-[#C29B4A]/60 mt-2" />
             </div>
 
             <Link
               to={`/blogs/${blogHandle}`}
-              className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac transition-colors pb-0.5 border-b border-neutral-900/20 hover:border-accent-cognac shrink-0"
+              className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#1A1614] hover:text-[#8F4820] transition-colors shrink-0"
             >
               <span>Semua Esai</span>
-              <ArrowRight className="w-3.5 h-3.5 text-accent-cognac transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
 
@@ -406,7 +404,7 @@ export default function ArticleRoute() {
                 >
                   <Link
                     to={`/blogs/${blogHandle}/${rel.handle}`}
-                    className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#F5F2ED] block mb-3"
+                    className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#F5F2ED] border border-[#DCD5C8] block mb-3"
                   >
                     {rel.image ? (
                       <img
@@ -421,18 +419,16 @@ export default function ArticleRoute() {
                       </div>
                     )}
                     <div className="absolute top-3 left-3 z-10">
-                      <span className="text-[10px] font-mono tracking-wider text-[#E5BA82] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-none uppercase font-medium">
+                      <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#1A1614] bg-[#FAF8F5]/95 backdrop-blur-xs px-2.5 py-1 border border-[#DCD5C8] font-medium shadow-xs">
                         #{primaryRelTag}
                       </span>
                     </div>
                   </Link>
 
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-400 mb-1.5">
-                    <Calendar className="w-3 h-3 text-[#C29B4A]" />
+                  <div className="flex items-center gap-2 text-[10px] font-mono tracking-widest text-[#8F4820] uppercase mb-1.5 font-medium">
                     <span>{dateStr}</span>
-                    <span>•</span>
-                    <Clock className="w-3 h-3 text-[#C29B4A]" />
-                    <span>4 min baca</span>
+                    <span className="text-[#A69B89]">•</span>
+                    <span>4 MIN BACA</span>
                   </div>
 
                   <h4 className="font-serif text-base sm:text-lg font-normal text-neutral-900 group-hover:text-accent-cognac transition-colors line-clamp-2 leading-snug mb-1.5">
@@ -446,13 +442,13 @@ export default function ArticleRoute() {
                       'Pelajari panduan komparasi mendalam seputar karakter kriya kulit sapi asli Nusantara.'}
                   </p>
 
-                  <div>
+                  <div className="pt-2 border-t border-[#DCD5C8]/40">
                     <Link
                       to={`/blogs/${blogHandle}/${rel.handle}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-900 group-hover:text-accent-cognac transition-colors font-medium"
+                      className="inline-flex items-center justify-between w-full font-mono text-[11px] uppercase tracking-[0.2em] text-[#1A1614] group-hover:text-[#8F4820] transition-colors font-medium"
                     >
-                      <span>Baca Esai</span>
-                      <ArrowRight className="w-3 h-3 text-[#C29B4A] transition-transform group-hover:translate-x-1" />
+                      <span>Baca Catatan</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </article>

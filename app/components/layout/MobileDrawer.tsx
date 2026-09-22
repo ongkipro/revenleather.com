@@ -163,7 +163,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             </Link>
 
             <Link
-              to="/#craftsmanship"
+              to="/pages/kisah-kami"
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] pt-2 animate-mobile-reveal delay-200 ${theme.secondaryLink}`}
             >
@@ -171,11 +171,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             </Link>
 
             <Link
-              to="/#features"
+              to="/pages/keahlian-dan-material"
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-250 ${theme.secondaryLink}`}
             >
-              Karakter &amp; Durabilitas Kulit
+              Material &amp; Craftsmanship
             </Link>
 
             <Link

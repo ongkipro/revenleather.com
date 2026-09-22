@@ -2,7 +2,7 @@ import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Form} from 'react-router';
 import {Search} from 'lucide-react';
-import {ProductCard} from '~/components/product/ProductCard';
+import {ProductGrid} from '~/components/collection/ProductGrid';
 import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {ProductCardFragment} from 'storefrontapi.generated';
@@ -57,6 +57,23 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 export default function SearchRoute() {
   const {searchTerm, products} = useLoaderData<typeof loader>();
 
+  const PAGE_SIZE = 8;
+  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
+
+  React.useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [searchTerm]);
+
+  const visibleProducts = React.useMemo(() => {
+    return products.slice(0, visibleCount);
+  }, [products, visibleCount]);
+
+  const hasMore = visibleCount < products.length;
+
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, products.length));
+  };
+
   return (
     <div className="min-h-screen bg-canvas py-8 md:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,11 +90,11 @@ export default function SearchRoute() {
               name="q"
               defaultValue={searchTerm}
               placeholder="Cari clutch, sling bag, dompet, jenis kulit..."
-              className="w-full bg-surface border border-neutral-300 rounded-none pl-12 pr-28 py-3.5 text-xs font-mono text-text-primary focus:outline-none focus:border-accent-cognac shadow-xs"
+              className="w-full bg-[#FAF8F5] border border-[#DCD5C8] rounded-none pl-12 pr-28 py-3.5 text-xs font-mono text-[#1A1614] focus:outline-none focus:border-[#8F4820] shadow-2xs transition-colors"
             />
             <button
               type="submit"
-              className="absolute right-2 px-5 py-2 rounded-none bg-accent-cognac text-white font-mono uppercase tracking-wider text-xs hover:bg-[#783915] transition-colors cursor-pointer"
+              className="absolute right-2 px-5 py-2 rounded-none bg-[#1A1614] text-[#FAF8F5] hover:bg-[#8F4820] font-mono uppercase tracking-[0.2em] text-xs transition-colors duration-300 cursor-pointer active:scale-[0.98]"
             >
               Cari
             </button>
@@ -87,17 +104,18 @@ export default function SearchRoute() {
         {/* Results */}
         {searchTerm && products.length > 0 && (
           <div>
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-border-subtle text-sm">
-              <span className="font-medium text-text-primary">
-                Menemukan {products.length} produk untuk &ldquo;{searchTerm}&rdquo;
+            <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#DCD5C8] text-xs font-mono uppercase tracking-[0.2em]">
+              <span className="text-[#1A1614]">
+                Menemukan {products.length} Mahakarya untuk &ldquo;{searchTerm}&rdquo;
               </span>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <ProductGrid
+              products={visibleProducts}
+              totalCount={products.length}
+              hasMore={hasMore}
+              onLoadMore={handleLoadMore}
+            />
           </div>
         )}
 

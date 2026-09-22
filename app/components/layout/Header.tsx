@@ -104,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* 2. Our Story */}
               <Link
-                to="/#craftsmanship"
+                to="/pages/kisah-kami"
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
                 className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
               >
@@ -113,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* 3. Craftsmanship */}
               <Link
-                to="/#features"
+                to="/pages/keahlian-dan-material"
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
                 className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
               >
