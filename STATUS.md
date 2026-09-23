@@ -6,7 +6,7 @@
 **Shopify Core Store**: `euzdfv-ur.myshopify.com`  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
 **Last Updated**: 2026-09-23  
-**Latest Commit**: `5db0e5c` (pushed to `origin/main`)  
+**Latest Commit**: `4b1c96c` (pushed to `origin/main`)  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---
@@ -17,13 +17,13 @@
 | :--- | :--- | :--- | :--- |
 | **TypeScript Typecheck** | 0 compilation errors across routes & components | `npm run typecheck` | 🟢 **PASS (0 errors)** |
 | **Production Build** | Rolldown/Vite client + Oxygen worker SSR bundle | `npm run build` | 🟢 **PASS (Clean Bundle)** |
-| **Edge Deployment** | Continuous delivery on push to `main` | `GitHub Actions (Run 35771602917)` | 🟢 **PASS (Oxygen Live)** |
-| **Dev Server** | HMR active on `localhost:3002` | `shopify hydrogen dev` | 🟢 **RUNNING** |
+| **Edge Deployment** | Continuous delivery on push to `main` | `GitHub Actions (Run 35819362414)` | 🟢 **PASS (Oxygen Live)** |
+| **Dev Server** | HMR active on `localhost:3000` | `shopify hydrogen dev` | 🟢 **RUNNING** |
 | **Live Route Health** | HTTP 200 OK across Home, Collections, PDP, Blog, Pages | `curl -I https://revenleather.com/*` | 🟢 **PASS (HTTP 200)** |
 | **Structured Data** | Schema.org JSON-LD (Product, Article, Collection, Org) | Google Rich Results / Schema Validator | 🟢 **PASS (Valid)** |
 | **Title Conventions** | Pure hyphen `-` separator (`[Title] - Reven Leather`) | Automated route inspection | 🟢 **PASS (Zero pipes)** |
 | **Content Integrity** | Pure Markdown with zero raw HTML tags | Automated regex scan in `content/` | 🟢 **PASS (0 HTML tags)** |
-| **Git Remote Sync** | `main` branch pushed to `origin` | `git push origin main` | 🟢 **SYNCED (`e0f69d3`)** |
+| **Git Remote Sync** | `main` branch pushed to `origin` | `git push origin main` | 🟢 **SYNCED (`4b1c96c`)** |
 
 ---
 
