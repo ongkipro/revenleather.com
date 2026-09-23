@@ -239,8 +239,6 @@ export default function PageRoute() {
             <Home className="w-3.5 h-3.5 stroke-[1.75]" />
           </Link>
           <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
-          <span className="text-[#8C867E] shrink-0">Tentang Kami</span>
-          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
           <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">{title}</span>
         </nav>
 
