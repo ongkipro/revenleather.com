@@ -2,10 +2,8 @@ import React, {useState, useEffect, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Link} from 'react-router';
 import {
-  Home,
   Calendar,
   Clock,
-  ChevronRight,
   ArrowLeft,
   ArrowRight,
   Share2,
@@ -15,6 +13,7 @@ import {
   Copy,
   MessageCircle,
 } from 'lucide-react';
+import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateBreadcrumbSchema} from '~/lib/seo';
 import {ProductCard} from '~/components/product/ProductCard';
@@ -312,30 +311,13 @@ export default function ArticleRoute() {
       {/* 1. NARROW READING CONTAINER - Medium Ergonomic Measure max-w-[700px] */}
       <div className="max-w-[700px] mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-6 sm:mb-8"
-        >
-          <Link
-            to="/"
-            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
-            aria-label="Beranda"
-            title="Beranda"
-          >
-            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
-          </Link>
-          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
-          <Link
-            to={`/blogs/${blogHandle}`}
-            className="hover:text-[#8F4820] transition-colors duration-150 shrink-0 font-medium"
-          >
-            Jurnal
-          </Link>
-          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
-          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">
-            {article.title}
-          </span>
-        </nav>
+        <Breadcrumb
+          className="mb-6 sm:mb-8"
+          items={[
+            {label: 'Jurnal', to: `/blogs/${blogHandle}`},
+            {label: article.title},
+          ]}
+        />
 
         {/* Medium-style Article Header */}
         <header className="space-y-3 mb-6 sm:mb-8">

@@ -12,9 +12,8 @@ import {ProductAccordions} from '~/components/product/ProductAccordions';
 import {Price} from '~/components/ui/Price';
 import {Button} from '~/components/ui/Button';
 import {Badge} from '~/components/ui/Badge';
+import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {
-  Home,
-  ChevronRight,
   ShieldCheck,
   Check,
   Minus,
@@ -641,31 +640,18 @@ export default function ProductDetailRoute() {
     <div className="min-h-screen bg-white">
       <StructuredData schema={[productSchema as any, breadcrumbSchema as any]} />
       {/* Breadcrumb Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 sm:py-6 select-none">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden"
-        >
-          <Link
-            to="/"
-            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
-            aria-label="Beranda"
-            title="Beranda"
-          >
-            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
-          </Link>
-          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
-          <Link
-            to={`/collections/${relatedCollection.handle}`}
-            className="hover:text-[#8F4820] transition-colors duration-150 font-medium shrink-0 truncate max-w-[110px] sm:max-w-[200px] md:max-w-none"
-          >
-            {relatedCollection.title}
-          </Link>
-          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
-          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">
-            {product.title}
-          </span>
-        </nav>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 sm:py-6">
+        <Breadcrumb
+          items={[
+            {
+              label: relatedCollection.title,
+              to: `/collections/${relatedCollection.handle}`,
+            },
+            {
+              label: product.title,
+            },
+          ]}
+        />
       </div>
 
       {/* Main PDP Grid: Gallery (Left) & Buy Box (Right) */}

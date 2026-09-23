@@ -4,6 +4,7 @@ import {useLoaderData} from 'react-router';
 import {ShieldCheck} from 'lucide-react';
 
 import {StructuredData} from '~/components/seo/StructuredData';
+import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -215,9 +216,10 @@ export default function PolicyRoute() {
   });
 
   return (
-    <div className="min-h-screen bg-canvas py-12 md:py-20">
+    <div className="min-h-screen bg-canvas py-8 md:py-14">
       <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />
         <div className="text-center mb-10">
           <div className="w-12 h-12 rounded-none bg-[#FAF8F5] border border-[#DCD5C8] flex items-center justify-center mx-auto mb-4 text-[#8F4820]">
             <ShieldCheck className="w-6 h-6 text-[#C29B4A]" />

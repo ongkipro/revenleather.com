@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 
 import {StructuredData} from '~/components/seo/StructuredData';
+import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -222,25 +223,11 @@ export default function PageRoute() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-12 sm:py-20 select-none">
+    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-14 select-none">
       <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-8 sm:mb-12"
-        >
-          <Link
-            to="/"
-            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
-            aria-label="Beranda"
-            title="Beranda"
-          >
-            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
-          </Link>
-          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
-          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">{title}</span>
-        </nav>
+        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />
 
         {/* Editorial Page Header - Pure Typography, No Frames */}
         <header className="mb-14 sm:mb-20 text-center sm:text-left border-b border-[#C29B4A]/25 pb-10 sm:pb-14">

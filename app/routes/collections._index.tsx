@@ -1,7 +1,8 @@
 import React, {useState, useMemo} from 'react';
 import type {MetaFunction} from 'react-router';
 import {Link} from 'react-router';
-import {Home, ChevronRight, ArrowRight, ShieldCheck, Award, PenTool, Truck, Sparkles} from 'lucide-react';
+import {ArrowRight, ShieldCheck, Award, PenTool, Truck, Sparkles} from 'lucide-react';
+import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';
 
@@ -89,24 +90,10 @@ export default function CollectionsIndexRoute() {
     <div className="flex flex-col min-h-screen bg-canvas select-none">
       <StructuredData schema={[collectionSchema as any, breadcrumbSchema as any]} />
       {/* 1. Page Header & Breadcrumb */}
-      <div className="relative bg-[#FAF8F5] border-b border-[#DCD5C8] py-10 md:py-16">
+      <div className="relative bg-[#FAF8F5] border-b border-[#DCD5C8] py-8 md:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs */}
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-6"
-          >
-            <Link
-              to="/"
-              className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
-              aria-label="Beranda"
-              title="Beranda"
-            >
-              <Home className="w-3.5 h-3.5 stroke-[1.75]" />
-            </Link>
-            <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
-            <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">Koleksi</span>
-          </nav>
+          <Breadcrumb className="mb-6" items={[{label: 'Koleksi'}]} />
 
           {/* Centered Classical Minimalist Header */}
           <div className="text-center max-w-2xl mx-auto">

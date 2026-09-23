@@ -2,11 +2,10 @@ import React, {useState, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Link} from 'react-router';
 import {
-  Home,
-  ChevronRight,
   ArrowRight,
   BookOpen,
 } from 'lucide-react';
+import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateBreadcrumbSchema} from '~/lib/seo';
 import {getOptimizedShopifyImage} from '~/lib/images';
@@ -197,21 +196,7 @@ export default function BlogIndexRoute() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-[#8C867E] whitespace-nowrap overflow-hidden mb-6 sm:mb-8"
-        >
-          <Link
-            to="/"
-            className="text-[#8C867E] hover:text-[#8F4820] transition-colors duration-150 shrink-0 flex items-center justify-center p-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
-            aria-label="Beranda"
-            title="Beranda"
-          >
-            <Home className="w-3.5 h-3.5 stroke-[1.75]" />
-          </Link>
-          <ChevronRight className="w-3 h-3 text-[#C29B4A]/80 shrink-0" strokeWidth={1.75} />
-          <span className="text-[#1A1614] font-medium truncate min-w-0 flex-1">Jurnal Atelier</span>
-        </nav>
+        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: 'Jurnal'}]} />
 
         {/* Minimalist Editorial Header - No Frame, No Card */}
         <header className="pb-6 sm:pb-8 mb-6 sm:mb-8 border-b border-neutral-200/60">

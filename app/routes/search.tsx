@@ -2,6 +2,7 @@ import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Form} from 'react-router';
 import {Search} from 'lucide-react';
+import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {ProductGrid} from '~/components/collection/ProductGrid';
 import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
@@ -94,6 +95,16 @@ export default function SearchRoute() {
   return (
     <div className="min-h-screen bg-canvas py-8 md:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Breadcrumb Navigation */}
+        <Breadcrumb
+          className="mb-6 sm:mb-8"
+          items={
+            searchTerm
+              ? [{label: 'Pencarian', to: '/search'}, {label: `"${searchTerm}"`}]
+              : [{label: 'Pencarian'}]
+          }
+        />
+
         {/* Search Header Form */}
         <div className="max-w-2xl mx-auto text-center mb-10">
           <h1 className="font-serif text-3xl sm:text-4xl text-text-primary font-normal mb-4">

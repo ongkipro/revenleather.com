@@ -58,7 +58,7 @@
 - [x] **Empty Cart Recovery**: 3 curated accessories (Saka Card Holder, Batara ID Card, Leather Balm) with **real Shopify variant IDs** for instant 1-click Add-to-Cart.
 - [x] **Predictive Search (`⌘K`)**: Debounced multi-entity autocomplete search with zero-result recovery suggestions.
 - [x] **Authoritative Checkout**: 1-click handoff directly to Shopify-hosted checkout preserving line attributes.
-- [x] **Single-Line Breadcrumbs with Home Icon**: Mobile breadcrumbs strictly constrained to 1 single line across all routes (`/products/*`, `/collections/*`, `/blogs/*`, `/pages/*`, `/cart`), replacing "Beranda" with Lucide `Home` icon, warm brass chevrons, and graceful text truncation.
+- [x] **Universal Precision Breadcrumbs**: Unified `Breadcrumb.tsx` component ensuring strict single-line constraint across all 9 site routes (`/products/*`, `/collections/*`, `/blogs/*`, `/pages/*`, `/policies/*`, `/search`, `/cart`), with pseudo-element touch targets (30x30px), uniform `px-4 sm:px-6 lg:px-8` grid alignment, WCAG AA contrast, and 1:1 parity with Google Schema JSON-LD.
 
 ### E. Header Navigation & Pages
 - [x] **Our Story**: Header link → `/pages/kisah-kami`
