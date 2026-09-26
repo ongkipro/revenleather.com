@@ -6,7 +6,7 @@
 **Shopify Core Store**: `euzdfv-ur.myshopify.com`  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
 **Last Updated**: 2026-09-26  
-**Latest Commit**: `e424dad` (pushed to `origin/main`)  
+**Latest Commit**: `9a0a825` (pushed to `origin/main`)  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---
