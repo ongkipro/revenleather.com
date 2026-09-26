@@ -2,7 +2,7 @@
 ## Project: Reven Leather Hydrogen Headless Flagship (`revenleather.com`)
 **Spec Authority**: [PRD.md](file:///Users/ongki/Projects/revenleather.com/PRD.md) • [DESIGN.md](file:///Users/ongki/Projects/revenleather.com/DESIGN.md)  
 **Shopify Store**: `euzdfv-ur.myshopify.com`  
-**Status**: All 51 Tasks Complete — Pending Oxygen Re-deploy  
+**Status**: All 52 Tasks Complete — Pending Oxygen Re-deploy  
 **Execution Standard**: Dotfiles `prd-taskbreaker` & `headless-shopify`  
 
 ---
@@ -916,6 +916,29 @@
 - **TEST Procedure**:
   - Verified on mobile viewports via SSR HTML curl and client rendering.
   - Confirmed `pnpm run typecheck` and `pnpm run build` pass with 0 errors.
+
+---
+
+### TASK-52: Google Site Verification & Advanced Search Engine Directives
+- **Status**: `[x] Completed`
+- **Primary Requirement**: `REQ-17`, `Technical SEO`
+- **Target Files**:
+  - `app/root.tsx`
+  - `app/routes/_index.tsx`
+  - `app/routes/sitemap[.]xml.tsx`
+- **Root Cause / Requirement**:
+  - Google Search Console domain ownership verification requires `<meta name="google-site-verification" content="goxiTorTMqkyDYNupzpBKq-3x5kLOV4m4DCHO9rTH2A" />` in the `<head>` section of the site's initial SSR HTML.
+  - Need to reinforce indexing directives for Googlebot (`max-snippet:-1, max-image-preview:large, max-video-preview:-1`) to unlock rich snippets.
+  - Clean XML sitemap formatting preventing empty rows when `lastmod` is absent.
+- **Implementation Blueprint**:
+  - Injected `google-site-verification` directly into `<head>` in `app/root.tsx` before `<Meta />` and `<Links />`, guaranteeing 100% presence in SSR output across all domain routes.
+  - Added enriched `robots` and `googlebot` meta tags in `app/routes/_index.tsx` to authorize Google rich search results.
+  - Refactored sitemap url generation in `app/routes/sitemap[.]xml.tsx` using filtered lines array to ensure strict and clean XML syntax without empty lines.
+- **Done when**: `npm run typecheck` and `npm run build` pass with 0 errors, verification tag verified in production SSR bundle.
+- **TEST Procedure**:
+  - Verified string in `dist/server/index.js` production build bundle.
+  - Verified XML output structure via Node test runner.
+  - Confirmed `npm run typecheck` and `npm run build` pass with 0 errors.
 
 
 

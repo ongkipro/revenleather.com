@@ -110,14 +110,15 @@ export async function loader({request, context}: LoaderFunctionArgs) {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allEntries
-  .map(
-    (entry) => `  <url>
-    <loc>${baseUrl}${entry.path}</loc>
-    ${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ''}
-    <changefreq>${entry.changefreq}</changefreq>
-    <priority>${entry.priority}</priority>
-  </url>`,
-  )
+  .map((entry) => {
+    const lines = [
+      `    <loc>${baseUrl}${entry.path}</loc>`,
+      entry.lastmod ? `    <lastmod>${entry.lastmod}</lastmod>` : null,
+      `    <changefreq>${entry.changefreq}</changefreq>`,
+      `    <priority>${entry.priority}</priority>`,
+    ].filter(Boolean);
+    return `  <url>\n${lines.join('\n')}\n  </url>`;
+  })
   .join('\n')}
 </urlset>`;
 

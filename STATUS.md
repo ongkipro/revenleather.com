@@ -5,8 +5,8 @@
 **Production URL**: [https://revenleather.com](https://revenleather.com)  
 **Shopify Core Store**: `euzdfv-ur.myshopify.com`  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
-**Last Updated**: 2026-09-23  
-**Latest Commit**: `91f8872` (pushed to `origin/main`)  
+**Last Updated**: 2026-09-26  
+**Latest Commit**: `e424dad` (pushed to `origin/main`)  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---
@@ -23,7 +23,7 @@
 | **Structured Data** | Schema.org JSON-LD (Product, Article, Collection, Org) | Google Rich Results / Schema Validator | 🟢 **PASS (Valid)** |
 | **Title Conventions** | Pure hyphen `-` separator (`[Title] - Reven Leather`) | Automated route inspection | 🟢 **PASS (Zero pipes)** |
 | **Content Integrity** | Pure Markdown with zero raw HTML tags | Automated regex scan in `content/` | 🟢 **PASS (0 HTML tags)** |
-| **Git Remote Sync** | `main` branch pushed to `origin` | `git push origin main` | 🟢 **SYNCED (`91f8872`)** |
+| **Git Remote Sync** | `main` branch pushed to `origin` | `git push origin main` | 🟢 **SYNCED (`e424dad`)** |
 
 ---
 
@@ -39,7 +39,8 @@
 - [x] **Authentic Artisan Branding**: Portrait of local craftsmen from workshop Bululawang, Malang.
 
 ### B. Technical SEO & Performance Engine
-- [x] **Dynamic XML Sitemap**: `/sitemap.xml` dynamically querying all 80 products and 20 articles with accurate `<lastmod>`.
+- [x] **Google Search Console Ownership**: Global `<meta name="google-site-verification" content="goxiTorTMqkyDYNupzpBKq-3x5kLOV4m4DCHO9rTH2A" />` in root SSR `<head>` with enriched `googlebot` indexing directives.
+- [x] **Dynamic XML Sitemap**: `/sitemap.xml` dynamically querying all 80 products and 20 articles with accurate `<lastmod>` and clean XML formatting.
 - [x] **Search Directives**: `/robots.txt` configured with strict crawler permissions.
 - [x] **JSON-LD Structured Data**: High-fidelity schemas for `Product`, `CollectionPage`, `Article`, `Organization`, `WebSite`, and `BreadcrumbList`.
 - [x] **Canonical URLs**: Dynamic `<link rel="canonical">` rendered across all pages.

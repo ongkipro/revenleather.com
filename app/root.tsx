@@ -75,6 +75,10 @@ export function Layout({children}: {children?: React.ReactNode}) {
           content="width=device-width, initial-scale=1.0, viewport-fit=cover"
         />
         <meta name="theme-color" content="#FAF8F5" />
+        <meta
+          name="google-site-verification"
+          content="goxiTorTMqkyDYNupzpBKq-3x5kLOV4m4DCHO9rTH2A"
+        />
         <meta name="format-detection" content="telephone=no" />
         <meta name="author" content="Reven Leather" />
         <meta name="publisher" content="Reven Leather" />
