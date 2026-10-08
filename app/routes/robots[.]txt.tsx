@@ -17,6 +17,7 @@ Disallow: /account
 Disallow: /checkout
 Disallow: /*?*filter=*
 Disallow: /search?*
+Disallow: /blogs
 Allow: /
 
 Sitemap: ${baseUrl}/sitemap.xml

@@ -86,6 +86,9 @@ export const CART_QUERY_FRAGMENT = `#graphql
     checkoutUrl
     totalQuantity
     note
+    buyerIdentity {
+      countryCode
+    }
     cost {
       subtotalAmount {
         amount
@@ -157,6 +160,9 @@ export const CART_MUTATE_FRAGMENT = `#graphql
     checkoutUrl
     totalQuantity
     note
+    buyerIdentity {
+      countryCode
+    }
     cost {
       subtotalAmount {
         amount

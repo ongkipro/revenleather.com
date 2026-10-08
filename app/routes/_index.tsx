@@ -6,12 +6,10 @@ import {BestsellerTabs} from '~/components/home/BestsellerTabs';
 import {ScrollingHeroImages} from '~/components/home/ScrollingHeroImages';
 import {TrustBento} from '~/components/home/TrustBento';
 import {PatinaShowcase} from '~/components/home/PatinaShowcase';
-import {JournalSection} from '~/components/home/JournalSection';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateOrganizationSchema, generateWebSiteSchema} from '~/lib/seo';
 import type {ProductCardFragment} from 'storefrontapi.generated';
-import type {ArticleItem} from '~/components/home/JournalSection';
 
 export const meta: MetaFunction = () => {
   const title = 'Reven Leather - Handcrafted Full-Grain Leather Goods';
@@ -59,31 +57,6 @@ const HOME_QUERY = `#graphql
         ...ProductCard
       }
     }
-    blog(handle: "jurnal") {
-      id
-      title
-      handle
-      articles(first: 3, sortKey: PUBLISHED_AT, reverse: true) {
-        nodes {
-          id
-          title
-          handle
-          publishedAt
-          excerpt
-          tags
-          image {
-            id
-            url
-            altText
-            width
-            height
-          }
-          authorV2 {
-            name
-          }
-        }
-      }
-    }
   }
   ${PRODUCT_CARD_FRAGMENT}
 ` as const;
@@ -100,13 +73,11 @@ export async function loader({context}: LoaderFunctionArgs) {
 
   return {
     products: (data?.products?.nodes || []) as ProductCardFragment[],
-    articles: (data?.blog?.articles?.nodes || []) as ArticleItem[],
-    blogHandle: data?.blog?.handle || 'jurnal',
   };
 }
 
 export default function IndexRoute() {
-  const {products, articles, blogHandle} = useLoaderData<typeof loader>();
+  const {products} = useLoaderData<typeof loader>();
 
   return (
     <div className="flex flex-col w-full">
@@ -122,7 +93,6 @@ export default function IndexRoute() {
       <ScrollingHeroImages />
       <TrustBento />
       <PatinaShowcase />
-      <JournalSection articles={articles} blogHandle={blogHandle} />
     </div>
   );
 }

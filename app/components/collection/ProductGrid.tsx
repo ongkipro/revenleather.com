@@ -40,7 +40,7 @@ export function ProductGrid({
           {displayTotal > products.length && (
             <div className="mb-3.5 flex flex-col items-center">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#A69B89]">
-                Menampilkan {products.length} dari {displayTotal} Mahakarya
+                Showing {products.length} of {displayTotal} creations
               </span>
               {/* Minimalist parchment progress bar without border */}
               <div className="w-36 h-0.5 bg-[#E8E2D8] mt-2 overflow-hidden">
@@ -64,7 +64,7 @@ export function ProductGrid({
             disabled={isLoadingMore}
             className="group inline-flex items-center gap-2.5 py-3 px-6 text-xs font-mono uppercase tracking-[0.25em] text-[#1A1614] hover:text-[#8F4820] bg-transparent border-0 border-none transition-all duration-300 cursor-pointer select-none active:scale-[0.98] disabled:opacity-60"
           >
-            <span>{isLoadingMore ? 'Memuat Mahakarya...' : 'Muat Lebih Banyak'}</span>
+            <span>{isLoadingMore ? 'Loading Creations...' : 'Load More'}</span>
             {isLoadingMore ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C29B4A]" />
             ) : (
@@ -79,7 +79,7 @@ export function ProductGrid({
         <div className="mt-14 sm:mt-18 flex flex-col items-center justify-center text-center select-none">
           <div className="w-1.5 h-1.5 rotate-45 bg-[#C29B4A]/60 mb-2.5" />
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A69B89]">
-            Semua {displayTotal} Mahakarya Telah Ditampilkan
+            All {displayTotal} creations presented
           </p>
         </div>
       )}

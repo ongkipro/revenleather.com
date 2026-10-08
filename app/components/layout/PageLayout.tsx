@@ -9,6 +9,8 @@ export interface PageLayoutProps {
   cartQuantity?: number;
   onOpenCart?: () => void;
   onOpenSearch?: () => void;
+  country?: string;
+  availableCountries?: any[];
 }
 
 export const PageLayout: React.FC<PageLayoutProps> = ({
@@ -16,6 +18,8 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   cartQuantity = 0,
   onOpenCart,
   onOpenSearch,
+  country = 'US',
+  availableCountries,
 }) => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
@@ -31,11 +35,13 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
 
       <main className="flex-1 flex flex-col">{children}</main>
 
-      <Footer />
+      <Footer country={country} availableCountries={availableCountries} />
 
       <MobileDrawer
         isOpen={isMobileNavOpen}
         onClose={() => setIsMobileNavOpen(false)}
+        country={country}
+        availableCountries={availableCountries}
       />
     </div>
   );

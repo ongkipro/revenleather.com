@@ -83,7 +83,17 @@ const SERVICE_LINKS = [
   },
 ];
 
-export const Footer: React.FC = () => {
+import {CountrySelector} from './CountrySelector';
+
+export interface FooterProps {
+  country?: string;
+  availableCountries?: any[];
+}
+
+export const Footer: React.FC<FooterProps> = ({
+  country = 'US',
+  availableCountries,
+}) => {
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     collections: false,
     services: false,
@@ -319,8 +329,26 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Localization & Global Commerce Banner */}
+        <div className="pt-8 pb-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono text-neutral-400">Shipping To:</span>
+            <CountrySelector
+              currentCountry={country}
+              availableCountries={availableCountries}
+              isDark={true}
+            />
+          </div>
+
+          <div className="flex items-center gap-4 text-xs font-mono text-neutral-400">
+            <span>Global Express Delivery</span>
+            <span className="text-neutral-700">•</span>
+            <span>Shopify Payments Multi-Currency</span>
+          </div>
+        </div>
+
         {/* Bottom Legal Policies & Copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs md:text-xs text-neutral-400 font-light">
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs md:text-xs text-neutral-400 font-light">
           <p>© 2026 REVEN LEATHER. CV REVEN KREATIF INDUSTRI.</p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs md:text-[11px] text-neutral-400">
             <Link to="/policies/privacy-policy" className="hover:text-white transition-colors">

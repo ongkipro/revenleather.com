@@ -51,15 +51,76 @@ export function links() {
   ];
 }
 
+const ROOT_LOCALIZATION_QUERY = `#graphql
+  query RootLocalization(
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    localization {
+      country {
+        isoCode
+        name
+        currency {
+          isoCode
+          name
+          symbol
+        }
+      }
+      availableCountries {
+        isoCode
+        name
+        currency {
+          isoCode
+          name
+          symbol
+        }
+      }
+    }
+  }
+` as const;
+
 export async function loader({context}: {context: any}) {
   const {storefront, env, cart} = context;
 
-  // Defer cart load
-  const cartPromise = cart.get();
+  const [cartData, localizationData] = await Promise.all([
+    cart.get(),
+    storefront
+      .query(ROOT_LOCALIZATION_QUERY, {
+        variables: {
+          country: storefront.i18n.country,
+          language: storefront.i18n.language,
+        },
+        cache: storefront.CacheShort(),
+      })
+      .catch((e: any) => {
+        console.error('Failed to load root localization:', e);
+        return null;
+      }),
+  ]);
+
+  let finalCart = cartData;
+  if (
+    cartData?.id &&
+    cartData?.buyerIdentity?.countryCode &&
+    cartData.buyerIdentity.countryCode !== storefront.i18n.country
+  ) {
+    try {
+      const updated = await cart.updateBuyerIdentity({
+        countryCode: storefront.i18n.country,
+      });
+      if (updated?.cart) {
+        finalCart = updated.cart;
+      }
+    } catch (e) {
+      console.error('Failed to sync cart buyer identity country:', e);
+    }
+  }
 
   return {
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
-    cart: await cartPromise,
+    cart: finalCart,
+    country: storefront.i18n.country,
+    localization: localizationData?.localization || null,
   };
 }
 
@@ -170,6 +231,8 @@ export default function App() {
       cartQuantity={cartQuantity}
       onOpenCart={() => setIsCartOpen(true)}
       onOpenSearch={() => setIsSearchOpen(true)}
+      country={data?.country}
+      availableCountries={data?.localization?.availableCountries}
     >
       <Outlet />
       <CartDrawer

@@ -9,13 +9,21 @@ import {
 import {ACCOUNT_URL} from '~/lib/domain';
 import {Drawer, DrawerContent} from '~/components/ui/Drawer';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
+import {CountrySelector} from './CountrySelector';
 
 export interface MobileDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  country?: string;
+  availableCountries?: any[];
 }
 
-export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => {
+export const MobileDrawer: React.FC<MobileDrawerProps> = ({
+  isOpen,
+  onClose,
+  country = 'US',
+  availableCountries,
+}) => {
   const location = useLocation();
   const isHome = location.pathname === '/' || location.pathname === '';
 
@@ -253,6 +261,16 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* Shipping Destination & Currency Selector */}
+          <div className="pt-4 pb-6 border-t border-black/[0.08] dark:border-white/10 animate-mobile-reveal delay-250 flex items-center justify-between">
+            <span className={`text-xs font-mono ${theme.guaranteeDesc}`}>Shipping To:</span>
+            <CountrySelector
+              currentCountry={country}
+              availableCountries={availableCountries}
+              isDark={isHome}
+            />
           </div>
         </div>
 
