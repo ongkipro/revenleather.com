@@ -45,6 +45,9 @@ interface FilterDrawerProps {
   onFilterChange: (filters: FilterValues) => void;
   onReset: () => void;
   totalFilteredCount: number;
+  currencyCode?: string;
+  minPriceLimit?: number;
+  maxPriceLimit?: number;
 }
 
 export function FilterDrawer({
@@ -52,6 +55,9 @@ export function FilterDrawer({
   onFilterChange,
   onReset,
   totalFilteredCount,
+  currencyCode = 'USD',
+  minPriceLimit = 0,
+  maxPriceLimit = 200,
 }: FilterDrawerProps) {
   const [isOpen, setIsOpen] = React.useState(false);
   const [localFilters, setLocalFilters] = React.useState<FilterValues>(filters);
@@ -103,7 +109,7 @@ export function FilterDrawer({
     const defaultFilters: FilterValues = {
       leatherTypes: [],
       colors: [],
-      priceRange: [0, 200],
+      priceRange: [minPriceLimit, maxPriceLimit],
       sort: 'featured',
     };
     setLocalFilters(defaultFilters);
@@ -114,7 +120,7 @@ export function FilterDrawer({
   const activeCount =
     filters.leatherTypes.length +
     filters.colors.length +
-    (filters.priceRange[0] > 0 || filters.priceRange[1] < 200 ? 1 : 0);
+    (filters.priceRange[0] > minPriceLimit || filters.priceRange[1] < maxPriceLimit ? 1 : 0);
 
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
@@ -252,14 +258,14 @@ export function FilterDrawer({
               </h4>
             </div>
             <div className="flex items-center justify-between text-xs text-[#1A1614] font-mono tracking-wider mb-3">
-              <span>{formatMoney(localFilters.priceRange[0], 'USD')}</span>
+              <span>{formatMoney(localFilters.priceRange[0], currencyCode)}</span>
               <span className="text-[#A69B89]">—</span>
-              <span>{formatMoney(localFilters.priceRange[1], 'USD')}</span>
+              <span>{formatMoney(localFilters.priceRange[1], currencyCode)}</span>
             </div>
             <Slider
-              min={0}
-              max={200}
-              step={5}
+              min={minPriceLimit}
+              max={maxPriceLimit}
+              step={maxPriceLimit > 10000 ? 25000 : maxPriceLimit > 1000 ? 50 : 5}
               value={localFilters.priceRange}
               onValueChange={handlePriceChange}
               className="py-2"

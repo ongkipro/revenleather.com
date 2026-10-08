@@ -88,13 +88,13 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <nav className="hidden lg:flex items-center gap-7 xl:gap-8 text-sm font-medium tracking-wide">
-              {/* 1. Catalogue + Mega Menu */}
+              {/* 1. Shop + Mega Menu */}
               <button
                 onMouseEnter={() => setIsMegaMenuOpen(true)}
                 onClick={() => setIsMegaMenuOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 ${navActiveColor} transition-colors py-1 cursor-pointer outline-none font-medium`}
               >
-                <span>Catalogue</span>
+                <span>Shop</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     isDarkNav ? 'text-[#C29B4A]' : 'text-text-muted'
@@ -102,16 +102,7 @@ export const Header: React.FC<HeaderProps> = ({
                 />
               </button>
 
-              {/* 2. Our Heritage */}
-              <Link
-                to="/pages/our-heritage"
-                onMouseEnter={() => setIsMegaMenuOpen(false)}
-                className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
-              >
-                Our Heritage
-              </Link>
-
-              {/* 3. Craftsmanship */}
+              {/* 2. Craftsmanship */}
               <Link
                 to="/pages/materials-craftsmanship"
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
@@ -120,22 +111,13 @@ export const Header: React.FC<HeaderProps> = ({
                 Craftsmanship
               </Link>
 
-              {/* 4. Leather Care */}
+              {/* 3. Heritage */}
               <Link
-                to="/pages/leather-care"
+                to="/pages/our-heritage"
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
                 className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
               >
-                Leather Care
-              </Link>
-
-              {/* 5. Contact Us */}
-              <Link
-                to="/pages/contact-us"
-                onMouseEnter={() => setIsMegaMenuOpen(false)}
-                className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
-              >
-                Contact
+                Heritage
               </Link>
             </nav>
           </div>

@@ -6,9 +6,15 @@ export const PRODUCT_CARD_FRAGMENT = `#graphql
     title
     handle
     vendor
+    description
+    tags
     availableForSale
     priceRange {
       minVariantPrice {
+        amount
+        currencyCode
+      }
+      maxVariantPrice {
         amount
         currencyCode
       }

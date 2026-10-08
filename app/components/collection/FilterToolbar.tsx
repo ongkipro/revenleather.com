@@ -14,6 +14,9 @@ interface FilterToolbarProps {
   filters: FilterValues;
   onFilterChange: (filters: FilterValues) => void;
   onReset: () => void;
+  currencyCode?: string;
+  minPriceLimit?: number;
+  maxPriceLimit?: number;
 }
 
 export function FilterToolbar({
@@ -23,6 +26,9 @@ export function FilterToolbar({
   filters,
   onFilterChange,
   onReset,
+  currencyCode = 'USD',
+  minPriceLimit = 0,
+  maxPriceLimit = 200,
 }: FilterToolbarProps) {
   const [isSortOpen, setIsSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
@@ -50,8 +56,8 @@ export function FilterToolbar({
   const hasActiveFilters =
     filters.leatherTypes.length > 0 ||
     filters.colors.length > 0 ||
-    filters.priceRange[0] > 0 ||
-    filters.priceRange[1] < 200;
+    filters.priceRange[0] > minPriceLimit ||
+    filters.priceRange[1] < maxPriceLimit;
 
   const currentSort = SORT_OPTIONS.find((s) => s.id === filters.sort) || SORT_OPTIONS[0];
 
@@ -72,7 +78,7 @@ export function FilterToolbar({
   const resetPrice = () => {
     onFilterChange({
       ...filters,
-      priceRange: [0, 200],
+      priceRange: [minPriceLimit, maxPriceLimit],
     });
   };
 
@@ -100,6 +106,9 @@ export function FilterToolbar({
               onFilterChange={onFilterChange}
               onReset={onReset}
               totalFilteredCount={filteredCount}
+              currencyCode={currencyCode}
+              minPriceLimit={minPriceLimit}
+              maxPriceLimit={maxPriceLimit}
             />
 
             {/* Custom Luxury Sort Dropdown */}
@@ -189,14 +198,14 @@ export function FilterToolbar({
             ))}
 
             {/* Price badge */}
-            {(filters.priceRange[0] > 0 || filters.priceRange[1] < 200) && (
+            {(filters.priceRange[0] > minPriceLimit || filters.priceRange[1] < maxPriceLimit) && (
               <button
                 type="button"
                 onClick={resetPrice}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none font-mono text-[10px] uppercase tracking-wider bg-[#FAF8F5] border border-[#DCD5C8] text-[#1A1614] hover:border-[#8F4820] transition-colors cursor-pointer shadow-2xs"
               >
                 <span>
-                  {formatMoney(filters.priceRange[0], 'USD')} - {formatMoney(filters.priceRange[1], 'USD')}
+                  {formatMoney(filters.priceRange[0], currencyCode)} - {formatMoney(filters.priceRange[1], currencyCode)}
                 </span>
                 <X className="w-3 h-3 text-[#A69B89] hover:text-[#8F4820]" />
               </button>

@@ -176,16 +176,41 @@ export default function CollectionRoute() {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const currencyCode = products[0]?.priceRange?.minVariantPrice?.currencyCode || 'USD';
+
+  // Compute dynamic price range bounds from loaded products
+  const {minPriceBound, maxPriceBound} = React.useMemo(() => {
+    if (!products || products.length === 0) return {minPriceBound: 0, maxPriceBound: 200};
+    let min = Infinity;
+    let max = -Infinity;
+    for (const p of products) {
+      const pMin = parseFloat(p.priceRange?.minVariantPrice?.amount || '0');
+      const pMax = parseFloat(p.priceRange?.maxVariantPrice?.amount || p.priceRange?.minVariantPrice?.amount || '0');
+      if (!isNaN(pMin) && pMin < min) min = pMin;
+      if (!isNaN(pMax) && pMax > max) max = pMax;
+    }
+    if (min === Infinity) min = 0;
+    if (max === -Infinity) max = 200;
+    return {
+      minPriceBound: Math.floor(min),
+      maxPriceBound: Math.ceil(max),
+    };
+  }, [products]);
+
   // Read active filter states from URL search params
   const activeSort = searchParams.get('sort') || 'featured';
   const leatherParam = searchParams.get('leather') || '';
   const colorParam = searchParams.get('color') || '';
-  const minPrice = searchParams.get('minPrice')
+  const hasUserMinPrice = searchParams.has('minPrice');
+  const hasUserMaxPrice = searchParams.has('maxPrice');
+  const hasPriceFilter = hasUserMinPrice || hasUserMaxPrice;
+
+  const minPrice = hasUserMinPrice
     ? parseInt(searchParams.get('minPrice')!, 10)
-    : 0;
-  const maxPrice = searchParams.get('maxPrice')
+    : minPriceBound;
+  const maxPrice = hasUserMaxPrice
     ? parseInt(searchParams.get('maxPrice')!, 10)
-    : 200;
+    : maxPriceBound;
 
   const activeLeather = React.useMemo(
     () => (leatherParam ? leatherParam.split(',').filter(Boolean) : []),
@@ -219,10 +244,10 @@ export default function CollectionRoute() {
     if (newFilters.colors.length > 0) {
       params.set('color', newFilters.colors.join(','));
     }
-    if (newFilters.priceRange[0] > 0) {
+    if (newFilters.priceRange[0] > minPriceBound) {
       params.set('minPrice', newFilters.priceRange[0].toString());
     }
-    if (newFilters.priceRange[1] < 200) {
+    if (newFilters.priceRange[1] < maxPriceBound) {
       params.set('maxPrice', newFilters.priceRange[1].toString());
     }
 
@@ -241,9 +266,19 @@ export default function CollectionRoute() {
     if (filters.leatherTypes.length > 0) {
       result = result.filter((p) => {
         const titleLower = p.title.toLowerCase();
-        return filters.leatherTypes.some((type) =>
-          titleLower.includes(type.toLowerCase()),
-        );
+        const descLower = (p.description || '').toLowerCase();
+        const tagsLower = (p.tags || []).map((t) => t.toLowerCase());
+        return filters.leatherTypes.some((type) => {
+          const t = type.toLowerCase();
+          return (
+            titleLower.includes(t) ||
+            descLower.includes(t) ||
+            tagsLower.some((tag) => tag.includes(t)) ||
+            (type === 'Full Grain' && (descLower.includes('full-grain') || tagsLower.some((tag) => tag.includes('full-grain')))) ||
+            (type === 'Crazy Horse' && (descLower.includes('crazy horse') || tagsLower.some((tag) => tag.includes('crazy-horse')))) ||
+            (type === 'Pull-Up' && (descLower.includes('pull up') || descLower.includes('pull-up') || tagsLower.some((tag) => tag.includes('pull-up'))))
+          );
+        });
       });
     }
 
@@ -251,6 +286,7 @@ export default function CollectionRoute() {
     if (filters.colors.length > 0) {
       result = result.filter((p) => {
         const titleLower = p.title.toLowerCase();
+        const tagsLower = (p.tags || []).map((t) => t.toLowerCase());
         const hasVariantColor = p.variants?.nodes?.some((v) => {
           const optColor = v.selectedOptions?.some((opt) =>
             filters.colors.some((c) =>
@@ -266,17 +302,22 @@ export default function CollectionRoute() {
         const hasColorInTitle = filters.colors.some((c) =>
           titleLower.includes(c.toLowerCase()),
         );
-        return hasVariantColor || hasColorInTitle;
+        const hasColorInTags = filters.colors.some((c) =>
+          tagsLower.some((tag) => tag.includes(c.toLowerCase())),
+        );
+        return hasVariantColor || hasColorInTitle || hasColorInTags;
       });
     }
 
-    // Filter by Price Range
-    result = result.filter((p) => {
-      const price = parseFloat(p.priceRange.minVariantPrice.amount);
-      return (
-        price >= filters.priceRange[0] && price <= filters.priceRange[1]
-      );
-    });
+    // Filter by Price Range (only if active)
+    if (hasPriceFilter) {
+      result = result.filter((p) => {
+        const price = parseFloat(p.priceRange.minVariantPrice.amount);
+        return (
+          price >= filters.priceRange[0] && price <= filters.priceRange[1]
+        );
+      });
+    }
 
     // Apply Sorting
     switch (filters.sort) {
@@ -384,6 +425,9 @@ export default function CollectionRoute() {
         filters={filters}
         onFilterChange={handleFilterChange}
         onReset={handleResetFilters}
+        currencyCode={currencyCode}
+        minPriceLimit={minPriceBound}
+        maxPriceLimit={maxPriceBound}
       />
 
       {/* 3. Product Grid or Zero State */}
