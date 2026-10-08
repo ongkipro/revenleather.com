@@ -7,7 +7,7 @@ import {
   DialogOverlay,
 } from '~/components/ui/Dialog';
 import {ZeroSearchResult} from './ZeroSearchResult';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import {getOptimizedShopifyImage} from '~/lib/images';
 
@@ -41,10 +41,10 @@ interface SearchCollection {
 const TRENDING_KEYWORDS = [
   'Crazy Horse',
   'Osiris Backpack',
-  'Tas Laptop 15"',
+  'Laptop Bag',
   'Bifold Wallet',
-  'Clutch Pria',
-  'Grafir Inisial Laser',
+  'Clutch Bag',
+  'Laser Monogramming',
 ];
 
 export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
@@ -191,7 +191,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Ketik model tas, dompet, nama produk, atau karakter kulit..."
+                  placeholder="Search leather bags, wallets, accessories, or craftmanship..."
                   className={`w-full bg-transparent text-base sm:text-xl md:text-2xl font-serif sm:font-normal focus:outline-none ${theme.inputColor}`}
                 />
 
@@ -206,10 +206,10 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                   type="button"
                   onClick={() => onOpenChange(false)}
                   className={`flex items-center gap-1.5 py-1 px-1 sm:px-1.5 text-xs font-mono uppercase tracking-[0.2em] transition-colors cursor-pointer group outline-none select-none ${theme.closeText}`}
-                  aria-label="Tutup pencarian"
+                  aria-label="Close search"
                 >
                   <span className="hidden sm:inline-block text-[11px] font-mono tracking-wider">
-                    Tutup
+                    Close
                   </span>
                   <span className="text-[10px] opacity-60 group-hover:opacity-100 font-mono tracking-normal hidden sm:inline-block">
                     [ESC]
@@ -256,14 +256,14 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                       <span
                         className={`text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] font-semibold block ${theme.kickerColor}`}
                       >
-                         Koleksi Unggulan Atelier
+                         Atelier Featured Collections
                       </span>
                       <Link
-                        to="/collections/handbag-clutch"
+                        to="/collections"
                         onClick={() => onOpenChange(false)}
                         className={`text-xs font-mono tracking-wider uppercase font-medium transition-colors ${theme.trendingLink} flex items-center gap-1 group`}
                       >
-                        <span>Semua Katalog</span>
+                        <span>All Collections</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                       </Link>
                     </div>
@@ -325,7 +325,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                           <span
                             className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block mb-2.5 ${theme.kickerColor}`}
                           >
-                            Koleksi Terkait:
+                            Related Collections:
                           </span>
                           <div className="flex flex-wrap gap-2">
                             {collections.map((col) => (
@@ -353,7 +353,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                           <span
                             className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block mb-3 ${theme.kickerColor}`}
                           >
-                            Mahakarya Terkait ({products.length}):
+                            Curated Pieces ({products.length}):
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             {products.map((prod) => {
@@ -363,6 +363,9 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                     prod.priceRange.minVariantPrice.amount,
                                   )
                                 : 0;
+                              const currencyCode =
+                                prod.priceRange?.minVariantPrice?.currencyCode || 'USD';
+                              const cleanTitle = prod.title.replace(/^Reven\s+/i, '');
 
                               return (
                                 <button
@@ -379,7 +382,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                     {prod.featuredImage?.url ? (
                                       <img
                                         src={getOptimizedShopifyImage(prod.featuredImage.url, 120)}
-                                        alt={prod.featuredImage.altText || prod.title}
+                                        alt={prod.featuredImage.altText || cleanTitle}
                                         width={56}
                                         height={64}
                                         loading="lazy"
@@ -395,12 +398,12 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
 
                                   <div className="min-w-0 flex-1 space-y-0.5">
                                     <h4 className="font-serif text-sm font-normal truncate group-hover:text-[#E5BA82] transition-colors">
-                                      {prod.title}
+                                      {cleanTitle}
                                     </h4>
                                     <span
                                       className={`text-xs font-mono font-semibold block ${theme.priceColor}`}
                                     >
-                                      {formatIDR(price)}
+                                      {formatMoney(price, currencyCode)}
                                     </span>
                                   </div>
 
@@ -434,11 +437,11 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                 <div className="flex items-center gap-2">
                   <ShieldCheck className={`w-3.5 h-3.5 ${theme.accentColor}`} />
                   <span className="text-[11px] sm:text-xs">
-                    Katalog Resmi 100% Genuine Cowhide Guaranteed
+                    Official Atelier 100% Full-Grain Cowhide Guaranteed
                   </span>
                 </div>
                 <span className="hidden sm:inline">
-                  Tekan <kbd className="px-1.5 py-0.5 text-[10px] font-mono rounded-none bg-white/5 border border-white/10">ESC</kbd> untuk menutup
+                  Press <kbd className="px-1.5 py-0.5 text-[10px] font-mono rounded-none bg-white/5 border border-white/10">ESC</kbd> to close
                 </span>
               </div>
             </div>

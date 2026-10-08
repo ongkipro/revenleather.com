@@ -24,7 +24,7 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
         {/* Centered Clean Minimalist Header */}
         <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-[#1A1614]">
-            Karya Paling Diminati
+            Signature Best Sellers
           </h2>
           <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
         </div>

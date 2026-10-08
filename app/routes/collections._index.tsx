@@ -11,9 +11,9 @@ import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo'
 import {getOptimizedShopifyImage} from '~/lib/images';
 
 export const meta: MetaFunction = () => {
-  const title = 'Semua Koleksi Mahakarya Kulit Sapi Asli - Reven Leather';
+  const title = 'Curated Leather Collections - Reven Leather';
   const description =
-    'Jelajahi seluruh kurasi koleksi kerajinan 100% kulit sapi asli buatan tangan artisan Reven Leather: clutch, sling bag, dompet, ransel, ikat pinggang, dan aksesoris bergaransi resmi 1 tahun.';
+    'Explore the complete curation of handcrafted 100% full-grain leather goods by Reven Leather artisans: clutches, crossbodies, wallets, backpacks, and accessories. 1-year warranty.';
   const canonicalUrl = 'https://revenleather.com/collections';
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
@@ -29,7 +29,7 @@ export const meta: MetaFunction = () => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'id_ID'},
+    {property: 'og:locale', content: 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -70,14 +70,14 @@ export default function CollectionsIndexRoute() {
   }, [activeTab]);
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Beranda', url: 'https://revenleather.com'},
-    {name: 'Koleksi', url: 'https://revenleather.com/collections'},
+    {name: 'Home', url: 'https://revenleather.com'},
+    {name: 'Collections', url: 'https://revenleather.com/collections'},
   ]);
 
   const collectionSchema = generateCollectionPageSchema({
-    name: 'Koleksi Mahakarya Reven Leather',
+    name: 'Curated Leather Collections - Reven Leather',
     description:
-      'Seluruh kurasi kerajinan 100% kulit sapi asli pilihan dari workshop Reven Leather, dirancang tangguh, berkarakter maskulin, dan bergaransi resmi 1 tahun.',
+      'The complete collection of 100% full-grain cowhide leather goods handcrafted by Reven Leather artisans.',
     url: 'https://revenleather.com/collections',
     products: COLLECTIONS_NAV.map((c) => ({
       name: c.title,
@@ -93,16 +93,16 @@ export default function CollectionsIndexRoute() {
       <div className="relative bg-[#FAF8F5] border-b border-[#DCD5C8] py-8 md:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs */}
-          <Breadcrumb className="mb-6" items={[{label: 'Koleksi'}]} />
+          <Breadcrumb className="mb-6" items={[{label: 'Collections'}]} />
 
           {/* Centered Classical Minimalist Header */}
           <div className="text-center max-w-2xl mx-auto">
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#1A1614]">
-              Koleksi Mahakarya
+              Curated Collections
             </h1>
             <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3 mb-4" />
             <p className="text-xs sm:text-sm text-[#57534E] font-light max-w-xl mx-auto leading-relaxed">
-              Seluruh kurasi kerajinan 100% kulit sapi asli pilihan dari workshop Reven Leather, dirancang tangguh, berkarakter maskulin, dan bergaransi resmi 1 tahun.
+              Explore our complete range of handcrafted 100% full-grain cowhide leather goods. Built for rugged refinement, lasting character, and backed by our official 1-year warranty.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export default function CollectionsIndexRoute() {
                   : 'bg-[#FAF8F5] text-[#57534E] hover:text-[#1A1614]'
               }`}
             >
-              Semua ({COLLECTIONS_NAV.length})
+              All ({COLLECTIONS_NAV.length})
             </button>
             <button
               type="button"
@@ -128,7 +128,7 @@ export default function CollectionsIndexRoute() {
                   : 'bg-[#FAF8F5] text-[#57534E] hover:text-[#1A1614]'
               }`}
             >
-              Tas & Ransel (6)
+              Bags & Rucksacks (6)
             </button>
             <button
               type="button"
@@ -139,7 +139,7 @@ export default function CollectionsIndexRoute() {
                   : 'bg-[#FAF8F5] text-[#57534E] hover:text-[#1A1614]'
               }`}
             >
-              Dompet & Aksesoris (3)
+              Wallets & Essentials (3)
             </button>
           </div>
         </div>
@@ -177,7 +177,7 @@ export default function CollectionsIndexRoute() {
                       N° {archiveNumber}
                     </span>
                     <span className="text-[10px] font-mono tracking-wider text-white/90 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-none uppercase">
-                      {col.count} Produk
+                      {col.count} Items
                     </span>
                   </div>
 
@@ -207,20 +207,20 @@ export default function CollectionsIndexRoute() {
         <div className="mt-14 sm:mt-18 bg-[#FAF8F5] border border-[#DCD5C8] p-8 sm:p-12 text-center relative overflow-hidden">
           <div className="max-w-xl mx-auto space-y-3 relative z-10">
             <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-[#8F4820] font-semibold block">
-              Katalog Lengkap
+              Complete Atelier Catalog
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1A1614] tracking-tight">
-              Eksplorasi Seluruh Koleksi Produk
+              Explore Every Handcrafted Piece
             </h2>
             <p className="text-xs sm:text-sm text-[#57534E] font-light leading-relaxed">
-              Lihat seluruh karya tas, dompet, ransel, hingga aksesoris kulit sapi asli dalam satu katalog lengkap dengan opsi filter warna, jenis kulit, dan rentang harga.
+              Discover our complete catalog of leather bags, wallets, backpacks, and small leather goods with filtered search by leather type, color, and price.
             </p>
             <div className="pt-3">
               <Link
                 to="/collections/all"
                 className="inline-flex items-center gap-2.5 py-3.5 px-8 text-xs font-mono uppercase tracking-[0.25em] bg-[#1A1614] text-[#FAF8F5] hover:bg-[#8F4820] transition-colors duration-300"
               >
-                <span>Lihat Semua Produk</span>
+                <span>View All Pieces</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A]" />
               </Link>
             </div>
@@ -235,37 +235,37 @@ export default function CollectionsIndexRoute() {
             <div className="flex flex-col items-center">
               <ShieldCheck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Garansi 1 Tahun
+                1-Year Warranty
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                Perbaikan gratis jahitan & resleting
+                Complimentary repair on seams &amp; hardware
               </p>
             </div>
             <div className="flex flex-col items-center">
               <Award className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                100% Genuine Leather
+                100% Full-Grain Cowhide
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                Garansi uang kembali jika sintetis
+                Authenticity guaranteed on every hide
               </p>
             </div>
             <div className="flex flex-col items-center">
               <PenTool className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Layanan Grafir Nama
+                Laser Monogramming
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                Ukiran laser CNC permanen eksklusif
+                Precision fiber laser customization
               </p>
             </div>
             <div className="flex flex-col items-center">
               <Truck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Pengiriman Terpercaya
+                Free Shipping Over $85
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                JNE, SiCepat & J&T Express
+                Worldwide express door-to-door delivery
               </p>
             </div>
           </div>

@@ -61,7 +61,7 @@ export const Header: React.FC<HeaderProps> = ({
     ? 'bg-transparent text-[#F8F5F0]'
     : 'bg-white text-text-primary';
 
-  // Precision header dimensions identical across all pages (refined for stately mobile prominence)
+  // Precision header dimensions identical across all pages
   const headerPositionStyle = isHome
     ? isScrolled
       ? 'fixed top-0 left-0 right-0 py-3 sm:py-3.5'
@@ -81,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-4 lg:gap-6">
             <button
               onClick={onOpenMobileNav}
-              aria-label="Buka menu navigasi"
+              aria-label="Open navigation menu"
               className={`lg:hidden p-2 -ml-2 ${iconColor} transition-transform active:scale-90 duration-150 cursor-pointer`}
             >
               <Menu className="w-5 h-5" />
@@ -102,108 +102,117 @@ export const Header: React.FC<HeaderProps> = ({
                 />
               </button>
 
-              {/* 2. Our Story */}
+              {/* 2. Our Heritage */}
               <Link
-                to="/pages/kisah-kami"
+                to="/pages/our-heritage"
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
                 className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
               >
-                Our Story
+                Our Heritage
               </Link>
 
               {/* 3. Craftsmanship */}
               <Link
-                to="/pages/keahlian-dan-material"
+                to="/pages/materials-craftsmanship"
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
                 className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
               >
                 Craftsmanship
               </Link>
 
-              {/* 4. Jurnal */}
+              {/* 4. Leather Care */}
               <Link
-                to="/blogs/jurnal"
+                to="/pages/leather-care"
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
                 className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
               >
-                Jurnal
+                Leather Care
+              </Link>
+
+              {/* 5. Contact Us */}
+              <Link
+                to="/pages/contact-us"
+                onMouseEnter={() => setIsMegaMenuOpen(false)}
+                className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
+              >
+                Contact
               </Link>
             </nav>
           </div>
 
-        {/* Center: Brand Identity Logo (Symmetrical Vertical Padding) */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto">
-          <Link
-            to="/"
-            className="group flex flex-col items-center justify-center select-none"
-            aria-label="Reven Leather - Beranda"
-          >
-            <img
-              src={isHome ? '/logo-header-white.webp?v=white' : '/logo-header.webp'}
-              alt="Reven Leather"
-              width={240}
-              height={312}
-              className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
-                isHome ? 'brightness-0 invert' : ''
-              } ${
-                isScrolled
-                  ? 'h-13 sm:h-13 lg:h-14'
-                  : 'h-16 sm:h-18 lg:h-20'
-              }`}
-              loading="eager"
-            />
-          </Link>
+          {/* Center: Brand Identity Logo */}
+          <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto">
+            <Link
+              to="/"
+              className="group flex flex-col items-center justify-center select-none"
+              aria-label="Reven Leather - Home"
+            >
+              <img
+                src={isHome ? '/logo-header-white.webp?v=white' : '/logo-header.webp'}
+                alt="Reven Leather"
+                width={240}
+                height={312}
+                className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
+                  isHome ? 'brightness-0 invert' : ''
+                } ${
+                  isScrolled
+                    ? 'h-13 sm:h-13 lg:h-14'
+                    : 'h-16 sm:h-18 lg:h-20'
+                }`}
+                loading="eager"
+              />
+            </Link>
+          </div>
+
+          {/* Right: Actions (Search, Account, Cart) */}
+          <div className="flex items-center gap-1 sm:gap-2">
+            <button
+              onClick={onOpenSearch}
+              aria-label="Search handcrafted leather goods"
+              className={`p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer inline-flex items-center`}
+            >
+              <Search className="w-5 h-5" />
+            </button>
+
+            {/* Customer Account Icon */}
+            <a
+              href={ACCOUNT_URL}
+              aria-label="Customer Account"
+              className={`hidden md:inline-flex p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer items-center group`}
+            >
+              <User className="w-5 h-5 group-hover:scale-105 transition-transform" />
+            </a>
+
+            <button
+              onClick={onOpenCart}
+              aria-label={`Shopping bag (${cartQuantity} items)`}
+              className={`p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer relative`}
+            >
+              <AtelierBagIcon className="w-5 h-5" />
+              {cartQuantity > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 bg-[#8F4820] text-white text-[9px] font-mono font-bold min-w-4 h-4 px-1 rounded-none flex items-center justify-center animate-scale-in shadow-xs ring-1 ring-white/60 dark:ring-[#0E0C0A]">
+                  {cartQuantity > 99 ? '99+' : cartQuantity}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
 
-        {/* Right: Actions (Search, Account, Cart) */}
-        <div className="flex items-center gap-1 sm:gap-2">
-          <button
-            onClick={onOpenSearch}
-            aria-label="Cari produk kulit"
-            className={`p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer inline-flex items-center`}
-          >
-            <Search className="w-5 h-5" />
-          </button>
+        {/* MegaMenu Dropdown */}
+        <MegaMenu
+          isOpen={isMegaMenuOpen}
+          onClose={() => setIsMegaMenuOpen(false)}
+        />
+      </header>
 
-          {/* Customer Account Icon (Desktop Only - Mobile Moved to Burger Menu) */}
-          <a
-            href={ACCOUNT_URL}
-            aria-label="Akun Pelanggan Reven Leather"
-            className={`hidden md:inline-flex p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer items-center group`}
-          >
-            <User className="w-5 h-5 group-hover:scale-105 transition-transform" />
-          </a>
-
-          <button
-            onClick={onOpenCart}
-            aria-label={`Keranjang belanja (${cartQuantity} item)`}
-            className={`p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer relative`}
-          >
-            <AtelierBagIcon className="w-5 h-5" />
-            {cartQuantity > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 bg-[#8F4820] text-white text-[9px] font-mono font-bold min-w-4 h-4 px-1 rounded-none flex items-center justify-center animate-scale-in shadow-xs ring-1 ring-white/60 dark:ring-[#0E0C0A]">
-                {cartQuantity > 99 ? '99+' : cartQuantity}
-              </span>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* MegaMenu Dropdown */}
-      <MegaMenu
-        isOpen={isMegaMenuOpen}
-        onClose={() => setIsMegaMenuOpen(false)}
-      />
-    </header>
-
-    {/* Backdrop Dimmer when MegaMenu is open */}
-    {isMegaMenuOpen && (
-      <div
-        onClick={() => setIsMegaMenuOpen(false)}
-        className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-30 transition-opacity duration-300"
-        aria-hidden="true"
-      />
-    )}
-  </>
-);
+      {/* Backdrop Dimmer when MegaMenu is open */}
+      {isMegaMenuOpen && (
+        <div
+          onClick={() => setIsMegaMenuOpen(false)}
+          className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-30 transition-opacity duration-300"
+          aria-hidden="true"
+        />
+      )}
+    </>
+  );
 };

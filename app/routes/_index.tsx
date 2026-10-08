@@ -14,9 +14,9 @@ import type {ProductCardFragment} from 'storefrontapi.generated';
 import type {ArticleItem} from '~/components/home/JournalSection';
 
 export const meta: MetaFunction = () => {
-  const title = 'Reven Leather - Handcrafted Genuine Leather Goods Indonesia';
+  const title = 'Reven Leather - Handcrafted Full-Grain Leather Goods';
   const description =
-    'Produsen mahakarya kerajinan 100% kulit sapi asli pilihan berkarakter tangguh: tas, clutch, dompet, ransel, dan aksesoris dengan garansi servis resmi 1 tahun.';
+    'Makers of handcrafted 100% full-grain cowhide leather bags, wallets, backpacks, and accessories. Built to endure with an official 1-year craftsman warranty. Free worldwide shipping over $85.';
   const canonicalUrl = 'https://revenleather.com';
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
@@ -41,7 +41,7 @@ export const meta: MetaFunction = () => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'id_ID'},
+    {property: 'og:locale', content: 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},

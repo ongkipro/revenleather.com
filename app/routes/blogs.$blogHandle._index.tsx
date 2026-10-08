@@ -12,13 +12,13 @@ import {getOptimizedShopifyImage} from '~/lib/images';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const blogHandle = data?.blog?.handle || 'jurnal';
-  const rawTitle = data?.blog?.title || 'Jurnal';
+  const rawTitle = data?.blog?.title || 'Journal';
   const title =
     data?.blog?.seo?.title ||
-    `${rawTitle} - Catatan Kriya & Karakter Kulit Asli | Reven Leather`;
+    `${rawTitle} - Craft Chronicles & Leather Insights | Reven Leather`;
   const description =
     data?.blog?.seo?.description ||
-    'Eksplorasi wawasan mendalam seputar anatomi kulit sapi asli (Crazy Horse, Pull-Up, Nappa), tips perawatan bebas jamur, dan etika busana pria dari artisan Reven Leather.';
+    'In-depth exploration into the anatomy of full-grain cowhide (Crazy Horse, Pull-Up, Nappa), care guidelines, and sartorial craft chronicles from Reven Leather artisans.';
   const canonicalUrl = `https://revenleather.com/blogs/${blogHandle}`;
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
@@ -34,7 +34,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'id_ID'},
+    {property: 'og:locale', content: 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -186,8 +186,8 @@ export default function BlogIndexRoute() {
   };
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Beranda', url: 'https://revenleather.com'},
-    {name: blog.title || 'Jurnal', url: `https://revenleather.com/blogs/${blogHandle}`},
+    {name: 'Home', url: 'https://revenleather.com'},
+    {name: blog.title || 'Journal', url: `https://revenleather.com/blogs/${blogHandle}`},
   ]);
 
   return (
@@ -196,7 +196,7 @@ export default function BlogIndexRoute() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
-        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: 'Jurnal'}]} />
+        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: 'Journal'}]} />
 
         {/* Minimalist Editorial Header - No Frame, No Card */}
         <header className="pb-6 sm:pb-8 mb-6 sm:mb-8 border-b border-neutral-200/60">
@@ -205,10 +205,10 @@ export default function BlogIndexRoute() {
               Atelier Chronicles • Stories of Craft
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-neutral-900 font-normal tracking-tight leading-tight">
-              Jurnal Reven Leather
+              Atelier Journal
             </h1>
             <p className="text-neutral-600 text-xs sm:text-sm font-light leading-relaxed max-w-2xl">
-              Eksplorasi wawasan seputar anatomi kulit sapi murni Nusantara, panduan perawatan pusaka kulit bebas jamur, dan dedikasi kriya tangan perajin Bululawang, Malang.
+              Explorations into the anatomy of pure Indonesian cowhide, master leather care guides, and artisanal chronicles from our workshop in Malang.
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export default function BlogIndexRoute() {
                       : 'bg-[#FAF8F5] text-neutral-700 border-[#DCD5C8] hover:border-[#1A1614]'
                   }`}
                 >
-                  {tag === 'Semua' ? 'Semua Topik' : `#${tag}`}
+                  {tag === 'Semua' ? 'All Topics' : `#${tag}`}
                 </button>
               );
             })}
@@ -237,16 +237,16 @@ export default function BlogIndexRoute() {
         {/* Story Feed - Strictly No Card, No Frame, No Box Shadow */}
         <main className="space-y-0">
           {displayedArticles.length === 0 ? (
-            <div className="py-16 text-center text-neutral-400 font-serif text-base">
-              Tidak ada tulisan dalam topik ini.
+            <div className="py-16 text-center text-neutral-400 font-serif text-base font-light">
+              No journal essays found under this topic.
             </div>
           ) : (
             displayedArticles.map((article: ArticleNode, idx: number) => {
               const dateStr = new Date(article.publishedAt).toLocaleDateString(
-                'id-ID',
+                'en-US',
                 {day: 'numeric', month: 'short', year: 'numeric'},
               );
-              const primaryTag = article.tags?.[0] || 'Kriya';
+              const primaryTag = article.tags?.[0] || 'Craft';
 
               return (
                 <article
@@ -286,7 +286,7 @@ export default function BlogIndexRoute() {
 
                       <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed line-clamp-2 font-light hidden sm:block">
                         {article.excerpt ||
-                          'Pelajari panduan komparasi mendalam seputar karakter fisik, daya tahan, dan estetika kriya kulit sapi asli Nusantara.'}
+                          'In-depth comparative guide examining grain characteristics, durability, and the patina potential of handcrafted leather goods.'}
                       </p>
 
                       {/* Footer Row: Tag + Reading Time + Read Link */}
@@ -296,14 +296,14 @@ export default function BlogIndexRoute() {
                         </span>
                         <span className="text-neutral-300">•</span>
                         <span className="text-[11px] font-mono text-neutral-400">
-                          4 min baca
+                          4 min read
                         </span>
                         <span className="text-neutral-300">•</span>
                         <Link
                           to={`/blogs/${blogHandle}/${article.handle}`}
                           className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.18em] text-[#1A1614] group-hover:text-[#8F4820] transition-colors font-medium"
                         >
-                          <span>Baca Catatan</span>
+                          <span>Read Article</span>
                           <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
                       </div>
@@ -345,12 +345,12 @@ export default function BlogIndexRoute() {
               onClick={() => setVisibleCount((c) => c + 10)}
               className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-none border border-[#1A1614] bg-transparent hover:bg-[#1A1614] text-[#1A1614] hover:text-[#FAF8F5] text-xs font-mono uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer shadow-xs active:scale-[0.99]"
             >
-              <span>Muat Tulisan Lainnya</span>
+              <span>Load More Essays</span>
               <span className="text-[#8F4820] group-hover:text-[#C29B4A] font-semibold">({remainingCount})</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A]" />
             </button>
             <span className="text-[11px] font-mono text-neutral-400 mt-2.5">
-              Menampilkan {displayedArticles.length} dari {filteredArticles.length} esai kriya
+              Displaying {displayedArticles.length} of {filteredArticles.length} craft essays
             </span>
           </div>
         )}

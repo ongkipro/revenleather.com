@@ -67,7 +67,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
   const nonce = useNonce();
 
   return (
-    <html lang="id" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -185,7 +185,7 @@ export default function App() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
-  let errorMessage = 'Terjadi kesalahan internal yang tidak diharapkan.';
+  let errorMessage = 'An unexpected error occurred.';
   let errorStatus = 500;
 
   if (isRouteErrorResponse(error)) {
@@ -196,23 +196,23 @@ export function ErrorBoundary() {
   }
 
   return (
-    <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-6 text-center">
+    <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-6 text-center select-none">
       <div className="w-16 h-16 rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center mb-6 text-accent-cognac font-serif text-2xl font-bold">
         RL
       </div>
       <h1 className="font-serif text-4xl text-text-primary mb-3">
-        {errorStatus === 404 ? 'Halaman Tidak Ditemukan' : 'Gangguan Layanan Sementara'}
+        {errorStatus === 404 ? 'Page Not Found' : 'Temporary Atelier Service Notice'}
       </h1>
-      <p className="text-text-secondary max-w-md mb-8 leading-relaxed text-sm">
+      <p className="text-text-secondary max-w-md mb-8 leading-relaxed text-sm font-light">
         {errorStatus === 404
-          ? 'Halaman atau produk kulit yang Anda cari mungkin telah dipindahkan atau tautan tidak valid.'
+          ? 'The piece or archival collection you are seeking may have been relocated or is currently unavailable.'
           : errorMessage}
       </p>
       <a
         href="/"
-        className="inline-flex items-center justify-center px-6 py-3 rounded-none font-mono uppercase tracking-widest text-xs bg-accent-cognac text-white font-medium hover:bg-[#783915] transition-colors shadow-sm"
+        className="inline-flex items-center justify-center px-6 py-3 rounded-none font-mono uppercase tracking-widest text-xs bg-accent-cognac text-white font-medium hover:bg-[#783915] transition-colors shadow-xs"
       >
-        Kembali ke Beranda Utama
+        Return to Homepage
       </a>
     </div>
   );

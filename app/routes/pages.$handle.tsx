@@ -1,11 +1,9 @@
 import React, {useState} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
-import {useLoaderData, Link} from 'react-router';
+import {useLoaderData, Link, redirect} from 'react-router';
 import {
-  Home,
   ShieldCheck,
   Award,
-  ChevronRight,
   Truck,
   MessageCircle,
   ArrowRight,
@@ -17,9 +15,7 @@ import {
   Quote,
   Plus,
   Minus,
-  Check,
   PackageCheck,
-  Flame,
   Droplets,
   Wind,
   SunMedium,
@@ -31,13 +27,26 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 
+const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
+  'tentang-kami': 'about-us',
+  'kisah-kami': 'our-heritage',
+  'keahlian-dan-material': 'materials-craftsmanship',
+  'garansi-resmi': 'warranty',
+  'hubungi-kami': 'contact-us',
+  'perawatan-kulit': 'leather-care',
+  'layanan-kustom': 'bespoke-corporate',
+  'pesanan-custom-b2b': 'bespoke-corporate',
+  'pengiriman': 'shipping',
+  'informasi-pengiriman': 'shipping',
+};
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const handle = data?.handle || '';
-  const rawTitle = data?.title || 'Halaman';
+  const rawTitle = data?.title || 'Page';
   const title = data?.seo?.title || `${rawTitle} - Reven Leather`;
   const description =
     data?.seo?.description ||
-    'Pusat kerajinan produk 100% kulit sapi asli Indonesia bergaransi resmi 1 tahun dari Reven Leather.';
+    'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.';
   const canonicalUrl = `https://revenleather.com/pages/${handle}`;
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
@@ -53,7 +62,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'id_ID'},
+    {property: 'og:locale', content: 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -89,6 +98,11 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     throw new Response('Page handle required', {status: 400});
   }
 
+  // 301 Permanent Redirect for legacy Indonesian handles
+  if (LEGACY_PAGE_REDIRECTS[handle]) {
+    return redirect(`/pages/${LEGACY_PAGE_REDIRECTS[handle]}`, 301);
+  }
+
   let title = 'Reven Leather';
   let body = '';
   let seo: {title?: string | null; description?: string | null} | null | undefined = undefined;
@@ -111,68 +125,69 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     console.error(e);
   }
 
-  if (handle === 'tentang-kami') {
-    title = 'Tentang Kami';
+  // Fallbacks and SEO for the 9 canonical English pages
+  if (handle === 'about-us') {
+    title = 'About the Atelier';
     seo = {
-      title: 'Tentang Kami Profil Pengrajin Kulit Asli - Reven Leather',
+      title: 'About the Atelier & Craftsmen Profile - Reven Leather',
       description:
-        'Mengenal profil dan dedikasi Reven Leather asal Bululawang Malang dalam menghadirkan produk 100% kulit sapi asli berkarakter tangguh bergaransi 1 tahun.',
+        'Discover the craftsmanship and dedication of Reven Leather in Malang, East Java. Creating 100% full-grain leather companions backed by a 1-year craftsman warranty.',
     };
-  } else if (handle === 'kisah-kami') {
-    title = 'Kisah Kami';
+  } else if (handle === 'our-heritage') {
+    title = 'Our Heritage';
     seo = {
-      title: 'Kisah Kami Perjalanan Brand Reven Leather - Reven Leather',
+      title: 'Our Heritage & Journey - Reven Leather',
       description:
-        'Perjalanan otentik Reven Leather sejak 2014 dari bilik warnet di Malang hingga sukses memberdayakan puluhan perajin desa dan ekspor ke mancanegara.',
+        'The authentic founding journey of Reven Leather since 2014 from Malang, East Java, empowering local artisans and shipping full-grain leather goods worldwide.',
     };
-  } else if (handle === 'keahlian-dan-material') {
-    title = 'Material & Keahlian';
+  } else if (handle === 'materials-craftsmanship') {
+    title = 'Materials & Craftsmanship';
     seo = {
-      title: 'Material & Keahlian Kulit Sapi Asli - Reven Leather',
+      title: 'Materials & Craftsmanship Standards - Reven Leather',
       description:
-        'Kenali karakter material kulit Crazy Horse, Pull-Up, dan Nappa pilihan Reven Leather dengan presisi jahitan nilon dan aksen logam solid anti karat.',
+        'Explore our signature Crazy Horse, Pull-Up, and Milled Nappa leather hides, paired with bonded nylon stitching and solid antiqued brass hardware.',
     };
-  } else if (handle === 'hubungi-kami') {
-    title = 'Hubungi Kami';
+  } else if (handle === 'warranty') {
+    title = '1-Year Official Warranty';
     seo = {
-      title: 'Hubungi Kami Workshop & Layanan Pelanggan - Reven Leather',
+      title: '1-Year Master Craftsman Warranty - Reven Leather',
       description:
-        'Hubungi tim layanan pelanggan dan workshop Reven Leather di Bululawang Malang. Layanan konsultasi produk kulit asli, garansi resmi, dan pesanan custom B2B.',
+        'Official 1-year warranty coverage on all Reven Leather pieces: 10x leather authenticity guarantee, complimentary zipper repairs, and lifetime hardware servicing.',
     };
-  } else if (handle === 'garansi-resmi') {
-    title = 'Garansi Resmi';
+  } else if (handle === 'contact-us') {
+    title = 'Contact Our Atelier';
     seo = {
-      title: 'Ketentuan Garansi Resmi 1 Tahun Produk - Reven Leather',
+      title: 'Contact Workshop & Customer Concierge - Reven Leather',
       description:
-        'Jaminan perlindungan resmi 1 tahun untuk seluruh produk Reven Leather: garansi keaslian 100% kulit sapi alami, perbaikan jahitan, dan resleting gratis.',
+        'Direct communication channels with the Reven Leather atelier in Malang. Inquire about product specifications, bespoke orders, and concierge support.',
     };
-  } else if (handle === 'perawatan-kulit') {
-    title = 'Perawatan Kulit';
+  } else if (handle === 'leather-care') {
+    title = 'Leather Care Guide';
     seo = {
-      title: 'Panduan Cara Merawat Produk Kulit Asli - Reven Leather',
+      title: 'Leather Care & Maintenance Guide - Reven Leather',
       description:
-        'Panduan lengkap merawat tas, dompet, dan aksesoris kulit asli Crazy Horse, Pull-Up, dan Nappa agar awet, bebas jamur, dan semakin menawan alami.',
+        'Comprehensive guide to caring for your full-grain Crazy Horse, Pull-Up, and Nappa leather goods to nurture a deep, timeless patina over decades.',
     };
   } else if (handle === 'faq') {
-    title = 'Pertanyaan Umum';
+    title = 'Frequently Asked Questions';
     seo = {
-      title: 'Pertanyaan Umum Seputar Belanja & Garansi - Reven Leather',
+      title: 'Frequently Asked Questions & Support - Reven Leather',
       description:
-        'Temukan jawaban lengkap seputar keaslian 100% kulit sapi, metode pembayaran, kurir pengiriman, layanan grafir nama, hingga klaim garansi resmi.',
+        'Answers regarding 100% full-grain leather authenticity, global shipping, 1-year warranty, custom laser monogramming, and ordering procedures.',
     };
-  } else if (handle === 'layanan-kustom') {
-    title = 'Layanan Kustom';
+  } else if (handle === 'bespoke-corporate') {
+    title = 'Bespoke & Corporate Commissions';
     seo = {
-      title: 'Layanan Kustom Grafir & Souvenir Kulit B2B - Reven Leather',
+      title: 'Bespoke Monogramming & Corporate Orders - Reven Leather',
       description:
-        'Layanan kustom grafir laser nama dan produksi pesanan korporat souvenir kulit asli berkualitas untuk merchandise instansi dengan standar pengrajin Malang.',
+        'Precision laser monogramming and custom corporate leather gifts crafted from 100% genuine full-grain cowhide with official corporate invoice.',
     };
-  } else if (handle === 'pengiriman') {
-    title = 'Pengiriman';
+  } else if (handle === 'shipping') {
+    title = 'Shipping & Delivery Policy';
     seo = {
-      title: 'Informasi Pengiriman & Jadwal Kurir Toko - Reven Leather',
+      title: 'Global Shipping & Delivery Protocol - Reven Leather',
       description:
-        'Informasi lengkap jadwal pengiriman, ekspedisi rekanan (JNE, SiCepat, J&T), estimasi tiba dari Malang, proteksi paket aman, dan ketentuan COD.',
+        'Worldwide shipping information, complimentary worldwide delivery on orders over $85 USD, unboxing packaging standards, and 100% transit loss insurance.',
     };
   }
 
@@ -189,31 +204,31 @@ export default function PageRoute() {
 
   const getPageKicker = () => {
     switch (handle) {
-      case 'tentang-kami':
-        return 'ATELIER BULULAWANG // EST. 2014';
-      case 'kisah-kami':
-        return 'JEJAK LANGKAH // SEBUAH IKHTIAR';
-      case 'keahlian-dan-material':
-        return 'KNOWLEDGE OF LEATHER // ANATOMI MATERIAL';
-      case 'garansi-resmi':
-        return 'KOMITMEN ATELIER // PURNA JUAL';
-      case 'hubungi-kami':
-        return 'ATELIER DIRECT // KONTAK RESMI';
-      case 'perawatan-kulit':
-        return 'LEATHER CARE // PANDUAN MERAWAT';
+      case 'about-us':
+        return 'ATELIER MALANG // EST. 2014';
+      case 'our-heritage':
+        return 'FOUNDING CHRONICLES // FROM MALANG TO THE WORLD';
+      case 'materials-craftsmanship':
+        return 'ANATOMY OF LEATHER // ARTISANAL SPECIFICATIONS';
+      case 'warranty':
+        return 'ATELIER PROMISE // 365-DAY COVERAGE';
+      case 'contact-us':
+        return 'DIRECT CONCIERGE // ATELIER CONTACT';
+      case 'leather-care':
+        return 'ATELIER CARE GUIDE // PRESERVING THE GRAIN';
       case 'faq':
-        return 'KNOWLEDGE BASE // PERTANYAAN UMUM';
-      case 'layanan-kustom':
-        return 'BESPOKE & CORPORATE // GRAFIR & B2B';
-      case 'pengiriman':
-        return 'LOGISTIK RESMI // EKSPEDISI';
+        return 'KNOWLEDGE BASE // FREQUENT INQUIRIES';
+      case 'bespoke-corporate':
+        return 'BESPOKE COMMISSIONS & CORPORATE ATELIER';
+      case 'shipping':
+        return 'GLOBAL LOGISTICS // DISPATCH & DELIVERY';
       default:
         return 'REVEN LEATHER ATELIER';
     }
   };
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: 'Home', url: 'https://revenleather.com'},
     {name: title, url: `https://revenleather.com/pages/${handle}`},
   ]);
   const pageSchema = generateWebPageSchema({
@@ -229,7 +244,7 @@ export default function PageRoute() {
         {/* Breadcrumb Navigation */}
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />
 
-        {/* Editorial Page Header - Pure Typography, No Frames */}
+        {/* Editorial Page Header - Pure Typography */}
         <header className="mb-14 sm:mb-20 text-center sm:text-left border-b border-[#C29B4A]/25 pb-10 sm:pb-14">
           <div className="text-[11px] font-mono font-medium tracking-[0.28em] text-[#C29B4A] uppercase mb-4">
             {getPageKicker()}
@@ -238,45 +253,45 @@ export default function PageRoute() {
             {title}
           </h1>
           <p className="mt-5 font-serif italic text-lg sm:text-2xl text-neutral-700 leading-relaxed max-w-2xl">
-            {handle === 'tentang-kami' &&
-              'Dedikasi mengolah 100% lembaran kulit sapi asli Nusantara menjadi instrumen harian pria berkarakter.'}
-            {handle === 'kisah-kami' &&
-              'Sebuah perjalanan dari bilik warnet Bululawang 2014 memulangkan puluhan perajin perantau ke desa.'}
-            {handle === 'keahlian-dan-material' &&
-              'Mengenal jiwa tiga karakter kulit sapi alami pilihan: Crazy Horse, Pull-Up, dan Nappa.'}
-            {handle === 'garansi-resmi' &&
-              'Jaminan keaslian 10x lipat dan kartu garansi fisik 1 tahun untuk setiap jahitan dan logam pengerjaan.'}
-            {handle === 'hubungi-kami' &&
-              'Saluran langsung ke workshop kami di Malang untuk konsultasi produk, kustom, dan purna jual.'}
-            {handle === 'perawatan-kulit' &&
-              'Panduan menjaga kelembutan serat, aroma alami, dan kilau patina klasik kulit sapi asli tropis.'}
+            {handle === 'about-us' &&
+              'Dedicated to transforming 100% full-grain leather into timeless, character-rich everyday companions.'}
+            {handle === 'our-heritage' &&
+              'A journey begun in 2014, bridging traditional Indonesian saddlery craft with contemporary functional carry.'}
+            {handle === 'materials-craftsmanship' &&
+              'An intimate understanding of our signature hides: Crazy Horse, Pull-Up, and Milled Nappa.'}
+            {handle === 'warranty' &&
+              'A 10x authenticity guarantee and comprehensive physical 1-year warranty on every stitch and hardware element.'}
+            {handle === 'contact-us' &&
+              'Direct communication with our Malang workshop for product consultations, bespoke commissions, and care.'}
+            {handle === 'leather-care' &&
+              'Nurturing grain flexibility, organic aroma, and the classic patina of tropical full-grain leather.'}
             {handle === 'faq' &&
-              'Jawaban transparan seputar keaslian kulit, cara order, garansi, grafir kustom, dan pengiriman.'}
-            {handle === 'layanan-kustom' &&
-              'Personalisasi grafir laser nama dan produksi pesanan souvenir kulit instansi berkualitas tinggi.'}
-            {handle === 'pengiriman' &&
-              'Informasi pengemasan aman, jadwal ekspedisi rekanan, dan perlindungan asuransi paket.'}
+              'Transparent answers covering leather authenticity, international orders, warranty servicing, and bespoke engraving.'}
+            {handle === 'bespoke-corporate' &&
+              'Precision laser monogramming and tailor-made artisan leather collections for institutions and enterprises.'}
+            {handle === 'shipping' &&
+              'Secure packaging protocols, reliable global dispatch, and complete transit insurance on every order.'}
           </p>
         </header>
 
-        {/* 1. TENTANG KAMI */}
-        {handle === 'tentang-kami' && (
+        {/* 1. ABOUT US */}
+        {handle === 'about-us' && (
           <article className="space-y-16 sm:space-y-20">
-            {/* Manifesto Paragraph */}
+            {/* Manifesto Section */}
             <section className="space-y-6">
               <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
-                Di tengah maraknya produk kulit sintetis yang lekas terkelupas dan mencemari lingkungan,{' '}
-                <strong className="font-medium text-neutral-900">Reven Leather</strong> lahir dari sebuah keyakinan teguh: pria berkarakter layak memiliki instrumen harian yang jujur pada materialnya, kokoh, dan bertambah bernilai seiring berjalannya waktu.
+                In an era dominated by synthetic substitutes that peel and degrade within seasons,{' '}
+                <strong className="font-medium text-neutral-900">Reven Leather</strong> was founded upon a singular conviction: discerning individuals deserve utilitarian heirlooms made from genuine, unadulterated full-grain cowhide that grow richer with age.
               </p>
               <p className="text-sm sm:text-base text-neutral-600 font-light leading-relaxed">
-                Bernaung di bawah <strong>CV Reven Kreatif Industri</strong> di Desa Karangrejo, Kecamatan Bululawang, Kabupaten Malang, Jawa Timur, kami mengabdikan seluruh proses pengerjaan untuk mengolah 100% lembaran kulit sapi asli kualitas terbaik tanpa oplosan sintetis.
+                Operating under <strong>CV Reven Kreatif Industri</strong> in Malang Regency, East Java, Indonesia, our atelier is dedicated exclusively to working with selected premium cowhide hides, refusing synthetic PU, PVC, or split-leather compromises.
               </p>
             </section>
 
-            {/* 3 Value Pillars - Flat Editorial Columns */}
+            {/* 3 Pillars */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                TIGA PRINSIP UTAMA // PILAR BRAND
+                THREE FOUNDATIONAL PILLARS // ATELIER ETHOS
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
                 <div className="space-y-3">
@@ -284,10 +299,10 @@ export default function PageRoute() {
                     01
                   </div>
                   <h2 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900">
-                    100% Kulit Sapi Asli
+                    100% Full-Grain Cowhide
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Murni lembaran kulit sapi alami grade pilihan. Kami menolak penggunaan kulit sintetis PU, PVC, atau imitasi yang mudah getas dan pecah.
+                    Pure, uncorrected natural leather selected for grain integrity. We reject artificial coatings or composite fillers that crack over time.
                   </p>
                 </div>
 
@@ -296,10 +311,10 @@ export default function PageRoute() {
                     02
                   </div>
                   <h2 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900">
-                    Perajin Lokal Berdaya
+                    Empowered Artisans
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Diproduksi langsung oleh tangan-tangan terampil artisan lokal Bululawang dan Dampit, Malang Raya, menghidupkan kemandirian ekonomi desa.
+                    Handcrafted directly by master leatherworkers in Bululawang and Dampit, Malang, fostering generational craftsmanship and economic autonomy.
                   </p>
                 </div>
 
@@ -308,19 +323,19 @@ export default function PageRoute() {
                     03
                   </div>
                   <h2 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900">
-                    Evolusi Patina Alami
+                    Natural Patina Evolution
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    <em>More Than Leather, It’s Character</em>. Seiring pemakaian, kulit menyerap minyak alami tangan dan menumbuhkan kilau patina antik yang unik bagi pemiliknya.
+                    <em>More Than Leather, It’s Character</em>. Through daily contact, full-grain leather absorbs organic oils, cultivating a lustrous patina unique to its owner.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* Dedication Statistics - Flat Atelier Registry */}
+            {/* Dedication Statistics */}
             <section className="border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold mb-8">
-                CATATAN JEJAK // DEDIKASI NYATA
+                ATELIER RECORD // VERIFIED BENCHMARKS
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
                 <div className="space-y-1.5">
@@ -328,10 +343,10 @@ export default function PageRoute() {
                     2014
                   </div>
                   <div className="text-xs font-mono uppercase tracking-wider text-[#C29B4A]">
-                    Tahun Berdiri
+                    Founded
                   </div>
                   <div className="text-xs text-neutral-500 font-light">
-                    Berawal dari bilik warnet desa Bululawang
+                    Began in a modest workshop in Malang
                   </div>
                 </div>
 
@@ -340,82 +355,81 @@ export default function PageRoute() {
                     100%
                   </div>
                   <div className="text-xs font-mono uppercase tracking-wider text-[#C29B4A]">
-                    Kulit Sapi Murni
+                    Genuine Cowhide
                   </div>
                   <div className="text-xs text-neutral-500 font-light">
-                    Jaminan garansi uang kembali 10x lipat
+                    Backed by a 10x money-back authenticity guarantee
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="font-serif text-4xl sm:text-5xl text-neutral-900 font-normal">
-                    1 Tahun
+                    1 Year
                   </div>
                   <div className="text-xs font-mono uppercase tracking-wider text-[#C29B4A]">
-                    Garansi Servis
+                    Craftsman Warranty
                   </div>
                   <div className="text-xs text-neutral-500 font-light">
-                    Kartu fisik resmi reparasi gratis
+                    Physical guarantee card for complimentary servicing
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="font-serif text-4xl sm:text-5xl text-neutral-900 font-normal">
-                    6 Negara
+                    Global
                   </div>
                   <div className="text-xs font-mono uppercase tracking-wider text-[#C29B4A]">
-                    Pasar Ekspor
+                    Worldwide Delivery
                   </div>
                   <div className="text-xs text-neutral-500 font-light">
-                    Karya Nusantara ke Asia Tenggara &amp; Timur
+                    Delivered to collectors across Asia, America &amp; Europe
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* Standar Mutu Detail */}
+            {/* Quality Standard */}
             <section className="border-t border-[#E8E2D8] pt-12 sm:pt-16 space-y-4">
               <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
-                Standar Pengerjaan Tanpa Kompromi
+                Uncompromising Construction Standards
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 font-light leading-relaxed">
-                Ketahanan konstruksi adalah tolok ukur utama kami. Setiap lembaran dijahit menggunakan benang nilon berpilin lapis lilin (<em>waxed thread</em>) anti-putus yang tahan kelembapan tropis. Ritsleting menggunakan paduan logam kuningan anti-karat berstandar ekspor, dan tepian kulit dihaluskan secara bertahap dengan segel lilin lebah murni (<em>beeswax burnish</em>).
+                Structural endurance is our benchmark. Every panel is assembled using bonded, wax-coated nylon threads engineered to withstand humid tropical climates and tension stress. Hardware is cast from solid anti-tarnish alloys, and raw edges are carefully burnished with pure organic beeswax.
               </p>
             </section>
           </article>
         )}
 
-        {/* 2. KISAH KAMI */}
-        {handle === 'kisah-kami' && (
+        {/* 2. OUR HERITAGE */}
+        {handle === 'our-heritage' && (
           <article className="space-y-16 sm:space-y-20">
-            {/* Story Lede */}
             <section className="space-y-6">
               <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
-                Sebuah Ikhtiar dari Bululawang
+                A Journey Rooted in Craftsmanship
               </h2>
               <p className="text-base sm:text-lg text-neutral-700 font-light leading-relaxed">
-                Tahun 2014, di sebuah sudut gang kecil di Bululawang, Kabupaten Malang, <strong>Galih Tri Pamungkas</strong> (usia 20 tahun) bersama sepupunya <strong>Fajar Teguh Pribadi</strong> mengamati keprihatinan bersama: banyak perajin kulit tradisional di kampung halaman mereka kehilangan pesanan dan terpaksa merantau ke luar pulau demi menafkahi keluarga.
+                In 2014, in a quiet quarter of Bululawang, Malang, <strong>Galih Tri Pamungkas</strong> alongside <strong>Fajar Teguh Pribadi</strong> observed an urgent challenge: traditional master leatherworkers in their community were losing livelihood to cheap synthetic imports, forcing craftsmen to leave their ancestral villages.
               </p>
               <p className="text-sm sm:text-base text-neutral-600 font-light leading-relaxed">
-                Tanpa modal uang tunai, mereka memulai dari hal paling mendasar: meminjam contoh dompet kulit dari perajin setempat, memotretnya di teras rumah beralas kayu dengan kamera ponsel seadanya, lalu menyewa bilik warnet malam hari untuk memperkenalkan karya tersebut ke pasar digital Nusantara.
+                With humble resources, they began with a straightforward conviction: borrowing handmade leather wallet samples from local artisans, photographing them in natural morning light, and connecting traditional Indonesian leathercraft directly with discerning collectors.
               </p>
             </section>
 
-            {/* Founder Quote - Flat Editorial Pull Quote */}
+            {/* Founder Quote */}
             <section className="border-y border-[#C29B4A]/30 py-8 sm:py-12 my-10 space-y-4">
               <Quote className="w-8 h-8 text-[#C29B4A]/50" />
               <p className="font-serif italic text-xl sm:text-2xl md:text-3xl text-neutral-900 leading-relaxed font-normal">
-                “Kami tidak memulai dengan pabrik megah. Kami memulai dengan sepeda motor tua yang mengangkut paket satu per satu ke agen ekspedisi di malam hari, dengan sebuah janji sederhana pada perajin: bahwa karya tangan mereka berharga dan dicari orang.”
+                “We did not begin with expansive factories. We began on a single motorcycle, carrying each finished package to nocturnal dispatch hubs with a clear promise to our craftsmen: that their handiwork was noble, durable, and worthy of global appreciation.”
               </p>
               <div className="text-xs font-mono font-medium text-[#C29B4A] tracking-[0.2em] uppercase pt-2">
-                — Galih Tri Pamungkas, Pendiri Reven Leather
+                — Galih Tri Pamungkas, Founder of Reven Leather
               </div>
             </section>
 
-            {/* Timeline - Flat Vertical Editorial List */}
+            {/* Timeline */}
             <section className="space-y-10">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                TONGGAK PERJALANAN // KRONIK ATELIER
+                MILESTONES // ATELIER CHRONICLES
               </div>
               <div className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 pb-8 border-b border-[#E8E2D8]">
@@ -424,10 +438,10 @@ export default function PageRoute() {
                   </div>
                   <div className="md:col-span-9 space-y-1.5">
                     <h3 className="font-serif text-lg sm:text-xl font-normal text-neutral-900">
-                      Langkah Pertama di Bilik Warnet
+                      The First Pattern
                     </h3>
                     <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                      Bermodalkan kamera ponsel dan tekad mandiri di Bululawang, mempromosikan hasil karya perajin lokal ke seluruh penjuru Nusantara.
+                      Founded in Bululawang, Malang. Handcrafted leather prototypes were shared across Indonesian collector communities, proving the enduring appeal of pure cowhide.
                     </p>
                   </div>
                 </div>
@@ -438,10 +452,10 @@ export default function PageRoute() {
                   </div>
                   <div className="md:col-span-9 space-y-1.5">
                     <h3 className="font-serif text-lg sm:text-xl font-normal text-neutral-900">
-                      Memulangkan Perajin Perantau
+                      Reviving Local Livelihoods
                     </h3>
                     <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                      Pesanan mulai stabil. Puluhan perajin yang merantau ke luar daerah dipulangkan agar bisa berkarya secara mandiri di desa sendiri dekat keluarga tercinta.
+                      As patronage solidified, veteran craftsmen were brought back to their hometowns, re-establishing independent artisan leather benches alongside their families.
                     </p>
                   </div>
                 </div>
@@ -452,24 +466,24 @@ export default function PageRoute() {
                   </div>
                   <div className="md:col-span-9 space-y-1.5">
                     <h3 className="font-serif text-lg sm:text-xl font-normal text-neutral-900">
-                      Badan Hukum &amp; Workshop Mandiri
+                      Integrated Workshop Atelier
                     </h3>
                     <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                      Meresmikan badan hukum CV Reven Kreatif Industri dan mendirikan workshop terpadu di Desa Karangrejo, Bululawang.
+                      Incorporated as CV Reven Kreatif Industri, establishing our unified production and quality control atelier in Karangrejo, Bululawang.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
                   <div className="md:col-span-3 font-mono text-sm font-semibold text-[#8F4820] tracking-wider">
-                    SEKARANG
+                    TODAY
                   </div>
                   <div className="md:col-span-9 space-y-1.5">
                     <h3 className="font-serif text-lg sm:text-xl font-normal text-neutral-900">
-                      Menembus Pasar Internasional
+                      Worldwide Atelier Reach
                     </h3>
                     <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                      Memberdayakan puluhan artisan lokal serta melayani pengiriman ekspor ke Malaysia, Singapura, Thailand, Brunei, dan China.
+                      Empowering dozens of local artisans and dispatching handcrafted pieces to discerning clients across Southeast Asia, North America, and Europe.
                     </p>
                   </div>
                 </div>
@@ -478,88 +492,87 @@ export default function PageRoute() {
           </article>
         )}
 
-        {/* 3. MATERIAL & KEAHLIAN */}
-        {handle === 'keahlian-dan-material' && (
+        {/* 3. MATERIALS & CRAFTSMANSHIP */}
+        {handle === 'materials-craftsmanship' && (
           <article className="space-y-16 sm:space-y-20">
-            {/* Lede Philosophy */}
             <section className="space-y-4">
               <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
-                Kulit sapi asli adalah material organik yang bernyawa. Setiap lembarannya memiliki sidik jari alam—kerutan alami, pori-pori bernapas, dan kepadatan serat yang tidak akan pernah bisa ditiru oleh pabrik plastik sintetis manapun.
+                Genuine leather is an organic, living medium. Every hide possesses its own natural fingerprint—subtle grain variations, breathability pores, and fiber density that no industrial polyurethane can ever reproduce.
               </p>
             </section>
 
-            {/* 3 Leather Types - Flat Editorial Columns */}
+            {/* 3 Leather Types */}
             <section className="space-y-10 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                TIGA KARAKTER KULIT UTAMA // ATELIER SELECTION
+                THREE SIGNATURE HIDES // ATELIER SELECTION
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
                 <div className="space-y-3">
                   <span className="text-[10px] font-mono font-medium text-[#C29B4A] tracking-[0.2em] uppercase block">
-                    IKONIK &amp; VINTAGE
+                    ICONIC &amp; RUGGED
                   </span>
                   <h2 className="font-serif text-2xl font-normal text-neutral-900">
-                    Crazy Horse Leather
+                    Waxed Crazy Horse Leather
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Diresapi lapisan lilin alami (<em>micro-wax</em>) melalui penyamakan panas. Menghasilkan efek goresan vintage dramatis yang memudar saat diusap, serta membentuk lapisan kilau patina antik yang unik seiring waktu.
+                    Infused with natural micro-waxes during hot-stuffing tannage. Displays striking pull-up highlights and character marks that soften when rubbed, building a rich antique luster over time.
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <span className="text-[10px] font-mono font-medium text-[#C29B4A] tracking-[0.2em] uppercase block">
-                    LENTUR &amp; DINAMIS
+                    SUPPLE &amp; DYNAMIC
                   </span>
                   <h2 className="font-serif text-2xl font-normal text-neutral-900">
-                    Pull-Up Leather
+                    Full-Grain Pull-Up Leather
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Diolah dengan minyak alami khusus menghasilkan tekstur luar biasa lentur (<em>supple</em>). Ketika ditekuk, warnanya berpendar lebih cerah sebelum kembali ke rona asli, menciptakan kedalaman warna yang hidup.
+                    Enriched with natural oils for exceptional suppleness. When folded, dynamic color tones shift beneath the surface before gently settling, giving the hide unmistakable depth.
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <span className="text-[10px] font-mono font-medium text-[#C29B4A] tracking-[0.2em] uppercase block">
-                    HALUS &amp; FORMAL
+                    REFINED &amp; EXECUTIVE
                   </span>
                   <h2 className="font-serif text-2xl font-normal text-neutral-900">
-                    Nappa &amp; Milled Leather
+                    Milled Nappa Leather
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Diproses melalui drum penyamakan berputar untuk menonjolkan tekstur butiran (<em>grain</em>) alami tanpa polesan berlebih. Menghadirkan karakter lembut dan berwibawa untuk gaya formal eksekutif.
+                    Tumbled in rotating wooden drums to accentuate organic pebbled grain without heavy artificial pigment. Delivers an ultra-soft touch suited for executive bags and formal accessories.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* Presisi Konstruksi - Flat Specification List */}
+            {/* Hardware & Construction */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                ANATOMI KETAHANAN // STANDAR PRODUKSI
+                ANATOMY OF ENDURANCE // CONSTRUCTION STANDARDS
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
                 <div className="space-y-2">
                   <h3 className="font-serif text-lg text-neutral-900 font-normal">
-                    Benang Nilon Tugas Berat
+                    Bonded Waxed Nylon Thread
                   </h3>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Benang nilon berpilin lapis lilin anti-putus yang tahan terhadap kelembapan tropis, air hujan, dan tarikan harian.
+                    Tightly spun, moisture-resistant thread calibrated to endure tropical humidity and long-term tension stress without fraying.
                   </p>
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-serif text-lg text-neutral-900 font-normal">
-                    Logam Kuningan Solid
+                    Solid Antiqued Hardware
                   </h3>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Ritsleting YKK original dan hardware paduan logam kuningan padat bersepuh antik yang tidak luntur atau berkarat.
+                    Heavy-duty metal zippers and solid brass alloy buckles treated with an antiqued patina finish that resists rust and corrosion.
                   </p>
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-serif text-lg text-neutral-900 font-normal">
-                    Hand-Burnished Edges
+                    Beeswax-Burnished Edges
                   </h3>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Tepian potongan kulit dihaluskan bertahap dengan amplas mikro dan segel lilin lebah murni (<em>beeswax</em>).
+                    Hand-sanded cut edges sealed with pure natural beeswax to protect the inner leather grain against moisture ingress.
                   </p>
                 </div>
               </div>
@@ -567,90 +580,90 @@ export default function PageRoute() {
           </article>
         )}
 
-        {/* 4. GARANSI RESMI */}
-        {handle === 'garansi-resmi' && (
+        {/* 4. WARRANTY */}
+        {handle === 'warranty' && (
           <article className="space-y-16 sm:space-y-20">
             <section className="space-y-4">
               <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
-                Kepercayaan Anda adalah amanah kehormatan kami. Setiap produk yang diproduksi di workshop kami di Bululawang dilindungi komitmen purna jual yang nyata dan transparan.
+                Your trust is our paramount commitment. Every creation dispatched from our Malang atelier is supported by transparent, comprehensive after-sales protection.
               </p>
             </section>
 
-            {/* 4 Guarantees - Flat Editorial Grid */}
+            {/* 4 Guarantees */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                EMPAT JAMINAN PERLINDUNGAN // RESMI REVEN
+                FOUR PILLARS OF ASSURANCE // REVEN COMMITMENT
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-12">
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <Award className="w-4 h-4 text-[#C29B4A]" />
-                    <span>Jaminan Keaslian 10x Lipat</span>
+                    <span>10x Authenticity Guarantee</span>
                   </div>
                   <h3 className="font-serif text-xl text-neutral-900 font-normal">
-                    100% Kulit Sapi Alami Murni
+                    100% Genuine Natural Cowhide
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Jika terbukti produk kami menggunakan bahan sintetis atau bukan kulit sapi asli, kami mengembalikan uang Anda 10x lipat tanpa berbelit.
+                    If our leather is proven through laboratory testing to be synthetic or non-genuine leather, we issue a 1000% refund (10x the purchase value) without dispute.
                   </p>
                 </div>
 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <ShieldCheck className="w-4 h-4 text-[#C29B4A]" />
-                    <span>Kartu Garansi Fisik 1 Tahun</span>
+                    <span>1-Year Physical Warranty Card</span>
                   </div>
                   <h3 className="font-serif text-xl text-neutral-900 font-normal">
-                    Perbaikan Gratis Komponen Utama
+                    Complimentary Hardware Servicing
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Perbaikan gratis atas kerusakan resleting, jahitan terlepas, dan kaitan logam selama 12 bulan penuh sejak tanggal pembelian.
+                    Complimentary repairs covering loosened seam stitching, broken zipper sliders, and metal clasps for a full 12 months from purchase.
                   </p>
                 </div>
 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <Sparkles className="w-4 h-4 text-[#C29B4A]" />
-                    <span>Cacat Pabrik Langsung Ganti</span>
+                    <span>Immediate Defect Replacement</span>
                   </div>
                   <h3 className="font-serif text-xl text-neutral-900 font-normal">
-                    Penggantian Unit Baru
+                    Brand-New Unit Hand-off
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Bila paket tiba dalam kondisi cacat produksi, langsung kami kirimkan unit pengganti baru tanpa biaya tambahan sepeser pun.
+                    Should your piece arrive with an unexpected manufacturing defect, we dispatch a fresh unit immediately at zero additional expense.
                   </p>
                 </div>
 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <Truck className="w-4 h-4 text-[#C29B4A]" />
-                    <span>Proteksi Pengiriman Penuh</span>
+                    <span>100% Transit Protection</span>
                   </div>
                   <h3 className="font-serif text-xl text-neutral-900 font-normal">
-                    Asuransi Pengiriman Aman
+                    Full Cargo Insurance
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Jaminan penggantian penuh jika pesanan Anda mengalami kendala kerusakan fisik atau hilang selama proses ekspedisi kurir.
+                    Guaranteed replacement in the rare event of physical parcel damage or carrier loss during international transit.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* 4 Steps Claim - Flat Sequential Steps */}
+            {/* 4 Steps Claim */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                PROSEDUR KLAIM // EMPAT TAHAPAN MUDAH
+                WARRANTY CLAIM PROCEDURE // FOUR SIMPLE STEPS
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
                 <div className="space-y-2">
                   <div className="font-mono text-xs text-[#C29B4A] font-semibold">
-                    TAHAP 01
+                    STEP 01
                   </div>
                   <h4 className="font-serif text-base text-neutral-900 font-medium">
-                    WhatsApp Layanan Garansi
+                    Contact Atelier Support
                   </h4>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Hubungi nomor resmi:{' '}
+                    Reach out via our official concierge WhatsApp:{' '}
                     <a
                       href="https://wa.me/6285852289466"
                       target="_blank"
@@ -664,37 +677,37 @@ export default function PageRoute() {
 
                 <div className="space-y-2">
                   <div className="font-mono text-xs text-[#C29B4A] font-semibold">
-                    TAHAP 02
+                    STEP 02
                   </div>
                   <h4 className="font-serif text-base text-neutral-900 font-medium">
-                    Sertakan Bukti &amp; Kartu
+                    Submit Photo Evidence
                   </h4>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Kirimkan foto/video bagian yang membutuhkan perbaikan beserta foto Kartu Garansi Fisik Anda.
+                    Provide brief photos or video of the component needing repair alongside your physical warranty card or order number.
                   </p>
                 </div>
 
                 <div className="space-y-2">
                   <div className="font-mono text-xs text-[#C29B4A] font-semibold">
-                    TAHAP 03
+                    STEP 03
                   </div>
                   <h4 className="font-serif text-base text-neutral-900 font-medium">
-                    Kirim ke Workshop
+                    Dispatch to Workshop
                   </h4>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Kirim produk ke Workshop Resmi CV Reven Kreatif Industri di Bululawang, Malang.
+                    Ship the item to our official atelier in Malang for inspection and restoration.
                   </p>
                 </div>
 
                 <div className="space-y-2">
                   <div className="font-mono text-xs text-[#C29B4A] font-semibold">
-                    TAHAP 04
+                    STEP 04
                   </div>
                   <h4 className="font-serif text-base text-neutral-900 font-medium">
-                    Servis &amp; Kirim Kembali
+                    Service &amp; Return
                   </h4>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Artisan kami memperbaiki jahitan/hardware dan mengirimkan kembali produk sempurna ke alamat Anda.
+                    Our master craftsmen repair the stitching or hardware and return your restored piece in pristine condition.
                   </p>
                 </div>
               </div>
@@ -702,19 +715,19 @@ export default function PageRoute() {
           </article>
         )}
 
-        {/* 5. HUBUNGI KAMI */}
-        {handle === 'hubungi-kami' && (
+        {/* 5. CONTACT US */}
+        {handle === 'contact-us' && (
           <article className="space-y-16 sm:space-y-20">
             <section className="space-y-4">
               <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
-                Ada pertanyaan seputar produk, perawatan bahan kulit, klaim garansi, atau pemesanan kustom korporat? Tim pengrajin dan konsultan kami siap melayani Anda.
+                Have questions regarding leather specifications, care recommendations, warranty claims, or custom corporate editions? Our craftsmen and concierge team are at your service.
               </p>
             </section>
 
-            {/* 4 WhatsApp Channels - Flat List */}
+            {/* Direct Channels */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                SALURAN WHATSAPP // KONSULTASI LANGSUNG
+                DIRECT CONCIERGE CHANNELS // ATELIER ASSISTANCE
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
                 <a
@@ -724,11 +737,11 @@ export default function PageRoute() {
                   className="group block space-y-1.5 pb-6 border-b border-[#E8E2D8] hover:border-[#C29B4A] transition-colors"
                 >
                   <span className="text-[10px] font-mono text-[#C29B4A] uppercase tracking-[0.2em] font-semibold">
-                    MODEL &amp; KETERSEDIAAN
+                    PRODUCT SPECIFICATIONS
                   </span>
                   <div className="flex items-center justify-between">
                     <h3 className="font-serif text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors">
-                      Konsultasi Produk 1
+                      Atelier Concierge Desk
                     </h3>
                     <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   </div>
@@ -744,11 +757,11 @@ export default function PageRoute() {
                   className="group block space-y-1.5 pb-6 border-b border-[#E8E2D8] hover:border-[#C29B4A] transition-colors"
                 >
                   <span className="text-[10px] font-mono text-[#C29B4A] uppercase tracking-[0.2em] font-semibold">
-                    SPESIFIKASI &amp; UKURAN
+                    SIZING &amp; LEATHER SELECTION
                   </span>
                   <div className="flex items-center justify-between">
                     <h3 className="font-serif text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors">
-                      Konsultasi Produk 2
+                      Customer Experience Care
                     </h3>
                     <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   </div>
@@ -764,11 +777,11 @@ export default function PageRoute() {
                   className="group block space-y-1.5 pb-6 border-b border-[#E8E2D8] hover:border-[#C29B4A] transition-colors"
                 >
                   <span className="text-[10px] font-mono text-[#C29B4A] uppercase tracking-[0.2em] font-semibold">
-                    KORPORAT &amp; B2B
+                    CORPORATE &amp; INSTITUTIONAL
                   </span>
                   <div className="flex items-center justify-between">
                     <h3 className="font-serif text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors">
-                      Pemesanan Custom / Souvenir
+                      B2B Bespoke Commissions
                     </h3>
                     <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   </div>
@@ -784,11 +797,11 @@ export default function PageRoute() {
                   className="group block space-y-1.5 pb-6 border-b border-[#E8E2D8] hover:border-[#C29B4A] transition-colors"
                 >
                   <span className="text-[10px] font-mono text-[#C29B4A] uppercase tracking-[0.2em] font-semibold">
-                    KLAIM &amp; SERVIS
+                    CLAIMS &amp; HARDWARE SERVICING
                   </span>
                   <div className="flex items-center justify-between">
                     <h3 className="font-serif text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors">
-                      Layanan Garansi 1 Tahun
+                      Warranty &amp; Restoration Support
                     </h3>
                     <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   </div>
@@ -799,10 +812,10 @@ export default function PageRoute() {
               </div>
             </section>
 
-            {/* Workshop Address & Operating Hours - Flat Layout */}
+            {/* Workshop Address */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                KANTOR &amp; WORKSHOP RESMI // BULULAWANG
+                OFFICIAL WORKSHOP &amp; OFFICES // MALANG ATELIER
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
                 <div className="space-y-3">
@@ -810,7 +823,7 @@ export default function PageRoute() {
                     CV Reven Kreatif Industri
                   </h3>
                   <p>
-                    Jl. Pahlawan I No. 90, Dusun Krajan RT 04 / RW 02, Desa Karangrejo, Kec. Bululawang, Kabupaten Malang, Jawa Timur 65171, Indonesia.
+                    Jl. Pahlawan I No. 90, Karangrejo, Bululawang, Malang Regency, East Java 65171, Indonesia.
                   </p>
                   <div className="pt-2">
                     <a
@@ -820,7 +833,7 @@ export default function PageRoute() {
                       className="inline-flex items-center gap-1.5 text-xs text-[#8F4820] font-medium underline underline-offset-4 hover:text-neutral-900 transition-colors"
                     >
                       <MapPin className="w-3.5 h-3.5 text-[#C29B4A]" />
-                      <span>Petunjuk Arah Google Maps</span>
+                      <span>Directions on Google Maps</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -830,18 +843,18 @@ export default function PageRoute() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-neutral-900 font-medium">
                       <Clock className="w-4 h-4 text-[#C29B4A]" />
-                      <span>Jam Operasional Workshop</span>
+                      <span>Atelier Working Hours</span>
                     </div>
                     <p className="pl-6 text-neutral-600">
-                      Senin – Sabtu: 08.00 – 17.00 WIB<br />
-                      <span className="text-neutral-400">Minggu &amp; Libur Nasional Tutup</span>
+                      Monday – Saturday: 08:00 – 17:00 GMT+7<br />
+                      <span className="text-neutral-400">Sunday &amp; Public Holidays Closed</span>
                     </p>
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-neutral-900 font-medium">
                       <Mail className="w-4 h-4 text-[#C29B4A]" />
-                      <span>Email Korespondensi</span>
+                      <span>Email Inquiries</span>
                     </div>
                     <p className="pl-6">
                       <a href="mailto:revenleather@gmail.com" className="text-[#8F4820] underline underline-offset-4">
@@ -855,70 +868,70 @@ export default function PageRoute() {
           </article>
         )}
 
-        {/* 6. PERAWATAN KULIT */}
-        {handle === 'perawatan-kulit' && (
+        {/* 6. LEATHER CARE */}
+        {handle === 'leather-care' && (
           <article className="space-y-16 sm:space-y-20">
             <section className="space-y-4">
               <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
-                Kulit sapi asli adalah material hidup yang akan menua bersama Anda. Dengan perawatan sederhana yang tepat, tas dan dompet Reven Leather Anda tidak hanya awet berpuluh tahun, namun akan memancarkan kilau patina antik yang tak ternilai harganya.
+                Full-grain cowhide is an organic material that matures alongside you. With simple, considerate maintenance, your Reven Leather pieces will endure for decades, developing an irreplaceable patina.
               </p>
             </section>
 
-            {/* 4 Care Rules - Flat Editorial Grid */}
+            {/* 4 Rules */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                EMPAT KAIDAH RAWAT // ATELIER LEATHER CARE
+                FOUR GOLDEN RULES // ATELIER CARE PROTOCOL
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-12">
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <Droplets className="w-4 h-4 text-[#C29B4A]" />
-                    <span>01 // Pembersihan Debu &amp; Keringat</span>
+                    <span>01 // Surface Dust &amp; Residue</span>
                   </div>
                   <h3 className="font-serif text-xl text-neutral-900 font-normal">
-                    Gunakan Lap Mikrofiber Kering
+                    Dry Microfiber Cleaning
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Bersihkan permukaan kulit secara berkala menggunakan kain mikrofiber atau spons kering. Jangan sekali-kali mencuci dengan deterjen, alkohol, atau tisu basah beralkohol yang dapat merusak minyak alami kulit.
+                    Wipe leather surfaces regularly using a soft, dry microfiber cloth. Never clean with alcohol wipes, chemical solvents, or harsh detergents, which strip natural protective oils.
                   </p>
                 </div>
 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <Sparkles className="w-4 h-4 text-[#C29B4A]" />
-                    <span>02 // Nutrisi Berkala (Balm)</span>
+                    <span>02 // Periodic Nourishment</span>
                   </div>
                   <h3 className="font-serif text-xl text-neutral-900 font-normal">
-                    Oleskan Leather Conditioner Alami
+                    Natural Leather Balm Application
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Setiap 3–6 bulan sekali, oleskan tipis balsam kulit (<em>leather balm / mink oil / beeswax</em>) untuk menjaga kelenturan serat dan mencegah kulit menjadi kering atau kaku di ruangan ber-AC.
+                    Every 3 to 6 months, apply a sheer layer of natural beeswax balm or mink oil conditioner. This nourishes grain fibers, preventing dryness in air-conditioned environments.
                   </p>
                 </div>
 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <Wind className="w-4 h-4 text-[#C29B4A]" />
-                    <span>03 // Penanganan Terkena Hujan</span>
+                    <span>03 // Moisture Exposure</span>
                   </div>
                   <h3 className="font-serif text-xl text-neutral-900 font-normal">
-                    Keringkan Alami di Suhu Ruang
+                    Natural Ambient Drying
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Jika terkena air hujan, seka segera dengan kain kering lembut dan angin-anginkan di tempat teduh. Jangan pernah menjemur di bawah matahari terik langsung atau mengeringkannya dengan <em>hair dryer</em> panas.
+                    If caught in heavy rain, gently dab dry with an absorbent towel and allow it to air dry naturally in a shaded, ventilated room. Never expose wet leather to direct sunlight or hair dryers.
                   </p>
                 </div>
 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <SunMedium className="w-4 h-4 text-[#C29B4A]" />
-                    <span>04 // Penyimpanan Bebas Jamur</span>
+                    <span>04 // Proper Storage</span>
                   </div>
                   <h3 className="font-serif text-xl text-neutral-900 font-normal">
-                    Simpan dalam Dustbag Bernapas
+                    Breathable Cotton Dustbags
                   </h3>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Simpan produk di tempat bersirkulasi udara baik menggunakan sarung kain (<em>dustbag</em>). Hindari kantong plastik tertutup rapat dan masukkan gel silika untuk menjaga kelembapan stabil di iklim tropis.
+                    Store pieces in their supplied cotton dustbags in well-ventilated wardrobes. Avoid sealed plastic containers to allow natural airflow and prevent humidity condensation.
                   </p>
                 </div>
               </div>
@@ -926,42 +939,42 @@ export default function PageRoute() {
           </article>
         )}
 
-        {/* 7. FAQ (PERTANYAAN UMUM) */}
+        {/* 7. FAQ */}
         {handle === 'faq' && (
           <article className="space-y-16 sm:space-y-20">
             <section className="space-y-4">
               <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
-                Kumpulan informasi dan jawaban transparan seputar produk kulit sapi asli, garansi purna jual, metode pembayaran, hingga pesanan kustom di Reven Leather.
+                Curated guidance regarding our genuine cowhide leather, craftsmanship warranties, secure global checkout, and bespoke commissions.
               </p>
             </section>
 
-            {/* Flat FAQ List */}
+            {/* Accordion List */}
             <section className="border-t border-[#E8E2D8] pt-12 sm:pt-16 space-y-8">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                PERTANYAAN TERPILIH // TANYA JAWAB ATELIER
+                CURATED INQUIRIES // ATELIER KNOWLEDGE BASE
               </div>
 
               <div className="space-y-6">
                 {[
                   {
-                    q: 'Bagaimana cara membuktikan keaslian 100% kulit sapi produk Reven?',
-                    a: 'Kulit sapi asli Reven memiliki aroma khas penyamakan alami, pori-pori yang bernapas dan tidak seragam, serta lapisan serat suede di bagian dalam. Saat ditekuk (khusus pull-up), timbul gradasi warna cerah alami. Uji bakar sekilas juga membuktikan bahwa kulit asli tidak meleleh seperti plastik sintetis.',
+                    q: 'How can I verify the 100% genuine full-grain leather authenticity?',
+                    a: 'Authentic cowhide possesses an earthy, organic tanning scent, non-uniform natural grain pores, and an authentic suede backing. When flexed (particularly with pull-up leather), subtle lighter tones appear beneath the surface. Our leather is backed by an unconditional 10x money-back guarantee.',
                   },
                   {
-                    q: 'Apa saja cakupan perlindungan Garansi Resmi 1 Tahun?',
-                    a: 'Garansi resmi 1 tahun mencakup perbaikan gratis untuk jahitan yang terlepas, kerusakan kepala ritsleting (zipper), dan kaitan logam (hardware). Kartu garansi fisik kami sertakan di dalam setiap kotak paket pengiriman.',
+                    q: 'What is covered under the 1-Year Craftsman Warranty?',
+                    a: 'Our 1-year warranty provides complimentary servicing for separated seam stitching, damaged zipper sliders, and metal hardware fatigue under ordinary use. Every order arrives with an official physical warranty card in the presentation box.',
                   },
                   {
-                    q: 'Apakah bisa memesan grafir nama atau inisial sendiri?',
-                    a: 'Sangat bisa. Kami menyediakan layanan grafir laser nama, inisial, maupun tanggal spesial pada produk dompet, clutch, tas, maupun id card holder untuk sentuhan personal yang eksklusif.',
+                    q: 'Can I personalize my piece with bespoke laser monogramming?',
+                    a: 'Yes. We offer precision micron-laser monogramming services for initials, names, or milestone dates across selected wallets, clutches, backpacks, and accessories for a distinctly personal touch.',
                   },
                   {
-                    q: 'Metode pembayaran apa saja yang diterima dan apakah bisa COD?',
-                    a: 'Kami menerima transfer bank, QRIS, Virtual Account, dan pembayaran di tempat (COD) ke seluruh Indonesia melalui kurir rekanan terpercaya.',
+                    q: 'What payment options and security standards are supported?',
+                    a: 'Our checkout is powered directly by Shopify with 256-bit SSL encryption. We accept Visa, Mastercard, American Express, Apple Pay, Google Pay, Shop Pay, and PayPal worldwide.',
                   },
                   {
-                    q: 'Berapa lama estimasi pengiriman pesanan dari workshop Malang?',
-                    a: 'Untuk wilayah Pulau Jawa dan Bali estimasi pengiriman 1–3 hari kerja. Untuk luar Pulau Jawa estimasi 2–5 hari kerja tergantung jangkauan ekspedisi kurir.',
+                    q: 'What are the worldwide shipping timelines and thresholds?',
+                    a: 'We offer complimentary insured worldwide shipping on all orders over $85 USD (flat $15 USD for smaller orders). Parcels are dispatched within 24–48 hours from our workshop with tracking provided.',
                   },
                 ].map((item, idx) => {
                   const isOpen = openFaq === idx;
@@ -970,7 +983,7 @@ export default function PageRoute() {
                       <button
                         type="button"
                         onClick={() => toggleFaq(idx)}
-                        className="w-full flex items-center justify-between text-left py-2 group focus:outline-none"
+                        className="w-full flex items-center justify-between text-left py-2 group focus:outline-none cursor-pointer"
                       >
                         <h3 className="font-serif text-lg sm:text-xl text-neutral-900 group-hover:text-[#8F4820] transition-colors pr-4">
                           {item.q}
@@ -996,38 +1009,38 @@ export default function PageRoute() {
           </article>
         )}
 
-        {/* 8. LAYANAN KUSTOM */}
-        {handle === 'layanan-kustom' && (
+        {/* 8. BESPOKE & CORPORATE */}
+        {handle === 'bespoke-corporate' && (
           <article className="space-y-16 sm:space-y-20">
             <section className="space-y-4">
               <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
-                Selain koleksi instrumen siap pakai, Reven Leather melayani personalisasi nama menggunakan laser presisi tinggi serta produksi massal souvenir kulit asli untuk korporat, BUMN, perbankan, dan instansi kedinasan.
+                Beyond our catalog pieces, Reven Leather offers precision laser monogramming as well as bespoke corporate gift commissions for enterprises, executive boards, and institutional ceremonies.
               </p>
             </section>
 
-            {/* 2 Custom Services - Flat Editorial Grid */}
+            {/* 2 Offerings */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                DUA LAYANAN KUSTOM // PERSONALISASI &amp; B2B
+                BESPOKE SERVICES // PERSONALIZATION &amp; CORPORATE COMMISSIONS
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <PenTool className="w-4 h-4 text-[#C29B4A]" />
-                    <span>01 // Personalisasi Satuan</span>
+                    <span>01 // Individual Personalization</span>
                   </div>
                   <h2 className="font-serif text-2xl text-neutral-900 font-normal">
-                    Grafir Laser Nama &amp; Inisial
+                    Precision Laser Monogramming
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Sempurnakan hadiah untuk orang terkasih atau jadikan instrumen harian Anda lebih personal. Dikerjakan dengan teknologi sinar laser mikron yang presisi tanpa merusak ketahanan serat kulit.
+                    Elevate an heirloom gift or daily carry with clean name engraving or initials. Executed via micron-precision laser technology that preserves structural leather fiber integrity.
                   </p>
                   <div className="pt-2">
                     <Link
                       to="/products/grafir-nama"
                       className="inline-flex items-center gap-1.5 text-xs text-[#8F4820] font-medium underline underline-offset-4 hover:text-neutral-900"
                     >
-                      <span>Lihat Produk Grafir Nama</span>
+                      <span>Explore Monogramming Service</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -1036,13 +1049,13 @@ export default function PageRoute() {
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-[#8F4820] font-mono text-xs font-semibold uppercase tracking-wider">
                     <Briefcase className="w-4 h-4 text-[#C29B4A]" />
-                    <span>02 // Pengadaan Korporat B2B</span>
+                    <span>02 // Corporate Commissions</span>
                   </div>
                   <h2 className="font-serif text-2xl text-neutral-900 font-normal">
-                    Souvenir &amp; Merchandise Instansi
+                    Institutional Corporate Gifts
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                    Melayani pembuatan clutch eksekutif, id card holder, pouch seminar, dan binder agenda 100% kulit asli berlogo perusahaan dengan legalitas faktur pajak resmi (CV Reven Kreatif Industri).
+                    Custom production of executive portfolios, ID badge holders, conference folios, and commemorative pouches featuring embossed corporate emblems with formal fiscal invoicing.
                   </p>
                   <div className="pt-2">
                     <a
@@ -1051,7 +1064,7 @@ export default function PageRoute() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs text-[#8F4820] font-medium underline underline-offset-4 hover:text-neutral-900"
                     >
-                      <span>Hubungi Tim Spesialis B2B</span>
+                      <span>Consult B2B Specialist</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -1061,48 +1074,48 @@ export default function PageRoute() {
           </article>
         )}
 
-        {/* 9. PENGIRIMAN */}
-        {handle === 'pengiriman' && (
+        {/* 9. SHIPPING */}
+        {handle === 'shipping' && (
           <article className="space-y-16 sm:space-y-20">
             <section className="space-y-4">
               <p className="text-base sm:text-xl text-neutral-800 font-light leading-relaxed">
-                Setiap karya yang keluar dari workshop kami dikemas dengan standar perlindungan ketat, dilapisi pelindung benturan, serta dikirim menggunakan ekspedisi terpercaya bergaransi aman.
+                Every creation dispatched from our workshop is packed according to strict protective standards, encased in rigid unboxing presentation boxes, and shipped via trusted global carriers.
               </p>
             </section>
 
-            {/* Logistics Specs - Flat Editorial List */}
+            {/* Shipping Specs */}
             <section className="space-y-8 border-t border-[#E8E2D8] pt-12 sm:pt-16">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold">
-                PROTOKOL PENGIRIMAN // LOGISTIK WORKSHOP
+                DELIVERY PROTOCOLS // ATELIER LOGISTICS
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-neutral-900 font-medium">
                     <Clock className="w-4 h-4 text-[#C29B4A]" />
-                    <span className="font-serif text-lg">Jadwal Kirim Harian</span>
+                    <span className="font-serif text-lg">24–48h Dispatch</span>
                   </div>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Pesanan yang terkonfirmasi sebelum pukul 15.00 WIB dikirim pada hari yang sama (Senin–Sabtu). Hari Minggu &amp; libur nasional libur.
+                    Standard orders are calibrated, inspected, and dispatched within 24 to 48 business hours. Laser-monogrammed pieces require 1 additional business day for precision calibration.
                   </p>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-neutral-900 font-medium">
                     <Truck className="w-4 h-4 text-[#C29B4A]" />
-                    <span className="font-serif text-lg">Ekspedisi Rekanan</span>
+                    <span className="font-serif text-lg">Free Shipping ≥ $85</span>
                   </div>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Bekerja sama dengan ekspedisi resmi JNE, SiCepat, dan J&amp;T dengan nomor resi otomatis yang dapat dipantau 24/7.
+                    Complimentary worldwide priority delivery on all orders of $85 USD or greater. A flat $15 USD shipping rate applies to smaller orders.
                   </p>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-neutral-900 font-medium">
                     <PackageCheck className="w-4 h-4 text-[#C29B4A]" />
-                    <span className="font-serif text-lg">Kemasan Eksklusif</span>
+                    <span className="font-serif text-lg">Rigid Hardbox Packaging</span>
                   </div>
                   <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                    Setiap unit dilindungi kain pembungkus (<em>dustbag</em>), kotak kardus kokoh bersegel garansi resmi, dan lapisan luar tahan cuaca.
+                    Protected inside an unbleached cotton dustbag, enclosed within a rigid cardboard presentation box with official warranty documentation.
                   </p>
                 </div>
               </div>
@@ -1113,15 +1126,15 @@ export default function PageRoute() {
         {/* 10. CMS Generic Fallback Page */}
         {body &&
           ![
-            'tentang-kami',
-            'kisah-kami',
-            'keahlian-dan-material',
-            'garansi-resmi',
-            'hubungi-kami',
-            'perawatan-kulit',
+            'about-us',
+            'our-heritage',
+            'materials-craftsmanship',
+            'warranty',
+            'contact-us',
+            'leather-care',
             'faq',
-            'layanan-kustom',
-            'pengiriman',
+            'bespoke-corporate',
+            'shipping',
           ].includes(handle) && (
             <div className="border-t border-[#E8E2D8] pt-10">
               <div
@@ -1131,74 +1144,74 @@ export default function PageRoute() {
             </div>
           )}
 
-        {/* Editorial Trust Hallmarks - Flat Horizontal Line, No Cards */}
+        {/* Editorial Trust Hallmarks */}
         <section className="mt-20 sm:mt-24 pt-10 sm:pt-14 border-t border-[#C29B4A]/25">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center sm:text-left">
             <div className="space-y-1">
               <div className="text-[10px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
-                JAMINAN KEASLIAN
+                AUTHENTICITY
               </div>
               <div className="font-serif text-base text-neutral-900 font-normal">
-                100% Kulit Sapi Alami
+                100% Full-Grain Cowhide
               </div>
               <div className="text-xs text-neutral-500 font-light">
-                Garansi uang kembali 10x
+                10x money-back guarantee
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="text-[10px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
-                PURNA JUAL RESMI
+                WARRANTY PROMISE
               </div>
               <div className="font-serif text-base text-neutral-900 font-normal">
-                Garansi Servis 1 Tahun
+                1-Year Craftsman Warranty
               </div>
               <div className="text-xs text-neutral-500 font-light">
-                Kartu fisik reparasi gratis
+                Physical guarantee card included
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="text-[10px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
-                PENGIRIMAN AMAN
+                GLOBAL LOGISTICS
               </div>
               <div className="font-serif text-base text-neutral-900 font-normal">
-                Kirim Seluruh Nusantara
+                Worldwide Priority Shipping
               </div>
               <div className="text-xs text-neutral-500 font-light">
-                Proteksi asuransi penuh
+                Free shipping on orders over $85
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="text-[10px] font-mono tracking-[0.2em] text-[#C29B4A] uppercase font-semibold">
-                LAYANAN ATELIER
+                ATELIER CARE
               </div>
               <div className="font-serif text-base text-neutral-900 font-normal">
-                WhatsApp Responsif
+                Direct Concierge Desk
               </div>
               <div className="text-xs text-neutral-500 font-light">
-                Konsultasi &amp; bantuan ramah
+                Dedicated WhatsApp &amp; email
               </div>
             </div>
           </div>
         </section>
 
-        {/* Bottom Editorial Catalog Invitation - Flat Minimalist Luxury, No AI Box */}
+        {/* Bottom Catalog Invitation */}
         <section className="mt-16 sm:mt-20 pt-10 border-t border-[#E8E2D8] flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-center sm:text-left space-y-1">
             <div className="font-serif italic text-xl sm:text-2xl text-neutral-900 font-normal">
-              Dibuat dengan tangan, diwariskan dengan rasa.
+              Handcrafted with purpose, passed down with pride.
             </div>
             <div className="text-xs text-neutral-500 font-light">
-              Jelajahi seluruh karya kulit asli pilihan dari atelier Bululawang.
+              Explore all artisan leather creations from our Malang workshop.
             </div>
           </div>
           <Link
             to="/collections/all"
             className="group inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-[#1A1614] hover:text-[#8F4820] font-medium transition-colors shrink-0"
           >
-            <span>Buka Katalog Koleksi</span>
+            <span>View All Collections</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </section>

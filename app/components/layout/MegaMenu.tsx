@@ -53,7 +53,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
     },
   ];
 
-  // Smoked Obsidian Glass Theme on Home (82% opacity) vs Pure Atelier White Theme on Subpages
+  // Smoked Obsidian Glass Theme on Home vs Pure Atelier White Theme on Subpages
   const theme = isHome
     ? {
         bg: 'bg-[#0E0C0A]/82 backdrop-blur-2xl text-[#F8F5F0] shadow-[0_30px_90px_rgba(0,0,0,0.7)]',
@@ -61,8 +61,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
         titleText: 'text-white',
         linkText: 'text-neutral-300 hover:text-white',
         subtext: 'text-neutral-400',
-        cardBg: 'bg-white/[0.04] backdrop-blur-md border border-white/[0.07] hover:bg-white/[0.08] hover:border-[#C29B4A]/30 shadow-sm',
-        spotlightCardBg: 'bg-gradient-to-b from-white/[0.07] via-white/[0.03] to-transparent backdrop-blur-md border border-white/[0.08] hover:border-[#C29B4A]/40 shadow-xl',
+        cardBg:
+          'bg-white/[0.04] backdrop-blur-md border border-white/[0.07] hover:bg-white/[0.08] hover:border-[#C29B4A]/30 shadow-sm',
+        spotlightCardBg:
+          'bg-gradient-to-b from-white/[0.07] via-white/[0.03] to-transparent backdrop-blur-md border border-white/[0.08] hover:border-[#C29B4A]/40 shadow-xl',
         spotlightImgBg: 'bg-neutral-900 border-white/[0.06]',
         priceText: 'text-[#E5BA82]',
         hoverAccent: 'group-hover:text-[#E5BA82]',
@@ -77,8 +79,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
         titleText: 'text-[#1A1614]',
         linkText: 'text-[#57534E] hover:text-[#8F4820]',
         subtext: 'text-[#8C867E]',
-        cardBg: 'bg-[#FAF8F5] border border-[#DCD5C8] hover:bg-[#F2EEE6] hover:border-[#8F4820]/40 shadow-xs',
-        spotlightCardBg: 'bg-[#FAF8F5] border border-[#DCD5C8] hover:border-[#8F4820]/40 shadow-sm',
+        cardBg:
+          'bg-[#FAF8F5] border border-[#DCD5C8] hover:bg-[#F2EEE6] hover:border-[#8F4820]/40 shadow-xs',
+        spotlightCardBg:
+          'bg-[#FAF8F5] border border-[#DCD5C8] hover:border-[#8F4820]/40 shadow-sm',
         spotlightImgBg: 'bg-[#F2EEE6] border-[#DCD5C8]',
         priceText: 'text-[#8F4820]',
         hoverAccent: 'group-hover:text-[#8F4820]',
@@ -94,7 +98,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
       className={`absolute top-full left-0 w-full transition-all duration-300 z-50 animate-in fade-in slide-in-from-top-2 select-none ${theme.bg}`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-8 lg:py-10">
-        {/* Top Header & Direct Handoff (Borderless & Clean) */}
+        {/* Top Header & Direct Handoff */}
         <div className="flex items-center justify-between mb-8">
           <div>
             <span
@@ -102,8 +106,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             >
               Catalogue Archive Series
             </span>
-            <h3 className={`font-serif text-2xl sm:text-3xl font-normal tracking-tight ${theme.titleText}`}>
-              Eksplorasi Mahakarya Kulit Sapi Asli
+            <h3
+              className={`font-serif text-2xl sm:text-3xl font-normal tracking-tight ${theme.titleText}`}
+            >
+              Handcrafted Full-Grain Leather Goods
             </h3>
           </div>
           <Link
@@ -111,19 +117,19 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             onClick={onClose}
             className={`inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase font-semibold transition-all group ${theme.allLink}`}
           >
-            <span>Semua Produk</span>
+            <span>View All Products</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
           </Link>
         </div>
 
-        {/* 4-Column Structured Departmental Grid (Flat Minimalist with Glass Trays) */}
+        {/* 4-Column Structured Departmental Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Column 1: Bags & Carry (3 cols) */}
+          {/* Column 1: Bags & Carry */}
           <div className="lg:col-span-3 space-y-4">
             <span
               className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block ${theme.headerText}`}
             >
-              01 • Tas &amp; Ransel
+              01 • Bags &amp; Carry
             </span>
             <ul className="space-y-2.5 text-sm">
               {bagCollections.map((col) => (
@@ -142,12 +148,12 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             </ul>
           </div>
 
-          {/* Column 2: Small Leather Goods (3 cols) */}
+          {/* Column 2: Small Leather Goods */}
           <div className="lg:col-span-3 space-y-4">
             <span
               className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block ${theme.headerText}`}
             >
-              02 • Dompet &amp; Aksesoris
+              02 • Wallets &amp; Small Goods
             </span>
             <ul className="space-y-2.5 text-sm">
               {accessoryCollections.map((col) => (
@@ -170,19 +176,19 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
                   className={`group flex items-center py-1 transition-all ${theme.linkText}`}
                 >
                   <span className="group-hover:translate-x-1.5 transition-transform font-medium">
-                    Grafir Inisial Laser
+                    Bespoke Laser Monogramming
                   </span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Karakter Kulit Series (3 cols) */}
+          {/* Column 3: Leather Heritage Series */}
           <div className="lg:col-span-3 space-y-4">
             <span
               className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block ${theme.headerText}`}
             >
-              03 • Karakter Kulit
+              03 • Leather Heritage
             </span>
             <div className="space-y-2.5">
               {leatherSeries.map((item) => (
@@ -192,7 +198,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
                   onClick={onClose}
                   className={`group block p-2.5 rounded-none border border-border-subtle/30 transition-all ${theme.cardBg}`}
                 >
-                  <span className={`font-serif text-sm font-normal ${theme.hoverAccent} transition-colors block`}>
+                  <span
+                    className={`font-serif text-sm font-normal ${theme.hoverAccent} transition-colors block`}
+                  >
                     {item.title}
                   </span>
                   <p className={`text-[11px] font-light mt-0.5 ${theme.subtext}`}>
@@ -203,54 +211,60 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             </div>
           </div>
 
-          {/* Column 4: Editorial Spotlight (3 cols - Refined Glass Display) */}
+          {/* Column 4: Editorial Spotlight */}
           <div className="lg:col-span-3">
             <Link
               to="/products/osiris-backpack"
               onClick={onClose}
               className={`group block p-3.5 rounded-none transition-all overflow-hidden ${theme.spotlightCardBg}`}
             >
-              <div className={`aspect-[4/3] rounded-none overflow-hidden mb-3 ${theme.spotlightImgBg}`}>
+              <div
+                className={`aspect-[4/3] rounded-none overflow-hidden mb-3 ${theme.spotlightImgBg}`}
+              >
                 <img
                   src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837"
-                  alt="Reven Osiris Backpack"
+                  alt="Osiris Backpack"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className={theme.headerText}>Atelier Spotlight</span>
-                  <span className={`font-semibold font-mono ${theme.priceText}`}>Rp 1.380.000</span>
+                  <span className={`font-semibold font-mono ${theme.priceText}`}>
+                    $122
+                  </span>
                 </div>
-                <h4 className={`font-serif text-base font-normal ${theme.hoverAccent} transition-colors`}>
-                  Reven Osiris Backpack
+                <h4
+                  className={`font-serif text-base font-normal ${theme.hoverAccent} transition-colors`}
+                >
+                  Osiris Leather Backpack
                 </h4>
                 <p className={`text-[11px] font-light line-clamp-2 ${theme.subtext}`}>
-                  Crazy Horse Cowhide berkapasitas laptop 15 inci dengan ketahanan seumur hidup.
+                  Full-grain Crazy Horse leather with dedicated 15-inch laptop protection.
                 </p>
               </div>
             </Link>
           </div>
         </div>
 
-        {/* Bottom Reassurance Bar (Clean Whitespace, No Divider Line) */}
+        {/* Bottom Reassurance Bar */}
         <div
           className={`mt-10 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-light ${theme.footerText}`}
         >
           <div className="flex flex-wrap items-center gap-6">
             <span className="flex items-center gap-2">
               <ShieldCheck className={`w-3.5 h-3.5 ${theme.iconAccent}`} />
-              <span>Garansi Servis 1 Tahun</span>
+              <span>1-Year Craftsmanship Warranty</span>
             </span>
             <span className="text-current/30 hidden sm:inline">•</span>
             <span className="flex items-center gap-2">
               <span className={`w-1.5 h-1.5 rotate-45 ${theme.dotAccent}`} />
-              <span>100% Genuine Cowhide Guaranteed</span>
+              <span>100% Full-Grain Cowhide</span>
             </span>
             <span className="text-current/30 hidden sm:inline">•</span>
             <span className="flex items-center gap-2">
               <Truck className={`w-3.5 h-3.5 ${theme.iconAccent}`} />
-              <span>Bisa COD Se-Indonesia</span>
+              <span>Free Worldwide Shipping Over $85</span>
             </span>
           </div>
 
@@ -260,7 +274,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             className={`inline-flex items-center gap-1.5 font-medium transition-colors ${theme.headerText} hover:underline`}
           >
             <PenTool className="w-3.5 h-3.5" />
-            <span>Layanan Grafir Inisial Laser Permanen</span>
+            <span>Bespoke Laser Monogramming Service</span>
           </Link>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import {Check, Info} from 'lucide-react';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 
 interface LaserEngravingCustomizerProps {
   enabled: boolean;
@@ -9,7 +9,7 @@ interface LaserEngravingCustomizerProps {
   onNameChange: (name: string) => void;
 }
 
-export const ENGRAVING_FEE = 15000;
+export const ENGRAVING_FEE = 5;
 
 export function LaserEngravingCustomizer({
   enabled,
@@ -52,14 +52,14 @@ export function LaserEngravingCustomizer({
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-sm font-semibold text-text-primary">
-                Layanan Grafir Inisial Laser
+                Bespoke Laser Monogramming
               </span>
               <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
-                +{formatIDR(ENGRAVING_FEE)}
+                +{formatMoney(ENGRAVING_FEE, 'USD')}
               </span>
             </div>
             <p className="text-xs text-text-tertiary mt-0.5 font-light">
-              Personalisasi ukiran inisial atau nama permanen dengan mesin laser CNC presisi.
+              Personalize with custom initials or your name, precision laser-engraved permanently into the leather.
             </p>
           </div>
         </label>
@@ -74,7 +74,7 @@ export function LaserEngravingCustomizer({
                 htmlFor="engraving-name"
                 className="font-mono text-[11px] uppercase tracking-wider text-text-secondary"
               >
-                Tuliskan Nama / Inisial (Maks. 15 Karakter):
+                Enter Initials / Name (Max 15 Characters):
               </label>
               <span className="text-text-tertiary font-mono text-[11px]">
                 {engravedName.length}/15
@@ -87,25 +87,24 @@ export function LaserEngravingCustomizer({
                 type="text"
                 value={engravedName}
                 onChange={handleInputChange}
-                placeholder="CONTOH: RADITYA O."
+                placeholder="E.G. ALEXANDER W."
                 maxLength={15}
                 className="w-full uppercase font-mono tracking-widest px-4 py-2.5 rounded-none bg-white border border-neutral-300 text-text-primary text-xs focus:outline-none focus:border-accent-cognac transition-all placeholder:text-text-tertiary"
               />
             </div>
             <p className="text-[11px] text-text-tertiary mt-1.5 flex items-start gap-1.5 leading-relaxed">
               <Info className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
-              <span>Huruf kapital, angka, dan spasi. Nama akan diukir permanen di permukaan kulit produk.</span>
+              <span>Uppercase letters, numbers, and spaces. Permanently debossed by CNC laser into the hide.</span>
             </p>
           </div>
 
-          {/* Real-time Debossed Leather Surface Mockup Preview - Clean No Clunky Borders */}
+          {/* Real-time Debossed Leather Surface Mockup Preview */}
           <div className="rounded-none bg-surface border border-neutral-200/60 p-3.5">
             <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-text-tertiary block mb-2">
-              Simulasi Tampilan Grafir Laser di Kulit:
+              Real-Time Monogram Preview:
             </span>
 
             <div className="relative h-16 sm:h-20 rounded-none overflow-hidden flex items-center justify-center bg-gradient-to-r from-[#4A2810] via-[#5C3214] to-[#4A2810]">
-              {/* Debossed burned laser typography */}
               <div className="relative z-10 px-4 text-center">
                 <span
                   className="font-serif tracking-[0.25em] text-sm sm:text-base md:text-lg font-bold select-none"
@@ -115,7 +114,7 @@ export function LaserEngravingCustomizer({
                       '0 1px 1px rgba(255, 255, 255, 0.15), 0 -1px 2px rgba(0, 0, 0, 0.8)',
                   }}
                 >
-                  {engravedName.trim() ? engravedName : 'PREVIEW NAMA'}
+                  {engravedName.trim() ? engravedName : 'MONOGRAM PREVIEW'}
                 </span>
               </div>
             </div>

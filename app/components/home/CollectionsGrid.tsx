@@ -70,7 +70,7 @@ export const CollectionsGrid: React.FC = () => {
       {/* Centered Clean Minimalist Header */}
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 px-4 sm:px-6">
         <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#1A1614]">
-          Lengkapi Gaya Klasik Anda
+          Explore Curated Collections
         </h2>
         <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
       </div>

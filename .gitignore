@@ -14,3 +14,4 @@ scratch/
 temp_*
 *.log
 *.tsbuildinfo
+backup_shopify_live/

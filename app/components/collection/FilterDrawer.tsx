@@ -1,5 +1,5 @@
 import React from 'react';
-import {X, RotateCcw, SlidersHorizontal, Check} from 'lucide-react';
+import {X, RotateCcw, SlidersHorizontal} from 'lucide-react';
 import {
   Drawer,
   DrawerTrigger,
@@ -10,7 +10,7 @@ import {
 } from '~/components/ui/Drawer';
 import {Button} from '~/components/ui/Button';
 import {Slider} from '~/components/ui/Slider';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 
 export const LEATHER_TYPES = [
   'Crazy Horse',
@@ -27,10 +27,10 @@ export const COLOR_OPTIONS = [
 ] as const;
 
 export const SORT_OPTIONS = [
-  {id: 'terlaris', label: 'Terlaris'},
-  {id: 'harga-terendah', label: 'Harga: Terendah ke Tertinggi'},
-  {id: 'harga-tertinggi', label: 'Harga: Tertinggi ke Terendah'},
-  {id: 'terbaru', label: 'Produk Terbaru'},
+  {id: 'featured', label: 'Featured'},
+  {id: 'price-low-high', label: 'Price: Low to High'},
+  {id: 'price-high-low', label: 'Price: High to Low'},
+  {id: 'newest', label: 'Newest Arrivals'},
 ] as const;
 
 export interface FilterValues {
@@ -103,8 +103,8 @@ export function FilterDrawer({
     const defaultFilters: FilterValues = {
       leatherTypes: [],
       colors: [],
-      priceRange: [15000, 2500000],
-      sort: 'terlaris',
+      priceRange: [0, 200],
+      sort: 'featured',
     };
     setLocalFilters(defaultFilters);
     onReset();
@@ -114,7 +114,7 @@ export function FilterDrawer({
   const activeCount =
     filters.leatherTypes.length +
     filters.colors.length +
-    (filters.priceRange[0] > 15000 || filters.priceRange[1] < 2500000 ? 1 : 0);
+    (filters.priceRange[0] > 0 || filters.priceRange[1] < 200 ? 1 : 0);
 
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
@@ -124,7 +124,7 @@ export function FilterDrawer({
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none border border-[#DCD5C8] hover:border-[#1A1614] bg-[#FAF8F5] text-[#1A1614] text-xs font-mono uppercase tracking-[0.2em] transition-all duration-200 relative cursor-pointer select-none"
         >
           <SlidersHorizontal className="w-3.5 h-3.5 text-[#C29B4A]" />
-          <span>Filter & Urutkan</span>
+          <span>Filter &amp; Sort</span>
           {activeCount > 0 && (
             <span className="min-w-4 h-4 px-1.5 rounded-none bg-[#8F4820] text-white text-[9px] font-mono font-bold flex items-center justify-center">
               {activeCount}
@@ -138,12 +138,13 @@ export function FilterDrawer({
           <div className="flex items-center gap-2.5">
             <SlidersHorizontal className="w-4 h-4 text-[#C29B4A]" />
             <DrawerTitle className="font-serif text-lg font-normal text-[#1A1614]">
-              Filter Koleksi
+              Collection Filters
             </DrawerTitle>
           </div>
           <DrawerClose asChild>
             <button
               type="button"
+              aria-label="Close filters"
               className="p-1.5 rounded-none text-[#A69B89] hover:text-[#1A1614] hover:bg-[#EFECE6] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -153,10 +154,10 @@ export function FilterDrawer({
 
         {/* Scrollable Filter Options */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 bg-[#FAF8F5]">
-          {/* 1. Urutkan Berdasarkan (Sort) */}
+          {/* 1. Sort By */}
           <div>
             <h4 className="text-[10px] uppercase font-mono tracking-[0.25em] font-semibold text-[#A69B89] mb-3">
-              Urutkan Berdasarkan
+              Sort By
             </h4>
             <div className="grid grid-cols-1 gap-2">
               {SORT_OPTIONS.map((opt) => {
@@ -184,10 +185,10 @@ export function FilterDrawer({
             </div>
           </div>
 
-          {/* 2. Jenis Kulit (Leather Type) */}
+          {/* 2. Leather Type */}
           <div className="pt-5 border-t border-[#DCD5C8]/70">
             <h4 className="text-[10px] uppercase font-mono tracking-[0.25em] font-semibold text-[#A69B89] mb-3">
-              Jenis Kulit Asli
+              Leather Type
             </h4>
             <div className="flex flex-wrap gap-2">
               {LEATHER_TYPES.map((type) => {
@@ -210,10 +211,10 @@ export function FilterDrawer({
             </div>
           </div>
 
-          {/* 3. Pilihan Warna (Color Swatches) */}
+          {/* 3. Color Palette */}
           <div className="pt-5 border-t border-[#DCD5C8]/70">
             <h4 className="text-[10px] uppercase font-mono tracking-[0.25em] font-semibold text-[#A69B89] mb-3">
-              Pilihan Warna
+              Color Palette
             </h4>
             <div className="grid grid-cols-2 gap-2.5">
               {COLOR_OPTIONS.map((col) => {
@@ -243,22 +244,22 @@ export function FilterDrawer({
             </div>
           </div>
 
-          {/* 4. Rentang Harga (Price Range Dual Slider) */}
+          {/* 4. Price Range Dual Slider */}
           <div className="pt-5 border-t border-[#DCD5C8]/70">
             <div className="flex items-center justify-between mb-2">
               <h4 className="text-[10px] uppercase font-mono tracking-[0.25em] font-semibold text-[#A69B89]">
-                Rentang Harga
+                Price Range
               </h4>
             </div>
             <div className="flex items-center justify-between text-xs text-[#1A1614] font-mono tracking-wider mb-3">
-              <span>{formatIDR(localFilters.priceRange[0])}</span>
+              <span>{formatMoney(localFilters.priceRange[0], 'USD')}</span>
               <span className="text-[#A69B89]">—</span>
-              <span>{formatIDR(localFilters.priceRange[1])}</span>
+              <span>{formatMoney(localFilters.priceRange[1], 'USD')}</span>
             </div>
             <Slider
-              min={15000}
-              max={2500000}
-              step={25000}
+              min={0}
+              max={200}
+              step={5}
               value={localFilters.priceRange}
               onValueChange={handlePriceChange}
               className="py-2"
@@ -286,7 +287,7 @@ export function FilterDrawer({
             onClick={handleApply}
             className="flex-[2] rounded-none bg-[#1A1614] hover:bg-[#8F4820] text-white font-mono tracking-[0.2em] uppercase text-xs transition-all duration-300 shadow-xs active:scale-[0.99]"
           >
-            Terapkan Filter ({totalFilteredCount})
+            Apply Filters ({totalFilteredCount})
           </Button>
         </div>
       </DrawerContent>

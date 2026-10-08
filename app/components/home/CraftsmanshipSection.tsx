@@ -5,16 +5,16 @@ const LEATHER_TYPES = [
   {
     id: 'crazy-horse',
     code: '01',
-    name: 'Crazy Horse Leather',
-    tagline: 'Karakter Tangguh dengan Efek Patina Vintage',
+    name: 'Waxed Crazy Horse Leather',
+    tagline: 'Rugged Character with a Rich Vintage Patina',
     summary:
-      'Disamak secara khusus dengan perendaman minyak dan lilin alami (natural waxes). Memiliki efek pull-up autentik di mana goresan pemakaian dapat disamarkan dengan usapan jari, dan warnanya bertransformasi semakin gelap dan mengilap seiring waktu.',
+      'Infused with specialized natural oils and artisanal waxes. Features an authentic pull-up effect where surface marks can be softly buffed with a finger, transforming into a deep, glossy patina over years of journeying.',
     characteristics: [
-      'Resapan lilin alami menghasilkan perlindungan hidrofobik natural terhadap percikan air.',
-      'Efek pull-up unik: goresan ringan saat pemakaian membentuk tekstur vintage yang otentik.',
-      'Pilihan utama untuk tas selempang harian, clutch kasual, dan dompet pria berkarakter kokoh.',
+      'Natural wax saturation imparts an organic hydrophobic shield against moisture and sudden rain.',
+      'Signature pull-up effect: daily creases and wear compose an authentic vintage texture personal to you.',
+      'The premier choice for everyday crossbodies, rucksacks, and rugged bifold wallets.',
     ],
-    care: 'Oleskan leather balm atau mink oil berbahan dasar beeswax setiap 3–6 bulan untuk menjaga elastisitas serat.',
+    care: 'Apply a beeswax or natural oil leather balm every 3–6 months to nourish fiber elasticity.',
     specs: {
       thickness: '1.6 — 1.8 mm',
       finish: 'Waxed Pull-Up',
@@ -24,16 +24,16 @@ const LEATHER_TYPES = [
   {
     id: 'full-grain',
     code: '02',
-    name: 'Full Grain Leather',
-    tagline: 'Lapisan Terluar Terkuat dengan Serat Kolagen Terpadat',
+    name: 'Full-Grain Steerhide',
+    tagline: 'The Strongest Unaltered Layer with Dense Natural Fibers',
     summary:
-      'Diambil dari lapisan teratas kulit sapi murni tanpa proses ampelas (buffing). Mempertahankan seluruh kepadatan serat kolagen asli sehingga memiliki ketahanan mekanis terhadap sobekan dan keausan paling tinggi di antara semua jenis kulit.',
+      'Harvested from the uppermost layer of the hide without buffing or artificial sanding. Retains the complete density of natural collagen fibers, delivering unmatched tensile strength and abrasion resistance.',
     characteristics: [
-      'Pori-pori dan corak alami terlihat jelas sebagai bukti 100% kulit sapi murni tanpa imitasi.',
-      'Struktur serat terpadat memberikan stabilitas bentuk yang kokoh untuk beban bawaan berat.',
-      'Sangat tangguh untuk sabuk kulit satu lapis utuh dan tas kerja eksekutif berbobot.',
+      'Visible natural pores and subtle grain variations verify 100% genuine, unadulterated cowhide.',
+      'Dense fiber network maintains architectural shape and integrity under heavy everyday loads.',
+      'Exceptional resilience for solid single-strip belts and structured executive briefcases.',
     ],
-    care: 'Bersihkan kotoran dengan kain lembut lembap, keringkan di tempat teduh, lalu aplikasikan krim pelembap kulit.',
+    care: 'Wipe surface clean with a damp cotton cloth, dry away from direct heat, and condition periodically.',
     specs: {
       thickness: '1.8 — 2.0 mm',
       finish: 'Natural Grain Aniline',
@@ -43,16 +43,16 @@ const LEATHER_TYPES = [
   {
     id: 'nappa',
     code: '03',
-    name: 'Nappa Leather',
-    tagline: 'Sentuhan Lentur & Lembut untuk Siluet Formal Modern',
+    name: 'Milled Nappa Leather',
+    tagline: 'Supple & Delicate Handfeel for Modern Formal Silhouettes',
     summary:
-      'Melalui proses penyamakan drum-dyeing khusus untuk menghasilkan kelembutan tekstur maksimal tanpa mengurangi integritas serat alami. Menghadirkan kesan ramping, bersih, dan mewah saat digenggam tangan.',
+      'Milled through specialized drum-dyeing to achieve exceptional tactile softness without sacrificing natural fiber resilience. Imparts a sleek, lightweight, and understated luxury in the hand.',
     characteristics: [
-      'Tekstur permukaan sangat lentur dengan mikro-pori seragam yang rapi dan halus.',
-      'Bobot lebih ringan namun tetap mempertahankan kekuatan alami serat kulit sapi murni.',
-      'Pilihan ideal untuk clutch formal, tas dokumen ramping, dan cardholder eksekutif modern.',
+      'Ultra-supple handfeel with clean, uniform micro-pores for refined daily tactile comfort.',
+      'Lighter carry weight while preserving the organic strength of authentic cowhide grain.',
+      'The definitive choice for formal evening clutches, slim envelopes, and executive cardholders.',
     ],
-    care: 'Hindari kontak dengan benda tajam dan gunakan cream pelindung kulit untuk mencegah noda cairan.',
+    care: 'Avoid abrasive surfaces and apply delicate leather cream to preserve micro-pore hydration.',
     specs: {
       thickness: '1.4 — 1.6 mm',
       finish: 'Smooth Drum-Dyed',
@@ -72,16 +72,16 @@ export const CraftsmanshipSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 lg:mb-16 space-y-3">
           <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-cognac font-medium">
-            Material &amp; Standar Pengerjaan
+            Materials &amp; Atelier Standards
           </span>
           <Heading
             variant="h2"
             className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-text-primary"
           >
-            Tiga Karakter Kulit Asli Reven
+            Three Signatures of Authentic Leather
           </Heading>
           <p className="text-text-secondary text-sm sm:text-base font-light leading-relaxed">
-            Kami hanya mengolah 100% kulit sapi murni tanpa campuran sintetis. Setiap karakter kulit diproses dengan formulasi penyamakan spesifik untuk ketahanan puluhan tahun.
+            We craft exclusively with 100% genuine full-grain cowhide, never blended or synthetic. Each leather style undergoes dedicated tanning formulations engineered to endure for decades.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export const CraftsmanshipSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-2">
               <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-accent-brass">
-                Spesifikasi Penyamakan • {activeLeather.code}
+                Tanning Specifications • {activeLeather.code}
               </span>
               <h3 className="font-serif text-3xl sm:text-4xl font-normal text-text-primary tracking-tight">
                 {activeLeather.name}
@@ -134,7 +134,7 @@ export const CraftsmanshipSection: React.FC = () => {
             <div className="border-y border-border-subtle divide-y divide-border-subtle/70 py-1">
               <div className="flex items-center justify-between py-3 text-xs">
                 <span className="text-text-muted font-mono uppercase tracking-wider">
-                  Ketebalan Serat
+                  Grain Thickness
                 </span>
                 <span className="font-mono text-text-primary font-medium">
                   {activeLeather.specs.thickness}
@@ -142,7 +142,7 @@ export const CraftsmanshipSection: React.FC = () => {
               </div>
               <div className="flex items-center justify-between py-3 text-xs">
                 <span className="text-text-muted font-mono uppercase tracking-wider">
-                  Tipe Finishing
+                  Finishing Type
                 </span>
                 <span className="font-mono text-text-primary font-medium">
                   {activeLeather.specs.finish}
@@ -150,7 +150,7 @@ export const CraftsmanshipSection: React.FC = () => {
               </div>
               <div className="flex items-center justify-between py-3 text-xs">
                 <span className="text-text-muted font-mono uppercase tracking-wider">
-                  Karakter Raba
+                  Tactile Feel
                 </span>
                 <span className="font-mono text-text-primary font-medium">
                   {activeLeather.specs.touch}
@@ -161,7 +161,7 @@ export const CraftsmanshipSection: React.FC = () => {
             {/* Care Guide Note */}
             <div className="space-y-1.5 pt-2">
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-accent-cognac block">
-                Panduan Perawatan Workshop
+                Workshop Care Recommendation
               </span>
               <p className="text-xs text-text-secondary leading-relaxed font-light">
                 {activeLeather.care}
@@ -195,19 +195,19 @@ export const CraftsmanshipSection: React.FC = () => {
             <div className="border-t border-border-subtle pt-8 grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs">
               <div className="space-y-1.5">
                 <span className="font-mono uppercase tracking-wider text-text-primary font-semibold block text-[11px]">
-                  Hardware Logam Kuningan Solid
+                  Solid Antique Brass Hardware
                 </span>
                 <p className="text-text-secondary leading-relaxed font-light">
-                  Kait, ring, dan gesper terbuat dari kuningan solid anti karat dengan mekanisme penguncian presisi bergaransi.
+                  Hooks, D-rings, and buckles cast in corrosion-resistant solid alloys with precision locking mechanisms covered under warranty.
                 </p>
               </div>
 
               <div className="space-y-1.5">
                 <span className="font-mono uppercase tracking-wider text-text-primary font-semibold block text-[11px]">
-                  Benang Nilon Berlilin Presisi
+                  High-Tensile Bonded Thread
                 </span>
                 <p className="text-text-secondary leading-relaxed font-light">
-                  Dirajut menggunakan benang nilon berdaya tahan tinggi terhadap tarikan mekanis dan abrasi pemakaian harian.
+                  Double-stitched with bonded nylon thread engineered to resist mechanical tension, fraying, and years of friction.
                 </p>
               </div>
             </div>

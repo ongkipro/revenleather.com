@@ -11,10 +11,10 @@ import type {ProductCardFragment} from 'storefrontapi.generated';
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const searchTerm = data?.searchTerm || '';
   const title = searchTerm
-    ? `Pencarian "${searchTerm}" - Reven Leather`
-    : 'Pencarian Produk Kulit Asli - Reven Leather';
+    ? `Search: "${searchTerm}" - Reven Leather`
+    : 'Search Handcrafted Leather Goods - Reven Leather';
   const description =
-    'Cari dan temukan koleksi kerajinan 100% kulit sapi asli pilihan dari workshop Reven Leather.';
+    'Search and discover our curated collection of handcrafted full-grain leather bags, wallets, and accessories from Reven Leather.';
   const canonicalUrl = 'https://revenleather.com/search';
 
   return [
@@ -26,6 +26,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:description', content: description},
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: canonicalUrl},
+    {property: 'og:locale', content: 'en_US'},
     {name: 'twitter:card', content: 'summary'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -100,15 +101,15 @@ export default function SearchRoute() {
           className="mb-6 sm:mb-8"
           items={
             searchTerm
-              ? [{label: 'Pencarian', to: '/search'}, {label: `"${searchTerm}"`}]
-              : [{label: 'Pencarian'}]
+              ? [{label: 'Search', to: '/search'}, {label: `"${searchTerm}"`}]
+              : [{label: 'Search'}]
           }
         />
 
         {/* Search Header Form */}
         <div className="max-w-2xl mx-auto text-center mb-10">
           <h1 className="font-serif text-3xl sm:text-4xl text-text-primary font-normal mb-4">
-            Pencarian Produk
+            Search Atelier Catalog
           </h1>
 
           <Form method="get" className="relative flex items-center">
@@ -117,14 +118,14 @@ export default function SearchRoute() {
               type="text"
               name="q"
               defaultValue={searchTerm}
-              placeholder="Cari clutch, sling bag, dompet, jenis kulit..."
+              placeholder="Search backpacks, messenger bags, wallets, full-grain leather..."
               className="w-full bg-[#FAF8F5] border border-[#DCD5C8] rounded-none pl-12 pr-28 py-3.5 text-xs font-mono text-[#1A1614] focus:outline-none focus:border-[#8F4820] shadow-2xs transition-colors"
             />
             <button
               type="submit"
               className="absolute right-2 px-5 py-2 rounded-none bg-[#1A1614] text-[#FAF8F5] hover:bg-[#8F4820] font-mono uppercase tracking-[0.2em] text-xs transition-colors duration-300 cursor-pointer active:scale-[0.98]"
             >
-              Cari
+              Search
             </button>
           </Form>
         </div>
@@ -134,7 +135,7 @@ export default function SearchRoute() {
           <div>
             <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#DCD5C8] text-xs font-mono uppercase tracking-[0.2em]">
               <span className="text-[#1A1614]">
-                Menemukan {products.length} Mahakarya untuk &ldquo;{searchTerm}&rdquo;
+                Found {products.length} {products.length === 1 ? 'Piece' : 'Pieces'} for &ldquo;{searchTerm}&rdquo;
               </span>
             </div>
 

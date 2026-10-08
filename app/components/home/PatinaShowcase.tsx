@@ -4,21 +4,21 @@ import {Pause, Play} from 'lucide-react';
 const PATINA_PHASES = [
   {
     roman: 'I',
-    duration: 'BULAN 01 — 03',
+    duration: 'MONTHS 01 — 03',
     name: 'Matte & Waxed',
-    desc: 'Permukaan bertekstur lilin penyamakan asli. Tekstur matte merekam goresan petualangan pertama Anda.',
+    desc: 'Richly textured with natural artisanal waxes. The initial matte surface registers the very first marks of your personal journey.',
   },
   {
     roman: 'II',
-    duration: 'BULAN 06 — 12',
-    name: 'Transisi Hangat',
-    desc: 'Serat melemas mengikuti lekuk genggaman. Minyak alami tangan mematangkan rona warna lipatan.',
+    duration: 'MONTHS 06 — 12',
+    name: 'Warm Transition',
+    desc: 'Fibers soften and mold to your daily grip. Natural hand oils nourish the hide, deepening the tones along every fold.',
   },
   {
     roman: 'III',
-    duration: '2 TAHUN KE ATAS',
-    name: 'Kilau Amber Antik',
-    desc: 'Warna semakin gelap dan mengilap alami (amber sheen). Menjadi pusaka personal yang menua semakin mewah.',
+    duration: 'YEAR 02 & BEYOND',
+    name: 'Antique Amber Sheen',
+    desc: 'Develops a deep, lustrous amber sheen unique to you. An heirloom piece that grows increasingly distinguished with time.',
   },
 ];
 
@@ -116,7 +116,7 @@ export const PatinaShowcase: React.FC = () => {
             transform: `translate3d(0, ${parallaxOffset.toFixed(1)}px, 0) scale(1.06)`,
             transition: 'transform 0.1s ease-out',
           }}
-          aria-label="Reven Leather - Proses Penuaan Patina Kulit Asli"
+          aria-label="Reven Leather - Full-Grain Leather Natural Patina Evolution"
         >
           {shouldLoadVideo && (
             <source src="/videos/patina-aging-bg.mp4" type="video/mp4" />
@@ -132,7 +132,7 @@ export const PatinaShowcase: React.FC = () => {
       <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-20">
         <button
           onClick={togglePlayback}
-          aria-label={isPlaying ? 'Jeda video patina' : 'Putar video patina'}
+          aria-label={isPlaying ? 'Pause patina film' : 'Play patina film'}
           className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-black/40 hover:bg-black/60 backdrop-blur-md text-[9px] font-mono uppercase tracking-[0.22em] text-neutral-300 hover:text-[#E5BA82] transition-colors duration-300 cursor-pointer select-none group"
         >
           {isPlaying ? (
@@ -154,7 +154,7 @@ export const PatinaShowcase: React.FC = () => {
         {/* Header: Pure Classical Title */}
         <div className="mb-10 sm:mb-14">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
-            Menua Mulia Seiring Waktu
+            Aging Gracefully Over Time
           </h2>
           <div className="w-12 h-px bg-[#C29B4A] mx-auto mt-3 shadow-sm" />
         </div>
@@ -192,7 +192,7 @@ export const PatinaShowcase: React.FC = () => {
         {/* Vintage Single-Line Epigram */}
         <div className="pt-6 border-t border-white/20 max-w-lg mx-auto">
           <p className="font-serif italic text-sm sm:text-base text-[#E5BA82] font-light drop-shadow-md">
-            “Kulit sintetis menua rusak, kulit murni menua berharga.”
+            “Synthetic leather degrades with time; full-grain leather grows priceless.”
           </p>
         </div>
       </div>

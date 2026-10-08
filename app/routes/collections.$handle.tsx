@@ -16,20 +16,21 @@ import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo'
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.collection && !data?.isAllProducts) {
     return [
-      {title: 'Koleksi Tidak Ditemukan - Reven Leather'},
-      {name: 'description', content: 'Koleksi yang Anda cari tidak ditemukan.'},
+      {title: 'Collection Not Found - Reven Leather'},
+      {name: 'description', content: 'The collection you are seeking could not be found.'},
       {name: 'robots', content: 'noindex, follow'},
     ];
   }
 
-  const rawTitle = data.collection?.title || (data.isAllProducts ? 'Semua Produk' : 'Koleksi');
+  const rawTitle = data.collection?.title || (data.isAllProducts ? 'All Products' : 'Collections');
+  const cleanTitle = rawTitle.replace(/^Reven\s+/i, '');
   const seoTitle =
-    data.collection?.seo?.title || `${rawTitle} - Reven Leather Genuine Cowhide`;
+    data.collection?.seo?.title || `${cleanTitle} - Handcrafted Full-Grain Leather | Reven Leather`;
   const seoDesc =
     data.collection?.seo?.description ||
     data.curatedDescription ||
     data.collection?.description ||
-    `Koleksi ${rawTitle} 100% kulit sapi asli pilihan bergaransi servis 1 tahun dari Reven Leather.`;
+    `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`;
 
   const canonicalUrl = `https://revenleather.com/collections/${data.handle}`;
   const ogImage =
@@ -47,7 +48,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'id_ID'},
+    {property: 'og:locale', content: 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: seoTitle},
     {name: 'twitter:description', content: seoDesc},
@@ -176,15 +177,15 @@ export default function CollectionRoute() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Read active filter states from URL search params
-  const activeSort = searchParams.get('sort') || 'terlaris';
+  const activeSort = searchParams.get('sort') || 'featured';
   const leatherParam = searchParams.get('leather') || '';
   const colorParam = searchParams.get('color') || '';
   const minPrice = searchParams.get('minPrice')
     ? parseInt(searchParams.get('minPrice')!, 10)
-    : 15000;
+    : 0;
   const maxPrice = searchParams.get('maxPrice')
     ? parseInt(searchParams.get('maxPrice')!, 10)
-    : 2500000;
+    : 200;
 
   const activeLeather = React.useMemo(
     () => (leatherParam ? leatherParam.split(',').filter(Boolean) : []),
@@ -209,7 +210,7 @@ export default function CollectionRoute() {
   const handleFilterChange = (newFilters: FilterValues) => {
     const params = new URLSearchParams();
 
-    if (newFilters.sort && newFilters.sort !== 'terlaris') {
+    if (newFilters.sort && newFilters.sort !== 'featured' && newFilters.sort !== 'terlaris') {
       params.set('sort', newFilters.sort);
     }
     if (newFilters.leatherTypes.length > 0) {
@@ -218,10 +219,10 @@ export default function CollectionRoute() {
     if (newFilters.colors.length > 0) {
       params.set('color', newFilters.colors.join(','));
     }
-    if (newFilters.priceRange[0] > 15000) {
+    if (newFilters.priceRange[0] > 0) {
       params.set('minPrice', newFilters.priceRange[0].toString());
     }
-    if (newFilters.priceRange[1] < 2500000) {
+    if (newFilters.priceRange[1] < 200) {
       params.set('maxPrice', newFilters.priceRange[1].toString());
     }
 
@@ -279,6 +280,7 @@ export default function CollectionRoute() {
 
     // Apply Sorting
     switch (filters.sort) {
+      case 'price-low-high':
       case 'harga-terendah':
         result.sort(
           (a, b) =>
@@ -286,6 +288,7 @@ export default function CollectionRoute() {
             parseFloat(b.priceRange.minVariantPrice.amount),
         );
         break;
+      case 'price-high-low':
       case 'harga-tertinggi':
         result.sort(
           (a, b) =>
@@ -293,9 +296,11 @@ export default function CollectionRoute() {
             parseFloat(a.priceRange.minVariantPrice.amount),
         );
         break;
+      case 'newest':
       case 'terbaru':
         result.sort((a, b) => b.id.localeCompare(a.id));
         break;
+      case 'featured':
       case 'terlaris':
       default:
         // Default order
@@ -335,18 +340,18 @@ export default function CollectionRoute() {
   };
 
   const displayTitle =
-    collection?.title || curatedTitle || (isAllProducts ? 'Semua Produk' : 'Koleksi Kulit');
+    collection?.title || curatedTitle || (isAllProducts ? 'All Products' : 'Curated Leather');
   const displayDescription =
     curatedDescription ||
     collection?.description ||
-    'Koleksi mahakarya berbahan 100% kulit sapi asli pilihan dengan pengerjaan presisi tangan artisan Indonesia.';
+    'Handcrafted from 100% genuine full-grain cowhide leather by master artisans.';
 
   const collectionSchema = generateCollectionPageSchema({
     name: displayTitle,
     description: displayDescription,
     url: `https://revenleather.com/collections/${handle}`,
     products: products.slice(0, 16).map((p) => ({
-      name: p.title,
+      name: p.title.replace(/^Reven\s+/i, ''),
       url: `https://revenleather.com/products/${p.handle}`,
       image: p.featuredImage?.url || undefined,
       price: p.priceRange?.minVariantPrice?.amount
@@ -356,8 +361,8 @@ export default function CollectionRoute() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Beranda', url: 'https://revenleather.com'},
-    {name: 'Koleksi', url: 'https://revenleather.com/collections'},
+    {name: 'Home', url: 'https://revenleather.com'},
+    {name: 'Collections', url: 'https://revenleather.com/collections'},
     {name: displayTitle, url: `https://revenleather.com/collections/${handle}`},
   ]);
 
@@ -403,37 +408,37 @@ export default function CollectionRoute() {
             <div className="flex flex-col items-center">
               <ShieldCheck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Garansi 1 Tahun
+                1-Year Warranty
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                Perbaikan gratis jahitan & resleting
+                Complimentary repair on seams &amp; hardware
               </p>
             </div>
             <div className="flex flex-col items-center">
               <Award className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                100% Genuine Leather
+                100% Full-Grain Cowhide
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                Garansi uang kembali jika sintetis
+                Authenticity guaranteed on every hide
               </p>
             </div>
             <div className="flex flex-col items-center">
               <PenTool className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Layanan Grafir Nama
+                Laser Monogramming
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                Ukiran laser CNC permanen eksklusif
+                Precision fiber laser customization
               </p>
             </div>
             <div className="flex flex-col items-center">
               <Truck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Pengiriman Terpercaya
+                Free Shipping Over $85
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                JNE, SiCepat & J&T Express
+                Worldwide express door-to-door delivery
               </p>
             </div>
           </div>

@@ -10,14 +10,6 @@ const SITEMAP_QUERY = `#graphql
         updatedAt
       }
     }
-    blog(handle: "jurnal") {
-      articles(first: 250) {
-        nodes {
-          handle
-          publishedAt
-        }
-      }
-    }
   }
 ` as const;
 
@@ -42,24 +34,19 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     {path: '', priority: '1.0', changefreq: 'daily'},
     {path: '/collections', priority: '0.9', changefreq: 'daily'},
     {path: '/collections/all', priority: '0.9', changefreq: 'daily'},
-    {path: '/blogs/jurnal', priority: '0.8', changefreq: 'weekly'},
-    {path: '/pages/tentang-kami', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/kisah-kami', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/keahlian-dan-material', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/garansi-resmi', priority: '0.8', changefreq: 'monthly'},
-    {path: '/pages/hubungi-kami', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/perawatan-kulit', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/about-us', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/our-heritage', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/materials-craftsmanship', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/warranty', priority: '0.8', changefreq: 'monthly'},
+    {path: '/pages/contact-us', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/leather-care', priority: '0.7', changefreq: 'monthly'},
     {path: '/pages/faq', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/layanan-kustom', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/pengiriman', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/bespoke-corporate', priority: '0.7', changefreq: 'monthly'},
+    {path: '/pages/shipping', priority: '0.7', changefreq: 'monthly'},
     {path: '/policies/privacy-policy', priority: '0.5', changefreq: 'yearly'},
     {path: '/policies/terms-of-service', priority: '0.5', changefreq: 'yearly'},
     {path: '/policies/refund-policy', priority: '0.5', changefreq: 'yearly'},
     {path: '/policies/shipping-policy', priority: '0.5', changefreq: 'yearly'},
-    {path: '/policies/kebijakan-privasi', priority: '0.5', changefreq: 'yearly'},
-    {path: '/policies/syarat-ketentuan', priority: '0.5', changefreq: 'yearly'},
-    {path: '/policies/kebijakan-pengembalian', priority: '0.5', changefreq: 'yearly'},
-    {path: '/policies/kebijakan-pengiriman', priority: '0.5', changefreq: 'yearly'},
   ];
 
   const collectionUrls: SitemapEntry[] = COLLECTIONS_NAV.map((c) => ({
@@ -69,7 +56,6 @@ export async function loader({request, context}: LoaderFunctionArgs) {
   }));
 
   let productUrls: SitemapEntry[] = [];
-  let articleUrls: SitemapEntry[] = [];
 
   try {
     const data = await storefront.query(SITEMAP_QUERY, {
@@ -87,15 +73,6 @@ export async function loader({request, context}: LoaderFunctionArgs) {
         lastmod: p.updatedAt ? p.updatedAt.split('T')[0] : undefined,
       }));
     }
-
-    if (data?.blog?.articles?.nodes) {
-      articleUrls = data.blog.articles.nodes.map((a: any) => ({
-        path: `/blogs/jurnal/${a.handle}`,
-        priority: '0.8',
-        changefreq: 'monthly',
-        lastmod: a.publishedAt ? a.publishedAt.split('T')[0] : undefined,
-      }));
-    }
   } catch (e) {
     console.error('Error fetching dynamic sitemap entries:', e);
   }
@@ -104,7 +81,6 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     ...staticPages,
     ...collectionUrls,
     ...productUrls,
-    ...articleUrls,
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

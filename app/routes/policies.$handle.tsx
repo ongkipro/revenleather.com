@@ -1,18 +1,27 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
-import {useLoaderData} from 'react-router';
+import {useLoaderData, redirect} from 'react-router';
 import {ShieldCheck} from 'lucide-react';
 
 import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 
+const LEGACY_POLICY_REDIRECTS: Record<string, string> = {
+  'kebijakan-privasi': 'privacy-policy',
+  'syarat-ketentuan': 'terms-of-service',
+  'terms-and-conditions': 'terms-of-service',
+  'kebijakan-pengembalian': 'refund-policy',
+  'kebijakan-pengiriman': 'shipping-policy',
+};
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const handle = data?.handle || '';
-  const rawTitle = data?.title || 'Kebijakan';
+  const rawTitle = data?.title || 'Policy';
   const title = `${rawTitle} - Reven Leather`;
   const description =
-    'Kebijakan resmi, jaminan mutu, garansi 1 tahun, dan syarat layanan kerajinan 100% kulit sapi asli Reven Leather.';
+    data?.description ||
+    'Official policies, 1-year craftsman warranty standards, and terms of service from Reven Leather.';
   const canonicalUrl = `https://revenleather.com/policies/${handle}`;
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
@@ -28,7 +37,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'id_ID'},
+    {property: 'og:locale', content: 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -72,8 +81,19 @@ export async function loader({params, context}: LoaderFunctionArgs) {
   const {handle} = params;
   const {storefront} = context;
 
-  let title = 'Kebijakan Layanan';
+  if (!handle) {
+    throw new Response('Policy handle required', {status: 400});
+  }
+
+  // 301 Permanent Redirect for legacy Indonesian handles
+  if (LEGACY_POLICY_REDIRECTS[handle]) {
+    return redirect(`/policies/${LEGACY_POLICY_REDIRECTS[handle]}`, 301);
+  }
+
+  let title = 'Atelier Policy';
   let body = '';
+  let description =
+    'Official policies, 1-year craftsman warranty standards, and terms of service from Reven Leather.';
 
   try {
     const data = await storefront.query(POLICIES_QUERY, {
@@ -85,138 +105,135 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 
     const shop = data?.shop;
 
-    if (handle === 'kebijakan-privasi' || handle === 'privacy-policy') {
-      title = shop?.privacyPolicy?.title || 'Kebijakan Privasi';
+    if (handle === 'privacy-policy') {
+      title = shop?.privacyPolicy?.title || 'Privacy Policy';
+      description =
+        'Understand how Reven Leather protects your personal information, encrypted transactions, and ordering data.';
       body =
         shop?.privacyPolicy?.body ||
-        `<h3>1. Pengantar & Komitmen Privasi</h3>
-<p>CV Reven Kreatif Industri (Reven Leather) berkomitmen penuh melindungi dan menghormati privasi data pribadi setiap pelanggan kami sesuai ketentuan Undang-Undang Perlindungan Data Pribadi (UU PDP) Republik Indonesia No. 27 Tahun 2022. Kebijakan ini menjelaskan bagaimana data Anda dikumpulkan, digunakan, dan dilindungi saat berbelanja di situs resmi kami.</p>
+        `<h3>1. Privacy Commitment & Scope</h3>
+<p>CV Reven Kreatif Industri ("Reven Leather") is deeply committed to upholding and safeguarding the personal privacy of our patrons worldwide. This Privacy Policy details how your personal data is collected, handled, and securely stored when you browse or make a purchase from revenleather.com.</p>
 
-<h3>2. Data yang Kami Kumpulkan</h3>
-<p>Saat Anda melakukan transaksi atau mendaftar di revenleather.com, kami mengumpulkan data yang diperlukan untuk pemenuhan pesanan:</p>
+<h3>2. Information We Collect</h3>
+<p>When you place an order or create an atelier account with Reven Leather, we collect the necessary information required for fulfillment and warranty registration:</p>
 <ul>
-  <li><strong>Informasi Kontak & Identitas:</strong> Nama lengkap, nomor telepon (WhatsApp), dan alamat surat elektronik (email).</li>
-  <li><strong>Informasi Pengiriman:</strong> Alamat lengkap tujuan pengiriman, kelurahan, kecamatan, kota/kabupaten, dan kode pos.</li>
-  <li><strong>Data Transaksi:</strong> Rincian item pesanan, nilai transaksi, dan bukti status konfirmasi pembayaran dari gateway pembayaran resmi.</li>
-  <li><strong>Data Grafir Kustom:</strong> Teks nama atau inisial yang Anda kirimkan untuk layanan personalisasi laser.</li>
+  <li><strong>Contact Details:</strong> Full name, telephone number (for courier dispatch), and email address.</li>
+  <li><strong>Shipping Destination:</strong> Complete delivery address including city, postal code, and country.</li>
+  <li><strong>Transaction Ledger:</strong> Purchased pieces, order amount, and payment authorization timestamps issued by our certified payment partners.</li>
+  <li><strong>Bespoke Monogramming Data:</strong> Names, initials, or bespoke coordinates submitted for precision laser personalization.</li>
 </ul>
 
-<h3>3. Penggunaan Data Pribadi</h3>
-<p>Data pribadi Anda murni digunakan untuk tujuan operasional berikut:</p>
+<h3>3. Purpose of Data Processing</h3>
+<p>Your information is utilized solely for operational excellence:</p>
 <ul>
-  <li>Memproses, mengemas, dan memberangkatkan paket pesanan Anda melalui mitra ekspedisi resmi (JNE, SiCepat, J&T).</li>
-  <li>Mengirimkan notifikasi nomor resi pengiriman dan status klaim garansi resmi 1 tahun.</li>
-  <li>Layanan purna jual, perbaikan, dan bantuan konsultasi pelanggan melalui customer service resmi.</li>
+  <li>Accurately preparing, inspecting, and dispatching your leather goods through trusted international courier services.</li>
+  <li>Transmitting real-time tracking numbers and registering your physical 1-Year Craftsman Warranty.</li>
+  <li>Providing dedicated concierge support, hardware repairs, and product maintenance assistance.</li>
 </ul>
-<p>Kami <strong>tidak pernah dan tidak akan pernah</strong> memperjualbelikan, menyewakan, atau membagikan data pribadi Anda kepada pihak ketiga manapun di luar kepentingan logistik pengiriman pesanan Anda.</p>
+<p>We <strong>never</strong> sell, rent, or trade your personal data to any external parties.</p>
 
-<h3>4. Keamanan Transaksi & Pembayaran</h3>
-<p>Seluruh transaksi pembayaran diproses melalui saluran gateway terenkripsi standar industri berlisensi Bank Indonesia (PCI-DSS compliant). Kami tidak pernah menyimpan data sensitif nomor kartu kredit atau PIN perbankan Anda.</p>
+<h3>4. Payment Security & Encryption</h3>
+<p>All payments are processed through official 256-bit SSL encrypted Shopify checkout gateways complying with PCI-DSS Level 1 security standards. We do not store raw credit card numbers or banking credentials on our servers.</p>
 
-<h3>5. Hak Akses & Penghapusan Data</h3>
-<p>Anda berhak setiap saat meminta salinan data pribadi yang tersimpan atau mengajukan permohonan penghapusan riwayat data kontak Anda dengan menghubungi tim kami di <strong>info@revenleather.com</strong> atau WhatsApp resmi kami.</p>`;
-    } else if (handle === 'syarat-ketentuan' || handle === 'terms-of-service') {
-      title = shop?.termsOfService?.title || 'Syarat & Ketentuan Layanan';
+<h3>5. Data Rights & Concierge Contact</h3>
+<p>You maintain the right to inspect, update, or request deletion of your personal account information at any time by contacting our atelier concierge at <strong>revenleather@gmail.com</strong>.</p>`;
+    } else if (handle === 'terms-of-service') {
+      title = shop?.termsOfService?.title || 'Terms of Service';
+      description =
+        'Official terms of service, natural cowhide leather characteristics, and ordering policies from Reven Leather.';
       body =
         shop?.termsOfService?.body ||
-        `<h3>1. Ketentuan Umum</h3>
-<p>Selamat datang di platform resmi Reven Leather. Situs ini dikelola oleh <strong>CV Reven Kreatif Industri</strong> yang berkedudukan di Bululawang, Kabupaten Malang, Jawa Timur. Dengan mengakses dan melakukan transaksi di situs kami, Anda dianggap telah membaca, memahami, dan menyetujui seluruh Syarat dan Ketentuan yang berlaku.</p>
+        `<h3>1. Agreement to Terms</h3>
+<p>Welcome to the official digital atelier of Reven Leather, operated by <strong>CV Reven Kreatif Industri</strong> based in Malang, East Java, Indonesia. By accessing our platform and placing an order, you agree to these Terms of Service in their entirety.</p>
 
-<h3>2. Karakter Produk & Keaslian Material</h3>
-<p>Seluruh produk Reven Leather dibuat dari <strong>100% kulit sapi asli alami</strong> (Crazy Horse, Pull-Up, dan Nappa). Karena menggunakan lembaran kulit alami asli, tekstur pori, guratan urat, dan sedikit variasi warna organik antar lembaran adalah bukti keotentikan bahan alami dan bukan merupakan cacat produksi.</p>
+<h3>2. Natural Leather Characteristics</h3>
+<p>Every piece crafted by Reven Leather is shaped from <strong>100% genuine full-grain cowhide</strong> (including Waxed Crazy Horse, Pull-Up, and Milled Nappa). Natural surface markings, subtle grain shifts, and organic pull-up color tones are hallmarks of genuine full-grain leather, not manufacturing defects.</p>
 
-<h3>3. Pemesanan & Pembayaran</h3>
-<p>Pesanan dianggap terkonfirmasi setelah dana pembayaran terverifikasi oleh sistem pembayaran atau setelah konfirmasi pesanan COD divalidasi oleh sistem kami. Harga yang tercantum dalam mata uang Rupiah (IDR) adalah harga nett yang berlaku pada saat transaksi dilakukan.</p>
+<h3>3. Pricing & Currency</h3>
+<p>All catalog prices are listed in United States Dollars (USD) and represent net prices at the time of purchase. Applicable taxes and shipping fees are calculated transparently at checkout.</p>
 
-<h3>4. Layanan Personalisasi & Grafir Laser</h3>
-<p>Pesanan dengan kustom grafir laser nama/inisial bersifat permanen dan personal. Pembeli bertanggung jawab penuh atas ketepatan ejaan huruf atau angka yang diberikan. Produk yang telah digrafir nama personal tidak dapat ditukar model atau dibatalkan sepihak kecuali terdapat cacat fungsi jahitan/hardware yang dilindungi garansi.</p>
+<h3>4. Bespoke Laser Monogramming</h3>
+<p>Orders customized with personalized laser initials or names are crafted permanently to customer specifications. Patrons are responsible for reviewing correct spelling before final submission. Personalized items cannot be returned due to change of preference unless structural defects are present.</p>
 
-<h3>5. Hak Kekayaan Intelektual</h3>
-<p>Seluruh logo merek dagang "Reven Leather", desain produk, foto studio, tipografi, dan materi tertulis di situs ini merupakan hak cipta eksklusif CV Reven Kreatif Industri yang dilindungi oleh hukum Hak Kekayaan Intelektual Republik Indonesia. Dilarang keras menduplikasi atau memanfaatkan materi komersial kami tanpa izin tertulis.</p>
+<h3>5. Intellectual Property</h3>
+<p>The trademarks "Reven Leather", associated atelier emblems, product photography, editorial prose, and design blueprints remain the exclusive intellectual property of CV Reven Kreatif Industri.</p>
 
-<h3>6. Yurisdiksi Hukum</h3>
-<p>Syarat dan Ketentuan ini diatur dan ditafsirkan sesuai dengan hukum Republik Indonesia. Setiap perselisihan yang timbul akan diselesaikan secara musyawarah mufakat di domisili Kabupaten Malang, Jawa Timur.</p>`;
-    } else if (handle === 'kebijakan-pengembalian' || handle === 'refund-policy') {
-      title = shop?.refundPolicy?.title || 'Kebijakan Pengembalian & Garansi';
+<h3>6. Governing Jurisdiction</h3>
+<p>These terms are governed by the commercial laws of the Republic of Indonesia. Any disputes arising shall be resolved via mutual consultation and amicable mediation.</p>`;
+    } else if (handle === 'refund-policy') {
+      title = shop?.refundPolicy?.title || 'Refund & Warranty Policy';
+      description =
+        'Our 30-day return policy, 10x leather authenticity guarantee, and 1-year craftsman warranty coverage.';
       body =
         shop?.refundPolicy?.body ||
-        `<h3>1. Jaminan Keaslian 10x Lipat</h3>
-<p>Reven Leather menjamin keaslian seluruh material kulit sapi kami tanpa kompromi. Apabila produk yang Anda terima dapat dibuktikan secara ilmiah/laboratorium bukan merupakan kulit sapi asli, kami memberikan garansi uang kembali 100% senilai 10x lipat dari harga pembelian produk.</p>
+        `<h3>1. 10x Leather Authenticity Guarantee</h3>
+<p>Reven Leather stands unequivocally behind our materials. If any piece is verified through accredited testing not to be 100% genuine cowhide, we provide an immediate 1000% refund (10 times the purchase value) with zero hesitation.</p>
 
-<h3>2. Penukaran Cacat Produksi (7 Hari Kerja)</h3>
-<p>Apabila produk yang diterima mengalami cacat bawaan produksi (misal: jahitan terlepas saat unboxing, resleting macet parah, kancing logam lepas), Anda berhak mendapatkan <strong>penukaran unit baru</strong> dengan ketentuan:</p>
+<h3>2. 30-Day Defect Exchange Policy</h3>
+<p>Should your piece arrive with an unexpected structural flaw (such as loose seam stitching, non-functional zipper mechanisms, or compromised hardware), you are entitled to a <strong>complimentary brand-new replacement</strong> subject to the following criteria:</p>
 <ul>
-  <li>Konfirmasi kendala diajukan maksimal <strong>7 (tujuh) hari kalender</strong> sejak paket berstatus diterima menurut tracking ekspedisi.</li>
-  <li>Menyertakan rekaman <em>video unboxing</em> tanpa jeda saat membuka paket pertama kali.</li>
-  <li>Produk belum pernah dipakai beraktivitas di luar dan kelengkapan (dustbag, tag garansi) masih utuh.</li>
-  <li>Seluruh ongkos kirim penukaran cacat produksi ditanggung sepenuhnya oleh Reven Leather.</li>
+  <li>Defect notification must be submitted within <strong>30 calendar days</strong> of parcel delivery.</li>
+  <li>Photo or video documentation of the issue must be provided to our concierge team.</li>
+  <li>The item must remain in unused condition with its original dustbag and presentation box.</li>
+  <li>All replacement shipping expenses are fully absorbed by Reven Leather.</li>
 </ul>
 
-<h3>3. Garansi Resmi Servis Gratis 1 Tahun</h3>
-<p>Setiap produk dilindungi oleh Garansi Resmi 1 Tahun dari CV Reven Kreatif Industri yang mencakup perbaikan gratis jahitan nilon yang terlepas, pergantian zipper/resleting yang rusak, serta perbaikan aksesoris logam pada pemakaian normal.</p>
+<h3>3. 1-Year Comprehensive Craftsman Warranty</h3>
+<p>Every piece is protected by our official 1-Year Warranty covering complimentary repairs for seam stitching, zipper sliders, and metal hardware under normal everyday use.</p>
 
-<h3>4. Pengecualian Garansi & Penukaran</h3>
-<p>Garansi dan pengembalian tidak berlaku untuk:</p>
-<ul>
-  <li>Kerusakan akibat kelalaian pemakaian (tersayat benda tajam, terbakar, terkena bahan kimia korosif, terkena tumpahan tinta).</li>
-  <li>Kerusakan karena penyimpanan di tempat lembap yang memicu jamur tebal akibat tidak mengikuti panduan perawatan.</li>
-  <li>Produk kustom grafir laser nama tidak dapat ditukar model karena preferensi selera subjektif.</li>
-</ul>`;
-    } else if (handle === 'kebijakan-pengiriman' || handle === 'shipping-policy') {
-      title = shop?.shippingPolicy?.title || 'Kebijakan Pengiriman';
+<h3>4. Warranty Exclusions</h3>
+<p>Warranty coverage does not extend to damage resulting from extreme misuse (such as sharp knife lacerations, open flame exposure, corrosive acid spills, or excessive moisture neglect resulting from improper storage).</p>`;
+    } else if (handle === 'shipping-policy') {
+      title = shop?.shippingPolicy?.title || 'Worldwide Shipping Policy';
+      description =
+        'Worldwide shipping information, complimentary delivery over $85 USD, unboxing packaging standards, and 100% transit insurance.';
       body =
         shop?.shippingPolicy?.body ||
-        `<h3>1. Sentra Pengiriman & Waktu Kerja</h3>
-<p>Seluruh produk Reven Leather dikemas secara eksklusif dan diberangkatkan dari sentra workshop kami di <strong>Bululawang, Kabupaten Malang, Jawa Timur (65171)</strong>. Operasional pengemasan dan pick-up logistik berlangsung setiap hari <strong>Senin hingga Sabtu</strong> (pukul 08.00 – 17.00 WIB). Operasional libur pada hari Minggu dan Hari Libur Nasional.</p>
+        `<h3>1. Atelier Dispatch & Fulfillment Center</h3>
+<p>All orders are inspected, finished, and dispatched directly from our dedicated workshop in <strong>Bululawang, Malang Regency, East Java 65171, Indonesia</strong>. Fulfillment operates Monday through Saturday (08:00 – 17:00 GMT+7).</p>
 
-<h3>2. Batas Waktu Pemesanan (Cut-Off Time)</h3>
+<h3>2. Dispatch Timelines</h3>
 <ul>
-  <li><strong>Pesanan Terkonfirmasi Sebelum 15.00 WIB:</strong> Dikemas dan diserahkan ke kurir ekspedisi pada hari yang sama.</li>
-  <li><strong>Pesanan Setelah 15.00 WIB:</strong> Diberangkatkan pada jadwal keberangkatan ekspedisi hari kerja berikutnya.</li>
-  <li><strong>Pesanan Grafir Kustom:</strong> Memerlukan tambahan waktu pengerjaan laser presisi 1 (satu) hari kerja sebelum keberangkatan.</li>
+  <li><strong>Standard Catalog Pieces:</strong> Hand-packed and dispatched within 24 to 48 business hours.</li>
+  <li><strong>Bespoke Laser Monogramming:</strong> Requires 1 additional business day for precision calibration and quality control.</li>
 </ul>
 
-<h3>3. Mitra Ekspedisi Resmi</h3>
-<p>Kami bermitra dengan penyedia jasa pengiriman terpercaya berskala nasional:</p>
+<h3>3. Free Worldwide Shipping Milestone</h3>
+<p>We are pleased to provide <strong>Complimentary Worldwide Priority Shipping</strong> on all orders totaling <strong>$85 USD or greater</strong>. For orders below $85 USD, a flat global shipping fee of $15 USD is applied at checkout.</p>
+
+<h3>4. Estimated Transit Durations</h3>
 <ul>
-  <li><strong>JNE Express</strong> (Reguler, YES / Yakin Esok Sampai, JTR Cargo)</li>
-  <li><strong>SiCepat Ekspres</strong> (SiUntung, BEST, Cargo)</li>
-  <li><strong>J&T Express</strong> (Reguler & Layanan Bayar di Tempat / COD)</li>
+  <li><strong>Southeast Asia (Singapore, Malaysia, Thailand):</strong> 3 – 5 business days.</li>
+  <li><strong>East Asia & Oceania (Japan, South Korea, Australia):</strong> 4 – 7 business days.</li>
+  <li><strong>North America (United States, Canada):</strong> 5 – 9 business days.</li>
+  <li><strong>Europe & Rest of World:</strong> 6 – 10 business days.</li>
 </ul>
 
-<h3>4. Estimasi Durasi Pengiriman</h3>
-<ul>
-  <li><strong>Malang Raya & Jawa Timur:</strong> 1 – 2 hari kerja.</li>
-  <li><strong>Jabodetabek, Jawa Barat, Jawa Tengah:</strong> 2 – 3 hari kerja.</li>
-  <li><strong>Luar Pulau Jawa (Sumatera, Bali, Kalimantan, Sulawesi):</strong> 3 – 5 hari kerja.</li>
-  <li><strong>Indonesia Timur (Maluku, NTT, NTB, Papua):</strong> 4 – 7 hari kerja.</li>
-</ul>
-
-<h3>5. Asuransi & Pelacakan Resi</h3>
-<p>Nomor resi resmi otomatis dikirimkan melalui notifikasi WhatsApp/SMS pada malam hari setelah kurir selesai melakukan pemindaian sistem barcode di sentra sortir Malang. Seluruh paket pengiriman barang bernilai tinggi telah diproteksi standar asuransi ekspedisi untuk menjamin keamanan dari risiko hilang atau rusak saat transit.</p>`;
+<h3>5. Insured Packaging & Parcel Tracking</h3>
+<p>Every order is wrapped in an unbleached cotton dustbag and presented inside a rigid cardboard unboxing box. Parcels include full transit loss insurance and real-time end-to-end international tracking dispatched to your email upon fulfillment.</p>`;
     }
   } catch (e) {
     console.error(e);
   }
 
-  return {title, body, handle};
+  return {title, body, handle, description};
 }
 
 export default function PolicyRoute() {
-  const {title, body, handle} = useLoaderData<typeof loader>();
+  const {title, body, handle, description} = useLoaderData<typeof loader>();
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: 'Home', url: 'https://revenleather.com'},
     {name: title, url: `https://revenleather.com/policies/${handle}`},
   ]);
   const pageSchema = generateWebPageSchema({
     title,
-    description: `Kebijakan resmi ${title} dari Reven Leather.`,
+    description,
     url: `https://revenleather.com/policies/${handle}`,
   });
 
   return (
-    <div className="min-h-screen bg-canvas py-8 md:py-14">
+    <div className="min-h-screen bg-canvas py-8 md:py-14 select-none">
       <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />

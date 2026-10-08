@@ -44,7 +44,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
         {/* Section Header: Pure Classical Title without Sub-headline */}
         <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#1A1614]">
-            Catatan Workshop &amp; Wawasan Kriya
+            Atelier Notes &amp; Craft Insights
           </h2>
           <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
         </div>
@@ -52,12 +52,12 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
         {/* 3 Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
           {displayArticles.map((article) => {
-            const dateStr = new Date(article.publishedAt).toLocaleDateString('id-ID', {
+            const dateStr = new Date(article.publishedAt).toLocaleDateString('en-US', {
               day: 'numeric',
               month: 'short',
               year: 'numeric',
             });
-            const primaryTag = article.tags?.[0] || 'Kriya';
+            const primaryTag = article.tags?.[0] || 'Craft';
 
             return (
               <article
@@ -96,7 +96,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
                 <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest text-[#8F4820] uppercase mb-2 font-medium">
                   <span>{dateStr}</span>
                   <span className="text-[#A69B89]">•</span>
-                  <span>4 MIN BACA</span>
+                  <span>4 MIN READ</span>
                 </div>
 
                 {/* Article Title */}
@@ -109,7 +109,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
                 {/* Excerpt */}
                 <p className="text-xs sm:text-[13px] text-[#5E564E] line-clamp-2 font-light leading-relaxed mb-4 flex-1">
                   {article.excerpt ||
-                    'Panduan komprehensif mengulas karakteristik, daya tahan, dan seni merawat produk kulit sapi asli agar tetap prima.'}
+                    'Comprehensive notes examining the characteristics, longevity, and timeless care of authentic full-grain leather goods.'}
                 </p>
 
                 {/* Read Link */}
@@ -118,7 +118,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
                     to={`/blogs/${blogHandle}/${article.handle}`}
                     className="inline-flex items-center justify-between w-full font-mono text-[11px] uppercase tracking-[0.2em] text-[#1A1614] group-hover:text-[#8F4820] transition-colors font-medium"
                   >
-                    <span>Baca Catatan</span>
+                    <span>Read Entry</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1.5" />
                   </Link>
                 </div>
@@ -133,7 +133,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({
             to={`/blogs/${blogHandle}`}
             className="group inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.25em] text-[#1A1614] hover:text-[#8F4820] transition-colors"
           >
-            <span>Buka Seluruh Jurnal</span>
+            <span>View Complete Journal</span>
             <ArrowRight className="w-4 h-4 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </div>

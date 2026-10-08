@@ -1,20 +1,14 @@
 import React, {useState} from 'react';
 import {
-  User,
   Package,
   MapPin,
   ShieldCheck,
   MessageCircle,
-  ExternalLink,
-  Clock,
-  CheckCircle2,
   Truck,
-  LogOut,
   Mail,
 } from 'lucide-react';
-import {Button} from '~/components/ui/Button';
 import {Badge} from '~/components/ui/Badge';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 
 interface OrderMock {
   id: string;
@@ -38,18 +32,18 @@ const SAMPLE_ORDERS: OrderMock[] = [
   {
     id: 'ord_1',
     orderNumber: '#RL-89421',
-    date: '18 September 2026',
-    total: 625000,
+    date: 'September 18, 2026',
+    total: 82,
     financialStatus: 'PAID',
     fulfillmentStatus: 'IN_TRANSIT',
-    courier: 'JNE Reguler',
-    trackingNumber: 'JNE-88294102941',
+    courier: 'DHL Express Priority',
+    trackingNumber: 'DHL-88294102941',
     items: [
       {
-        title: 'Reven Bima Sling Bag',
+        title: 'Bima Sling Bag',
         variant: 'Crazy Horse Tan',
         quantity: 1,
-        price: 610000,
+        price: 82,
         engravedName: 'ONGKHI P.',
       },
     ],
@@ -57,18 +51,18 @@ const SAMPLE_ORDERS: OrderMock[] = [
   {
     id: 'ord_2',
     orderNumber: '#RL-76120',
-    date: '12 Agustus 2026',
-    total: 345000,
+    date: 'August 12, 2026',
+    total: 39,
     financialStatus: 'PAID',
     fulfillmentStatus: 'DELIVERED',
-    courier: 'SiCepat BEST',
+    courier: 'FedEx International',
     trackingNumber: '003928172910',
     items: [
       {
-        title: 'Reven Predator Wallet',
+        title: 'Predator Bifold Wallet',
         variant: 'Dark Brown',
         quantity: 1,
-        price: 345000,
+        price: 39,
       },
     ],
   },
@@ -78,7 +72,7 @@ export function AccountDashboard() {
   const [activeTab, setActiveTab] = useState<'orders' | 'addresses' | 'warranty'>('orders');
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14 select-none">
       {/* Account Profile Header */}
       <div className="bg-surface rounded-none border border-border-subtle p-6 sm:p-8 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 shadow-xs">
         <div className="flex items-center gap-4">
@@ -91,7 +85,7 @@ export function AccountDashboard() {
                 Paduka Ongki
               </h1>
               <Badge variant="cognac" size="sm">
-                VIP Member
+                Patron Member
               </Badge>
             </div>
             <p className="text-xs text-text-secondary mt-0.5 flex items-center gap-1.5">
@@ -103,13 +97,13 @@ export function AccountDashboard() {
 
         <div className="flex items-center gap-3">
           <a
-            href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20butuh%20bantuan%20terkait%20akun%20saya"
+            href="https://wa.me/6281234567890?text=Hello%20Reven%20Leather,%20I%20am%20inquiring%20about%20my%20account"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-none border border-border-strong hover:border-emerald-600 text-xs font-mono uppercase tracking-wider text-text-primary hover:text-emerald-700 bg-surface transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-none border border-border-strong hover:border-emerald-600 text-xs font-mono uppercase tracking-wider text-text-primary hover:text-emerald-700 bg-surface transition-colors cursor-pointer"
           >
             <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Bantuan CS WhatsApp</span>
+            <span>WhatsApp Concierge Desk</span>
           </a>
         </div>
       </div>
@@ -126,7 +120,7 @@ export function AccountDashboard() {
           }`}
         >
           <Package className="w-4 h-4" />
-          <span>Riwayat Pesanan ({SAMPLE_ORDERS.length})</span>
+          <span>Order History ({SAMPLE_ORDERS.length})</span>
         </button>
 
         <button
@@ -139,7 +133,7 @@ export function AccountDashboard() {
           }`}
         >
           <MapPin className="w-4 h-4" />
-          <span>Buku Alamat</span>
+          <span>Address Book</span>
         </button>
 
         <button
@@ -152,7 +146,7 @@ export function AccountDashboard() {
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
-          <span>Garansi 1 Tahun</span>
+          <span>1-Year Warranty</span>
         </button>
       </div>
 
@@ -197,8 +191,8 @@ export function AccountDashboard() {
                     size="sm"
                   >
                     {order.fulfillmentStatus === 'DELIVERED'
-                      ? 'Telah Diterima'
-                      : 'Dalam Pengiriman'}
+                      ? 'Delivered'
+                      : 'In Transit'}
                   </Badge>
                 </div>
               </div>
@@ -212,19 +206,19 @@ export function AccountDashboard() {
                   >
                     <div>
                       <h4 className="font-semibold text-text-primary">
-                        {item.title}
+                        {item.title.replace(/^Reven\s+/i, '')}
                       </h4>
                       <p className="text-xs text-text-tertiary">
                         {item.variant} &times; {item.quantity}
                       </p>
                       {item.engravedName && (
                         <p className="text-[11px] text-accent-cognac font-mono mt-0.5">
-                          Grafir: {item.engravedName}
+                          Monogram: {item.engravedName}
                         </p>
                       )}
                     </div>
                     <span className="font-mono font-bold text-text-primary">
-                      {formatIDR(item.price)}
+                      {formatMoney(item.price, 'USD')}
                     </span>
                   </div>
                 ))}
@@ -233,12 +227,12 @@ export function AccountDashboard() {
               {/* Order Footer */}
               <div className="pt-3 border-t border-border-subtle flex items-center justify-between">
                 <span className="text-xs text-text-tertiary">
-                  Status Pembayaran: <strong className="text-emerald-700">Lunas (Paid)</strong>
+                  Payment Status: <strong className="text-emerald-700">Paid in Full</strong>
                 </span>
                 <div className="text-right">
-                  <span className="text-xs text-text-tertiary mr-2">Total:</span>
+                  <span className="text-xs text-text-tertiary mr-2">Total Due:</span>
                   <span className="font-mono font-bold text-base text-accent-cognac">
-                    {formatIDR(order.total)}
+                    {formatMoney(order.total, 'USD')}
                   </span>
                 </div>
               </div>
@@ -252,15 +246,15 @@ export function AccountDashboard() {
         <div className="bg-surface rounded-none border border-border-subtle p-6 animate-in fade-in duration-200">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-serif text-lg text-text-primary font-normal">
-              Alamat Pengiriman Utama
+              Primary Delivery Address
             </h3>
             <Badge variant="cognac" size="sm">
               Default
             </Badge>
           </div>
-          <div className="text-xs sm:text-sm text-text-secondary space-y-1">
-            <p className="font-semibold text-text-primary">Paduka Ongki</p>
-            <p>0812-3456-7890</p>
+          <div className="text-xs sm:text-sm text-text-secondary space-y-1 font-light">
+            <p className="font-medium text-text-primary">Paduka Ongki</p>
+            <p>+62 812-3456-7890</p>
             <p>Jl. Jendral Sudirman No. 45, Kebayoran Baru</p>
             <p>Jakarta Selatan, DKI Jakarta 12190</p>
             <p>Indonesia</p>
@@ -274,20 +268,20 @@ export function AccountDashboard() {
           <div className="flex items-center gap-3 mb-3">
             <ShieldCheck className="w-6 h-6 text-accent-cognac" />
             <h3 className="font-serif text-lg text-text-primary font-normal">
-              Klaim Garansi Resmi 1 Tahun
+              1-Year Craftsman Warranty Protection
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
-            Seluruh produk Reven Leather dilindungi garansi perbaikan resmi selama 1 tahun untuk jahitan, resleting, dan aksesoris logam. Apabila terdapat kendala kualitas, silakan hubungi pusat layanan purna jual kami dengan menyertakan foto produk dan nomor pesanan.
+          <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4 font-light">
+            All Reven Leather pieces are protected by our comprehensive 1-year craftsman warranty covering seam stitching, zipper sliders, and metal hardware. If your piece requires inspection or servicing, contact our concierge desk with your order number.
           </p>
           <a
-            href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20ingin%20klaim%20garansi%20produk%20nomor%20pesanan%20%23RL-89421"
+            href="https://wa.me/6281234567890?text=Hello%20Reven%20Leather,%20I%20would%20like%20to%20inquire%20about%20warranty%20servicing%20for%20order%20%23RL-89421"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none font-mono text-xs uppercase tracking-wider bg-accent-cognac text-white font-semibold hover:bg-accent-cognac/90 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none font-mono text-xs uppercase tracking-wider bg-accent-cognac text-white font-semibold hover:bg-accent-cognac/90 transition-colors cursor-pointer"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Ajukan Klaim Garansi via WhatsApp</span>
+            <span>Initiate Warranty Service via WhatsApp</span>
           </a>
         </div>
       )}

@@ -25,54 +25,54 @@ const LEATHER_STORY_SCENES: LeatherStoryScene[] = [
     id: 'crazy-horse',
     code: '01',
     title: 'Crazy Horse Leather',
-    historicalEra: 'WARISAN PELANA EKSPEDISI ABAD KE-19',
-    tagline: 'Karakter Tangguh dengan Efek Patina Vintage',
+    historicalEra: '19TH-CENTURY EXPEDITION SADDLERY HERITAGE',
+    tagline: 'Rugged Character with a Rich Vintage Patina',
     story:
-      'Lahir dari tradisi penyamakan pelana kuda para penjelajah abad ke-19, lembaran kulit sapi murni utuh ini direndam dalam lilin dan minyak alami (natural waxes). Resapan lilin menghasilkan proteksi hidrofobik natural terhadap percikan air, sementara setiap goresan pemakaian tidak merusaknya, melainkan membangkitkan efek pull-up legendaris yang warnanya bertransformasi semakin gelap, mengilap, dan antik seiring perjalanan hidup Anda.',
+      'Born from the saddlery traditions of 19th-century explorers, full-grain cowhides are steeped in specialized natural oils and waxes. This infusion imparts organic water resistance, while daily scuffs and creases develop an iconic pull-up effect — deepening into an antique, glossy patina through years of exploration.',
     specs: {
       thickness: '1.6 — 1.8 mm',
       finish: 'Waxed Pull-Up',
       touch: 'Velvety Matte to Glossy Patina',
     },
-    workshopCare: 'Oleskan leather balm berbahan beeswax setiap 3–6 bulan.',
+    workshopCare: 'Condition with beeswax leather balm every 3–6 months.',
     image: '/images/leather/crazy-horse.webp',
-    linkText: 'Jelajahi Koleksi Crazy Horse',
+    linkText: 'Explore Crazy Horse Pieces',
     linkUrl: '/collections/handbag-clutch',
   },
   {
     id: 'full-grain',
     code: '02',
     title: 'Full Grain Leather',
-    historicalEra: 'KEMURNIAN SERAT TERTINGGI TANPA AMPELAS',
-    tagline: 'Lapisan Terluar Terkuat dengan Serat Kolagen Terpadat',
+    historicalEra: 'HIGHEST NATURAL FIBER PURITY WITHOUT SANDING',
+    tagline: 'The Strongest Unaltered Layer with Dense Collagen Fibers',
     story:
-      'Mengikuti kaidah kriya kulit tertua di dunia, lapisan teratas kulit sapi murni ini dipertahankan seutuhnya tanpa proses ampelas (buffing) ataupun lapisan plastik sintetis. Struktur pori dan corak alami yang bernapas menjadi saksi otentisitas mutlak. Kepadatan serat kolagen tertinggi di alam memberikan stabilitas bentuk kokoh dan ketahanan mekanis mutlak terhadap tarikan beban berat puluhan tahun.',
+      'Following the world\'s oldest artisanal leathercraft traditions, the uppermost layer of the hide remains completely unbuffed and uncorrected. Natural pores and organic grain patterns stand as undeniable hallmarks of authenticity. Its exceptional collagen density guarantees structural stability and decades of mechanical resilience.',
     specs: {
       thickness: '1.8 — 2.0 mm',
       finish: 'Natural Grain Aniline',
       touch: 'Substantial, Rich & Structured',
     },
-    workshopCare: 'Bersihkan dengan kain lembap lembut, lalu aplikasikan pelembap kulit murni.',
+    workshopCare: 'Clean with a damp cloth, then apply pure leather conditioner.',
     image: '/images/leather/full-grain.webp',
-    linkText: 'Lihat Mahakarya Full Grain',
+    linkText: 'Discover Full-Grain Craft',
     linkUrl: '/collections/backpack-tas-ransel',
   },
   {
     id: 'nappa',
     code: '03',
     title: 'Nappa Leather',
-    historicalEra: 'KEMEWAHAN KELAS ATELIER EROPA MODERN',
-    tagline: 'Sentuhan Lentur & Lembut untuk Siluet Formal Berkelas',
+    historicalEra: 'MODERN CONTINENTAL ATELIER REFINEMENT',
+    tagline: 'Supple & Delicate Handfeel for Formal Elegance',
     story:
-      'Bermula dari penemuan teknik penyamakan drum-dyeing khusus di akhir abad ke-19 untuk kaum aristokrat, struktur kulit sapi diproses secara teliti agar mencapai kelembutan sentuhan maksimal tanpa mengorbankan integritas serat murni. Menghadirkan siluet ramping dengan mikro-pori seragam yang selembut sutra saat digenggam tangan — kemewahan harian untuk clutch formal dan cardholder eksekutif modern.',
+      'Originating from drum-dyeing techniques refined for aristocrats in the late 19th century, select hides are milled to achieve extraordinary softness without compromising structural fiber density. It yields sleek, uniform micro-pores that feel silky in the hand — refined luxury for modern formal carry.',
     specs: {
       thickness: '1.4 — 1.6 mm',
       finish: 'Smooth Drum-Dyed',
       touch: 'Supple & Ultra-Soft',
     },
-    workshopCare: 'Gunakan cream pelindung kulit untuk menjaga hidrasi mikro-pori serat.',
+    workshopCare: 'Apply protective leather cream to maintain fiber hydration.',
     image: '/images/leather/nappa.webp',
-    linkText: 'Sentuhan Lembut Nappa',
+    linkText: 'Experience Milled Nappa',
     linkUrl: '/collections/sling-bag',
   },
 ];
@@ -206,7 +206,7 @@ export const ScrollingHeroImages: React.FC = () => {
         <div className="absolute top-6 left-6 sm:top-10 sm:left-10 z-20 flex items-center gap-3">
           <div className="w-1.5 h-1.5 bg-[#C29B4A] rotate-45" />
           <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-[#E5BA82] font-semibold">
-            Tiga Karakter Kulit Asli • Atelier Reven
+            Three Signatures of Authentic Leather • Reven Atelier
           </span>
         </div>
 
@@ -310,7 +310,7 @@ export const ScrollingHeroImages: React.FC = () => {
                 <div className="max-w-2xl mx-auto mb-6 sm:mb-8 border-y border-white/15 divide-y divide-white/10 text-left bg-black/35 backdrop-blur-sm px-4 sm:px-6 py-1">
                   <div className="flex items-center justify-between py-2.5 text-[11px] sm:text-xs">
                     <span className="text-neutral-400 font-mono uppercase tracking-wider">
-                      Ketebalan Serat
+                      Grain Thickness
                     </span>
                     <span className="font-mono text-[#E5BA82] font-medium">
                       {scene.specs.thickness}
@@ -318,7 +318,7 @@ export const ScrollingHeroImages: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-between py-2.5 text-[11px] sm:text-xs">
                     <span className="text-neutral-400 font-mono uppercase tracking-wider">
-                      Formulasi Finishing
+                      Finishing Formulation
                     </span>
                     <span className="font-mono text-white font-medium">
                       {scene.specs.finish}
@@ -326,7 +326,7 @@ export const ScrollingHeroImages: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-between py-2.5 text-[11px] sm:text-xs">
                     <span className="text-neutral-400 font-mono uppercase tracking-wider">
-                      Sensasi Sentuhan
+                      Tactile Feel
                     </span>
                     <span className="font-mono text-neutral-200">
                       {scene.specs.touch}
@@ -367,7 +367,7 @@ export const ScrollingHeroImages: React.FC = () => {
                   className={`flex items-center gap-2 text-left cursor-pointer transition-all duration-300 outline-none group ${
                     isActive ? 'text-[#E5BA82]' : 'text-white/40 hover:text-white/80'
                   }`}
-                  aria-label={`Navigasi ke kisah ${scene.title}`}
+                  aria-label={`Navigate to chapter ${scene.title}`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rotate-45 transition-colors ${

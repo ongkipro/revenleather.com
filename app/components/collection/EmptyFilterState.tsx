@@ -8,10 +8,10 @@ interface EmptyFilterStateProps {
 }
 
 const POPULAR_COLLECTIONS = [
-  {title: 'Handbag & Clutch', handle: 'handbag-clutch'},
-  {title: 'Sling Bag', handle: 'sling-bag'},
-  {title: 'Dompet & Wallet', handle: 'dompet-wallet'},
-  {title: 'Ikat Pinggang / Belt', handle: 'ikat-pinggang-belt'},
+  {title: 'Clutches & Pouches', handle: 'handbag-clutch'},
+  {title: 'Crossbody & Slings', handle: 'sling-bag'},
+  {title: 'Wallets & Cardholders', handle: 'dompet-wallet'},
+  {title: 'Leather Belts', handle: 'ikat-pinggang-belt'},
 ];
 
 export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
@@ -22,10 +22,10 @@ export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
       </div>
 
       <h3 className="font-serif text-xl sm:text-2xl text-[#1A1614] font-normal mb-2">
-        Tidak Ada Produk Yang Cocok
+        No Matching Pieces Found
       </h3>
       <p className="text-[#57534E] text-sm max-w-md mx-auto mb-6 font-light leading-relaxed">
-        Kombinasi filter yang Anda pilih saat ini tidak menghasilkan produk. Coba ubah rentang harga atau reset filter pencarian Anda.
+        Your current filter combination yielded no results. Try adjusting the price range or resetting your search filters.
       </p>
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
@@ -33,17 +33,17 @@ export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
           onClick={onReset}
           variant="primary"
           size="md"
-          className="w-full sm:w-auto rounded-none bg-[#1A1614] hover:bg-[#8F4820] text-white font-mono uppercase tracking-[0.2em] text-xs transition-all duration-300"
+          className="w-full sm:w-auto rounded-none bg-[#1A1614] hover:bg-[#8F4820] text-white font-mono uppercase tracking-[0.2em] text-xs transition-all duration-300 cursor-pointer"
         >
           <RotateCcw className="w-4 h-4 mr-2" />
-          Reset Semua Filter
+          Reset All Filters
         </Button>
       </div>
 
       {/* Quick Category Chips */}
       <div className="pt-6 border-t border-[#DCD5C8]/60">
         <p className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#A69B89] font-semibold mb-3">
-          Atau Jelajahi Kategori Populer
+          Or Explore Curated Collections
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {POPULAR_COLLECTIONS.map((col) => (

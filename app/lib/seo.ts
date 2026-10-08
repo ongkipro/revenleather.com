@@ -29,19 +29,19 @@ export function generateOrganizationSchema(): OrganizationSchema {
     url: 'https://revenleather.com',
     logo: 'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png',
     description:
-      'Produsen mahakarya kerajinan 100% kulit sapi asli Indonesia bergaransi resmi 1 tahun.',
+      'Handcrafted 100% full-grain cowhide leather bags, wallets, and accessories backed by a 1-year master craftsman warranty.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Malang',
-      addressRegion: 'Jawa Timur',
+      addressRegion: 'East Java',
       addressCountry: 'ID',
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+62-812-3456-7890',
+      telephone: '+62-812-3344-5636',
       contactType: 'customer service',
-      areaServed: 'ID',
-      availableLanguage: ['Indonesian', 'English'],
+      areaServed: 'Worldwide',
+      availableLanguage: ['English', 'Indonesian'],
     },
     sameAs: [
       'https://www.instagram.com/revenleather',
@@ -104,7 +104,7 @@ export function generateProductSchema({
   images = [],
   sku,
   price,
-  currency = 'IDR',
+  currency = 'USD',
   availableForSale = true,
 }: ProductSchemaProps) {
   return {
@@ -113,7 +113,7 @@ export function generateProductSchema({
     name: title,
     description:
       description ||
-      `Mahakarya ${title} berbahan 100% kulit sapi asli pilihan bergaransi resmi 1 tahun dari Reven Leather.`,
+      `Handcrafted ${title} fashioned from 100% full-grain cowhide leather with a 1-year master craftsman warranty by Reven Leather.`,
     image: images.length > 0 ? images : undefined,
     sku: sku || title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     brand: {
@@ -161,7 +161,7 @@ export function generateCollectionPageSchema({
     name,
     description:
       description ||
-      `Koleksi ${name} kerajinan 100% kulit sapi asli Indonesia pilihan dari workshop Reven Leather.`,
+      `Discover the ${name} collection: handcrafted 100% full-grain cowhide leather pieces by Reven Leather.`,
     url,
     mainEntity: {
       '@type': 'ItemList',
@@ -202,7 +202,7 @@ export function generateArticleSchema({
     headline: title,
     description:
       description ||
-      'Catatan kriya, wawasan material kulit sapi asli, dan panduan perawatan produk kulit dari Reven Leather Atelier.',
+      'Craftsmanship insights, full-grain leather heritage, and leather care guides from Reven Leather Atelier.',
     url,
     ...(image ? {image: [image]} : {}),
     ...(datePublished ? {datePublished} : {}),
@@ -243,13 +243,13 @@ export function generateWebPageSchema({
     name: title,
     description:
       description ||
-      'Informasi resmi kerajinan 100% kulit sapi asli Indonesia dari Reven Leather.',
+      'Official atelier information, heritage craftsmanship, and customer care from Reven Leather.',
     url,
   };
 }
 
 /**
- * Ensures clean title format with hyphen separator
+ * Ensures clean title format with hyphen separator (no pipes)
  */
 export function formatSeoTitle(title: string): string {
   if (title.toLowerCase().includes('reven leather')) {

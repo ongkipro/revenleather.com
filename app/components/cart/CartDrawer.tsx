@@ -13,7 +13,7 @@ import {CartMilestoneBar} from './CartMilestoneBar';
 import {OrderNotes} from './OrderNotes';
 import {CheckoutButton} from './CheckoutButton';
 import {EmptyCartRecovery} from './EmptyCartRecovery';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 
 interface CartDrawerProps {
@@ -59,6 +59,7 @@ export function CartDrawer({
   const subtotalAmount = cart?.cost?.subtotalAmount?.amount
     ? parseFloat(cart.cost.subtotalAmount.amount)
     : 0;
+  const currencyCode = cart?.cost?.subtotalAmount?.currencyCode || 'USD';
   const checkoutUrl = cart?.checkoutUrl;
 
   const isMutating = fetcher.state === 'submitting';
@@ -112,7 +113,7 @@ export function CartDrawer({
     );
   };
 
-  // Dynamic Theme: Obsidian Dark Glass for Homepage, Pure Silk Glass for Non-Homepage (Frameless, Borderless)
+  // Dynamic Theme
   const theme = isHome
     ? {
         bg: 'bg-[#0E0C0A]/96 backdrop-blur-2xl text-white',
@@ -147,14 +148,14 @@ export function CartDrawer({
         side="right"
         className={`w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col shadow-2xl select-none border-none outline-none ${theme.bg}`}
       >
-        {/* 1. Header: Symmetrical Atelier Luxury Top Bar (Frameless) */}
+        {/* 1. Header */}
         <div className={`flex items-center justify-between px-5 sm:px-6 py-4 backdrop-blur-md sticky top-0 z-20 shrink-0 ${theme.headerBg}`}>
           <div className="flex items-center gap-2.5">
             <div className={`w-8 h-8 rounded-none flex items-center justify-center shrink-0 ${theme.iconWrap}`}>
               <AtelierBagIcon className="w-4 h-4" />
             </div>
             <DrawerTitle className={`font-serif text-base sm:text-lg font-normal flex items-center gap-2 ${theme.title}`}>
-              <span>Tas Belanja Atelier</span>
+              <span>Atelier Shopping Bag</span>
               <span className={`text-[9px] font-mono font-medium px-1.5 py-0.5 rounded-none ${theme.badge}`}>
                 {totalQuantity}
               </span>
@@ -164,7 +165,7 @@ export function CartDrawer({
           <DrawerClose asChild>
             <button
               type="button"
-              aria-label="Tutup keranjang"
+              aria-label="Close shopping bag"
               className={`w-9 h-9 rounded-none flex items-center justify-center transition-all duration-200 active:scale-90 active:rotate-90 cursor-pointer outline-none ${theme.closeBtn}`}
             >
               <X className="w-4 h-4" />
@@ -172,7 +173,7 @@ export function CartDrawer({
           </DrawerClose>
         </div>
 
-        {/* 2. Scrollable Body: Milestone Bar, Items & Notes (Frameless, Borderless) */}
+        {/* 2. Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
           {lines.length === 0 ? (
             <EmptyCartRecovery
@@ -215,15 +216,15 @@ export function CartDrawer({
           <div className={`sticky bottom-0 left-0 right-0 backdrop-blur-xl p-5 space-y-3 shrink-0 ${theme.footerBg}`}>
             <div className="flex items-center justify-between text-sm">
               <span className={`text-xs uppercase font-mono tracking-wider ${theme.footerLabel}`}>
-                Subtotal Pesanan:
+                Subtotal:
               </span>
               <span className={`font-bold font-mono text-lg ${theme.footerPrice}`}>
-                {formatIDR(subtotalAmount)}
+                {formatMoney(subtotalAmount, currencyCode)}
               </span>
             </div>
 
             <p className={`text-[11px] font-light ${theme.footerNote}`}>
-              Ongkos kirim dan garansi servis resmi 1 tahun dihitung otomatis saat checkout.
+              Taxes and shipping calculated at checkout. Backed by 1-year warranty.
             </p>
 
             <CheckoutButton
@@ -242,7 +243,7 @@ export function CartDrawer({
                     : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
-                Lihat Tas Belanja Lengkap
+                View Full Bag &amp; Summary
               </Link>
             </div>
           </div>

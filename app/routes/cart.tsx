@@ -17,24 +17,24 @@ import {CartMilestoneBar} from '~/components/cart/CartMilestoneBar';
 import {OrderNotes} from '~/components/cart/OrderNotes';
 import {CheckoutButton} from '~/components/cart/CheckoutButton';
 import {ProductCard} from '~/components/product/ProductCard';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 import {formatCheckoutUrl} from '~/lib/domain';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {CartApiQueryFragment, ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction = () => {
   return [
-    {title: 'Tas Belanja Atelier - Reven Leather'},
+    {title: 'Shopping Bag - Reven Leather'},
     {
       name: 'description',
       content:
-        'Periksa daftar instrumen 100% kulit sapi asli pilihan Anda, konfirmasi kustom grafir laser nama, dan lanjutkan ke pembayaran resmi bergaransi 1 tahun.',
+        'Review your handcrafted leather goods, bespoke laser monogramming, and proceed to secure checkout with our 1-year craftsman warranty.',
     },
-    {property: 'og:title', content: 'Tas Belanja Atelier - Reven Leather'},
+    {property: 'og:title', content: 'Shopping Bag - Reven Leather'},
     {
       property: 'og:description',
       content:
-        'Periksa daftar pesanan produk 100% kulit sapi asli Anda sebelum melanjutkan ke checkout resmi bergaransi 1 tahun.',
+        'Review your selected handcrafted leather pieces before proceeding to secure checkout.',
     },
     {name: 'robots', content: 'noindex, nofollow'},
   ];
@@ -124,7 +124,7 @@ export async function action({request, context}: ActionFunctionArgs) {
     return Response.json(
       {
         cart: null,
-        userErrors: result?.userErrors || [{message: 'Gagal memperbarui tas belanja'}],
+        userErrors: result?.userErrors || [{message: 'Unable to update shopping bag'}],
       },
       {status: 400},
     );
@@ -158,6 +158,7 @@ export default function CartRoute() {
   const subtotalAmount = cart?.cost?.subtotalAmount?.amount
     ? parseFloat(cart.cost.subtotalAmount.amount)
     : 0;
+  const currencyCode = cart?.cost?.subtotalAmount?.currencyCode || 'USD';
   const checkoutUrl = cart?.checkoutUrl;
 
   const isMutating = fetcher.state === 'submitting';
@@ -226,17 +227,17 @@ export default function CartRoute() {
     <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-14 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
-        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: 'Tas Belanja'}]} />
+        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: 'Shopping Bag'}]} />
 
         {/* Editorial Cart Header - Pure Typography, No Frames */}
         <header className="mb-10 sm:mb-14 border-b border-[#C29B4A]/25 pb-8 sm:pb-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <div className="text-[11px] font-mono font-medium tracking-[0.28em] text-[#C29B4A] uppercase mb-3">
-                ATELIER SHOPPING BAG // RESERVASI KARYA
+                ATELIER SHOPPING BAG // RESERVATIONS
               </div>
               <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-neutral-900 font-normal tracking-tight leading-tight flex items-center gap-3">
-                <span>Tas Belanja Anda</span>
+                <span>Your Shopping Bag</span>
                 {totalQuantity > 0 && (
                   <span className="text-base sm:text-xl font-mono text-[#8F4820] font-medium">
                     ({totalQuantity})
@@ -250,7 +251,7 @@ export default function CartRoute() {
                 to="/collections/all"
                 className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider uppercase text-neutral-500 hover:text-neutral-900 underline underline-offset-4 transition-colors shrink-0"
               >
-                <span>Lanjut Memilih Koleksi Lain</span>
+                <span>Continue Exploring Collections</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}
@@ -267,10 +268,10 @@ export default function CartRoute() {
 
               <div className="space-y-2">
                 <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
-                  Tas Belanja Anda Masih Kosong
+                  Your Shopping Bag is Empty
                 </h2>
                 <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                  Belum ada karya kulit asli yang Anda simpan ke dalam tas belanja. Setiap lembaran kulit sapi alami kami menanti untuk menemani karakter dan perjalanan harian Anda.
+                  You have not placed any handcrafted pieces into your shopping bag yet. Every hide in our workshop is waiting to accompany your daily journeys.
                 </p>
               </div>
 
@@ -279,7 +280,7 @@ export default function CartRoute() {
                   to="/collections/all"
                   className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#1A1614] hover:bg-[#8F4820] text-white text-xs font-mono tracking-[0.2em] uppercase transition-all duration-300 rounded-none shadow-xs active:scale-[0.99]"
                 >
-                  <span>Jelajahi Katalog Lengkap</span>
+                  <span>Explore Curated Collections</span>
                   <ArrowRight className="w-4 h-4 text-[#C29B4A]" />
                 </Link>
               </div>
@@ -290,10 +291,10 @@ export default function CartRoute() {
               <div className="border-t border-[#E8E2D8] pt-12 sm:pt-16 space-y-8">
                 <div className="text-center sm:text-left space-y-1">
                   <span className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold block">
-                    REKOMENDASI ATELIER // KARYA PILIHAN
+                    ATELIER RECOMMENDATIONS // CURATED SELECTIONS
                   </span>
                   <h3 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
-                    Karya Kulit Paling Diminati
+                    Most Coveted Leather Pieces
                   </h3>
                 </div>
 
@@ -349,7 +350,7 @@ export default function CartRoute() {
                     to="/collections/all"
                     className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-neutral-600 hover:text-neutral-900 transition-colors"
                   >
-                    <span>← Kembali Menjelajahi Koleksi</span>
+                    <span>← Return to Catalog</span>
                   </Link>
                 </div>
               </div>
@@ -358,56 +359,56 @@ export default function CartRoute() {
               <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
                 <div className="border border-[#E8E2D8] bg-white/60 p-6 sm:p-8 rounded-none space-y-6">
                   <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal border-b border-[#E8E2D8] pb-4">
-                    Ringkasan Pesanan
+                    Order Summary
                   </h2>
 
                   {/* Summary Breakdown */}
                   <div className="space-y-3.5 text-xs sm:text-sm font-light">
                     <div className="flex items-center justify-between">
-                      <span className="text-neutral-600">Subtotal Produk</span>
+                      <span className="text-neutral-600">Item Subtotal</span>
                       <span className="font-mono font-semibold text-neutral-900">
-                        {formatIDR(subtotalAmount)}
+                        {formatMoney(subtotalAmount, currencyCode)}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-neutral-600">Garansi Servis 1 Tahun</span>
+                      <span className="text-neutral-600">1-Year Craftsman Warranty</span>
                       <span className="font-mono font-medium text-emerald-700">
-                        GRATIS (Kartu Fisik)
+                        COMPLIMENTARY
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-neutral-600">Estimasi Pengiriman</span>
+                      <span className="text-neutral-600">Estimated Shipping</span>
                       <span className="font-mono text-neutral-500">
-                        {subtotalAmount >= 750000 ? (
+                        {subtotalAmount >= 85 ? (
                           <span className="text-emerald-700 font-medium">
-                            Gratis Ongkir
+                            Free Worldwide Shipping
                           </span>
                         ) : (
-                          'Dihitung saat checkout'
+                          'Calculated at checkout'
                         )}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-neutral-600">Asuransi Kehilangan</span>
+                      <span className="text-neutral-600">Transit Loss Insurance</span>
                       <span className="font-mono text-neutral-500">
-                        Termasuk 100%
+                        100% Covered
                       </span>
                     </div>
 
                     <div className="border-t border-[#E8E2D8] pt-4 flex items-center justify-between">
                       <div>
                         <span className="font-serif text-base text-neutral-900 block font-medium">
-                          Total Pembayaran
+                          Total Due
                         </span>
                         <span className="text-[11px] text-neutral-400 font-light block">
-                          Termasuk seluruh pajak &amp; kemasan premium
+                          Includes all taxes &amp; signature unboxing packaging
                         </span>
                       </div>
                       <span className="font-mono text-xl sm:text-2xl font-bold text-neutral-900">
-                        {formatIDR(subtotalAmount)}
+                        {formatMoney(subtotalAmount, currencyCode)}
                       </span>
                     </div>
                   </div>
@@ -428,13 +429,13 @@ export default function CartRoute() {
                       }`}
                     >
                       <Lock className="w-4 h-4 text-[#C29B4A]" />
-                      <span>Lanjut ke Pembayaran Resmi</span>
+                      <span>Proceed to Secure Checkout</span>
                       <ArrowRight className="w-4 h-4" />
                     </a>
 
                     <div className="flex items-center justify-center gap-1.5 text-[11px] font-mono text-neutral-500 text-center">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Enkripsi SSL 256-Bit Resmi Shopify Checkout</span>
+                      <span>Official 256-Bit SSL Encrypted Shopify Checkout</span>
                     </div>
                   </div>
 
@@ -442,29 +443,29 @@ export default function CartRoute() {
                   <div className="border-t border-[#E8E2D8] pt-5 space-y-2.5 text-xs text-neutral-600 font-light">
                     <div className="flex items-center gap-2">
                       <Award className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                      <span>100% Kulit Sapi Alami Garansi 10x Lipat</span>
+                      <span>100% Full-Grain Natural Leather Authenticity Guarantee</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                      <span>Garansi Servis Jahitan &amp; Resleting 1 Tahun</span>
+                      <span>1-Year Comprehensive Stitching &amp; Hardware Warranty</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Truck className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                      <span>Asuransi Pengiriman Penuh Seluruh Indonesia</span>
+                      <span>Fully Insured Worldwide Priority Dispatch</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>Bantuan Layanan WhatsApp 24 Jam</span>
+                      <span>Atelier Concierge &amp; Customer Care Support</span>
                     </div>
                   </div>
 
                   {/* Payment Badges Monochromatic */}
                   <div className="border-t border-[#E8E2D8] pt-4 text-center space-y-2">
                     <span className="text-[10px] font-mono tracking-wider text-neutral-400 uppercase block">
-                      Metode Pembayaran Resmi
+                      Guaranteed Safe Checkout
                     </span>
                     <div className="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono text-neutral-600">
-                      {['QRIS', 'BCA', 'Mandiri', 'BRI', 'BNI', 'Visa', 'Mastercard', 'COD'].map((method) => (
+                      {['Visa', 'Mastercard', 'AMEX', 'Apple Pay', 'Google Pay', 'Shop Pay', 'PayPal'].map((method) => (
                         <span key={method} className="px-2 py-0.5 rounded-none font-mono text-[9px] uppercase tracking-wider bg-black/[0.04]">
                           {method}
                         </span>
@@ -480,10 +481,10 @@ export default function CartRoute() {
               <div className="border-t border-[#E8E2D8] pt-14 sm:pt-20 space-y-8">
                 <div className="text-center sm:text-left space-y-1">
                   <span className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold block">
-                    KARYA PELENGKAP SENADA // ATELIER PAIRINGS
+                    COMPLEMENTARY PIECES // ATELIER PAIRINGS
                   </span>
                   <h3 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
-                    Lengkapi Koleksi Kulit Anda
+                    Complete Your Carry Collection
                   </h3>
                 </div>
 

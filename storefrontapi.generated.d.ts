@@ -977,11 +977,6 @@ export type SitemapDataQueryVariables = StorefrontAPI.Exact<{
 
 export type SitemapDataQuery = {
   products: {nodes: Array<Pick<StorefrontAPI.Product, 'handle' | 'updatedAt'>>};
-  blog?: StorefrontAPI.Maybe<{
-    articles: {
-      nodes: Array<Pick<StorefrontAPI.Article, 'handle' | 'publishedAt'>>;
-    };
-  }>;
 };
 
 interface GeneratedQueryTypes {
@@ -1033,7 +1028,7 @@ interface GeneratedQueryTypes {
     return: SearchProductsQuery;
     variables: SearchProductsQueryVariables;
   };
-  '#graphql\n  query SitemapData($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    products(first: 250) {\n      nodes {\n        handle\n        updatedAt\n      }\n    }\n    blog(handle: "jurnal") {\n      articles(first: 250) {\n        nodes {\n          handle\n          publishedAt\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query SitemapData($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    products(first: 250) {\n      nodes {\n        handle\n        updatedAt\n      }\n    }\n  }\n': {
     return: SitemapDataQuery;
     variables: SitemapDataQueryVariables;
   };

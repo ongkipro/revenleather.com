@@ -43,12 +43,12 @@ export function VariantSelector({
 
   return (
     <div className={hasMultipleVariants ? 'space-y-3 my-4' : 'my-2.5'}>
-      {/* Variant Selection (Warna Kulit) - Minimalist & High Precision */}
+      {/* Variant Selection */}
       {hasMultipleVariants && (
         <div>
           <div className="flex items-baseline gap-2 text-xs mb-2.5 select-none">
             <span className="text-neutral-400 font-mono uppercase tracking-[0.2em] text-[11px]">
-              Pilihan Warna:
+              Select Option:
             </span>
             <span className="font-serif text-sm font-medium text-text-primary tracking-tight">
               {selectedVariant.title}
@@ -87,7 +87,7 @@ export function VariantSelector({
 
                   {!isAvailable && (
                     <span className="text-[10px] text-red-500 font-normal">
-                      (Habis)
+                      (Sold Out)
                     </span>
                   )}
                 </button>
@@ -97,17 +97,17 @@ export function VariantSelector({
         </div>
       )}
 
-      {/* Workshop Availability Status - Refined Atelier Quiet Tone */}
+      {/* Workshop Availability Status */}
       <div className="flex items-center gap-2 pt-1 select-none">
         {selectedVariant.availableForSale ? (
           <div className="inline-flex items-center gap-2 text-xs font-mono text-neutral-600">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#285437] shrink-0" />
-            <span>Tersedia (Siap Kirim dari Workshop)</span>
+            <span>In Stock (Ready to Dispatch from Atelier)</span>
           </div>
         ) : (
           <div className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400">
             <span className="w-1.5 h-1.5 rotate-45 bg-neutral-300 shrink-0" />
-            <span>Stok Habis Sementara</span>
+            <span>Currently Out of Stock</span>
           </div>
         )}
       </div>

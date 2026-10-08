@@ -8,10 +8,10 @@ interface ZeroSearchResultProps {
 }
 
 const TRENDING_SEARCHES = [
-  'Clutch Pria',
-  'Tas Laptop Kulit',
-  'Dompet Bifold',
-  'Ikat Pinggang',
+  'Clutch Bag',
+  'Leather Laptop Sleeve',
+  'Bifold Wallet',
+  'Full-Grain Belt',
   'Crazy Horse',
   'Sling Bag',
 ];
@@ -38,14 +38,14 @@ export function ZeroSearchResult({
           isDark ? 'text-[#F8F5F0]' : 'text-text-primary'
         }`}
       >
-        Tidak Ditemukan Hasil
+        No Results Found
       </h3>
       <p
         className={`text-xs max-w-sm mx-auto mb-5 font-light ${
           isDark ? 'text-neutral-400' : 'text-text-secondary'
         }`}
       >
-        Tidak ada produk atau koleksi kulit yang cocok dengan kata kunci &ldquo;{query}&rdquo;. Coba periksa ejaan atau gunakan saran pencarian populer di bawah ini.
+        No leather goods or collections matched &ldquo;{query}&rdquo;. Please check your spelling or explore the curated searches below.
       </p>
 
       {/* Trending Search Chips */}
@@ -55,7 +55,7 @@ export function ZeroSearchResult({
             isDark ? 'text-[#C29B4A]' : 'text-text-tertiary'
           }`}
         >
-          Pencarian Populer:
+          Popular Searches:
         </span>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {TRENDING_SEARCHES.map((keyword) => (
@@ -75,7 +75,7 @@ export function ZeroSearchResult({
         </div>
       </div>
 
-      {/* Direct WhatsApp Customer Care Handoff */}
+      {/* Direct Atelier Concierge Handoff */}
       <div
         className={`pt-4 border-t max-w-sm mx-auto ${
           isDark ? 'border-white/10' : 'border-border-subtle/70'
@@ -86,10 +86,10 @@ export function ZeroSearchResult({
             isDark ? 'text-neutral-400' : 'text-text-tertiary'
           }`}
         >
-          Mencari model atau ukuran kustom tertentu?
+          Seeking a bespoke piece or specific dimension?
         </p>
         <a
-          href="https://wa.me/6281234567890?text=Halo%20Reven%20Leather,%20saya%20mencari%20produk%20kulit%20dengan%20spesifikasi%20khusus"
+          href="https://wa.me/6281234567890?text=Hello%20Reven%20Leather,%20I%20am%20inquiring%20about%20a%20custom%20order"
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-none font-mono text-xs uppercase tracking-wider border transition-colors ${
@@ -99,7 +99,7 @@ export function ZeroSearchResult({
           }`}
         >
           <MessageCircle className="w-4 h-4" />
-          <span>Tanyakan ke CS WhatsApp Reven Leather</span>
+          <span>Contact Atelier Concierge</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </a>
       </div>

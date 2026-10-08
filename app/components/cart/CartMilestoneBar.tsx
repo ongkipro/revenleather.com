@@ -1,20 +1,20 @@
 import React from 'react';
 import {Check} from 'lucide-react';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 
 interface CartMilestoneBarProps {
   subtotal: number;
   isDark?: boolean;
 }
 
-export const TIER_1_FREE_GIFT = 500000;
-export const TIER_2_FREE_SHIPPING = 750000;
+export const TIER_1_FREE_GIFT = 50;
+export const TIER_2_FREE_SHIPPING = 85;
 
 export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarProps) {
   const isTier1Unlocked = subtotal >= TIER_1_FREE_GIFT;
   const isTier2Unlocked = subtotal >= TIER_2_FREE_SHIPPING;
 
-  // Percentage toward Tier 2 (max goal)
+  // Percentage toward Tier 2 (Free Worldwide Shipping)
   const progressPercent = Math.min(
     100,
     Math.max(0, (subtotal / TIER_2_FREE_SHIPPING) * 100),
@@ -22,29 +22,29 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
 
   return (
     <div className="py-2.5 mb-4 select-none">
-      {/* Dynamic Headline Row: Status on left, Percentage on right */}
+      {/* Dynamic Headline Row */}
       <div className="flex items-center justify-between text-xs font-mono mb-2">
         <div className="flex items-center gap-1.5 min-w-0 pr-2">
           {isTier2Unlocked ? (
             <span className={`truncate ${isDark ? 'text-[#E5BA82]' : 'text-neutral-900'} font-medium`}>
-              Bebas Biaya Kirim &amp; Hadiah Kriya Aktif
+              Free Worldwide Shipping &amp; Complimentary Gift Unlocked
             </span>
           ) : isTier1Unlocked ? (
             <span className="truncate">
               <span className={isDark ? 'text-[#E5BA82] font-medium' : 'text-neutral-900 font-medium'}>
-                Hadiah Kriya Aktif
+                Complimentary Gift Unlocked
               </span>
               <span className={isDark ? 'text-neutral-400' : 'text-neutral-500'}>
-                {' '}• Tambah {formatIDR(TIER_2_FREE_SHIPPING - subtotal)} untuk Bebas Ongkir
+                {' '}• Add {formatMoney(TIER_2_FREE_SHIPPING - subtotal, 'USD')} for Free Shipping
               </span>
             </span>
           ) : (
             <span className={isDark ? 'text-neutral-400' : 'text-neutral-600'}>
-              Tambah{' '}
+              Add{' '}
               <span className={isDark ? 'text-[#E5BA82] font-medium' : 'text-accent-cognac font-medium'}>
-                {formatIDR(TIER_1_FREE_GIFT - subtotal)}
+                {formatMoney(TIER_1_FREE_GIFT - subtotal, 'USD')}
               </span>{' '}
-              untuk Hadiah Kriya Kulit
+              for Complimentary Leather Gift
             </span>
           )}
         </div>
@@ -54,7 +54,7 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
         </span>
       </div>
 
-      {/* Slender Hairline Progress Track (Flat, No AI Slop) */}
+      {/* Slender Hairline Progress Track */}
       <div className={`relative h-1 w-full rounded-none overflow-hidden ${isDark ? 'bg-white/10' : 'bg-neutral-200/80'}`}>
         <div
           className="h-full bg-[#C29B4A] transition-all duration-500 rounded-none"
@@ -81,7 +81,7 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
           ) : (
             <span className={`w-1.5 h-1.5 rotate-45 ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
           )}
-          <span>Hadiah Kriya (≥ Rp 500rb)</span>
+          <span>Leather Gift (≥ $50)</span>
         </div>
 
         {/* Tier 2 */}
@@ -101,7 +101,7 @@ export function CartMilestoneBar({subtotal, isDark = false}: CartMilestoneBarPro
           ) : (
             <span className={`w-1.5 h-1.5 rotate-45 ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
           )}
-          <span>Gratis Ongkir (≥ Rp 750rb)</span>
+          <span>Free Shipping (≥ $85)</span>
         </div>
       </div>
     </div>

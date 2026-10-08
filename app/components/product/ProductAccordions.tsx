@@ -35,7 +35,7 @@ export function ProductAccordions({
           defaultValue="specs"
           className="w-full"
         >
-          {/* Panel 1: Spesifikasi & Dimensi (Key-Value Spec Grid) */}
+          {/* Panel 1: Material & Specifications */}
           {parsed.specs.length > 0 && (
             <AccordionItem
               value="specs"
@@ -44,7 +44,7 @@ export function ProductAccordions({
               <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
                 <span className="flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-accent-cognac" />
-                  Spesifikasi &amp; Dimensi
+                  Material &amp; Specifications
                 </span>
               </AccordionTrigger>
               <AccordionContent className="pt-1 pb-4">
@@ -67,7 +67,7 @@ export function ProductAccordions({
             </AccordionItem>
           )}
 
-          {/* Panel 2: Fitur & Detail Kompartemen */}
+          {/* Panel 2: Key Features & Architectural Details */}
           {parsed.features.length > 0 && (
             <AccordionItem
               value="features"
@@ -76,7 +76,7 @@ export function ProductAccordions({
               <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
                 <span className="flex items-center gap-2">
                   <ListOrdered className="w-4 h-4 text-accent-cognac" />
-                  Fitur &amp; Keunggulan Utama
+                  Key Architectural Features
                 </span>
               </AccordionTrigger>
               <AccordionContent className="pt-1 pb-4 space-y-3 text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -97,7 +97,7 @@ export function ProductAccordions({
             </AccordionItem>
           )}
 
-          {/* Panel 3: Paket Pembelian & Garansi 1 Tahun */}
+          {/* Panel 3: Packaging & 1-Year Master Craftsman Warranty */}
           <AccordionItem
             value="warranty"
             className="border-b border-neutral-200/40"
@@ -105,14 +105,14 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <Box className="w-4 h-4 text-accent-cognac" />
-                Paket Pembelian &amp; Garansi 1 Tahun
+                Packaging &amp; 1-Year Warranty
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-1 pb-4 space-y-4 text-xs sm:text-sm text-text-secondary leading-relaxed">
               {parsed.packageItems.length > 0 && (
                 <div>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block mb-2">
-                    Kelengkapan Box:
+                    Unboxing Inclusions:
                   </span>
                   <ul className="space-y-1.5 pl-0 list-none">
                     {parsed.packageItems.map((pkg, idx) => (
@@ -127,33 +127,33 @@ export function ProductAccordions({
 
               <div className="pt-3 border-t border-neutral-200/60">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block mb-1">
-                  Jaminan Garansi Resmi:
+                  Official Warranty Coverage:
                 </span>
                 <p className="text-text-primary">
                   {parsed.warrantyText ||
-                    'Garansi Resmi 1 Tahun Reven Leather untuk seluruh jahitan, resleting, dan aksesoris logam. Garansi keaslian bahan 100% kulit sapi asli.'}
+                    'Every piece from Reven Leather is protected by an official 1-Year Global Warranty covering leather grain integrity, seam stitching, and zipper mechanisms. Crafted to endure a lifetime of daily carry.'}
                 </p>
               </div>
             </AccordionContent>
           </AccordionItem>
 
-          {/* Panel 4: Panduan Perawatan Kulit Asli */}
+          {/* Panel 4: Leather Care Guide */}
           <AccordionItem value="care" className="border-b-0">
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-accent-cognac" />
-                Panduan Perawatan Kulit Asli (Leather Care)
+                Leather Care &amp; Preservation Guide
               </span>
             </AccordionTrigger>
             <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2 pt-1 pb-4 leading-relaxed">
               <p>
-                Kulit sapi asli akan membentuk <em>patina</em> alami yang semakin indah dan berkarakter seiring waktu. Berikut tips perawatannya:
+                Natural full-grain cowhide develops a rich, personal <em>patina</em> over time. Follow these recommendations to maintain its suppleness and luster:
               </p>
               <ul className="space-y-1.5 list-disc pl-4 text-xs">
-                <li>Bersihkan debu secara berkala menggunakan kain microfiber kering atau sikat berbulu halus.</li>
-                <li>Oleskan <em>leather conditioner</em> atau balsam khusus kulit setiap 2–3 bulan untuk menjaga kelenturan alami pori-pori kulit.</li>
-                <li>Jika terkena air, segera tepuk perlahan dengan kain kering dan biarkan kering secara alami (hindari penggunaan hair dryer atau sinar matahari langsung).</li>
-                <li>Simpan di tempat yang sejuk, kering, dan memiliki sirkulasi udara baik dengan menggunakan dustbag pelindung.</li>
+                <li>Dust regularly with a dry microfiber cloth or soft horsehair brush.</li>
+                <li>Apply natural leather balm or beeswax conditioner every 2–3 months to replenish essential hide moisture.</li>
+                <li>If exposed to water, blot gently with a dry cotton cloth and let air-dry naturally away from direct heaters or intense sunlight.</li>
+                <li>Store in a cool, ventilated room using the provided breathable cotton dust bag.</li>
               </ul>
             </AccordionContent>
           </AccordionItem>
@@ -173,7 +173,7 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-accent-cognac" />
-                Deskripsi &amp; Spesifikasi Produk
+                Product Description &amp; Specifications
               </span>
             </AccordionTrigger>
             <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-3 pt-1 pb-4 leading-relaxed">
@@ -190,7 +190,7 @@ export function ProductAccordions({
                 />
               ) : (
                 <p className="text-xs text-text-muted">
-                  Produk 100% kulit sapi asli buatan tangan dari workshop Reven Leather.
+                  Handcrafted 100% full-grain cowhide leather piece from Reven Leather atelier.
                 </p>
               )}
             </AccordionContent>
@@ -203,7 +203,7 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-accent-cognac" />
-                Paket Pembelian &amp; Garansi 1 Tahun
+                Packaging &amp; 1-Year Warranty
               </span>
             </AccordionTrigger>
             <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2.5 pt-1 pb-4">
@@ -211,13 +211,13 @@ export function ProductAccordions({
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
                   <span>
-                    <strong>Kelengkapan Paket:</strong> 1x Produk Asli Reven Leather, 1x Hardbox Eksklusif, 1x Kartu Garansi Resmi, 1x Free Gift Kulit Sapi Asli.
+                    <strong>Unboxing Package:</strong> 1x Authentic Reven Leather item, 1x Luxury Rigid Hardbox, 1x Official Warranty Card, 1x Breathable Dust Bag.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
                   <span>
-                    <strong>Cakupan Garansi 1 Tahun:</strong> Perbaikan gratis untuk kerusakan jahitan, resleting, dan aksesoris logam.
+                    <strong>1-Year Warranty:</strong> Complimentary repair service for stitching, zippers, and solid alloy hardware components.
                   </span>
                 </li>
               </ul>
@@ -228,12 +228,12 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-accent-cognac" />
-                Panduan Perawatan Kulit Asli (Leather Care)
+                Leather Care &amp; Preservation Guide
               </span>
             </AccordionTrigger>
             <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2 pt-1 pb-4 leading-relaxed">
               <p>
-                Kulit sapi asli akan membentuk <em>patina</em> alami yang semakin indah seiring waktu. Bersihkan berkala dengan kain microfiber kering dan gunakan balsam pelembap kulit setiap 2–3 bulan.
+                Natural cowhide forms a personal, lustrous patina with wear. Clean periodically with a soft dry cloth and condition with natural leather balm every 2–3 months.
               </p>
             </AccordionContent>
           </AccordionItem>

@@ -26,8 +26,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
     }
   }, [location.pathname]);
 
-  // Dynamic Theme: Smoked Obsidian Glass for Homepage, Pure Canvas Glass for Non-Homepage
-  // STRICT RULE: No card, no line, no border anywhere.
+  // Dynamic Theme
   const theme = isHome
     ? {
         bg: 'bg-[#0E0C0A]/95 backdrop-blur-2xl text-white',
@@ -92,9 +91,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
         side="full"
         className={`w-full h-[100dvh] flex flex-col select-none border-none outline-none ${theme.bg}`}
       >
-        {/* 1. Header: Perfectly Centered Brand Logo + Tactile Close Action (No Line, No Border) */}
+        {/* 1. Header */}
         <div className="relative flex items-center justify-between px-6 pt-5 pb-3 sticky top-0 z-20 shrink-0 select-none">
-          {/* Symmetrical Left Spacer */}
           <div className="w-9 h-9" aria-hidden="true" />
 
           {/* Centered Brand Logo */}
@@ -102,7 +100,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             to="/"
             onClick={onClose}
             className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
-            aria-label="Reven Leather - Beranda"
+            aria-label="Reven Leather - Home"
           >
             <img
               src={theme.logoSrc}
@@ -117,14 +115,14 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup menu navigasi"
+            aria-label="Close navigation menu"
             className={`w-9 h-9 rounded-none flex items-center justify-center transition-all active:scale-90 active:rotate-90 duration-200 cursor-pointer outline-none ${theme.closeBtn}`}
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* 2. Scrollable Body: Pure Atelier Grand Typography & Spacious Rhythm (No Card, No Line, No Border) */}
+        {/* 2. Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-6 sm:px-8 py-6 space-y-10">
           {/* Primary Editorial Navigation Links */}
           <nav className="flex flex-col space-y-5">
@@ -133,7 +131,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
               onClick={onClose}
               className={`text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-50 ${theme.primaryLink}`}
             >
-              Beranda
+              Home
             </Link>
 
             <Link
@@ -141,11 +139,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
               onClick={onClose}
               className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-100 ${theme.primaryLink}`}
             >
-              <span>Semua Koleksi</span>
+              <span>All Collections</span>
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.pillBadge}`}
               >
-                Kategori
+                Collections
               </span>
             </Link>
 
@@ -154,11 +152,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
               onClick={onClose}
               className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-125 ${theme.primaryLink}`}
             >
-              <span>Semua Produk</span>
+              <span>All Products</span>
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.pillBadge}`}
               >
-                Katalog
+                Archive
               </span>
             </Link>
 
@@ -167,24 +165,24 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
               onClick={onClose}
               className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-150 ${theme.primaryLink}`}
             >
-              <span>Layanan Grafir Laser</span>
+              <span>Laser Monogramming</span>
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.goldBadge}`}
               >
-                Personal
+                Bespoke
               </span>
             </Link>
 
             <Link
-              to="/pages/kisah-kami"
+              to="/pages/our-heritage"
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] pt-2 animate-mobile-reveal delay-200 ${theme.secondaryLink}`}
             >
-              Kisah Atelier (Our Story)
+              Our Heritage &amp; Story
             </Link>
 
             <Link
-              to="/pages/keahlian-dan-material"
+              to="/pages/materials-craftsmanship"
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-250 ${theme.secondaryLink}`}
             >
@@ -192,28 +190,36 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             </Link>
 
             <Link
-              to="/blogs/jurnal"
+              to="/pages/leather-care"
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-300 ${theme.secondaryLink}`}
             >
-              Jurnal &amp; Edukasi Kulit
+              Leather Care Guide
+            </Link>
+
+            <Link
+              to="/pages/warranty"
+              onClick={onClose}
+              className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-300 ${theme.secondaryLink}`}
+            >
+              1-Year Official Warranty
             </Link>
           </nav>
 
-          {/* Catalogue Archive Categories (Grand Typography Grid, No Card, No Border, No Numbers) */}
+          {/* Catalogue Archive Categories */}
           <div className="pt-3 animate-mobile-reveal delay-200">
             <div className="flex items-center justify-between mb-5">
               <span
                 className={`text-xs font-mono uppercase tracking-[0.3em] font-semibold ${theme.kicker}`}
               >
-                Katalog Produk Kulit
+                Product Collections
               </span>
               <Link
                 to="/collections/all"
                 onClick={onClose}
                 className={`text-xs font-mono tracking-wider uppercase transition-opacity hover:underline active:opacity-75 ${theme.secondaryLink}`}
               >
-                Lihat Semua
+                View All
               </Link>
             </div>
 
@@ -234,23 +240,23 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
             </div>
           </div>
 
-          {/* Atelier Hallmark Guarantee (Clean Typographic Note, No Card Box, No Border) */}
+          {/* Atelier Hallmark Guarantee */}
           <div className="pt-3 pb-6 animate-mobile-reveal delay-250">
             <div className="flex items-start gap-3.5">
               <ShieldCheck className={`w-5 h-5 shrink-0 mt-0.5 ${theme.guaranteeIcon}`} />
               <div className="space-y-1">
                 <h4 className={`text-sm font-semibold tracking-wide ${theme.guaranteeTitle}`}>
-                  Garansi Servis Resmi 1 Tahun
+                  1-Year Master Craftsman Warranty
                 </h4>
                 <p className={`text-xs font-light leading-relaxed ${theme.guaranteeDesc}`}>
-                  100% genuine cowhide atelier. Gratis perbaikan jahitan, resleting, dan aksesoris logam langsung dari workshop Bululawang.
+                  100% full-grain cowhide leather atelier. Complimentary stitching, zipper, and hardware repairs directly from our workshop.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 3. Sticky Bottom: Official Atelier Account Member Touchpoint (Seamless Glass Gradient Fade, No Line, No Border) */}
+        {/* 3. Sticky Bottom: Customer Account Touchpoint */}
         <div
           className={`sticky bottom-0 left-0 right-0 px-5 pt-4 pb-5 z-20 shrink-0 transition-colors animate-mobile-reveal delay-300 ${theme.stickyFade}`}
         >
@@ -268,7 +274,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
               <div className="min-w-0 text-left">
                 <div className="flex items-center gap-2">
                   <span className={`text-xs font-medium tracking-wide ${theme.accountTitle}`}>
-                    Akun Pelanggan
+                    Customer Account
                   </span>
                   <span
                     className={`text-[9px] font-mono font-medium px-2 py-0.5 rounded-none uppercase tracking-wider ${theme.accountBadge}`}
@@ -277,7 +283,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({isOpen, onClose}) => 
                   </span>
                 </div>
                 <p className={`text-[11px] truncate mt-0.5 font-light ${theme.accountSub}`}>
-                  Masuk • Cek Status Pesanan &amp; Garansi
+                  Sign In • Track Orders &amp; Warranty
                 </p>
               </div>
             </div>

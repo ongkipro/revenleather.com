@@ -13,68 +13,72 @@ import {
 const COLLECTION_LINKS = [
   {
     to: '/collections',
-    label: 'Semua Koleksi Kategori',
+    label: 'All Collections',
     isHighlight: true,
   },
   {
     to: '/collections/all',
-    label: 'Semua Produk (Katalog)',
+    label: 'All Products Archive',
     isHighlight: true,
   },
   {
     to: '/collections/handbag-clutch',
-    label: 'Clutch & Handbag Pria',
+    label: 'Clutches & Daily Pouches',
   },
   {
     to: '/collections/sling-bag',
-    label: 'Tas Selempang / Sling Bag',
+    label: 'Crossbody & Sling Bags',
   },
   {
     to: '/collections/dompet-wallet',
-    label: 'Dompet Kulit Asli',
+    label: 'Wallets & Cardholders',
   },
   {
     to: '/collections/ikat-pinggang-belt',
-    label: 'Ikat Pinggang / Gesper',
+    label: 'Full-Grain Leather Belts',
   },
   {
     to: '/collections/backpack-tas-ransel',
-    label: 'Tas Ransel / Backpack',
+    label: 'Backpacks & Rucksacks',
   },
   {
     to: '/collections/laptop-sleeve',
-    label: 'Tas Laptop & Aksesoris',
+    label: 'Leather Laptop Sleeves',
   },
 ];
 
 const SERVICE_LINKS = [
   {
-    to: '/blogs/jurnal',
-    label: 'Jurnal & Edukasi Kulit',
+    to: '/pages/about-us',
+    label: 'About the Atelier',
   },
   {
-    to: '/pages/tentang-kami',
-    label: 'Tentang Kami (Profil)',
+    to: '/pages/our-heritage',
+    label: 'Our Heritage & Story',
   },
   {
-    to: '/pages/kisah-kami',
-    label: 'Kisah Kami (Our Story)',
+    to: '/pages/materials-craftsmanship',
+    label: 'Materials & Craftsmanship',
   },
   {
-    to: '/pages/keahlian-dan-material',
-    label: 'Material & Craftsmanship',
+    to: '/pages/warranty',
+    label: '1-Year Official Warranty',
   },
   {
-    to: '/pages/garansi-resmi',
-    label: 'Garansi Resmi 1 Tahun',
+    to: '/pages/leather-care',
+    label: 'Leather Care & Maintenance',
   },
   {
-    to: '/pages/hubungi-kami',
-    label: 'Hubungi Kami & Workshop',
+    to: '/pages/contact-us',
+    label: 'Contact & Atelier Inquiries',
+  },
+  {
+    to: '/pages/bespoke-corporate',
+    label: 'Bespoke & Corporate Inquiries',
   },
   {
     to: '/products/grafir-nama',
-    label: 'Layanan Grafir Laser Custom',
+    label: 'Laser Monogramming Service',
     isHighlight: true,
   },
 ];
@@ -94,7 +98,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="relative bg-[#0A0908] text-neutral-300 pt-20 pb-16 mt-auto select-none overflow-hidden">
-      {/* Ambient Luxury Background Watermark (Center Top: REVEN + Latin Leather, Full Width Precision) */}
+      {/* Ambient Luxury Background Watermark */}
       <div
         aria-hidden="true"
         className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0 flex flex-col items-center justify-start text-center w-full overflow-hidden pt-1 sm:pt-2"
@@ -108,14 +112,14 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Main Footer: Frameless, Borderless Pure Atelier Layout */}
+        {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-12">
-          {/* 1. Large Brand Logo Graphic on the Left (No Frame, No Box, No Border) */}
+          {/* 1. Large Brand Logo Graphic */}
           <div className="md:col-span-4 lg:col-span-3 flex flex-col items-start space-y-5">
             <Link
               to="/"
               className="group inline-block active:scale-98 transition-transform"
-              aria-label="Reven Leather - Beranda"
+              aria-label="Reven Leather - Home"
             >
               <img
                 src="/logo-header-white.webp?v=white"
@@ -130,28 +134,28 @@ export const Footer: React.FC = () => {
               More Than Leather, It’s Character.
             </p>
             <p className="text-sm md:text-xs text-neutral-400 font-light leading-relaxed max-w-xs">
-              Instrumen kulit sapi asli Nusantara. Dibuat presisi oleh tangan artisan Bululawang, Malang.
+              Handcrafted 100% full-grain Indonesian cowhide leather goods. Meticulously made by master artisans in Malang, East Java.
             </p>
           </div>
 
-          {/* 2. Brand & Workshop Details: Pure Typography, Pin Location & Socials (No Frame, No Lines) */}
+          {/* 2. Brand & Workshop Details */}
           <div className="md:col-span-4 lg:col-span-4 space-y-6 text-sm md:text-xs font-light">
             <div className="space-y-1.5">
               <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
                 CV Reven Kreatif Industri
               </h4>
               <p className="text-neutral-300 leading-relaxed text-sm md:text-xs">
-                Pusat kerajinan 100% kulit sapi asli pilihan Nusantara (Crazy Horse, Pull-Up, dan Nappa) bergaransi resmi 1 tahun.
+                Dedicated atelier for 100% authentic full-grain cowhide (Waxed Crazy Horse, Pull-Up, and Napa) backed by a 1-year global craftsmanship warranty.
               </p>
             </div>
 
-            {/* Address & Pin Location Google Maps */}
+            {/* Address & Pin Location */}
             <div className="space-y-2 text-neutral-300 text-sm md:text-xs">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C29B4A] shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="leading-relaxed">
-                    Jl. Pahlawan I No. 90, Karangrejo, Kec. Bululawang, Kabupaten Malang, Jawa Timur 65171
+                    Jl. Pahlawan I No. 90, Karangrejo, Bululawang, Malang Regency, East Java 65171, Indonesia
                   </p>
                   <a
                     href="https://maps.google.com/?q=CV+Reven+Kreatif+Industri+Bululawang+Malang"
@@ -159,7 +163,7 @@ export const Footer: React.FC = () => {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm md:text-xs text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium underline underline-offset-4"
                   >
-                    <span>Petunjuk Arah Google Maps</span>
+                    <span>Get Directions on Google Maps</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -168,14 +172,14 @@ export const Footer: React.FC = () => {
               {/* Operating Hours */}
               <div className="flex items-center gap-2.5 text-neutral-400 pt-1">
                 <Clock className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                <span>Senin – Sabtu: 08.00 – 17.00 WIB</span>
+                <span>Monday – Saturday: 08:00 – 17:00 (GMT+7)</span>
               </div>
             </div>
 
-            {/* Social Media Links (Pure Text/Icon Touchpoints, No Framed Pills) */}
+            {/* Social Media Links */}
             <div className="space-y-2 pt-1">
               <span className="text-xs md:text-[11px] font-mono tracking-wider uppercase text-neutral-400 block font-medium">
-                Saluran Resmi:
+                Official Channels:
               </span>
               <div className="flex flex-wrap items-center gap-5 text-neutral-300 text-sm md:text-xs">
                 <a
@@ -225,9 +229,9 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* 3. Navigation Menus on the Right (Collapsible on Mobile, Single Line on Desktop) */}
+          {/* 3. Navigation Menus */}
           <div className="md:col-span-4 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:pl-4">
-            {/* Menu 1: Koleksi Pilihan */}
+            {/* Menu 1: Curated Collections */}
             <div className="py-2 md:py-0">
               <button
                 type="button"
@@ -236,7 +240,7 @@ export const Footer: React.FC = () => {
                 aria-expanded={openSections.collections}
               >
                 <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
-                  Koleksi Pilihan
+                  Curated Collections
                 </h4>
                 <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
                   {openSections.collections ? (
@@ -270,7 +274,7 @@ export const Footer: React.FC = () => {
               </div>
             </div>
 
-            {/* Menu 2: Tentang & Layanan */}
+            {/* Menu 2: Atelier & Services */}
             <div className="py-2 md:py-0">
               <button
                 type="button"
@@ -279,7 +283,7 @@ export const Footer: React.FC = () => {
                 aria-expanded={openSections.services}
               >
                 <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
-                  Tentang &amp; Layanan
+                  Atelier &amp; Services
                 </h4>
                 <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
                   {openSections.services ? (
@@ -315,24 +319,24 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Legal Policies & Copyright (Frameless, Clean Spacing) */}
+        {/* Bottom Legal Policies & Copyright */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs md:text-xs text-neutral-400 font-light">
           <p>© 2026 REVEN LEATHER. CV REVEN KREATIF INDUSTRI.</p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs md:text-[11px] text-neutral-400">
             <Link to="/policies/privacy-policy" className="hover:text-white transition-colors">
-              Kebijakan Privasi
+              Privacy Policy
             </Link>
             <span className="text-neutral-600">•</span>
             <Link to="/policies/terms-of-service" className="hover:text-white transition-colors">
-              Syarat &amp; Ketentuan
+              Terms of Service
             </Link>
             <span className="text-neutral-600">•</span>
             <Link to="/policies/refund-policy" className="hover:text-white transition-colors">
-              Kebijakan Pengembalian &amp; Garansi
+              Refund &amp; Warranty Policy
             </Link>
             <span className="text-neutral-600">•</span>
             <Link to="/policies/shipping-policy" className="hover:text-white transition-colors">
-              Kebijakan Pengiriman
+              Worldwide Shipping Policy
             </Link>
           </div>
           <p className="font-mono text-xs md:text-[11px] text-neutral-500 uppercase tracking-wider">

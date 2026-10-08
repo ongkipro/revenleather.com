@@ -35,22 +35,22 @@ import type {ProductCardFragment} from 'storefrontapi.generated';
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.product) {
     return [
-      {title: 'Produk Tidak Ditemukan - Reven Leather'},
-      {name: 'description', content: 'Produk kulit asli tidak ditemukan.'},
+      {title: 'Product Not Found - Reven Leather'},
+      {name: 'description', content: 'Handcrafted leather piece could not be found.'},
       {name: 'robots', content: 'noindex, follow'},
     ];
   }
 
   const {product} = data;
-  const rawTitle = product.title;
+  const rawTitle = product.title.replace(/^Reven\s+/i, '');
   // Prioritize Shopify SEO title from admin, fallback to standard brand suffix
   const seoTitle =
-    product.seo?.title || `${rawTitle} - Reven Leather Genuine Cowhide`;
+    product.seo?.title || `${rawTitle} - Handcrafted Full-Grain Leather | Reven Leather`;
 
   // Prioritize Shopify SEO description from admin, fallback to rich editorial copy
   const seoDesc =
     product.seo?.description ||
-    `Beli ${rawTitle} 100% kulit sapi asli bergaransi resmi 1 tahun dari workshop Reven Leather. Layanan grafir nama laser permanen & garansi servis resmi.`;
+    `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by master artisans. Includes official 1-year warranty and complimentary gift box.`;
 
   const canonicalUrl = `https://revenleather.com/products/${product.handle}`;
   const ogImage =
@@ -59,7 +59,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
   const minPrice = product.priceRange?.minVariantPrice?.amount;
   const currencyCode =
-    product.priceRange?.minVariantPrice?.currencyCode || 'IDR';
+    product.priceRange?.minVariantPrice?.currencyCode || 'USD';
 
   return [
     {title: seoTitle},
@@ -73,7 +73,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:image', content: ogImage},
     {property: 'og:image:alt', content: product.featuredImage?.altText || rawTitle},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'id_ID'},
+    {property: 'og:locale', content: 'en_US'},
     ...(minPrice
       ? [
           {property: 'product:price:amount', content: minPrice},
@@ -347,7 +347,7 @@ export async function action({request, context}: ActionFunctionArgs) {
     return Response.json(
       {
         cart: null,
-        userErrors: result?.userErrors || [{message: 'Gagal menambahkan ke keranjang'}],
+        userErrors: result?.userErrors || [{message: 'Unable to add piece to bag'}],
         success: false,
       },
       {status: 400},
@@ -407,34 +407,34 @@ export function resolveProductCollection(product: {
   const text = `${product.title || ''} ${product.handle || ''} ${product.productType || ''}`.toLowerCase();
 
   if (text.includes('clutch') || text.includes('handbag') || text.includes('hand bag')) {
-    return {title: 'Handbag & Clutch', handle: 'handbag-clutch'};
+    return {title: 'Clutches & Daily Pouches', handle: 'handbag-clutch'};
   }
   if (text.includes('sling') || text.includes('selempang') || text.includes('crossbody')) {
-    return {title: 'Sling Bag', handle: 'sling-bag'};
+    return {title: 'Crossbody & Sling Bags', handle: 'sling-bag'};
   }
   if (text.includes('dompet') || text.includes('wallet') || text.includes('bifold') || text.includes('card holder') || text.includes('cardholder')) {
-    return {title: 'Dompet & Wallet', handle: 'dompet-wallet'};
+    return {title: 'Wallets & Cardholders', handle: 'dompet-wallet'};
   }
   if (text.includes('ransel') || text.includes('backpack') || text.includes('carrier') || text.includes('osiris') || text.includes('daypack')) {
-    return {title: 'Backpack / Tas Ransel', handle: 'backpack-tas-ransel'};
+    return {title: 'Backpacks & Rucksacks', handle: 'backpack-tas-ransel'};
   }
   if (text.includes('waist') || text.includes('tas pinggang') || text.includes('chest bag')) {
-    return {title: 'Waist Bag', handle: 'waist-bag'};
+    return {title: 'Waist & Hip Packs', handle: 'waist-bag'};
   }
   if (text.includes('ikat pinggang') || text.includes('belt') || text.includes('gesper') || text.includes('sabuk')) {
-    return {title: 'Ikat Pinggang / Belt', handle: 'ikat-pinggang-belt'};
+    return {title: 'Full-Grain Leather Belts', handle: 'ikat-pinggang-belt'};
   }
   if (text.includes('laptop') || text.includes('sleeve') || text.includes('macbook')) {
-    return {title: 'Laptop Sleeve', handle: 'laptop-sleeve'};
+    return {title: 'Leather Laptop Sleeves', handle: 'laptop-sleeve'};
   }
   if (text.includes('tote') || text.includes('totebag')) {
-    return {title: 'Totebag', handle: 'totebag'};
+    return {title: 'Leather Totes & Carryalls', handle: 'totebag'};
   }
-  if (text.includes('id card') || text.includes('gantungan') || text.includes('balm') || text.includes('perawatan')) {
-    return {title: 'Aksesoris Kulit', handle: 'aksesoris-kulit'};
+  if (text.includes('id card') || text.includes('gantungan') || text.includes('balm') || text.includes('perawatan') || text.includes('care')) {
+    return {title: 'Leather Accessories & Care', handle: 'aksesoris-kulit'};
   }
 
-  return {title: 'Semua Koleksi', handle: 'all'};
+  return {title: 'All Collections', handle: 'all'};
 }
 
 export default function ProductDetailRoute() {
@@ -455,7 +455,7 @@ export default function ProductDetailRoute() {
       id: '',
       title: 'Default',
       availableForSale: true,
-      price: {amount: '0', currencyCode: 'IDR'},
+      price: {amount: '0', currencyCode: 'USD'},
     },
   );
 
@@ -478,7 +478,7 @@ export default function ProductDetailRoute() {
       id: '',
       title: 'Default',
       availableForSale: true,
-      price: {amount: '0', currencyCode: 'IDR'},
+      price: {amount: '0', currencyCode: 'USD'},
     };
     setSelectedVariant(firstVariant);
     setQuantity(1);
@@ -614,24 +614,24 @@ export default function ProductDetailRoute() {
     : undefined;
 
   const productSchema = generateProductSchema({
-    title: product.title,
+    title: product.title.replace(/^Reven\s+/i, ''),
     description: product.seo?.description || undefined,
     url: `https://revenleather.com/products/${product.handle}`,
     images: images.map((img: any) => img?.url || '').filter(Boolean),
     sku: selectedVariant.sku || undefined,
     price: priceAmount,
-    currency: selectedVariant.price.currencyCode || 'IDR',
+    currency: selectedVariant.price.currencyCode || 'USD',
     availableForSale: selectedVariant.availableForSale,
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Beranda', url: 'https://revenleather.com'},
+    {name: 'Home', url: 'https://revenleather.com'},
     {
       name: relatedCollection.title,
       url: `https://revenleather.com/collections/${relatedCollection.handle}`,
     },
     {
-      name: product.title,
+      name: product.title.replace(/^Reven\s+/i, ''),
       url: `https://revenleather.com/products/${product.handle}`,
     },
   ]);
@@ -648,7 +648,7 @@ export default function ProductDetailRoute() {
               to: `/collections/${relatedCollection.handle}`,
             },
             {
-              label: product.title,
+              label: product.title.replace(/^Reven\s+/i, ''),
             },
           ]}
         />
@@ -661,7 +661,7 @@ export default function ProductDetailRoute() {
           <div className="lg:col-span-7 flex flex-col relative">
             <ProductGallery
               images={images}
-              title={product.title}
+              title={product.title.replace(/^Reven\s+/i, '')}
               activeImageIndex={activeImageIndex}
               onSelectImage={setActiveImageIndex}
               isExpanded={isGalleryExpanded}
@@ -684,7 +684,7 @@ export default function ProductDetailRoute() {
 
             {/* Product Title */}
             <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-text-primary font-normal tracking-tight leading-tight mb-3">
-              {product.title}
+              {product.title.replace(/^Reven\s+/i, '')}
             </h1>
 
             {/* Pricing Matrix */}
@@ -692,6 +692,7 @@ export default function ProductDetailRoute() {
               <Price
                 amount={priceAmount}
                 compareAtAmount={compareAtPriceAmount}
+                currencyCode={selectedVariant.price?.currencyCode || 'USD'}
                 size="xl"
               />
             </div>
@@ -715,7 +716,7 @@ export default function ProductDetailRoute() {
 
             {/* Primary Buy Box Container */}
             <div ref={buyBoxRef} className="pt-4 space-y-3">
-              {/* Row 1: Quantity Capsule + Tambahkan ke Keranjang */}
+              {/* Row 1: Quantity Capsule + Add to Bag */}
               <div className="flex items-center gap-2.5 sm:gap-3">
                 {/* Quantity Capsule */}
                 <div className="flex items-center justify-between w-28 sm:w-32 h-12 sm:h-13 px-2 rounded-none border border-[#DCD5C8] bg-[#FAF8F5] text-[#1A1614] select-none shrink-0">
@@ -723,7 +724,7 @@ export default function ProductDetailRoute() {
                     type="button"
                     disabled={quantity <= 1 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    aria-label="Kurangi jumlah"
+                    aria-label="Decrease quantity"
                     className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-[#EFECE6] transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
@@ -735,14 +736,14 @@ export default function ProductDetailRoute() {
                     type="button"
                     disabled={quantity >= 99 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.min(99, q + 1))}
-                    aria-label="Tambah jumlah"
+                    aria-label="Increase quantity"
                     className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-[#EFECE6] transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
-                {/* Tambahkan ke Keranjang Button */}
+                {/* Add to Bag Button */}
                 <Button
                   type="button"
                   disabled={!isAvailable}
@@ -753,11 +754,11 @@ export default function ProductDetailRoute() {
                   className="group flex-1 h-12 sm:h-13 rounded-none border border-[#1A1614] bg-transparent text-[#1A1614] hover:bg-[#1A1614] hover:text-[#FAF8F5] font-mono tracking-[0.2em] text-xs uppercase flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs active:scale-[0.99]"
                 >
                   <AtelierBagIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
-                  <span>Tambahkan ke Keranjang</span>
+                  <span>Add to Bag</span>
                 </Button>
               </div>
 
-              {/* Row 2: Beli Sekarang (Direct Checkout Full-Width) */}
+              {/* Row 2: Buy Now (Direct Checkout Full-Width) */}
               <Button
                 type="button"
                 disabled={!isAvailable}
@@ -769,7 +770,7 @@ export default function ProductDetailRoute() {
               >
                 <Lock className="w-4 h-4 text-[#C29B4A]" />
                 <span>
-                  {isAvailable ? 'Beli Sekarang' : 'Stok Habis Sementara'}
+                  {isAvailable ? 'Buy Now' : 'Currently Sold Out'}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -784,7 +785,7 @@ export default function ProductDetailRoute() {
                       {selectedVariant.title && selectedVariant.title !== 'Default'
                         ? `${selectedVariant.title} • `
                         : ''}
-                      Tersimpan di tas belanja
+                      Added to your bag
                     </span>
                   </div>
                   <button
@@ -800,7 +801,7 @@ export default function ProductDetailRoute() {
                     }}
                     className="text-[11px] font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac underline underline-offset-4 cursor-pointer font-medium"
                   >
-                    Buka Tas ({fetcher.data?.cart?.totalQuantity || quantity}) →
+                    View Bag ({fetcher.data?.cart?.totalQuantity || quantity}) →
                   </button>
                 </div>
               )}
@@ -811,7 +812,7 @@ export default function ProductDetailRoute() {
 
             {/* Collapsible Accordions (Specs, Capacity, Free Gift, Warranty) */}
             <ProductAccordions
-              productTitle={product.title}
+              productTitle={product.title.replace(/^Reven\s+/i, '')}
               descriptionHtml={product.descriptionHtml}
             />
           </div>
@@ -825,7 +826,7 @@ export default function ProductDetailRoute() {
             {/* Centered Clean Minimalist Header */}
             <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-[#1A1614]">
-                Lengkapi Gaya Klasik Anda
+                Complete Your Carry
               </h2>
               <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
             </div>

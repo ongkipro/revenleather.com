@@ -1,7 +1,8 @@
+import React from 'react';
 import {Plus} from 'lucide-react';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {Button} from '~/components/ui/Button';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 
 interface QuickAddItem {
   title: string;
@@ -19,23 +20,23 @@ interface EmptyCartRecoveryProps {
 
 const CURATED_ACCESSORIES: QuickAddItem[] = [
   {
-    title: 'Reven Saka Card Holder',
-    category: 'Card Wallet Kulit',
-    price: 170100,
+    title: 'Saka Card Holder',
+    category: 'Leather Card Wallet',
+    price: 27,
     handle: 'saka-card-holder',
     variantId: 'gid://shopify/ProductVariant/47810912616502',
   },
   {
-    title: 'Reven Batara ID Card Holder',
-    category: 'ID Card Holder',
-    price: 190100,
+    title: 'Batara ID Card Holder',
+    category: 'Full-Grain ID Holder',
+    price: 29,
     handle: 'batara-id-card',
     variantId: 'gid://shopify/ProductVariant/47810898722870',
   },
   {
-    title: 'Reven Premium Leather Balm Care',
-    category: 'Perawatan Kulit',
-    price: 140100,
+    title: 'Premium Leather Balm Care',
+    category: 'Beeswax Conditioning Care',
+    price: 27,
     handle: 'leather-balm',
     variantId: 'gid://shopify/ProductVariant/47810914648118',
   },
@@ -48,24 +49,40 @@ export function EmptyCartRecovery({
 }: EmptyCartRecoveryProps) {
   return (
     <div className="py-6 px-2 text-center">
-      {/* Empty State Hero (Frameless) */}
-      <div className={`w-16 h-16 rounded-none flex items-center justify-center mx-auto mb-4 border ${
-        isDark ? 'bg-white/5 border-white/10 text-[#C29B4A]' : 'bg-black/[0.04] border-black/10 text-accent-cognac'
-      }`}>
+      {/* Empty State Hero */}
+      <div
+        className={`w-16 h-16 rounded-none flex items-center justify-center mx-auto mb-4 border ${
+          isDark
+            ? 'bg-white/5 border-white/10 text-[#C29B4A]'
+            : 'bg-black/[0.04] border-black/10 text-accent-cognac'
+        }`}
+      >
         <AtelierBagIcon className="w-7 h-7" />
       </div>
 
-      <h3 className={`font-serif text-xl font-normal mb-1 ${isDark ? 'text-white' : 'text-text-primary'}`}>
-        Keranjang Belanja Masih Kosong
+      <h3
+        className={`font-serif text-xl font-normal mb-1 ${
+          isDark ? 'text-white' : 'text-text-primary'
+        }`}
+      >
+        Your Shopping Bag Is Empty
       </h3>
-      <p className={`text-xs max-w-xs mx-auto mb-6 font-light ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
-        Belum ada mahakarya kulit sapi asli yang ditambahkan. Temukan aksesoris artisan pelengkap harian Anda:
+      <p
+        className={`text-xs max-w-xs mx-auto mb-6 font-light ${
+          isDark ? 'text-neutral-400' : 'text-text-tertiary'
+        }`}
+      >
+        Discover our handcrafted everyday leather goods and atelier accessories:
       </p>
 
-      {/* 3 Quick-Add Accessory Items (Frameless) */}
+      {/* 3 Quick-Add Accessory Items */}
       <div className="text-left space-y-2.5 pt-2">
-        <div className={`text-[11px] font-semibold uppercase tracking-wider mb-2 ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
-          <span>Aksesoris Kulit Terlaris (Quick Add):</span>
+        <div
+          className={`text-[11px] font-semibold uppercase tracking-wider mb-2 ${
+            isDark ? 'text-neutral-400' : 'text-text-tertiary'
+          }`}
+        >
+          <span>Curated Leather Essentials (Quick Add):</span>
         </div>
 
         {CURATED_ACCESSORIES.map((item) => (
@@ -78,14 +95,26 @@ export function EmptyCartRecovery({
             }`}
           >
             <div className="min-w-0 flex-1 pr-2">
-              <span className={`text-[10px] font-mono uppercase tracking-wider font-medium block ${isDark ? 'text-[#E5BA82]' : 'text-accent-cognac'}`}>
+              <span
+                className={`text-[10px] font-mono uppercase tracking-wider font-medium block ${
+                  isDark ? 'text-[#E5BA82]' : 'text-accent-cognac'
+                }`}
+              >
                 {item.category}
               </span>
-              <h4 className={`text-xs font-serif font-normal truncate ${isDark ? 'text-white' : 'text-text-primary'}`}>
+              <h4
+                className={`text-xs font-serif font-normal truncate ${
+                  isDark ? 'text-white' : 'text-text-primary'
+                }`}
+              >
                 {item.title}
               </h4>
-              <span className={`text-xs font-semibold font-mono ${isDark ? 'text-white' : 'text-text-primary'}`}>
-                {formatIDR(item.price)}
+              <span
+                className={`text-xs font-semibold font-mono ${
+                  isDark ? 'text-white' : 'text-text-primary'
+                }`}
+              >
+                {formatMoney(item.price, 'USD')}
               </span>
             </div>
 
@@ -102,7 +131,7 @@ export function EmptyCartRecovery({
               }`}
             >
               <Plus className="w-3.5 h-3.5 mr-1" />
-              <span>Tambah</span>
+              <span>Add</span>
             </Button>
           </div>
         ))}

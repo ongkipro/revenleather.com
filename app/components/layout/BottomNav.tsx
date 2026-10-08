@@ -17,7 +17,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 }) => {
   return (
     <nav
-      aria-label="Navigasi Mobile Cepat"
+      aria-label="Mobile Navigation"
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 backdrop-blur-xl bg-canvas/95 py-2.5 px-6 shadow-[0_-8px_30px_rgba(0,0,0,0.06)] select-none"
     >
       <div className="flex items-center justify-between max-w-md mx-auto">
@@ -26,7 +26,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           className="flex flex-col items-center gap-1 text-text-secondary hover:text-accent-cognac transition-colors"
         >
           <Home className="w-5 h-5" />
-          <span className="text-[10px] font-medium tracking-tight">Beranda</span>
+          <span className="text-[10px] font-medium tracking-tight">Home</span>
         </Link>
 
         <button
@@ -34,7 +34,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           className="flex flex-col items-center gap-1 text-text-secondary hover:text-accent-cognac transition-colors cursor-pointer outline-none"
         >
           <Grid className="w-5 h-5" />
-          <span className="text-[10px] font-medium tracking-tight">Koleksi</span>
+          <span className="text-[10px] font-medium tracking-tight">Collections</span>
         </button>
 
         <button
@@ -42,7 +42,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           className="flex flex-col items-center gap-1 text-text-secondary hover:text-accent-cognac transition-colors cursor-pointer outline-none"
         >
           <Search className="w-5 h-5" />
-          <span className="text-[10px] font-medium tracking-tight">Cari</span>
+          <span className="text-[10px] font-medium tracking-tight">Search</span>
         </button>
 
         <button
@@ -55,7 +55,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               {cartQuantity > 99 ? '99+' : cartQuantity}
             </span>
           )}
-          <span className="text-[10px] font-medium tracking-tight">Keranjang</span>
+          <span className="text-[10px] font-medium tracking-tight">Bag</span>
         </button>
       </div>
     </nav>

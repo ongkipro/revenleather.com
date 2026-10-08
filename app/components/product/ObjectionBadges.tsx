@@ -8,7 +8,7 @@ export function ObjectionBadges() {
       <div className="flex items-center gap-2">
         <Award className="w-4 h-4 text-accent-cognac shrink-0" />
         <span className="font-medium text-text-primary text-[11px] font-mono uppercase tracking-wider">
-          100% Kulit Sapi Asli
+          100% Full-Grain Cowhide
         </span>
       </div>
 
@@ -16,7 +16,7 @@ export function ObjectionBadges() {
       <div className="flex items-center gap-2">
         <ShieldCheck className="w-4 h-4 text-accent-cognac shrink-0" />
         <span className="font-medium text-text-primary text-[11px] font-mono uppercase tracking-wider">
-          Garansi 1 Tahun
+          1-Year Warranty
         </span>
       </div>
 
@@ -24,7 +24,7 @@ export function ObjectionBadges() {
       <div className="flex items-center gap-2">
         <Gift className="w-4 h-4 text-accent-cognac shrink-0" />
         <span className="font-medium text-text-primary text-[11px] font-mono uppercase tracking-wider">
-          Free Hardbox &amp; Bonus
+          Complimentary Hardbox
         </span>
       </div>
 
@@ -32,7 +32,7 @@ export function ObjectionBadges() {
       <div className="flex items-center gap-2">
         <Truck className="w-4 h-4 text-accent-cognac shrink-0" />
         <span className="font-medium text-text-primary text-[11px] font-mono uppercase tracking-wider">
-          Bisa COD Se-Indonesia
+          Free Shipping Over $85
         </span>
       </div>
     </div>

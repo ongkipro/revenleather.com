@@ -24,17 +24,17 @@ import type {ProductCardFragment} from 'storefrontapi.generated';
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.article) {
     return [
-      {title: 'Artikel Tidak Ditemukan - Reven Leather'},
-      {name: 'description', content: 'Artikel yang Anda cari tidak ditemukan.'},
+      {title: 'Article Not Found - Reven Leather'},
+      {name: 'description', content: 'The requested article could not be found.'},
     ];
   }
 
   const {article, blogHandle} = data;
-  const title = article.seo?.title || `${article.title} - Jurnal Reven Leather`;
+  const title = article.seo?.title || `${article.title} - Reven Leather Atelier Journal`;
   const description =
     article.seo?.description ||
     article.excerpt ||
-    'Koleksi artikel inspiratif dan panduan perawatan produk kulit sapi asli dari Reven Leather Atelier.';
+    'Inspiring craft chronicles, leather anatomy, and care guides from Reven Leather Atelier.';
   const imageUrl = article.image?.url;
   const canonicalUrl = `https://revenleather.com/blogs/${blogHandle}/${article.handle}`;
 
@@ -48,7 +48,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:type', content: 'article'},
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'id_ID'},
+    {property: 'og:locale', content: 'en_US'},
     ...(imageUrl ? [{property: 'og:image', content: imageUrl}] : []),
     {property: 'article:published_time', content: article.publishedAt},
     {property: 'article:author', content: article.authorV2?.name || 'Reven Leather Atelier'},
@@ -272,7 +272,7 @@ export default function ArticleRoute() {
     author: {
       '@type': 'Organization',
       name: article.authorV2?.name || 'Reven Leather Atelier',
-      url: 'https://revenleather.com/pages/tentang-kami',
+      url: 'https://revenleather.com/pages/about-us',
     },
     publisher: {
       '@type': 'Organization',
@@ -550,7 +550,7 @@ export default function ArticleRoute() {
         {/* Tags Row - Pure Clean Typography, No Frame, No Border, No BG */}
         {article.tags && article.tags.length > 0 && (
           <div className="mt-8 flex items-center gap-3 flex-wrap">
-            <span className="text-xs font-mono text-neutral-400">Topik:</span>
+            <span className="text-xs font-mono text-neutral-400">Topics:</span>
             {article.tags.map((tag: string) => (
               <Link
                 key={tag}
@@ -569,7 +569,7 @@ export default function ArticleRoute() {
             <div className="w-12 h-12 rounded-none overflow-hidden bg-[#582F0E] shrink-0 border border-neutral-300/60 shadow-xs">
               <img
                 src="/images/artisan-portrait.jpg"
-                alt="Tim Artisan Reven Leather"
+                alt="Reven Leather Atelier Craftsmen"
                 width={48}
                 height={48}
                 loading="lazy"
@@ -578,19 +578,19 @@ export default function ArticleRoute() {
             </div>
             <div className="space-y-0.5">
               <div className="font-serif text-sm sm:text-base font-normal text-neutral-900">
-                Ditulis oleh Tim Artisan Reven Leather
+                Authored by Reven Leather Atelier Craftsmen
               </div>
               <p className="text-xs text-neutral-500 font-light leading-relaxed max-w-md">
-                Pusat kerajinan kulit sapi murni Bululawang, Malang. Berdedikasi menghadirkan karya berkualitas tinggi bergaransi resmi 1 tahun.
+                Master leather atelier based in Malang, East Java. Dedicated to crafting full-grain utilitarian heirlooms backed by a 1-year craftsman warranty.
               </p>
             </div>
           </div>
 
           <Link
-            to="/pages/tentang-kami"
+            to="/pages/about-us"
             className="px-5 py-2.5 rounded-none border border-[#1A1614] text-[#1A1614] hover:bg-[#1A1614] hover:text-[#FAF8F5] transition-all duration-300 text-xs font-mono uppercase tracking-[0.2em] shrink-0"
           >
-            Profil Atelier
+            About Our Atelier
           </Link>
         </div>
       </div>
@@ -601,7 +601,7 @@ export default function ArticleRoute() {
           <div className="flex items-end justify-between mb-8 sm:mb-10 gap-4">
             <div className="space-y-1">
               <h3 className="text-2xl sm:text-3xl font-serif font-normal tracking-tight text-neutral-900">
-                Bacaan Kriya Terkait
+                Related Craft Chronicles
               </h3>
               <div className="w-10 h-px bg-[#C29B4A]/60 mt-2" />
             </div>
@@ -610,7 +610,7 @@ export default function ArticleRoute() {
               to={`/blogs/${blogHandle}`}
               className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#1A1614] hover:text-[#8F4820] transition-colors shrink-0"
             >
-              <span>Semua Esai</span>
+              <span>All Essays</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
@@ -619,10 +619,10 @@ export default function ArticleRoute() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {relatedArticles.map((rel: any) => {
               const dateStr = new Date(rel.publishedAt).toLocaleDateString(
-                'id-ID',
+                'en-US',
                 {day: 'numeric', month: 'short', year: 'numeric'},
               );
-              const primaryRelTag = rel.tags?.[0] || 'Kriya';
+              const primaryRelTag = rel.tags?.[0] || 'Craft';
 
               return (
                 <article

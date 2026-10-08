@@ -4,8 +4,8 @@ import {AccountDashboard} from '~/components/account/AccountDashboard';
 
 export const meta: MetaFunction = () => {
   return [
-    {title: 'Akun Pelanggan - Reven Leather'},
-    {name: 'description', content: 'Dashboard akun dan pesanan Reven Leather.'},
+    {title: 'Atelier Account - Reven Leather'},
+    {name: 'description', content: 'Manage your order history, carrier tracking, and craftsman warranty records.'},
   ];
 };
 

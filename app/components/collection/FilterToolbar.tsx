@@ -5,7 +5,7 @@ import {
   SORT_OPTIONS,
 } from './FilterDrawer';
 import type {FilterValues} from './FilterDrawer';
-import {formatIDR} from '~/lib/currency';
+import {formatMoney} from '~/lib/currency';
 
 interface FilterToolbarProps {
   totalCount: number;
@@ -50,8 +50,8 @@ export function FilterToolbar({
   const hasActiveFilters =
     filters.leatherTypes.length > 0 ||
     filters.colors.length > 0 ||
-    filters.priceRange[0] > 15000 ||
-    filters.priceRange[1] < 2500000;
+    filters.priceRange[0] > 0 ||
+    filters.priceRange[1] < 200;
 
   const currentSort = SORT_OPTIONS.find((s) => s.id === filters.sort) || SORT_OPTIONS[0];
 
@@ -72,7 +72,7 @@ export function FilterToolbar({
   const resetPrice = () => {
     onFilterChange({
       ...filters,
-      priceRange: [15000, 2500000],
+      priceRange: [0, 200],
     });
   };
 
@@ -83,7 +83,7 @@ export function FilterToolbar({
           {/* Product Count Display */}
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1A1614] font-medium">
-              Menampilkan {visibleCount && visibleCount < filteredCount ? `${visibleCount} dari ${filteredCount}` : filteredCount} Produk
+              Showing {visibleCount && visibleCount < filteredCount ? `${visibleCount} of ${filteredCount}` : filteredCount} Pieces
             </span>
             {hasActiveFilters && (
               <span className="font-mono text-[11px] text-[#A69B89]">
@@ -111,7 +111,7 @@ export function FilterToolbar({
                 aria-haspopup="true"
                 className="inline-flex items-center justify-between gap-2.5 px-4 py-2.5 bg-[#FAF8F5] border border-[#DCD5C8] hover:border-[#1A1614] text-[#1A1614] text-xs font-mono uppercase tracking-[0.2em] rounded-none transition-all duration-200 cursor-pointer select-none"
               >
-                <span className="text-[#A69B89] text-[10px] hidden sm:inline">Urutkan:</span>
+                <span className="text-[#A69B89] text-[10px] hidden sm:inline">Sort:</span>
                 <span className="font-semibold truncate max-w-[140px] sm:max-w-none">
                   {currentSort.label}
                 </span>
@@ -126,7 +126,7 @@ export function FilterToolbar({
               {isSortOpen && (
                 <div className="absolute top-full right-0 mt-1.5 w-64 sm:w-72 bg-[#FAF8F5] border border-[#DCD5C8] shadow-[0_12px_36px_rgba(0,0,0,0.12)] rounded-none z-30 py-1 animate-in fade-in duration-150 select-none">
                   <div className="px-4 py-2 border-b border-[#DCD5C8]/60 text-[10px] font-mono uppercase tracking-[0.25em] text-[#A69B89]">
-                    Pilihan Urutan
+                    Sort By
                   </div>
                   {SORT_OPTIONS.map((opt) => {
                     const isSelected = filters.sort === opt.id;
@@ -160,7 +160,7 @@ export function FilterToolbar({
         {/* Active Filter Badges Pill Bar */}
         {hasActiveFilters && (
           <div className="flex flex-wrap items-center gap-2 pt-3 mt-3 border-t border-[#DCD5C8]/60 text-xs">
-            <span className="text-[#A69B89] font-mono text-[10px] uppercase tracking-[0.2em]">Filter Aktif:</span>
+            <span className="text-[#A69B89] font-mono text-[10px] uppercase tracking-[0.2em]">Active Filters:</span>
 
             {/* Leather badges */}
             {filters.leatherTypes.map((type) => (
@@ -189,14 +189,14 @@ export function FilterToolbar({
             ))}
 
             {/* Price badge */}
-            {(filters.priceRange[0] > 15000 || filters.priceRange[1] < 2500000) && (
+            {(filters.priceRange[0] > 0 || filters.priceRange[1] < 200) && (
               <button
                 type="button"
                 onClick={resetPrice}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none font-mono text-[10px] uppercase tracking-wider bg-[#FAF8F5] border border-[#DCD5C8] text-[#1A1614] hover:border-[#8F4820] transition-colors cursor-pointer shadow-2xs"
               >
                 <span>
-                  {formatIDR(filters.priceRange[0])} - {formatIDR(filters.priceRange[1])}
+                  {formatMoney(filters.priceRange[0], 'USD')} - {formatMoney(filters.priceRange[1], 'USD')}
                 </span>
                 <X className="w-3 h-3 text-[#A69B89] hover:text-[#8F4820]" />
               </button>
@@ -209,7 +209,7 @@ export function FilterToolbar({
               className="inline-flex items-center gap-1 text-[#8F4820] hover:underline font-mono text-[10px] uppercase tracking-wider font-semibold ml-2 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>Hapus Semua</span>
+              <span>Clear All</span>
             </button>
           </div>
         )}

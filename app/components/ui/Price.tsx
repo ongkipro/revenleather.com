@@ -1,12 +1,13 @@
 import React from 'react';
 import {clsx} from 'clsx';
 import {twMerge} from 'tailwind-merge';
-import {formatIDR, calculateDiscount} from '~/lib/currency';
+import {formatMoney, calculateDiscount} from '~/lib/currency';
 import {Badge} from './Badge';
 
 export interface PriceProps extends React.HTMLAttributes<HTMLDivElement> {
   amount: number | string;
   compareAtAmount?: number | string | null;
+  currencyCode?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showDiscountBadge?: boolean;
 }
@@ -14,6 +15,7 @@ export interface PriceProps extends React.HTMLAttributes<HTMLDivElement> {
 export const Price: React.FC<PriceProps> = ({
   amount,
   compareAtAmount,
+  currencyCode = 'USD',
   size = 'md',
   showDiscountBadge = true,
   className,
@@ -39,12 +41,12 @@ export const Price: React.FC<PriceProps> = ({
           sizeStyles[size],
         )}
       >
-        {formatIDR(amount)}
+        {formatMoney(amount, currencyCode)}
       </span>
 
       {compareAtAmount && (
         <span className="font-mono text-text-muted line-through text-xs md:text-sm">
-          {formatIDR(compareAtAmount)}
+          {formatMoney(compareAtAmount, currencyCode)}
         </span>
       )}
 

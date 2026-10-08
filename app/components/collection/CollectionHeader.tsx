@@ -19,15 +19,15 @@ export function CollectionHeader({
         <Breadcrumb
           className="mb-6"
           items={[
-            {label: 'Koleksi', to: '/collections'},
-            {label: title},
+            {label: 'Collections', to: '/collections'},
+            {label: title.replace(/^Reven\s+/i, '')},
           ]}
         />
 
         {/* Title */}
         <div className="mb-3">
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-text-primary font-normal tracking-tight">
-            {title}
+            {title.replace(/^Reven\s+/i, '')}
           </h1>
         </div>
 

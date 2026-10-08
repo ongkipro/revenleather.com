@@ -12,83 +12,109 @@ export interface CollectionNavItem {
 
 export const COLLECTIONS_NAV: CollectionNavItem[] = [
   {
-    title: 'Handbag & Clutch',
+    title: 'Clutches & Daily Pouches',
     handle: 'handbag-clutch',
     count: 24,
-    description: 'Koleksi clutch dan handbag pria berbahan 100% kulit sapi asli premium. Dirancang berkarakter maskulin untuk esensial harian dan gaya formal bergaransi resmi 1 tahun.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/handbag-clutch.webp?v=1790005357',
-    featuredProduct: {title: 'Reven Adam Clutch Bag', handle: 'adam-clutch-bag'},
+    description:
+      "Handcrafted men's leather clutches, organizer pouches, and wristlets fashioned from 100% full-grain cowhide. Refined silhouettes engineered for cards, cash, tech essentials, and effortless daily carry.",
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/handbag-clutch.webp?v=1790005357',
+    featuredProduct: {title: 'Adam Clutch Bag', handle: 'adam-clutch-bag'},
   },
   {
-    title: 'Sling Bag',
+    title: 'Crossbody & Sling Bags',
     handle: 'sling-bag',
     count: 19,
-    description: 'Tas selempang dan crossbody pria berbahan kulit sapi asli pilihan. Tangguh, fungsional, dan ergonomis untuk kenyamanan mobilitas harian dengan garansi 1 tahun.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/sling-bag.webp?v=1790005400',
-    featuredProduct: {title: 'Reven Bima Sling Bag', handle: 'bima-slingbag'},
+    description:
+      'Versatile hands-free leather crossbody and sling bags built from rugged Crazy Horse and supple pull-up cowhide. Ergonomically shaped for daily commutes, travel, and urban exploration.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/sling-bag.webp?v=1790005400',
+    featuredProduct: {title: 'Bima Sling Bag', handle: 'bima-slingbag'},
   },
   {
-    title: 'Dompet & Wallet',
+    title: 'Wallets & Cardholders',
     handle: 'dompet-wallet',
     count: 15,
-    description: 'Dompet pria bifold dan panjang dari 100% kulit sapi asli berkualitas. Presisi buatan tangan pengrajin lokal dengan patina alami yang elegan dan awet bertahun-tahun.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/dompet-wallet.webp?v=1790005409',
-    featuredProduct: {title: 'Reven Bilfold Wallet', handle: 'bilfold-wallet'},
+    description:
+      'Slim bifold wallets, long breast wallets, and minimalist card cases handcrafted from premium full-grain leather. Compact profiles designed to age gracefully with daily use.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/dompet-wallet.webp?v=1790005409',
+    featuredProduct: {title: 'Bilfold Wallet', handle: 'bilfold-wallet'},
   },
   {
-    title: 'Aksesoris Kulit',
+    title: 'Leather Accessories & Care',
     handle: 'aksesoris-kulit',
     count: 5,
-    description: 'Aksesoris esensial pria berbahan kulit sapi asli: ID card holder kerja, dompet kartu, hingga leather balm alami untuk menjaga ketahanan produk kulit Anda.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/aksesoris-kulit.webp?v=1790005413',
-    featuredProduct: {title: 'Reven Batara ID Card Holder', handle: 'batara-id-card'},
+    description:
+      'Artisanal leather essentials including key organizers, tech accessories, natural leather conditioning balms, and handcrafted small goods designed to complement your carry.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/aksesoris-kulit.webp?v=1790005413',
+    featuredProduct: {title: 'Batara ID Card Holder', handle: 'batara-id-card'},
   },
   {
-    title: 'Ikat Pinggang / Belt',
+    title: 'Full-Grain Leather Belts',
     handle: 'ikat-pinggang-belt',
     count: 5,
-    description: 'Ikat pinggang pria 100% kulit sapi asli satu lapis utuh tanpa sambungan. Dilengkapi kepala gesper logam solid anti karat yang tangguh dan tahan lama.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/ikat-pinggang-belt.webp?v=1790005422',
-    featuredProduct: {title: 'Reven Bisma Belt', handle: 'bisma-belt'},
+    description:
+      'Solid single-strip full-grain steerhide leather belts paired with heavy-duty solid brass and gunmetal buckles. Zero fillers, zero bonded layers — built to endure decades.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/ikat-pinggang-belt.webp?v=1790005422',
+    featuredProduct: {title: 'Bisma Belt', handle: 'bisma-belt'},
   },
   {
-    title: 'Waist Bag',
+    title: 'Waist & Hip Packs',
     handle: 'waist-bag',
     count: 4,
-    description: 'Tas pinggang dan dada maskulin berbahan kulit sapi asli premium. Kompak, praktis, dan aman untuk menyimpan esensial berharga saat beraktivitas aktif.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/waist-bag.webp?v=1790005425',
-    featuredProduct: {title: 'Reven Broto Waist Bag', handle: 'broto-waistbag'},
+    description:
+      'Streamlined leather hip packs and waist bags for the modern minimalist. Premium weather-resistant full-grain cowhide with quick-access compartments.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/waist-bag.webp?v=1790005425',
+    featuredProduct: {title: 'Broto Waist Bag', handle: 'broto-waistbag'},
   },
   {
-    title: 'Laptop Sleeve',
+    title: 'Leather Laptop Sleeves',
     handle: 'laptop-sleeve',
     count: 3,
-    description: 'Sleeve laptop pelindung elegan berbahan kulit sapi asli dengan lapisan dalam lembut anti gores. Tersedia untuk ukuran 13 hingga 15 inci bergaransi resmi 1 tahun.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/laptop-sleeve.webp?v=1790005428',
-    featuredProduct: {title: 'Reven Asgard Leather Laptop Bag', handle: 'asgard-tas-laptop'},
+    description:
+      'Protective luxury laptop envelopes and document cases crafted from thick full-grain cowhide with plush suede-touch microfiber lining. Available for 13-inch, 14-inch, and 16-inch laptops.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/laptop-sleeve.webp?v=1790005428',
+    featuredProduct: {title: 'Asgard Leather Laptop Bag', handle: 'asgard-tas-laptop'},
   },
   {
-    title: 'Backpack / Tas Ransel',
+    title: 'Backpacks & Rucksacks',
     handle: 'backpack-tas-ransel',
     count: 3,
-    description: 'Tas ransel kulit sapi asli berkapasitas besar dengan kompartemen laptop khusus. Pilihan sempurna untuk kerja dinas, bisnis, maupun traveling harian.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/backpack-tas-ransel.webp?v=1790005435',
-    featuredProduct: {title: 'Reven Osiris Backpack', handle: 'osiris-backpack'},
+    description:
+      'Commanding full-grain leather backpacks engineered for business executives, digital nomads, and weekend travelers. Generous padded laptop compartments and ergonomic shoulder straps.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/backpack-tas-ransel.webp?v=1790005435',
+    featuredProduct: {title: 'Osiris Backpack', handle: 'osiris-backpack'},
   },
   {
-    title: 'Totebag',
+    title: 'Leather Totes & Carryalls',
     handle: 'totebag',
     count: 1,
-    description: 'Tas tote bag kulit pria berdaya tampung luas dengan saku multifungsi. Menghadirkan siluet modern minimalis yang kokoh untuk berbagai aktivitas harian.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/totebag.webp?v=1790005439',
-    featuredProduct: {title: 'Reven Arcen Multi-Pocket Totebag', handle: 'arcen-multi-pocket-totebag'},
+    description:
+      'Spacious multi-pocket leather totebags marrying timeless utility with architectural refinement. Reinforced leather handles capable of carrying heavy loads comfortably.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/totebag.webp?v=1790005439',
+    featuredProduct: {
+      title: 'Arcen Multi-Pocket Totebag',
+      handle: 'arcen-multi-pocket-totebag',
+    },
   },
   {
-    title: 'Layanan Kustom / Custom Service',
+    title: 'Bespoke Personalization',
     handle: 'layanan-kustom',
     count: 1,
-    description: 'Layanan personalisasi grafir nama dan inisial menggunakan mesin laser presisi tinggi. Hadirkan sentuhan eksklusif permanen pada produk kulit asli Reven Leather.',
-    image: 'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/layanan-kustom.webp?v=1790005443',
-    featuredProduct: {title: 'Layanan Grafir Nama Laser', handle: 'grafir-nama'},
+    description:
+      'Make it distinctly yours. Complimentary laser monogramming and custom engraving services for names, initials, or corporate logos across select Reven Leather goods.',
+    image:
+      'https://cdn.shopify.com/s/files/1/0779/4281/6822/collections/layanan-kustom.webp?v=1790005443',
+    featuredProduct: {
+      title: 'Custom Laser Name Engraving',
+      handle: 'grafir-nama',
+    },
   },
 ];

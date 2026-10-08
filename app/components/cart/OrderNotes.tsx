@@ -36,12 +36,18 @@ export function OrderNotes({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={`w-full flex items-center justify-between text-xs font-medium py-1 cursor-pointer transition-colors ${
-          isDark ? 'text-neutral-300 hover:text-white' : 'text-text-secondary hover:text-text-primary'
+          isDark
+            ? 'text-neutral-300 hover:text-white'
+            : 'text-text-secondary hover:text-text-primary'
         }`}
       >
         <span className="flex items-center gap-1.5">
-          <FileText className={`w-3.5 h-3.5 ${isDark ? 'text-[#C29B4A]' : 'text-accent-cognac'}`} />
-          <span>Catatan Pesanan / Kartu Ucapan Kado</span>
+          <FileText
+            className={`w-3.5 h-3.5 ${
+              isDark ? 'text-[#C29B4A]' : 'text-accent-cognac'
+            }`}
+          />
+          <span>Order Notes &amp; Complimentary Gift Message</span>
         </span>
         <ChevronDown
           className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -57,7 +63,7 @@ export function OrderNotes({
             onChange={(e) => setNote(e.target.value)}
             onBlur={handleBlur}
             rows={3}
-            placeholder="Tuliskan instruksi pengiriman khusus atau pesan ucapan kado untuk penerima..."
+            placeholder="Special shipping instructions or personalized gift card message for the recipient..."
             className={`w-full text-xs p-3 rounded-none resize-none transition-colors border focus:outline-none ${
               isDark
                 ? 'bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[#C29B4A]'
@@ -65,15 +71,19 @@ export function OrderNotes({
             }`}
           />
 
-          <div className={`flex items-center justify-between text-[11px] mt-1 ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
-            <span>Tersimpan otomatis saat Anda selesai mengetik</span>
+          <div
+            className={`flex items-center justify-between text-[11px] mt-1 ${
+              isDark ? 'text-neutral-400' : 'text-text-tertiary'
+            }`}
+          >
+            <span>Automatically saved when you finish typing</span>
             {isSaved && (
               <span className="text-emerald-400 flex items-center gap-1 font-medium">
                 <Check className="w-3 h-3" />
-                Catatan Tersimpan
+                Note Saved
               </span>
             )}
-            {isSaving && <span>Menyimpan...</span>}
+            {isSaving && <span>Saving...</span>}
           </div>
         </div>
       )}

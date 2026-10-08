@@ -44,7 +44,7 @@ export const HeroBanner: React.FC = () => {
       <div className="absolute bottom-5 left-5 lg:bottom-8 lg:left-8 z-20">
         <button
           onClick={togglePlayback}
-          aria-label={isPlaying ? 'Jeda video latar' : 'Putar video latar'}
+          aria-label={isPlaying ? 'Pause background film' : 'Play background film'}
           className="inline-flex items-center gap-2 px-3 py-2 bg-black/40 hover:bg-black/60 backdrop-blur-md text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-neutral-300 hover:text-[#E5BA82] transition-colors duration-300 cursor-pointer select-none group"
         >
           {isPlaying ? (
@@ -70,8 +70,8 @@ export const HeroBanner: React.FC = () => {
 
         {/* Main Headline */}
         <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight leading-[1.06] sm:leading-[1.04] text-[#F8F5F0] mb-6 sm:mb-9 max-w-4xl">
-          Dibuat Presisi. <br />
-          <span className="italic font-light text-[#E5BA82]">Menua dengan Karakter.</span>
+          Crafted with Precision. <br />
+          <span className="italic font-light text-[#E5BA82]">Aged with Character.</span>
         </h1>
 
         {/* Single Refined Action CTA */}
@@ -82,8 +82,8 @@ export const HeroBanner: React.FC = () => {
             size="lg"
             className="bg-[#8F4820] hover:bg-[#783915] text-white font-medium rounded-none px-8 sm:px-10 h-12 sm:h-13 tracking-[0.2em] font-mono text-xs uppercase cursor-pointer transition-all duration-300 shadow-xl"
           >
-            <Link to="/collections/handbag-clutch" className="inline-flex items-center justify-center gap-3">
-              <span>Jelajahi Koleksi</span>
+            <Link to="/collections" className="inline-flex items-center justify-center gap-3">
+              <span>Explore Collections</span>
               <ArrowRight className="w-4 h-4 text-[#C29B4A]" />
             </Link>
           </Button>
@@ -99,7 +99,7 @@ export const HeroBanner: React.FC = () => {
           <div className="w-12 h-14 rounded-none overflow-hidden bg-neutral-900 shrink-0">
             <img
               src="https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837&width=120&format=webp"
-              alt="Reven Osiris Backpack Crazy Horse Leather"
+              alt="Osiris Backpack in Heritage Crazy Horse Leather"
               width={48}
               height={56}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -113,7 +113,7 @@ export const HeroBanner: React.FC = () => {
               </span>
               <span className="text-white/20 text-[10px]">•</span>
               <span className="text-[11px] font-mono text-[#E5BA82] font-semibold">
-                Rp 1.380.000
+                $122.00
               </span>
             </div>
             <h4 className="font-serif text-sm font-normal text-[#F8F5F0] group-hover:text-[#E5BA82] transition-colors leading-tight">
@@ -138,7 +138,7 @@ export const HeroBanner: React.FC = () => {
             window.scrollTo({top: window.innerHeight * 0.9, behavior: 'smooth'});
           }
         }}
-        aria-label="Gulir ke bawah untuk menjelajahi koleksi atelier"
+        aria-label="Scroll down to explore curated collections"
         className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 cursor-pointer group outline-none select-none transition-transform duration-300 hover:translate-y-0.5"
       >
         {/* Minimalist Architectural Hairline Indicator */}
@@ -149,7 +149,7 @@ export const HeroBanner: React.FC = () => {
         {/* Text & Down Indicator */}
         <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
           <span className="text-[8.5px] sm:text-[9.5px] font-mono tracking-[0.28em] uppercase text-neutral-300 group-hover:text-white transition-colors">
-            Gulir Jelajahi
+            Scroll to Explore
           </span>
           <ChevronDown className="w-3 h-3 text-[#C29B4A] animate-gentle-bounce shrink-0" />
         </div>

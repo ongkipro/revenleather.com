@@ -147,7 +147,7 @@ export function ProductGallery({
             src={getOptimizedShopifyImage(currentImage.url, 700)}
             srcSet={getShopifySrcSet(currentImage.url, [360, 540, 720])}
             sizes="(max-width: 768px) 100vw, 50vw"
-            alt={currentImage.altText || `${title} foto ${selectedIndex + 1}`}
+            alt={currentImage.altText || `${title} photo ${selectedIndex + 1}`}
             width={700}
             height={700}
             loading="eager"
@@ -164,7 +164,7 @@ export function ProductGallery({
                 type="button"
                 onClick={handlePrev}
                 className="absolute left-2 top-1/2 -translate-y-1/2 p-2 text-white/50 hover:text-white/90 active:scale-90 transition-all cursor-pointer z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] bg-transparent border-0 outline-none"
-                aria-label="Foto sebelumnya"
+                aria-label="Previous photograph"
               >
                 <ChevronLeft className="w-6 h-6 stroke-[1.5]" />
               </button>
@@ -172,7 +172,7 @@ export function ProductGallery({
                 type="button"
                 onClick={handleNext}
                 className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-white/50 hover:text-white/90 active:scale-90 transition-all cursor-pointer z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] bg-transparent border-0 outline-none"
-                aria-label="Foto berikutnya"
+                aria-label="Next photograph"
               >
                 <ChevronRight className="w-6 h-6 stroke-[1.5]" />
               </button>
@@ -194,7 +194,7 @@ export function ProductGallery({
                     type="button"
                     onClick={() => handleSelectImage(idx)}
                     className="flex flex-col items-center shrink-0 cursor-pointer select-none bg-transparent border-0 p-0 outline-none group snap-start"
-                    aria-label={`Pilih foto ${idx + 1} dari ${displayImages.length}`}
+                    aria-label={`Select photograph ${idx + 1} of ${displayImages.length}`}
                     aria-current={isActive ? 'true' : undefined}
                   >
                     {/* Frameless Thumbnail Photo */}
@@ -263,8 +263,8 @@ export function ProductGallery({
                 }}
                 aria-label={
                   isFourthWithOverlay
-                    ? `Lihat semua ${displayImages.length} foto produk`
-                    : `Buka foto produk ke-${idx + 1}`
+                    ? `View all ${displayImages.length} product photographs`
+                    : `View product photograph ${idx + 1}`
                 }
               >
                 {/* Product Photo - 1:1 Crop */}
@@ -272,7 +272,7 @@ export function ProductGallery({
                   src={getOptimizedShopifyImage(img.url, 700)}
                   srcSet={getShopifySrcSet(img.url, [350, 500, 700])}
                   sizes="(min-width: 1024px) 30vw, 50vw"
-                  alt={img.altText || `${title} foto ${idx + 1}`}
+                  alt={img.altText || `${title} photograph ${idx + 1}`}
                   width={700}
                   height={700}
                   loading={idx < 2 ? 'eager' : 'lazy'}
@@ -296,7 +296,7 @@ export function ProductGallery({
                       +{remainingCount}
                     </span>
                     <span className="text-[10px] sm:text-xs font-mono tracking-[0.22em] uppercase text-white font-semibold mt-2.5">
-                      Lihat Semua
+                      View All
                     </span>
                     <span className="text-[9px] text-neutral-300 font-light mt-1 tracking-wider uppercase hidden sm:block">
                       Atelier Gallery
@@ -316,7 +316,7 @@ export function ProductGallery({
                 className="inline-flex items-center gap-2 py-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#8C867E] hover:text-[#8F4820] transition-all duration-300 cursor-pointer select-none group"
               >
                 <span className="group-hover:tracking-[0.28em] transition-all duration-300">
-                  Ringkas Galeri
+                  Collapse Gallery
                 </span>
                 <ChevronUp className="w-3.5 h-3.5 text-[#C29B4A] group-hover:-translate-y-0.5 transition-transform duration-200" />
               </button>
@@ -335,7 +335,7 @@ export function ProductGallery({
                 <button
                   type="button"
                   className="absolute -top-12 right-0 p-2 text-white hover:text-accent-cognac transition-colors cursor-pointer"
-                  aria-label="Tutup zoom foto"
+                  aria-label="Close zoom modal"
                 >
                   <X className="w-6 h-6" />
                 </button>
@@ -350,7 +350,7 @@ export function ProductGallery({
                     prevZoom();
                   }}
                   className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 p-2.5 rounded-none border border-white/20 bg-black/50 text-white hover:bg-white hover:text-black transition-all cursor-pointer z-10"
-                  aria-label="Foto sebelumnya"
+                  aria-label="Previous photograph"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -365,7 +365,7 @@ export function ProductGallery({
                     nextZoom();
                   }}
                   className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 p-2.5 rounded-none border border-white/20 bg-black/50 text-white hover:bg-white hover:text-black transition-all cursor-pointer z-10"
-                  aria-label="Foto berikutnya"
+                  aria-label="Next photograph"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -384,7 +384,7 @@ export function ProductGallery({
 
               {/* Lightbox Caption & Counter */}
               <div className="mt-3 text-center text-xs text-neutral-300 font-light flex items-center gap-2">
-                <span>Tekstur Asli 100% Kulit Sapi Reven Leather</span>
+                <span>100% Full-Grain Natural Cowhide Texture</span>
                 <span className="text-white/30">•</span>
                 <span className="font-mono text-[#E5BA82]">
                   {zoomIndex + 1} / {displayImages.length}

@@ -10,14 +10,13 @@ interface CheckoutButtonProps {
 }
 
 const PAYMENT_BADGES = [
-  'QRIS',
-  'BCA',
-  'Mandiri',
-  'BRI',
-  'BNI',
   'Visa',
   'Mastercard',
-  'COD',
+  'AMEX',
+  'Apple Pay',
+  'Google Pay',
+  'Shop Pay',
+  'PayPal',
 ];
 
 export function CheckoutButton({
@@ -48,15 +47,23 @@ export function CheckoutButton({
         }`}
       >
         <Lock className="w-4 h-4 text-[#C29B4A]" />
-        <span>Lanjut ke Checkout Aman</span>
+        <span>Proceed to Secure Checkout</span>
         <ArrowRight className="w-4 h-4" />
       </Button>
 
       {/* Security & Payment Methods */}
       <div className="text-center">
-        <div className={`flex items-center justify-center gap-1.5 text-[11px] font-mono mb-2 ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
-          <ShieldCheck className={`w-3.5 h-3.5 ${isDark ? 'text-emerald-400' : 'text-[#C29B4A]'}`} />
-          <span>Enkripsi SSL 256-Bit Resmi Shopify Checkout</span>
+        <div
+          className={`flex items-center justify-center gap-1.5 text-[11px] font-mono mb-2 ${
+            isDark ? 'text-neutral-400' : 'text-text-tertiary'
+          }`}
+        >
+          <ShieldCheck
+            className={`w-3.5 h-3.5 ${
+              isDark ? 'text-emerald-400' : 'text-[#C29B4A]'
+            }`}
+          />
+          <span>256-Bit Encrypted Official Shopify Checkout</span>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-1.5">

@@ -65,14 +65,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const compareAtPrice =
     activeVariant?.compareAtPrice?.amount ||
     product.compareAtPriceRange?.minVariantPrice?.amount;
+  const currencyCode =
+    activeVariant?.price?.currencyCode ||
+    product.priceRange.minVariantPrice.currencyCode ||
+    'USD';
 
   const isAvailable = activeVariant
     ? activeVariant.availableForSale
     : product.availableForSale;
 
+  // Ensure customer-facing product title never contains "Reven "
+  const displayTitle = product.title.replace(/^Reven\s+/i, '');
+
   return (
     <div className="group flex flex-col bg-transparent select-none animate-fade-in-cards">
-      {/* 1:1 Aspect Ratio Image Frame - Clean Sharp No Border */}
+      {/* 1:1 Aspect Ratio Image Frame */}
       <Link
         to={`/products/${product.handle}`}
         className="relative aspect-square w-full overflow-hidden rounded-none bg-[#F5F2ED] block"
@@ -83,7 +90,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               src={getOptimizedShopifyImage(primaryImage, 500)}
               srcSet={getShopifySrcSet(primaryImage, [300, 500])}
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-              alt={product.title}
+              alt={displayTitle}
               width={500}
               height={500}
               loading={loading}
@@ -97,7 +104,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 src={getOptimizedShopifyImage(secondaryImage, 500)}
                 srcSet={getShopifySrcSet(secondaryImage, [300, 500])}
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                alt={`${product.title} - Alternatif`}
+                alt={`${displayTitle} - Alternate view`}
                 width={500}
                 height={500}
                 loading="lazy"
@@ -120,7 +127,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               size="sm"
               className="bg-black/85 text-white border-0 text-[10px] rounded-none"
             >
-              Stok Habis
+              Sold Out
             </Badge>
           </div>
         )}
@@ -137,7 +144,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 e.stopPropagation();
                 onQuickAdd(activeVariant?.id || product.id);
               }}
-              aria-label={`Tambah ${product.title} ke keranjang`}
+              aria-label={`Add ${displayTitle} to bag`}
               className="h-9 w-9 rounded-none bg-text-primary text-text-inverse hover:bg-accent-cognac transition-colors border-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
@@ -146,28 +153,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         )}
       </Link>
 
-      {/* Product Content Details: Title -> Price (Centered, No Discount Badge) -> Color Dots (Centered) */}
+      {/* Product Content Details */}
       <div className="pt-3 pb-1 flex flex-col items-center text-center flex-1 gap-1 w-full">
-        {/* 1. Product Title (Center) */}
+        {/* 1. Product Title */}
         <Link
           to={`/products/${product.handle}`}
           className="block font-serif text-base sm:text-lg font-normal text-text-primary hover:text-accent-cognac transition-colors line-clamp-1 leading-snug text-center w-full"
         >
-          {product.title}
+          {displayTitle}
         </Link>
 
-        {/* 2. Pricing Matrix (Center, Discount Badge Removed) */}
+        {/* 2. Pricing Matrix */}
         <div className="flex items-center justify-center pt-0.5 w-full">
           <Price
             amount={minPrice}
             compareAtAmount={compareAtPrice}
+            currencyCode={currencyCode}
             size="sm"
             showDiscountBadge={false}
             className="justify-center"
           />
         </div>
 
-        {/* 3. Modern Leather Swatch Chips (Square cut sample chips) */}
+        {/* 3. Modern Leather Swatch Chips */}
         {hasMultipleColors && (
           <div className="flex items-center justify-center gap-2 pt-1 w-full">
             <div className="flex items-center justify-center gap-1.5">
@@ -186,7 +194,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     }}
                     onMouseEnter={() => setSelectedVariantIndex(idx)}
                     title={v.title}
-                    aria-label={`Pilih warna ${v.title}`}
+                    aria-label={`Select color ${v.title}`}
                     className={`w-3.5 h-3.5 rounded-none transition-all duration-150 cursor-pointer relative ${
                       isSelected
                         ? 'ring-1.5 ring-offset-1 ring-neutral-900 scale-105'

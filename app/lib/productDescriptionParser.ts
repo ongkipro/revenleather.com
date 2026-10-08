@@ -47,8 +47,8 @@ export function parseProductDescription(rawHtml?: string | null): ParsedProductD
   // Extract Material
   let material: string | undefined;
   const matMatch =
-    rawHtml.match(/<strong>\s*Material\s*:?\s*<\/strong>\s*:?\s*([^<]+)/i) ||
-    rawHtml.match(/Material\s*:?\s*([^<]+)/i);
+    rawHtml.match(/<strong>\s*(?:Material|Outer Shell)\s*:?\s*<\/strong>\s*:?\s*([^<]+)/i) ||
+    rawHtml.match(/(?:Material|Outer Shell)\s*:?\s*([^<]+)/i);
   if (matMatch) {
     material = cleanHtmlText(matMatch[1]);
   }
@@ -61,27 +61,31 @@ export function parseProductDescription(rawHtml?: string | null): ParsedProductD
     const lower = text.toLowerCase();
     if (
       !lower.startsWith('material:') &&
-      !lower.startsWith('garansi resmi') &&
+      !lower.startsWith('outer shell:') &&
+      !lower.startsWith('warranty:') &&
+      !lower.startsWith('guarantee:') &&
+      !lower.startsWith('garansi') &&
       !lower.startsWith('catatan:') &&
-      text.length > 40
+      !lower.startsWith('note:') &&
+      text.length > 30
     ) {
       story = text;
       break;
     }
   }
 
-  // Section matchers
+  // Section matchers supporting both English Quiet Luxury and legacy tags
   const featuresSectionMatch = rawHtml.match(
-    /<h3[^>]*>(?:Fitur|Keunggulan)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
+    /<h3[^>]*>(?:Key Architectural Features|Architectural Design|Key Features|Features|Fitur|Keunggulan)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
   );
   const specsSectionMatch = rawHtml.match(
-    /<h3[^>]*>(?:Spesifikasi|Dimensi)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
+    /<h3[^>]*>(?:Material & Specifications|Specifications|Dimensions|Specs|Spesifikasi|Dimensi)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
   );
   const packageSectionMatch = rawHtml.match(
-    /<h3[^>]*>(?:Paket|Kelengkapan)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
+    /<h3[^>]*>(?:Packaging & Complimentary Unboxing|Packaging|In the Box|Package Inclusions|Package|Kelengkapan|Paket)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
   );
   const warrantySectionMatch = rawHtml.match(
-    /<h3[^>]*>(?:Jaminan|Garansi)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
+    /<h3[^>]*>(?:The 1-Year Master Craftsman Warranty|1-Year Master Craftsman Warranty|Master Craftsman Warranty|Warranty|Craftsmanship Guarantee|Guarantee|Jaminan|Garansi)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
   );
 
   // Helper to extract list items
@@ -104,7 +108,7 @@ export function parseProductDescription(rawHtml?: string | null): ParsedProductD
 
     for (const lim of liMatches) {
       const rawLi = lim[1];
-      // Check for <strong>Label</strong>: Value
+      // Check for <strong>Label</strong>: Value or <strong>Label:</strong> Value
       const strongMatch = rawLi.match(/<strong[^>]*>([\s\S]*?)<\/strong>\s*:?\s*([\s\S]*)/i);
       if (strongMatch) {
         const label = cleanHtmlText(strongMatch[1]).replace(/:$/, '').trim();
@@ -129,7 +133,7 @@ export function parseProductDescription(rawHtml?: string | null): ParsedProductD
 
       // Fallback plain spec line
       if (plainText) {
-        specs.push({label: 'Spesifikasi', value: plainText});
+        specs.push({label: 'Specification', value: plainText});
       }
     }
     return specs;
