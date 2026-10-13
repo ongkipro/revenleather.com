@@ -91,15 +91,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {primaryImage ? (
           <>
             <img
-              src={getOptimizedShopifyImage(primaryImage, 360)}
-              srcSet={getShopifySrcSet(primaryImage, [220, 360, 500])}
-              sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 44vw"
+              src={getOptimizedShopifyImage(primaryImage, 300)}
+              srcSet={getShopifySrcSet(primaryImage, [220, 300, 460])}
+              sizes="(min-width: 1024px) 20vw, (min-width: 640px) 28vw, 40vw"
               alt={displayTitle}
               width={500}
               height={500}
               loading={loading}
-              // @ts-ignore
-              fetchpriority={fetchPriority}
+              fetchPriority={fetchPriority}
               decoding="async"
               className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />

@@ -224,9 +224,9 @@ export const Footer: React.FC<FooterProps> = ({
           {/* 2. Brand & Workshop Details */}
           <div className="md:col-span-4 lg:col-span-4 space-y-6 text-sm md:text-xs font-light">
             <div className="space-y-1.5">
-              <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
+              <h2 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
                 CV Reven Kreatif Industri
-              </h4>
+              </h2>
               <p className="text-neutral-300 leading-relaxed text-sm md:text-xs">
                 {t.footer.heritageDescription}
               </p>
@@ -322,9 +322,9 @@ export const Footer: React.FC<FooterProps> = ({
                 className="w-full flex items-center justify-between text-left group cursor-pointer md:cursor-default py-2 md:py-0 focus:outline-none md:pointer-events-none md:mb-4"
                 aria-expanded={openSections.collections}
               >
-                <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
+                <span className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
                   {t.footer.curatedCollections}
-                </h4>
+                </span>
                 <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
                   {openSections.collections ? (
                     <Minus className="w-5 h-5 stroke-[1.5]" />
@@ -365,9 +365,9 @@ export const Footer: React.FC<FooterProps> = ({
                 className="w-full flex items-center justify-between text-left group cursor-pointer md:cursor-default py-2 md:py-0 focus:outline-none md:pointer-events-none md:mb-4"
                 aria-expanded={openSections.services}
               >
-                <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
+                <span className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
                   {t.footer.atelierServices}
-                </h4>
+                </span>
                 <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
                   {openSections.services ? (
                     <Minus className="w-5 h-5 stroke-[1.5]" />

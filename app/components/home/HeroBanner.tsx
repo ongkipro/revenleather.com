@@ -7,6 +7,7 @@ import {formatMoney} from '~/lib/currency';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import heroPosterUrl from '~/assets/videos/reven-hero-bg-poster.webp?url';
+import heroPosterMobileUrl from '~/assets/videos/reven-hero-bg-poster-mobile.webp?url';
 
 export const HeroBanner: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -118,7 +119,9 @@ export const HeroBanner: React.FC = () => {
       {/* 1. Full-Width Uncropped Video Background with Explicit High-Priority LCP Poster */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <img
-          src={heroPosterUrl}
+          src={heroPosterMobileUrl}
+          srcSet={`${heroPosterMobileUrl} 640w, ${heroPosterUrl} 1600w`}
+          sizes="100vw"
           alt="Reven Leather - Time to Explore Outdoor Expedition Heritage"
           width={1600}
           height={900}
@@ -127,21 +130,21 @@ export const HeroBanner: React.FC = () => {
           decoding="sync"
           className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
         />
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="none"
-          poster={heroPosterUrl}
-          className="relative w-full h-full object-cover object-center scale-[1.01] transition-transform duration-1000"
-          aria-label="Reven Leather - Time to Explore Outdoor Expedition Heritage Video"
-        >
-          {shouldLoadVideo && (
+        {shouldLoadVideo && (
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            poster={heroPosterUrl}
+            className="relative w-full h-full object-cover object-center scale-[1.01] transition-transform duration-1000"
+            aria-label="Reven Leather - Time to Explore Outdoor Expedition Heritage Video"
+          >
             <source src="/videos/reven-hero-bg.mp4" type="video/mp4" />
-          )}
-        </video>
+          </video>
+        )}
 
         {/* Dual Cinematic Scrim Overlays - Lighter & crystal clear for video appreciation */}
         <div className="absolute inset-0 bg-black/40" />

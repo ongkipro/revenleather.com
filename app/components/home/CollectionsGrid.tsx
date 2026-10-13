@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useRef, useState, useEffect} from 'react';
 import {useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight} from 'lucide-react';
@@ -11,11 +11,13 @@ import type {LanguageCode} from '~/lib/i18n';
 interface CollectionCardProps {
   collection: CollectionNavItem;
   archiveNumber: string;
+  shouldLoadImage: boolean;
 }
 
 const CollectionCard: React.FC<CollectionCardProps> = ({
   collection,
   archiveNumber,
+  shouldLoadImage,
 }) => {
   return (
     <Link
@@ -24,17 +26,19 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
     >
       {/* 1:1 Aspect Ratio Photo Container - Clean Borderless Flat Luxury */}
       <div className="relative aspect-square w-full rounded-none overflow-hidden bg-[#F5F2ED] transition-all duration-700">
-        <img
-          src={getOptimizedShopifyImage(collection.image, 400)}
-          srcSet={getShopifySrcSet(collection.image, [280, 400, 500])}
-          sizes="(min-width: 768px) 320px, 74vw"
-          alt={collection.title}
-          width={400}
-          height={400}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-        />
+        {shouldLoadImage && (
+          <img
+            src={getOptimizedShopifyImage(collection.image, 360)}
+            srcSet={getShopifySrcSet(collection.image, [260, 360, 460])}
+            sizes="(min-width: 768px) 280px, 55vw"
+            alt={collection.title}
+            width={400}
+            height={400}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+          />
+        )}
         {/* Subtle Natural Tint Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity duration-300 group-hover:from-black/85" />
 
@@ -67,6 +71,42 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
 };
 
 export const CollectionsGrid: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [shouldLoadImages, setShouldLoadImages] = useState(false);
+
+  useEffect(() => {
+    let loaded = false;
+    const triggerLoad = () => {
+      if (loaded) return;
+      loaded = true;
+      setShouldLoadImages(true);
+    };
+
+    const events = ['scroll', 'pointermove', 'touchstart', 'keydown'] as const;
+    events.forEach((evt) =>
+      window.addEventListener(evt, triggerLoad, {once: true, passive: true}),
+    );
+
+    let observer: IntersectionObserver | undefined;
+    if (sectionRef.current && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            triggerLoad();
+            observer?.disconnect();
+          }
+        },
+        {rootMargin: '50px'},
+      );
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, triggerLoad));
+      observer?.disconnect();
+    };
+  }, []);
+
   const rootData = useRouteLoaderData('root') as {
     locale?: {
       language?: string;
@@ -85,7 +125,11 @@ export const CollectionsGrid: React.FC = () => {
   const marqueeCollections = [...collections, ...collections];
 
   return (
-    <section id="collections-grid" className="py-12 sm:py-16 lg:py-20 bg-canvas select-none overflow-hidden">
+    <section
+      ref={sectionRef}
+      id="collections-grid"
+      className="py-12 sm:py-16 lg:py-20 bg-canvas select-none overflow-hidden"
+    >
       {/* Centered Clean Minimalist Header */}
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 px-4 sm:px-6">
         <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#1A1614]">
@@ -114,6 +158,7 @@ export const CollectionsGrid: React.FC = () => {
                 <CollectionCard
                   collection={col}
                   archiveNumber={archiveNumber}
+                  shouldLoadImage={shouldLoadImages}
                 />
               </div>
             );
@@ -135,6 +180,7 @@ export const CollectionsGrid: React.FC = () => {
                 <CollectionCard
                   collection={col}
                   archiveNumber={archiveNumber}
+                  shouldLoadImage={shouldLoadImages}
                 />
               </div>
             );

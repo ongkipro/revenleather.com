@@ -13,13 +13,16 @@ import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import {localizeProducts} from '~/lib/pricing';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import heroPosterUrl from '~/assets/videos/reven-hero-bg-poster.webp?url';
+import heroPosterMobileUrl from '~/assets/videos/reven-hero-bg-poster-mobile.webp?url';
 
 export function links() {
   return [
     {
       rel: 'preload',
       as: 'image',
-      href: heroPosterUrl,
+      href: heroPosterMobileUrl,
+      imageSrcSet: `${heroPosterMobileUrl} 640w, ${heroPosterUrl} 1600w`,
+      imageSizes: '100vw',
       type: 'image/webp',
       fetchPriority: 'high' as const,
     },

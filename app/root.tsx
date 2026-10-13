@@ -225,17 +225,36 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-  // Non-blocking Google Fonts loading post-hydration to guarantee 0 hydration mismatch & 0 render-blocking
+  // Load Google Fonts on first interaction or after initial LCP settle to avoid render-blocking & font-swap CLS
   useEffect(() => {
-    const fontHref =
-      'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap';
-    if (!document.querySelector(`link[href="${fontHref}"]`)) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = fontHref;
-      document.head.appendChild(link);
-    }
-  }, []);
+    const isAR = data?.locale?.language === 'AR';
+    const fontHref = isAR
+      ? 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap'
+      : 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
+
+    let loaded = false;
+    const injectFonts = () => {
+      if (loaded) return;
+      loaded = true;
+      if (!document.querySelector(`link[href="${fontHref}"]`)) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = fontHref;
+        document.head.appendChild(link);
+      }
+    };
+
+    const events = ['scroll', 'pointermove', 'touchstart', 'keydown'] as const;
+    events.forEach((evt) =>
+      window.addEventListener(evt, injectFonts, {once: true, passive: true}),
+    );
+    const timer = window.setTimeout(injectFonts, 3500);
+
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, injectFonts));
+      window.clearTimeout(timer);
+    };
+  }, [data?.locale?.language]);
 
   // Sync state whenever root loader updates
   useEffect(() => {
