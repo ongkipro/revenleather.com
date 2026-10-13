@@ -10,6 +10,7 @@ import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateOrganizationSchema, generateWebSiteSchema} from '~/lib/seo';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {localizeProducts} from '~/lib/pricing';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -86,7 +87,10 @@ export async function loader({context}: LoaderFunctionArgs) {
   });
 
   return {
-    products: (data?.products?.nodes || []) as ProductCardFragment[],
+    products: localizeProducts(
+      (data?.products?.nodes || []) as ProductCardFragment[],
+      storefront.i18n.country,
+    ),
     locale: storefront.i18n,
   };
 }

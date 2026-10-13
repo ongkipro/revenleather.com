@@ -7,6 +7,7 @@ import {ProductGrid} from '~/components/collection/ProductGrid';
 import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {getBaseUrl} from '~/lib/domain';
+import {localizeProducts} from '~/lib/pricing';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -86,7 +87,11 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     }
   }
 
-  return {searchTerm: q, products, locale: storefront.i18n};
+  return {
+    searchTerm: q,
+    products: localizeProducts(products, storefront.i18n.country),
+    locale: storefront.i18n,
+  };
 }
 
 export default function SearchRoute() {

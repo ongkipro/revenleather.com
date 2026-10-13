@@ -34,6 +34,7 @@ import {getOptimizedShopifyImage} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import type {ProductCardFragment} from 'storefrontapi.generated';
+import {localizeProduct, localizeProducts} from '~/lib/pricing';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.product) {
@@ -324,9 +325,12 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
+  const localizedProduct = localizeProduct(product, storefront.i18n.country);
+  const localizedRelated = localizeProducts(relatedProducts, storefront.i18n.country);
+
   return {
-    product,
-    relatedProducts,
+    product: localizedProduct,
+    relatedProducts: localizedRelated,
     locale: storefront.i18n,
   };
 }
