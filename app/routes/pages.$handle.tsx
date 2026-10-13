@@ -131,6 +131,10 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     console.error(e);
   }
 
+  // Shopify (Translate & Adapt) owns localized page title/SEO; the English copy below is only a fallback.
+  const shopifyTitle = title !== 'Reven Leather' ? title : undefined;
+  const shopifySeo = seo;
+
   // Fallbacks and SEO for the 9 canonical English pages
   if (handle === 'about-us') {
     title = 'About the Atelier';
@@ -195,6 +199,16 @@ export async function loader({params, context}: LoaderFunctionArgs) {
       description:
         'Worldwide shipping information, complimentary worldwide delivery on orders over $85 USD, unboxing packaging standards, and 100% transit loss insurance.',
     };
+  }
+
+  if (storefront.i18n.language !== 'EN') {
+    if (shopifyTitle) title = shopifyTitle;
+    if (shopifySeo?.title || shopifySeo?.description) {
+      seo = {
+        title: shopifySeo.title || seo?.title,
+        description: shopifySeo.description || seo?.description,
+      };
+    }
   }
 
   return {title, body, handle, seo, locale: storefront.i18n};

@@ -17,6 +17,7 @@ import {PageLayout} from '~/components/layout/PageLayout';
 import {CartDrawer} from '~/components/cart/CartDrawer';
 import {SearchModal} from '~/components/search/SearchModal';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
+import {getMarketSuggestion} from '~/lib/market-suggestion.server';
 
 export const shouldRevalidate: ShouldRevalidateFunction = ({
   formMethod,
@@ -132,8 +133,9 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
   }
 ` as const;
 
-export async function loader({context}: {context: any}) {
-  const {storefront, env, cart} = context;
+export async function loader({request, context}: {request: Request; context: any}) {
+  const {storefront, env, cart, session} = context;
+  const marketSuggestion = getMarketSuggestion(request, {country: session.get('country')});
 
   const [cartData, localizationData] = await Promise.all([
     cart.get(),
@@ -178,6 +180,7 @@ export async function loader({context}: {context: any}) {
     recommendedProducts: (localizationData?.recommendedProducts?.nodes || []) as any[],
     spotlightProduct: localizationData?.spotlightProduct || null,
     headerMenu: localizationData?.headerMenu?.items || null,
+    marketSuggestion,
   };
 }
 

@@ -1,7 +1,6 @@
 import * as serverBuild from 'virtual:react-router/server-build';
 import {createRequestHandler, storefrontRedirect} from '@shopify/hydrogen';
 import {createHydrogenRouterContext} from '~/lib/context';
-import {getMarketRedirect} from '~/lib/market-redirect.server';
 
 /**
  * Export a fetch handler in module format for Oxygen edge runtime.
@@ -27,18 +26,6 @@ export default {
         env,
         executionContext,
       );
-
-      // Send first-time human visitors to their Shopify Markets domain (ID -> .id).
-      const marketUrl = getMarketRedirect(request, {
-        country: hydrogenContext.session.get('country'),
-        cartId: hydrogenContext.cart.getCartId(),
-      });
-      if (marketUrl) {
-        return new Response(null, {
-          status: 302,
-          headers: {Location: marketUrl, 'Cache-Control': 'no-store'},
-        });
-      }
 
       /**
        * Create a Hydrogen request handler that internally

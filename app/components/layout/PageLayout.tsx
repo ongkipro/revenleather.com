@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {AnnouncementBar} from './AnnouncementBar';
+import {MarketSuggestionBanner} from './MarketSuggestionBanner';
 import {Header} from './Header';
 import {MobileDrawer} from './MobileDrawer';
 import {Footer} from './Footer';
@@ -25,6 +26,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-text-primary">
+      <MarketSuggestionBanner />
       <AnnouncementBar />
       <Header
         cartQuantity={cartQuantity}

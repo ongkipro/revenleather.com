@@ -4,26 +4,37 @@ import {ID_DOMAIN, PRIMARY_DOMAIN} from './domain';
 // Countries whose Shopify market serves Arabic (mirrors getDefaultLanguageForCountry in i18n.ts)
 const ARABIC_MARKETS = new Set(['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'EG', 'JO', 'LB']);
 
+/** Cookie written when the visitor dismisses the market suggestion banner. */
+export const MARKET_BANNER_COOKIE = 'market_banner';
+
+export interface MarketSuggestion {
+  url: string;
+  market: 'ID' | 'AR' | 'EN';
+}
+
 /**
  * Mirrors the Shopify Markets setup: Indonesia -> revenleather.id, Arabic-speaking
- * markets -> revenleather.com/ar, every other market -> revenleather.com. Returns the URL a first-time human
- * visitor should be sent to, or null to serve the request as-is.
+ * markets -> revenleather.com/ar, every other market -> revenleather.com.
  *
- * Never redirects: crawlers (each domain must stay indexable), non-GET or
- * non-document requests, explicit choices (?country / ?lang, or a session
- * country written by the switcher), or visitors who already hold a cart here.
+ * Google advises against forced IP redirects between language versions, so this
+ * only *suggests* the matching market (rendered as a dismissible banner).
+ *
+ * Returns null for crawlers, non-document requests, explicit choices (?country /
+ * ?lang or a switcher session country), a dismissed banner, or when the visitor
+ * is already on their market URL.
  */
-export function getMarketRedirect(
+export function getMarketSuggestion(
   request: Request,
-  session: {country?: unknown; cartId?: unknown},
-): string | null {
+  session: {country?: unknown},
+): MarketSuggestion | null {
   const url = new URL(request.url);
   const host = url.hostname.replace(/^www\./, '');
   if (host !== PRIMARY_DOMAIN && host !== ID_DOMAIN) return null;
   if (request.method !== 'GET') return null;
   if (!request.headers.get('accept')?.includes('text/html')) return null;
   if (url.searchParams.has('country') || url.searchParams.has('lang')) return null;
-  if (session.country || session.cartId) return null;
+  if (session.country) return null;
+  if (request.headers.get('cookie')?.includes(`${MARKET_BANNER_COOKIE}=dismissed`)) return null;
   if (isbot(request.headers.get('user-agent'))) return null;
 
   const geo = (
@@ -35,7 +46,6 @@ export function getMarketRedirect(
 
   const target = geo === 'ID' ? ID_DOMAIN : PRIMARY_DOMAIN;
   const isArabicPath = /^\/ar(?=\/|$)/.test(url.pathname);
-  // Arabic-speaking markets land on the /ar subfolder of revenleather.com
   const wantsArabic = target === PRIMARY_DOMAIN && ARABIC_MARKETS.has(geo);
   if (target === host && (!wantsArabic || isArabicPath)) return null;
 
@@ -45,5 +55,7 @@ export function getMarketRedirect(
   url.protocol = 'https:';
   url.hostname = target;
   url.port = '';
-  return url.toString();
+  // Accepting the suggestion is an explicit choice, so the target stops suggesting.
+  url.searchParams.set('country', geo.toLowerCase());
+  return {url: url.toString(), market: target === ID_DOMAIN ? 'ID' : wantsArabic ? 'AR' : 'EN'};
 }

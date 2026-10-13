@@ -1,6 +1,6 @@
 import type {LoaderFunctionArgs} from 'react-router';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
-import {getBaseUrl} from '~/lib/domain';
+import {getBaseUrl, getHreflangLinks, ID_URL} from '~/lib/domain';
 
 const SITEMAP_QUERY = `#graphql
   query SitemapData($country: CountryCode, $language: LanguageCode)
@@ -79,19 +79,28 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     ...productUrls,
   ];
 
+  // revenleather.com lists English + /ar URLs; revenleather.id lists Indonesian URLs.
+  // Every <url> carries the full hreflang cluster (Google sitemap hreflang format).
+  const prefixes = baseUrl === ID_URL ? [''] : ['', '/ar'];
+  const urls = allEntries.flatMap((entry) =>
+    prefixes.map((prefix) => {
+      const alternates = getHreflangLinks(entry.path || '/').map(
+        (l) => `    <xhtml:link rel="alternate" hreflang="${l.hrefLang}" href="${l.href}"/>`,
+      );
+      const lines = [
+        `    <loc>${baseUrl}${prefix}${entry.path}</loc>`,
+        ...alternates,
+        entry.lastmod ? `    <lastmod>${entry.lastmod}</lastmod>` : null,
+        `    <changefreq>${entry.changefreq}</changefreq>`,
+        `    <priority>${entry.priority}</priority>`,
+      ].filter(Boolean);
+      return `  <url>\n${lines.join('\n')}\n  </url>`;
+    }),
+  );
+
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allEntries
-  .map((entry) => {
-    const lines = [
-      `    <loc>${baseUrl}${entry.path}</loc>`,
-      entry.lastmod ? `    <lastmod>${entry.lastmod}</lastmod>` : null,
-      `    <changefreq>${entry.changefreq}</changefreq>`,
-      `    <priority>${entry.priority}</priority>`,
-    ].filter(Boolean);
-    return `  <url>\n${lines.join('\n')}\n  </url>`;
-  })
-  .join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
 </urlset>`;
 
   return new Response(sitemap, {

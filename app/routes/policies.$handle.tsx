@@ -16,6 +16,22 @@ const LEGACY_POLICY_REDIRECTS: Record<string, string> = {
   'kebijakan-pengiriman': 'shipping-policy',
 };
 
+// Localized policy titles/descriptions (Shopify does not translate policy titles via the Storefront API).
+const POLICY_META: Record<'ID' | 'AR', Record<string, {title: string; description: string}>> = {
+  ID: {
+    'privacy-policy': {title: 'Kebijakan Privasi', description: 'Pelajari cara Reven Leather melindungi data pribadi, transaksi terenkripsi, dan informasi pesanan Anda.'},
+    'terms-of-service': {title: 'Syarat & Ketentuan', description: 'Syarat dan ketentuan resmi berbelanja produk kulit sapi asli di Reven Leather, termasuk pemesanan dan pembayaran.'},
+    'refund-policy': {title: 'Kebijakan Pengembalian & Garansi', description: 'Ketentuan pengembalian, penukaran, dan klaim garansi resmi 1 tahun untuk setiap produk Reven Leather.'},
+    'shipping-policy': {title: 'Kebijakan Pengiriman', description: 'Informasi ekspedisi, estimasi waktu pengiriman ke seluruh Indonesia, dan pelacakan nomor resi pesanan Anda.'},
+  },
+  AR: {
+    'privacy-policy': {title: 'سياسة الخصوصية', description: 'تعرّف على كيفية حماية ريفين ليزر لبياناتك الشخصية ومعاملاتك المشفرة ومعلومات طلباتك.'},
+    'terms-of-service': {title: 'الشروط والأحكام', description: 'الشروط والأحكام الرسمية للشراء من ريفين ليزر، بما في ذلك الطلب والدفع.'},
+    'refund-policy': {title: 'سياسة الاسترجاع والضمان', description: 'شروط الإرجاع والاستبدال ومطالبات الضمان الرسمي لمدة عام على جميع منتجات ريفين ليزر.'},
+    'shipping-policy': {title: 'سياسة الشحن', description: 'معلومات الشحن الدولي ومدة التوصيل المتوقعة وتتبع شحنتك.'},
+  },
+};
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const handle = data?.handle || '';
   const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
@@ -219,6 +235,12 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     }
   } catch (e) {
     console.error(e);
+  }
+
+  const localized = POLICY_META[storefront.i18n.language as 'ID' | 'AR']?.[handle];
+  if (localized) {
+    title = localized.title;
+    description = localized.description;
   }
 
   return {title, body, handle, description, locale: storefront.i18n};

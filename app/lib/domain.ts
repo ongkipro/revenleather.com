@@ -48,12 +48,14 @@ export function getBaseUrl(request?: Request | string, country?: string, languag
     }
   }
 
-  if (country && country.toUpperCase() === 'ID') {
+  // The page language decides the URL family (Shopify Markets): ID -> .id, AR -> .com/ar
+  const lang = language?.toUpperCase();
+  if (lang === 'ID' || (!lang && country?.toUpperCase() === 'ID')) {
     return ID_URL;
   }
 
   // Arabic market lives in the /ar subfolder of revenleather.com (Shopify Markets)
-  if (language && language.toUpperCase() === 'AR') {
+  if (lang === 'AR') {
     return `${PRIMARY_URL}/ar`;
   }
 

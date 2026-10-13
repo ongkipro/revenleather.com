@@ -150,7 +150,10 @@ export function getLocaleFromRequest(
   //   Indonesia market (revenleather.id)     -> always Indonesian
   //   every other market on revenleather.com -> English
   const isArabicPath = /^\/ar(?=\/|$)/.test(url.pathname);
-  if (finalCountry === 'ID') {
+  // revenleather.com never serves Indonesian (that market lives on revenleather.id),
+  // even when a crawler or opted-out visitor reaches it from an Indonesian IP.
+  const isComHost = /(^|\.)revenleather\.com$/.test(url.hostname);
+  if (finalCountry === 'ID' && !isComHost) {
     language = 'ID';
   } else if (isArabicPath || queryLang === 'AR') {
     language = 'AR';
