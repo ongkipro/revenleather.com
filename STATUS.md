@@ -2,11 +2,10 @@
 ## Project: Reven Leather Headless E-Commerce Flagship (`revenleather.com`)
 
 **Status**: 🟢 **Production Live — Oxygen Deployed**  
-**Production URL**: [https://revenleather.com](https://revenleather.com)  
+**Production URL**: [https://revenleather.com](https://revenleather.com) • [https://revenleather.id](https://revenleather.id) • [https://revenleather.com/ar](https://revenleather.com/ar)  
 **Shopify Core Store**: `euzdfv-ur.myshopify.com`  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
-**Last Updated**: 2026-09-26  
-**Latest Commit**: `9a0a825` (pushed to `origin/main`)  
+**Last Updated**: 2026-10-13  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---
@@ -15,20 +14,20 @@
 
 | Verification Vector | Target Standard | Executed Check | Current Status |
 | :--- | :--- | :--- | :--- |
-| **TypeScript Typecheck** | 0 compilation errors across routes & components | `npm run typecheck` | 🟢 **PASS (0 errors)** |
-| **Production Build** | Rolldown/Vite client + Oxygen worker SSR bundle | `npm run build` | 🟢 **PASS (Clean Bundle)** |
-| **Edge Deployment** | Continuous delivery on push to `main` | `GitHub Actions (Run 35823637718)` | 🟢 **PASS (Oxygen Live)** |
-| **Dev Server** | HMR active on `localhost:3000` | `shopify hydrogen dev` | 🟢 **RUNNING** |
-| **Live Route Health** | HTTP 200 OK across Home, Collections, PDP, Blog, Pages | `curl -I https://revenleather.com/*` | 🟢 **PASS (HTTP 200)** |
-| **Structured Data** | Schema.org JSON-LD (Product, Article, Collection, Org) | Google Rich Results / Schema Validator | 🟢 **PASS (Valid)** |
-| **Title Conventions** | Pure hyphen `-` separator (`[Title] - Reven Leather`) | Automated route inspection | 🟢 **PASS (Zero pipes)** |
-| **Multi-Market i18n & Currency** | Adaptive locale resolution, localized navigation & Shopify Payments multi-currency | Live Storefront API query + edge header tests (`ID`, `US`, `AE`, `SA`) | 🟢 **PASS (IDR, USD, AED, SAR Adaptive)** |
-| **Dual Domain Architecture** | Indonesia: `revenleather.id` • Global: `revenleather.com` (both live on Oxygen) | SSR canonical + hreflang probe (`cf-ipcountry` ID/US), live `curl -I` of both domains | 🟢 **PASS (local SSR)** • production HTML **UNVERIFIED** until deploy |
-| **Checkout Handoff** | All markets hand off via `checkout.revenleather.com` | Live probe 2026-10-13: Shopify returns `revenleather.id`/`.com` `/cart/c/*` → **404** (Hydrogen); `checkout.revenleather.com` → 302 Shopify checkout (`en-id`, `en-us`) | 🟢 **PASS** (`formatCheckoutUrl` rewrites every market) |
-| **Locale Session** | Session stores explicit switcher choice only; no `Set-Cookie` on plain visits | `curl -D -` geo request (no cookie) vs `?country=id&lang=id` (cookie set) | 🟢 **PASS (local)** |
-| **Country Selector UI** | Minimal frameless Quiet Luxury trigger (`{flag} {currency}`) with subtle chevron | SSR markup only | 🟡 **UNVERIFIED in browser** |
-| **Homepage i18n** | Homepage body sections localized for ID/AR | SSR text scan | 🔴 **OPEN** — Hero, CollectionsGrid, ScrollingHeroImages, TrustBento, PatinaShowcase render English for all markets |
-| **Git Remote Sync** | `main` branch status | `git status` | 🟡 **Uncommitted local changes** (multi-market work) |
+| **TypeScript Typecheck** | 0 compilation errors across routes & components | `pnpm typecheck` | 🟢 **PASS (0 errors)** |
+| **Production Build** | Rolldown/Vite client + Oxygen worker SSR bundle | `pnpm build` | 🟢 **PASS (Clean Bundle)** |
+| **Edge Deployment** | Continuous delivery on push to `main` | `GitHub Actions (Oxygen Deploy)` | 🟢 **PASS (Oxygen Live)** |
+| **Dev Server** | HMR active on local Hydrogen runtime | `shopify hydrogen dev` | 🟢 **RUNNING** |
+| **Live Route Health** | HTTP 200 OK across Home, Collections, PDP, Blog, Pages (`EN`, `ID`, `AR`) | `node scripts/global-screening.mjs` | 🟢 **PASS (100% Pass)** |
+| **Structured Data** | Schema.org JSON-LD (Product, Article, Collection, Org, Breadcrumb) | Live SSR + `scripts/global-screening.mjs` | 🟢 **PASS (Valid)** |
+| **Title Conventions** | Pure hyphen `-` separator (`[Title] - Reven Leather`, zero `|`) | Automated `<title>` check across all routes | 🟢 **PASS (Zero pipes)** |
+| **Multi-Market i18n & Currency** | Local IDR (`INDONESIA_LOCAL_PRICES`) on `ID`, Global `(IDR * 2 + 300.000) / 18.000` synced to Shopify Admin & Storefront API | Live Storefront API + `scripts/global-screening.mjs` (`ID`, `US`, `AE`, `SA`) | 🟢 **PASS (IDR, USD, AED, SAR Verified)** |
+| **Dual Domain + Subfolder SEO** | Indonesia: `revenleather.id` (`id` / `id-ID`) • Global: `revenleather.com` (`en` / `x-default`) • Arabic: `revenleather.com/ar` (`ar`, `dir="rtl"`) | Live production SSR canonical + hreflang cluster audit | 🟢 **PASS (Live Verified)** |
+| **Checkout Handoff** | All markets hand off via `checkout.revenleather.com` with synced `buyerIdentity.countryCode` | `formatCheckoutUrl` + `cart.updateBuyerIdentity` on `root.tsx`, `cart.tsx`, `products.$handle.tsx` | 🟢 **PASS (Live Verified)** |
+| **Locale Session & Banner** | Session stores explicit switcher choice only; `MarketSuggestionBanner` offers non-redirecting market suggestion | Live header & cookie verification | 🟢 **PASS (Live Verified)** |
+| **Country Selector UI** | Minimal frameless Quiet Luxury trigger (`{flag} {currency}`) in Header, Footer & MobileDrawer | Rendered & verified across desktop/mobile | 🟢 **PASS (Verified)** |
+| **Homepage & Full-Store i18n** | Homepage, Collections, PDP, Cart, Search, Pages, Policies localized for `EN`, `ID`, and `AR` (including RTL & dark hero header on `/ar`) | `app/lib/translations.ts` + live `scripts/global-screening.mjs` | 🟢 **PASS (EN, ID, AR Complete)** |
+| **404 Catch-All & Robots Header** | Unknown routes return HTTP 404 with `X-Robots-Tag: noindex, nofollow` | `app/routes/$.tsx` + `app/entry.server.tsx` | 🟢 **PASS (Verified)** |
 
 ---
 

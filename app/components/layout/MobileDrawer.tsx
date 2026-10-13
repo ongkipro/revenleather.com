@@ -28,7 +28,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   availableCountries,
 }) => {
   const location = useLocation();
-  const isHome = location.pathname === '/' || location.pathname === '';
+  const isHome = /^\/(ar\/?)?$/.test(location.pathname);
   const rootData = useRouteLoaderData('root') as any;
 
   const rawLang = rootData?.locale?.language

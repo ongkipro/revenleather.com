@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useRef} from 'react';
-import {useNavigate, useLocation} from 'react-router';
+import {useNavigate, useLocation, useRouteLoaderData} from 'react-router';
 import {Link, localizePath} from '~/components/ui/LocaleLink';
 import {Search, X, ArrowRight, Loader2, ShieldCheck, ArrowUpRight} from 'lucide-react';
 import {
@@ -57,7 +57,13 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const isHome = location.pathname === '/' || location.pathname === '';
+  const isHome = /^\/(ar\/?)?$/.test(location.pathname);
+  const rootData = useRouteLoaderData('root') as {
+    country?: string;
+    locale?: {country?: string; language?: string};
+  } | undefined;
+  const searchCountry = rootData?.locale?.country || rootData?.country || 'US';
+  const searchLang = rootData?.locale?.language || (location.pathname.startsWith('/ar') ? 'AR' : 'EN');
 
   // 4 Featured Collection Banners from authentic navigation catalog
   const featuredCollections = COLLECTIONS_NAV.filter((c) =>
@@ -108,7 +114,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(
-          `/api/predictive-search?q=${encodeURIComponent(query.trim())}`,
+          `/api/predictive-search?q=${encodeURIComponent(query.trim())}&country=${encodeURIComponent(searchCountry)}&lang=${encodeURIComponent(searchLang)}`,
         );
         if (res.ok) {
           const data = (await res.json()) as {
@@ -127,7 +133,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
     }, 150);
 
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, searchCountry, searchLang]);
 
   const handleSelectLink = (path: string) => {
     onOpenChange(false);

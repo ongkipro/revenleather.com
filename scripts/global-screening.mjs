@@ -41,7 +41,10 @@ const ENDPOINTS = [
   // 8. Core Technical Endpoints
   {market: 'TECH', name: 'Robots.txt', url: 'https://revenleather.com/robots.txt'},
   {market: 'TECH', name: 'Sitemap.xml', url: 'https://revenleather.com/sitemap.xml'},
-  {market: 'TECH', name: 'Predictive Search API', url: 'https://revenleather.com/api/predictive-search?q=clutch&country=US&lang=en'},
+  {market: 'TECH', name: 'Predictive Search API (US/EN)', url: 'https://revenleather.com/api/predictive-search?q=clutch&country=US&lang=en'},
+  {market: 'TECH', name: 'Predictive Search API (ID/IDR)', url: 'https://revenleather.id/api/predictive-search?q=clutch&country=ID&lang=id'},
+  {market: 'TECH', name: 'Predictive Search API (AE/AR)', url: 'https://revenleather.com/api/predictive-search?q=clutch&country=AE&lang=ar'},
+  {market: 'TECH_404', name: 'Catch-All 404 + X-Robots-Tag', url: 'https://revenleather.com/non-existent-atelier-route-404'},
 ];
 
 async function fetchWithTiming(url) {
@@ -84,6 +87,15 @@ async function auditEndpoint(ep) {
     checks: [],
   };
 
+  if (ep.market === 'TECH_404') {
+    const is404 = res.status === 404;
+    const xRobots = res.headers['x-robots-tag'] || '';
+    const hasNoindex = xRobots.includes('noindex') || res.text.includes('noindex');
+    audit.checks.push({name: 'HTTP 404 Status', pass: is404, note: `HTTP ${res.status}`});
+    audit.checks.push({name: 'X-Robots-Tag / Meta noindex', pass: hasNoindex, note: xRobots || 'meta noindex'});
+    return audit;
+  }
+
   if (!res.ok) {
     audit.checks.push({name: 'HTTP 200 OK', pass: false, note: `HTTP ${res.status} (${res.error || 'Failed'})`});
     return audit;
@@ -110,6 +122,15 @@ async function auditEndpoint(ep) {
 
   // 2. SEO & Hreflang checks on HTML pages
   if (ep.market !== 'TECH') {
+    const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
+    const titleText = titleMatch ? titleMatch[1] : '';
+    const noPipeInTitle = Boolean(titleText) && !titleText.includes('|');
+    audit.checks.push({
+      name: 'Hyphen Title Standard (No | pipe)',
+      pass: noPipeInTitle,
+      note: noPipeInTitle ? titleText : `Pipe found or empty title: ${titleText}`,
+    });
+
     const hasHreflangEn = /hreflang=["']en["']/i.test(html);
     const hasHreflangId = /hreflang=["']id(-ID)?["']/i.test(html);
     const hasHreflangAr = /hreflang=["']ar["']/i.test(html);
@@ -133,7 +154,7 @@ async function auditEndpoint(ep) {
     if (ep.market === 'GLOBAL_EN') {
       const has73 = html.includes('$73') || html.includes('73.00');
       const has102 = html.includes('$102') || html.includes('102.00');
-      audit.checks.push({name: 'Global USD Pricing ($73, $102 compare)', pass: has73, note: has73 ? 'Found $73.00' : 'Missing $73.00'});
+      audit.checks.push({name: 'Global USD Pricing ($73, $102 compare)', pass: has73 && has102, note: has73 ? 'Found $73.00 / $102.00' : 'Missing $73.00'});
     } else if (ep.market === 'INDONESIA') {
       const has510 = html.includes('510.100') || html.includes('510000');
       audit.checks.push({name: 'Local IDR Pricing (Rp 510.100)', pass: has510, note: has510 ? 'Found Rp 510.100' : 'Missing Rp 510.100'});
@@ -192,11 +213,18 @@ async function auditEndpoint(ep) {
     audit.checks.push({name: 'Valid XML Urlset', pass: hasXml, note: 'Valid sitemap XML'});
   }
 
-  if (ep.name === 'Predictive Search API') {
+  if (ep.name.startsWith('Predictive Search API')) {
     try {
       const json = JSON.parse(html);
       const hasProducts = Array.isArray(json.products) && json.products.length > 0;
-      audit.checks.push({name: 'JSON Predictive Results', pass: hasProducts, note: `Returned ${json.products?.length || 0} products`});
+      const currency = json.products?.[0]?.priceRange?.minVariantPrice?.currencyCode;
+      const expectedCurrency = ep.name.includes('ID/IDR') ? 'IDR' : ep.name.includes('AE/AR') ? 'AED' : 'USD';
+      const currencyOk = currency === expectedCurrency;
+      audit.checks.push({
+        name: `JSON Predictive Results (${expectedCurrency})`,
+        pass: hasProducts && currencyOk,
+        note: `Returned ${json.products?.length || 0} products in ${currency}`,
+      });
     } catch {
       audit.checks.push({name: 'JSON Predictive Results', pass: false, note: 'Invalid JSON response'});
     }

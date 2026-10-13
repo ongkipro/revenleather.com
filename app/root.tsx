@@ -18,6 +18,7 @@ import {CartDrawer} from '~/components/cart/CartDrawer';
 import {SearchModal} from '~/components/search/SearchModal';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {getMarketSuggestion} from '~/lib/market-suggestion.server';
+import {localizeProduct, localizeProducts} from '~/lib/pricing';
 
 export const shouldRevalidate: ShouldRevalidateFunction = ({
   formMethod,
@@ -171,14 +172,19 @@ export async function loader({request, context}: {request: Request; context: any
     }
   }
 
+  const rawRecommended = (localizationData?.recommendedProducts?.nodes || []) as any[];
+  const rawSpotlight = localizationData?.spotlightProduct || null;
+
   return {
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
     cart: finalCart,
     country: storefront.i18n.country,
     locale: storefront.i18n,
     localization: localizationData?.localization || null,
-    recommendedProducts: (localizationData?.recommendedProducts?.nodes || []) as any[],
-    spotlightProduct: localizationData?.spotlightProduct || null,
+    recommendedProducts: localizeProducts(rawRecommended, storefront.i18n.country),
+    spotlightProduct: rawSpotlight
+      ? localizeProduct(rawSpotlight, storefront.i18n.country)
+      : null,
     headerMenu: localizationData?.headerMenu?.items || null,
     marketSuggestion,
   };
@@ -211,7 +217,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <noscript>
           <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap"
           />
         </noscript>
       </head>
@@ -235,7 +241,7 @@ export default function App() {
   // Non-blocking Google Fonts loading post-hydration to guarantee 0 hydration mismatch & 0 render-blocking
   useEffect(() => {
     const fontHref =
-      'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
+      'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap';
     if (!document.querySelector(`link[href="${fontHref}"]`)) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';

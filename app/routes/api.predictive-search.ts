@@ -4,10 +4,11 @@ import {localizeProducts} from '~/lib/pricing';
 const PREDICTIVE_SEARCH_QUERY = `#graphql
   query PredictiveSearch(
     $query: String!
+    $limit: Int!
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
-    predictiveSearch(query: $query, limit: 6, types: [PRODUCT, COLLECTION]) {
+    predictiveSearch(query: $query, limit: $limit, types: [PRODUCT, COLLECTION]) {
       products {
         id
         title
@@ -35,19 +36,30 @@ const PREDICTIVE_SEARCH_QUERY = `#graphql
 export async function loader({request, context}: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const q = url.searchParams.get('q') || '';
+  const rawLimit = Number(url.searchParams.get('limit') || '6');
+  const limit = Math.min(10, Math.max(1, Number.isFinite(rawLimit) ? rawLimit : 6));
 
   if (!q.trim()) {
     return Response.json({products: [], collections: []});
   }
 
   const {storefront} = context;
+  const paramCountry = url.searchParams.get('country')?.toUpperCase();
+  const paramLang = url.searchParams.get('lang')?.toUpperCase();
+  const country = (paramCountry || storefront.i18n.country) as any;
+  const language = (
+    paramLang === 'ID' || paramLang === 'AR' || paramLang === 'EN'
+      ? paramLang
+      : storefront.i18n.language
+  ) as any;
 
   try {
     const data = await storefront.query(PREDICTIVE_SEARCH_QUERY, {
       variables: {
         query: q,
-        country: storefront.i18n.country,
-        language: storefront.i18n.language,
+        limit,
+        country,
+        language,
       },
     });
 
@@ -55,12 +67,13 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     let collections = data?.predictiveSearch?.collections || [];
 
     // Fallback to EN catalog index if non-EN language returned 0 products (e.g. Arabic market)
-    if (rawProducts.length === 0 && storefront.i18n.language !== 'EN') {
+    if (rawProducts.length === 0 && language !== 'EN') {
       try {
         const fallbackData = await storefront.query(PREDICTIVE_SEARCH_QUERY, {
           variables: {
             query: q,
-            country: storefront.i18n.country,
+            limit,
+            country,
             language: 'EN',
           },
         });
@@ -74,7 +87,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     }
 
     return Response.json({
-      products: localizeProducts(rawProducts, storefront.i18n.country),
+      products: localizeProducts(rawProducts, country),
       collections,
     });
   } catch (error) {

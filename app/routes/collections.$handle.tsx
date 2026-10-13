@@ -30,13 +30,23 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const isAR = data?.locale?.language === 'AR';
   const rawTitle = data.collection?.title || (data.isAllProducts ? 'All Products' : 'Collections');
   const cleanTitle = rawTitle.replace(/^Reven\s+/i, '');
-  const seoTitle =
-    data.collection?.seo?.title || `${cleanTitle} - Handcrafted Full-Grain Leather | Reven Leather`;
-  const seoDesc =
-    data.collection?.seo?.description ||
-    data.curatedDescription ||
-    data.collection?.description ||
-    `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`;
+  const adminSeoTitle = data.collection?.seo?.title?.replace(/\s*\|\s*/g, ' - ');
+  const seoTitle = isID
+    ? `${cleanTitle} - Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather`
+    : isAR
+      ? `${cleanTitle} - منتجات جلدية طبيعية فاخرة - ريفين ليذر`
+      : adminSeoTitle ||
+        `${cleanTitle} - Handcrafted Full-Grain Leather - Reven Leather`;
+  const seoDesc = isID
+    ? data.curatedDescription ||
+      `Jelajahi koleksi ${cleanTitle} buatan tangan dari 100% kulit sapi asli full-grain dengan garansi pengrajin 1 tahun.`
+    : isAR
+      ? data.curatedDescription ||
+        `استكشف مجموعة ${cleanTitle} المصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية لمدة عام.`
+      : data.collection?.seo?.description ||
+        data.curatedDescription ||
+        data.collection?.description ||
+        `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`;
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections/${data.handle}`;

@@ -37,7 +37,7 @@ export function CartDrawer({
   recommendedProducts: propRecommended,
 }: CartDrawerProps) {
   const location = useLocation();
-  const isHome = location.pathname === '/' || location.pathname === '';
+  const isHome = /^\/(ar\/?)?$/.test(location.pathname);
 
   const rootData = useRouteLoaderData('root') as {
     cart?: CartApiQueryFragment | null;

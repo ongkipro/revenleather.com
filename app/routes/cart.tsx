@@ -14,13 +14,17 @@ import {
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {CartLineItem} from '~/components/cart/CartLineItem';
-import {CartMilestoneBar} from '~/components/cart/CartMilestoneBar';
+import {
+  CartMilestoneBar,
+  getMilestoneThresholds,
+} from '~/components/cart/CartMilestoneBar';
 import {OrderNotes} from '~/components/cart/OrderNotes';
 import {CheckoutButton} from '~/components/cart/CheckoutButton';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatMoney} from '~/lib/currency';
 import {formatCheckoutUrl} from '~/lib/domain';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
+import {localizeProducts} from '~/lib/pricing';
 import type {CartApiQueryFragment, ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction = () => {
@@ -75,12 +79,15 @@ export async function loader({context}: LoaderFunctionArgs) {
 
   return {
     cart: cartData,
-    recommendedProducts: recommendedData?.products?.nodes || [],
+    recommendedProducts: localizeProducts(
+      recommendedData?.products?.nodes || [],
+      storefront.i18n.country,
+    ),
   };
 }
 
 export async function action({request, context}: ActionFunctionArgs) {
-  const {cart} = context;
+  const {cart, storefront} = context;
   const formData = await request.formData();
   const actionType = formData.get('action');
 
@@ -129,6 +136,23 @@ export async function action({request, context}: ActionFunctionArgs) {
       },
       {status: 400},
     );
+  }
+
+  if (
+    storefront?.i18n?.country &&
+    result.cart.buyerIdentity?.countryCode !== storefront.i18n.country
+  ) {
+    try {
+      const updated = await cart.updateBuyerIdentity(
+        {countryCode: storefront.i18n.country},
+        {cartId: result.cart.id},
+      );
+      if (updated?.cart) {
+        result.cart = updated.cart;
+      }
+    } catch (e) {
+      console.error('Failed to sync cart buyerIdentity on cart action:', e);
+    }
   }
 
   const headers = cart.setCartId(result.cart.id);
@@ -386,7 +410,8 @@ export default function CartRoute() {
                     <div className="flex items-center justify-between">
                       <span className="text-neutral-600">Estimated Shipping</span>
                       <span className="font-mono text-neutral-500">
-                        {subtotalAmount >= 85 ? (
+                        {subtotalAmount >=
+                        getMilestoneThresholds(currencyCode).tier2Shipping ? (
                           <span className="text-emerald-700 font-medium">
                             Free Worldwide Shipping
                           </span>

@@ -49,14 +49,20 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
   const rawTitle = product.title.replace(/^Reven\s+/i, '');
-  // Prioritize Shopify SEO title from admin, fallback to standard brand suffix
-  const seoTitle =
-    product.seo?.title || `${rawTitle} - Handcrafted Full-Grain Leather | Reven Leather`;
+  const adminSeoTitle = product.seo?.title?.replace(/\s*\|\s*/g, ' - ');
+  const seoTitle = isID
+    ? `${rawTitle} - Kulit Sapi Asli Full-Grain - Reven Leather`
+    : isAR
+      ? `${rawTitle} - جلد بقري طبيعي كامل الحبيبات - ريفين ليذر`
+      : adminSeoTitle ||
+        `${rawTitle} - Handcrafted Full-Grain Leather - Reven Leather`;
 
-  // Prioritize Shopify SEO description from admin, fallback to rich editorial copy
-  const seoDesc =
-    product.seo?.description ||
-    `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by master artisans. Includes official 1-year warranty and complimentary gift box.`;
+  const seoDesc = isID
+    ? `Miliki ${rawTitle} buatan tangan dari 100% kulit sapi asli full-grain oleh pengrajin ahli Malang. Dilengkapi garansi resmi 1 tahun dan kotak eksklusif.`
+    : isAR
+      ? `اكتشف ${rawTitle} المصنوع يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية الرسمي لمدة عام وصندوق هدايا فاخر.`
+      : product.seo?.description ||
+        `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by master artisans. Includes official 1-year warranty and complimentary gift box.`;
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/products/${product.handle}`;
@@ -336,7 +342,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 }
 
 export async function action({request, context}: ActionFunctionArgs) {
-  const {cart} = context;
+  const {cart, storefront} = context;
   const formData = await request.formData();
 
   const intent = (formData.get('intent') as string) || 'add_to_cart';
@@ -367,6 +373,23 @@ export async function action({request, context}: ActionFunctionArgs) {
       },
       {status: 400},
     );
+  }
+
+  if (
+    storefront?.i18n?.country &&
+    result.cart.buyerIdentity?.countryCode !== storefront.i18n.country
+  ) {
+    try {
+      const updated = await cart.updateBuyerIdentity(
+        {countryCode: storefront.i18n.country},
+        {cartId: result.cart.id},
+      );
+      if (updated?.cart) {
+        result.cart = updated.cart;
+      }
+    } catch (e) {
+      console.error('Failed to sync cart buyerIdentity on PDP action:', e);
+    }
   }
 
   const headers = cart.setCartId(result.cart.id);

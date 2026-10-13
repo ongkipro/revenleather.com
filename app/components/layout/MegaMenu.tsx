@@ -15,7 +15,7 @@ export interface MegaMenuProps {
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
   const location = useLocation();
-  const isHome = location.pathname === '/' || location.pathname === '';
+  const isHome = /^\/(ar\/?)?$/.test(location.pathname);
 
   const rootData = useRouteLoaderData('root') as any;
 
@@ -28,15 +28,17 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
   const localizedCollections = getLocalizedCollectionsNav(currentLanguage);
 
   const FALLBACK_SPOTLIGHT_PRICES: Record<string, number> = {
-    USD: 122,
-    IDR: 1850000,
-    GBP: 98,
-    EUR: 112,
-    AUD: 188,
-    CAD: 165,
-    SGD: 165,
-    MYR: 560,
-    JPY: 18500,
+    USD: 170,
+    IDR: 1380000,
+    GBP: 135,
+    EUR: 158,
+    AUD: 260,
+    CAD: 235,
+    SGD: 230,
+    MYR: 750,
+    JPY: 25500,
+    AED: 625,
+    SAR: 638,
   };
 
   const spotlight = rootData?.spotlightProduct;
@@ -46,7 +48,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
     rootData?.localization?.country?.currency?.isoCode ||
     'USD';
   const fallbackPrice =
-    FALLBACK_SPOTLIGHT_PRICES[spotlightCurrency.toUpperCase()] ?? 122;
+    FALLBACK_SPOTLIGHT_PRICES[spotlightCurrency.toUpperCase()] ?? 170;
   const formattedSpotlightPrice = spotlightPrice
     ? formatMoney(spotlightPrice, spotlightCurrency)
     : formatMoney(fallbackPrice, spotlightCurrency);

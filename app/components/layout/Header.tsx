@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const location = useLocation();
-  const isHome = location.pathname === '/';
+  const isHome = /^\/(ar\/?)?$/.test(location.pathname);
 
   const rawLang = rootData?.locale?.language
     ? String(rootData.locale.language).toUpperCase()
