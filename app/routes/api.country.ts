@@ -1,27 +1,91 @@
 import type {ActionFunctionArgs} from 'react-router';
 import {redirect} from 'react-router';
-import {COUNTRY_REGEX} from '~/lib/i18n';
+import {
+  COUNTRY_REGEX,
+  LANGUAGE_REGEX,
+  getDefaultLanguageForCountry,
+  type LanguageCode,
+} from '~/lib/i18n';
 
 export async function action({request, context}: ActionFunctionArgs) {
   const {session, cart} = context;
   const formData = await request.formData();
   const country = (formData.get('country') as string)?.toUpperCase();
+  const language = (formData.get('language') as string)?.toUpperCase() as LanguageCode | undefined;
   const returnTo = (formData.get('returnTo') as string) || '/';
 
-  if (!country || !COUNTRY_REGEX.test(country)) {
-    return Response.json({error: 'Invalid country code'}, {status: 400});
+  let resolvedCountry = country;
+  if (language && LANGUAGE_REGEX.test(language)) {
+    session.set('language', language);
+
+    // If no explicit country was passed, align country to the native market for that language
+    const currentSessionCountry = (session.get('country') as string)?.toUpperCase();
+    if (!resolvedCountry) {
+      if (language === 'ID' && currentSessionCountry !== 'ID') {
+        resolvedCountry = 'ID';
+      } else if (
+        language === 'AR' &&
+        (!currentSessionCountry || !['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'EG'].includes(currentSessionCountry))
+      ) {
+        resolvedCountry = 'AE';
+      } else if (language === 'EN' && currentSessionCountry === 'ID') {
+        resolvedCountry = 'US';
+      }
+    }
   }
 
-  session.set('country', country);
+  if (resolvedCountry && COUNTRY_REGEX.test(resolvedCountry)) {
+    session.set('country', resolvedCountry);
 
-  // Sync buyer identity on existing cart if present
-  try {
-    const existingCart = await cart.get();
-    if (existingCart?.id) {
-      await cart.updateBuyerIdentity({countryCode: country as any});
+    // Sync buyer identity on existing cart if present
+    try {
+      const existingCart = await cart.get();
+      if (existingCart?.id) {
+        await cart.updateBuyerIdentity({countryCode: resolvedCountry as any});
+      }
+    } catch (err) {
+      console.error('Failed to sync cart buyer identity on country change:', err);
     }
-  } catch (err) {
-    console.error('Failed to sync cart buyer identity on country change:', err);
+
+    // When a market is selected, align language directly to that market's native language
+    if (!language) {
+      const defaultLang = getDefaultLanguageForCountry(resolvedCountry);
+      session.set('language', defaultLang);
+    }
+  }
+
+  const requestUrl = new URL(request.url);
+  const isLocal =
+    requestUrl.hostname.includes('localhost') ||
+    requestUrl.hostname.includes('127.0.0.1') ||
+    requestUrl.hostname.includes('.tryhydrogen.dev');
+
+  // Update returnTo URL query parameters so URL stays in sync with user's explicit choice
+  let finalReturnTo = returnTo;
+  try {
+    const returnUrl = new URL(returnTo, requestUrl.origin);
+    const finalLang = session.get('language') as string | undefined;
+    const finalCtry = session.get('country') as string | undefined;
+    if (finalLang) returnUrl.searchParams.set('lang', finalLang.toLowerCase());
+    if (finalCtry) returnUrl.searchParams.set('country', finalCtry.toLowerCase());
+
+    if (!isLocal) {
+      if (finalCtry === 'ID') {
+        returnUrl.protocol = 'https:';
+        returnUrl.hostname = 'revenleather.id';
+        returnUrl.port = '';
+        finalReturnTo = returnUrl.toString();
+      } else {
+        returnUrl.protocol = 'https:';
+        returnUrl.hostname = 'revenleather.com';
+        returnUrl.port = '';
+        finalReturnTo = returnUrl.toString();
+      }
+    } else {
+      finalReturnTo = `${returnUrl.pathname}${returnUrl.search}`;
+    }
+  } catch {
+    finalReturnTo = returnTo;
   }
 
   const isJson = request.headers.get('Accept')?.includes('application/json');
@@ -29,7 +93,12 @@ export async function action({request, context}: ActionFunctionArgs) {
 
   if (isJson) {
     return Response.json(
-      {success: true, country},
+      {
+        success: true,
+        country: session.get('country'),
+        language: session.get('language'),
+        returnTo: finalReturnTo,
+      },
       {
         headers: {
           'Set-Cookie': cookieHeader,
@@ -38,7 +107,7 @@ export async function action({request, context}: ActionFunctionArgs) {
     );
   }
 
-  return redirect(returnTo, {
+  return redirect(finalReturnTo, {
     headers: {
       'Set-Cookie': cookieHeader,
     },

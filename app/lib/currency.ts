@@ -14,27 +14,35 @@ export function formatMoney(
     showDecimals?: boolean;
     minimumFractionDigits?: number;
     maximumFractionDigits?: number;
+    locale?: string;
   },
 ): string {
+  const curr = (currencyCode || 'USD').toUpperCase();
+  const isZeroDecimal = ['IDR', 'JPY', 'KRW', 'VND'].includes(curr);
+
   if (amount == null || amount === '') {
-    return currencyCode === 'USD' ? '$0' : '0';
+    return curr === 'IDR' ? 'Rp 0' : curr === 'USD' ? '$0' : `0 ${curr}`;
   }
 
   const numericAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
   if (isNaN(numericAmount)) {
-    return currencyCode === 'USD' ? '$0' : '0';
+    return curr === 'IDR' ? 'Rp 0' : curr === 'USD' ? '$0' : `0 ${curr}`;
   }
 
   const hasCents = numericAmount % 1 !== 0;
   const minDecimals =
     options?.minimumFractionDigits ??
-    (options?.showDecimals ? 2 : hasCents ? 2 : 0);
-  const maxDecimals = options?.maximumFractionDigits ?? 2;
+    (isZeroDecimal ? 0 : options?.showDecimals ? 2 : hasCents ? 2 : 0);
+  const maxDecimals = options?.maximumFractionDigits ?? (isZeroDecimal ? 0 : 2);
+
+  const locale =
+    options?.locale ||
+    (curr === 'IDR' ? 'id-ID' : curr === 'MYR' ? 'ms-MY' : 'en-US');
 
   try {
-    const formatted = new Intl.NumberFormat('en-US', {
+    const formatted = new Intl.NumberFormat(locale, {
       style: 'currency',
-      currency: currencyCode || 'USD',
+      currency: curr,
       minimumFractionDigits: minDecimals,
       maximumFractionDigits: maxDecimals,
     }).format(numericAmount);
@@ -42,7 +50,10 @@ export function formatMoney(
     return formatted.replace(/\s+/g, ' ');
   } catch {
     // Graceful fallback
-    return `$${numericAmount.toFixed(hasCents ? 2 : 0)}`;
+    if (curr === 'IDR') {
+      return `Rp ${Math.round(numericAmount).toLocaleString('id-ID')}`;
+    }
+    return `${curr} ${numericAmount.toFixed(hasCents ? 2 : 0)}`;
   }
 }
 

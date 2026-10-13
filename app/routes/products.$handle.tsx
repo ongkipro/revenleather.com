@@ -27,9 +27,11 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {trackProductView, trackAddToCart} from '~/lib/analytics';
 import {ProductCard} from '~/components/product/ProductCard';
-import {formatCheckoutUrl} from '~/lib/domain';
+import {formatCheckoutUrl, getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
 import {getOptimizedShopifyImage} from '~/lib/images';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -42,6 +44,8 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   }
 
   const {product} = data;
+  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isAR = data?.locale?.language === 'AR';
   const rawTitle = product.title.replace(/^Reven\s+/i, '');
   // Prioritize Shopify SEO title from admin, fallback to standard brand suffix
   const seoTitle =
@@ -52,7 +56,8 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     product.seo?.description ||
     `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by master artisans. Includes official 1-year warranty and complimentary gift box.`;
 
-  const canonicalUrl = `https://revenleather.com/products/${product.handle}`;
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const canonicalUrl = `${baseUrl}/products/${product.handle}`;
   const ogImage =
     product.featuredImage?.url ||
     product.images?.nodes?.[0]?.url ||
@@ -65,6 +70,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {title: seoTitle},
     {name: 'description', content: seoDesc},
     {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    ...getHreflangLinks(`/products/${product.handle}`),
     {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:title', content: seoTitle},
     {property: 'og:description', content: seoDesc},
@@ -73,7 +79,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:image', content: ogImage},
     {property: 'og:image:alt', content: product.featuredImage?.altText || rawTitle},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'en_US'},
+    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     ...(minPrice
       ? [
           {property: 'product:price:amount', content: minPrice},
@@ -317,7 +323,11 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
-  return {product, relatedProducts};
+  return {
+    product,
+    relatedProducts,
+    locale: storefront.i18n,
+  };
 }
 
 export async function action({request, context}: ActionFunctionArgs) {
@@ -438,7 +448,11 @@ export function resolveProductCollection(product: {
 }
 
 export default function ProductDetailRoute() {
-  const {product, relatedProducts = []} = useLoaderData<typeof loader>();
+  const {product, relatedProducts = [], locale} = useLoaderData<typeof loader>();
+  const rawLang = locale?.language ? String(locale.language).toUpperCase() : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage);
   const fetcher = useFetcher<{
     success?: boolean;
     cart?: any;
@@ -613,10 +627,12 @@ export default function ProductDetailRoute() {
     ? parseFloat(selectedVariant.compareAtPrice.amount)
     : undefined;
 
+  const baseUrl = getBaseUrl(undefined, locale?.country);
+
   const productSchema = generateProductSchema({
     title: product.title.replace(/^Reven\s+/i, ''),
     description: product.seo?.description || undefined,
-    url: `https://revenleather.com/products/${product.handle}`,
+    url: `${baseUrl}/products/${product.handle}`,
     images: images.map((img: any) => img?.url || '').filter(Boolean),
     sku: selectedVariant.sku || undefined,
     price: priceAmount,
@@ -625,14 +641,14 @@ export default function ProductDetailRoute() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: 'https://revenleather.com'},
+    {name: 'Home', url: baseUrl},
     {
       name: relatedCollection.title,
-      url: `https://revenleather.com/collections/${relatedCollection.handle}`,
+      url: `${baseUrl}/collections/${relatedCollection.handle}`,
     },
     {
       name: product.title.replace(/^Reven\s+/i, ''),
-      url: `https://revenleather.com/products/${product.handle}`,
+      url: `${baseUrl}/products/${product.handle}`,
     },
   ]);
 
@@ -702,6 +718,7 @@ export default function ProductDetailRoute() {
               variants={variants}
               selectedVariant={selectedVariant}
               onSelectVariant={handleSelectVariant}
+              labels={{select: t.product.selectColor, inStock: t.product.inStock, soldOut: t.product.soldOut}}
             />
 
             {/* Laser Name Engraving Customizer */}
@@ -711,6 +728,8 @@ export default function ProductDetailRoute() {
                 onToggle={setEngravingEnabled}
                 engravedName={engravedName}
                 onNameChange={setEngravedName}
+                currencyCode={selectedVariant.price?.currencyCode || 'USD'}
+                language={currentLanguage}
               />
             </div>
 
@@ -754,7 +773,13 @@ export default function ProductDetailRoute() {
                   className="group flex-1 h-12 sm:h-13 rounded-none border border-[#1A1614] bg-transparent text-[#1A1614] hover:bg-[#1A1614] hover:text-[#FAF8F5] font-mono tracking-[0.2em] text-xs uppercase flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs active:scale-[0.99]"
                 >
                   <AtelierBagIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
-                  <span>Add to Bag</span>
+                  <span>
+                    {isAdding
+                      ? t.product.addingToBag
+                      : isAvailable
+                        ? t.product.addToBag
+                        : t.product.soldOut}
+                  </span>
                 </Button>
               </div>
 
@@ -770,7 +795,15 @@ export default function ProductDetailRoute() {
               >
                 <Lock className="w-4 h-4 text-[#C29B4A]" />
                 <span>
-                  {isAvailable ? 'Buy Now' : 'Currently Sold Out'}
+                  {isBuyingNow
+                    ? t.product.addingToBag
+                    : isAvailable
+                      ? currentLanguage === 'ID'
+                        ? 'Beli Sekarang'
+                        : currentLanguage === 'AR'
+                          ? 'الشراء الآن'
+                          : 'Buy Now'
+                      : t.product.soldOut}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -785,7 +818,11 @@ export default function ProductDetailRoute() {
                       {selectedVariant.title && selectedVariant.title !== 'Default'
                         ? `${selectedVariant.title} • `
                         : ''}
-                      Added to your bag
+                      {currentLanguage === 'ID'
+                        ? 'Berhasil ditambahkan ke keranjang'
+                        : currentLanguage === 'AR'
+                          ? 'تمت الإضافة إلى حقيبة التسوق'
+                          : 'Added to your bag'}
                     </span>
                   </div>
                   <button
@@ -801,19 +838,23 @@ export default function ProductDetailRoute() {
                     }}
                     className="text-[11px] font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac underline underline-offset-4 cursor-pointer font-medium"
                   >
-                    View Bag ({fetcher.data?.cart?.totalQuantity || quantity}) →
+                    {t.cart.bagTitle} ({fetcher.data?.cart?.totalQuantity || quantity}) →
                   </button>
                 </div>
               )}
             </div>
 
             {/* In-Place Objection Snapping Badges */}
-            <ObjectionBadges />
+            <ObjectionBadges
+              currencyCode={selectedVariant.price?.currencyCode || 'USD'}
+              language={currentLanguage}
+            />
 
             {/* Collapsible Accordions (Specs, Capacity, Free Gift, Warranty) */}
             <ProductAccordions
               productTitle={product.title.replace(/^Reven\s+/i, '')}
               descriptionHtml={product.descriptionHtml}
+              language={currentLanguage}
             />
           </div>
         </div>
@@ -826,7 +867,7 @@ export default function ProductDetailRoute() {
             {/* Centered Clean Minimalist Header */}
             <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-[#1A1614]">
-                Complete Your Carry
+                {t.product.relatedCreationsTitle}
               </h2>
               <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
             </div>
@@ -847,6 +888,7 @@ export default function ProductDetailRoute() {
         isVisible={showStickyBar}
         onAddToCart={handleAddToCart}
         isLoading={isAdding}
+        language={currentLanguage}
       />
     </div>
   );

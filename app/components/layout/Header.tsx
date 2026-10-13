@@ -1,15 +1,20 @@
 import React, {useState, useEffect} from 'react';
-import {Link, useLocation} from 'react-router';
+import {Link, useLocation, useRouteLoaderData} from 'react-router';
 import {Search, Menu, ChevronDown, User} from 'lucide-react';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {MegaMenu} from './MegaMenu';
+import {CountrySelector} from './CountrySelector';
 import {ACCOUNT_URL} from '~/lib/domain';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 export interface HeaderProps {
   cartQuantity?: number;
   onOpenCart?: () => void;
   onOpenSearch?: () => void;
   onOpenMobileNav?: () => void;
+  country?: string;
+  availableCountries?: any[];
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -17,11 +22,21 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCart,
   onOpenSearch,
   onOpenMobileNav,
+  country = 'US',
+  availableCountries,
 }) => {
+  const rootData = useRouteLoaderData('root') as any;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const tNav = getTranslations(currentLanguage).nav;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -94,7 +109,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setIsMegaMenuOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 ${navActiveColor} transition-colors py-1 cursor-pointer outline-none font-medium`}
               >
-                <span>Shop</span>
+                <span>{tNav.collections}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     isDarkNav ? 'text-[#C29B4A]' : 'text-text-muted'
@@ -108,7 +123,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
                 className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
               >
-                Craftsmanship
+                {tNav.craftsmanship}
               </Link>
 
               {/* 3. Heritage */}
@@ -117,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onMouseEnter={() => setIsMegaMenuOpen(false)}
                 className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
               >
-                Heritage
+                {tNav.heritage}
               </Link>
             </nav>
           </div>
@@ -146,8 +161,17 @@ export const Header: React.FC<HeaderProps> = ({
             </Link>
           </div>
 
-          {/* Right: Actions (Search, Account, Cart) */}
+          {/* Right: Actions (Localization, Search, Account, Cart) */}
           <div className="flex items-center gap-1 sm:gap-2">
+            <div className="hidden sm:inline-flex mr-1">
+              <CountrySelector
+                currentCountry={country}
+                currentLanguage={rootData?.locale?.language || 'EN'}
+                availableCountries={availableCountries}
+                isDark={isDarkNav}
+              />
+            </div>
+
             <button
               onClick={onOpenSearch}
               aria-label="Search handcrafted leather goods"

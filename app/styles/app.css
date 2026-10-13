@@ -219,4 +219,26 @@
   animation: fadeInCards 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
+/* Arabic Quiet Luxury Typography & RTL Geometry */
+[dir="rtl"] {
+  font-family: "Cairo", "Inter", -apple-system, sans-serif;
+}
+
+[dir="rtl"] .font-serif,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  font-family: "Amiri", "Cormorant Garamond", Georgia, serif;
+}
+
+[dir="rtl"] .font-display {
+  font-family: "Amiri", "Cinzel", Georgia, serif;
+}
+
+[dir="rtl"] input[type="text"],
+[dir="rtl"] textarea {
+  text-align: right;
+}
+
+
 

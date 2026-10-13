@@ -118,3 +118,68 @@ export const COLLECTIONS_NAV: CollectionNavItem[] = [
     },
   },
 ];
+
+import type {LanguageCode} from './i18n';
+
+export const LOCALIZED_TITLES: Record<string, Record<LanguageCode, string>> = {
+  'handbag-clutch': {
+    EN: 'Clutches & Daily Pouches',
+    ID: 'Handbag & Clutch Pria',
+    AR: 'حقائب يد وكلاتش فاخرة',
+  },
+  'sling-bag': {
+    EN: 'Crossbody & Sling Bags',
+    ID: 'Tas Selempang & Sling Bag',
+    AR: 'حقائب كتف وكروس',
+  },
+  'dompet-wallet': {
+    EN: 'Wallets & Cardholders',
+    ID: 'Dompet Kulit & Card Holder',
+    AR: 'محافظ جلدية وحوامل بطاقات',
+  },
+  'aksesoris-kulit': {
+    EN: 'Leather Accessories & Care',
+    ID: 'Aksesoris & Perawatan Kulit',
+    AR: 'إكسسوارات وعناية بالجلد',
+  },
+  'ikat-pinggang-belt': {
+    EN: 'Full-Grain Leather Belts',
+    ID: 'Ikat Pinggang Kulit Asli',
+    AR: 'أحزمة جلد طبيعي فاخرة',
+  },
+  'waist-bag': {
+    EN: 'Waist & Hip Packs',
+    ID: 'Tas Pinggang & Waist Bag',
+    AR: 'حقائب خصر أنيقة',
+  },
+  'laptop-sleeve': {
+    EN: 'Leather Laptop Sleeves',
+    ID: 'Sleeve & Tas Laptop Kulit',
+    AR: 'حافظات لابتوب جلدية',
+  },
+  'backpack-tas-ransel': {
+    EN: 'Backpacks & Rucksacks',
+    ID: 'Tas Ransel & Backpack Kulit',
+    AR: 'حقائب ظهر جلدية راقية',
+  },
+  'totebag': {
+    EN: 'Leather Totes & Carryalls',
+    ID: 'Tas Tote Kulit Asli',
+    AR: 'حقائب تسوق وتوت جلدية',
+  },
+  'layanan-kustom': {
+    EN: 'Bespoke Personalization',
+    ID: 'Layanan Grafir Laser Nama',
+    AR: 'خدمة نقش الاسم بالليزر',
+  },
+};
+
+export function getLocalizedCollectionsNav(
+  lang: LanguageCode = 'EN',
+): CollectionNavItem[] {
+  return COLLECTIONS_NAV.map((item) => ({
+    ...item,
+    title: LOCALIZED_TITLES[item.handle]?.[lang] || item.title,
+  }));
+}
+

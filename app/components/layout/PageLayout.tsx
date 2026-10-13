@@ -31,6 +31,8 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         onOpenCart={onOpenCart}
         onOpenSearch={onOpenSearch}
         onOpenMobileNav={() => setIsMobileNavOpen(true)}
+        country={country}
+        availableCountries={availableCountries}
       />
 
       <main className="flex-1 flex flex-col">{children}</main>

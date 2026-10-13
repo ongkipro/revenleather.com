@@ -8,6 +8,7 @@ interface VariantSelectorProps {
   variants: VariantNode[];
   selectedVariant: VariantNode;
   onSelectVariant: (variant: VariantNode) => void;
+  labels?: {select: string; inStock: string; soldOut: string};
 }
 
 const COLOR_MAP: Record<string, {hex: string}> = {
@@ -28,6 +29,7 @@ export function VariantSelector({
   variants,
   selectedVariant,
   onSelectVariant,
+  labels = {select: 'Select Option', inStock: 'In Stock (Ready to Dispatch from Atelier)', soldOut: 'Currently Out of Stock'},
 }: VariantSelectorProps) {
   const hasMultipleVariants =
     variants.length > 1 &&
@@ -48,7 +50,7 @@ export function VariantSelector({
         <div>
           <div className="flex items-baseline gap-2 text-xs mb-2.5 select-none">
             <span className="text-neutral-400 font-mono uppercase tracking-[0.2em] text-[11px]">
-              Select Option:
+              {labels.select}:
             </span>
             <span className="font-serif text-sm font-medium text-text-primary tracking-tight">
               {selectedVariant.title}
@@ -102,12 +104,12 @@ export function VariantSelector({
         {selectedVariant.availableForSale ? (
           <div className="inline-flex items-center gap-2 text-xs font-mono text-neutral-600">
             <span className="w-1.5 h-1.5 rotate-45 bg-[#285437] shrink-0" />
-            <span>In Stock (Ready to Dispatch from Atelier)</span>
+            <span>{labels.inStock}</span>
           </div>
         ) : (
           <div className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400">
             <span className="w-1.5 h-1.5 rotate-45 bg-neutral-300 shrink-0" />
-            <span>Currently Out of Stock</span>
+            <span>{labels.soldOut}</span>
           </div>
         )}
       </div>

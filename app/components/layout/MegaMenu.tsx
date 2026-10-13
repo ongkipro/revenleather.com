@@ -1,7 +1,11 @@
 import React from 'react';
-import {Link, useLocation} from 'react-router';
+import {Link, useLocation, useRouteLoaderData} from 'react-router';
 import {ArrowRight, ShieldCheck, Truck, PenTool} from 'lucide-react';
-import {COLLECTIONS_NAV} from '~/lib/navigation';
+import {COLLECTIONS_NAV, getLocalizedCollectionsNav} from '~/lib/navigation';
+import {formatMoney} from '~/lib/currency';
+import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 export interface MegaMenuProps {
   isOpen: boolean;
@@ -12,10 +16,46 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
   const location = useLocation();
   const isHome = location.pathname === '/' || location.pathname === '';
 
+  const rootData = useRouteLoaderData('root') as any;
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage);
+  const localizedCollections = getLocalizedCollectionsNav(currentLanguage);
+
+  const FALLBACK_SPOTLIGHT_PRICES: Record<string, number> = {
+    USD: 122,
+    IDR: 1850000,
+    GBP: 98,
+    EUR: 112,
+    AUD: 188,
+    CAD: 165,
+    SGD: 165,
+    MYR: 560,
+    JPY: 18500,
+  };
+
+  const spotlight = rootData?.spotlightProduct;
+  const spotlightPrice = spotlight?.priceRange?.minVariantPrice?.amount;
+  const spotlightCurrency =
+    spotlight?.priceRange?.minVariantPrice?.currencyCode ||
+    rootData?.localization?.country?.currency?.isoCode ||
+    'USD';
+  const fallbackPrice =
+    FALLBACK_SPOTLIGHT_PRICES[spotlightCurrency.toUpperCase()] ?? 122;
+  const formattedSpotlightPrice = spotlightPrice
+    ? formatMoney(spotlightPrice, spotlightCurrency)
+    : formatMoney(fallbackPrice, spotlightCurrency);
+  const shippingThreshold = getMilestoneThresholds(spotlightCurrency).tier2Shipping;
+  const formattedShippingThreshold = formatMoney(shippingThreshold, spotlightCurrency);
+
   if (!isOpen) return null;
 
-  // Group collections logically for clean hierarchy
-  const bagCollections = COLLECTIONS_NAV.filter((c) =>
+  // Group collections logically for clean hierarchy using localized titles
+  const bagCollections = localizedCollections.filter((c) =>
     [
       'handbag-clutch',
       'sling-bag',
@@ -26,7 +66,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
     ].includes(c.handle),
   );
 
-  const accessoryCollections = COLLECTIONS_NAV.filter((c) =>
+  const accessoryCollections = localizedCollections.filter((c) =>
     ['dompet-wallet', 'ikat-pinggang-belt', 'aksesoris-kulit'].includes(c.handle),
   );
 
@@ -117,7 +157,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             onClick={onClose}
             className={`inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase font-semibold transition-all group ${theme.allLink}`}
           >
-            <span>View All Products</span>
+            <span>{currentLanguage === 'ID' ? 'Lihat Semua Produk' : currentLanguage === 'AR' ? 'عرض جميع المنتجات' : 'View All Products'}</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
           </Link>
         </div>
@@ -129,7 +169,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             <span
               className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block ${theme.headerText}`}
             >
-              01 • Bags &amp; Carry
+              {currentLanguage === 'ID' ? '01 • Tas & Ransel Pria' : currentLanguage === 'AR' ? '01 • حقائب رجالية فاخرة' : '01 • Bags & Carry'}
             </span>
             <ul className="space-y-2.5 text-sm">
               {bagCollections.map((col) => (
@@ -153,7 +193,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             <span
               className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block ${theme.headerText}`}
             >
-              02 • Wallets &amp; Small Goods
+              {currentLanguage === 'ID' ? '02 • Dompet & Aksesoris' : currentLanguage === 'AR' ? '02 • محافظ وإكسسوارات' : '02 • Wallets & Small Goods'}
             </span>
             <ul className="space-y-2.5 text-sm">
               {accessoryCollections.map((col) => (
@@ -176,7 +216,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
                   className={`group flex items-center py-1 transition-all ${theme.linkText}`}
                 >
                   <span className="group-hover:translate-x-1.5 transition-transform font-medium">
-                    Bespoke Laser Monogramming
+                    {t.nav.laserService}
                   </span>
                 </Link>
               </li>
@@ -188,7 +228,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             <span
               className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block ${theme.headerText}`}
             >
-              03 • Leather Heritage
+              {currentLanguage === 'ID' ? '03 • Pilihan Material Kulit' : currentLanguage === 'AR' ? '03 • أصالة الجلود الطبيعية' : '03 • Leather Heritage'}
             </span>
             <div className="space-y-2.5">
               {leatherSeries.map((item) => (
@@ -229,9 +269,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
               </div>
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-[10px] font-mono">
-                  <span className={theme.headerText}>Atelier Spotlight</span>
+                  <span className={theme.headerText}>{currentLanguage === 'ID' ? 'Karya Unggulan' : currentLanguage === 'AR' ? 'القطعة المميزة' : 'Atelier Spotlight'}</span>
                   <span className={`font-semibold font-mono ${theme.priceText}`}>
-                    $122
+                    {formattedSpotlightPrice}
                   </span>
                 </div>
                 <h4
@@ -240,7 +280,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
                   Osiris Leather Backpack
                 </h4>
                 <p className={`text-[11px] font-light line-clamp-2 ${theme.subtext}`}>
-                  Full-grain Crazy Horse leather with dedicated 15-inch laptop protection.
+                  {currentLanguage === 'ID' ? 'Kulit sapi Crazy Horse asli dengan kompartemen laptop 15 inci.' : currentLanguage === 'AR' ? 'جلد كريزي هورس طبيعي مع حماية مخصصة للابتوب 15 بوصة.' : 'Full-grain Crazy Horse leather with dedicated 15-inch laptop protection.'}
                 </p>
               </div>
             </Link>
@@ -254,17 +294,17 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
           <div className="flex flex-wrap items-center gap-6">
             <span className="flex items-center gap-2">
               <ShieldCheck className={`w-3.5 h-3.5 ${theme.iconAccent}`} />
-              <span>1-Year Craftsmanship Warranty</span>
+              <span>{t.nav.warranty}</span>
             </span>
             <span className="text-current/30 hidden sm:inline">•</span>
             <span className="flex items-center gap-2">
               <span className={`w-1.5 h-1.5 rotate-45 ${theme.dotAccent}`} />
-              <span>100% Full-Grain Cowhide</span>
+              <span>{currentLanguage === 'ID' ? '100% Kulit Sapi Asli' : currentLanguage === 'AR' ? 'جلد طبيعي 100%' : '100% Full-Grain Cowhide'}</span>
             </span>
             <span className="text-current/30 hidden sm:inline">•</span>
             <span className="flex items-center gap-2">
               <Truck className={`w-3.5 h-3.5 ${theme.iconAccent}`} />
-              <span>Free Worldwide Shipping Over $85</span>
+              <span>{currentLanguage === 'ID' ? `Gratis Pengiriman (Belanja ≥ ${formattedShippingThreshold})` : currentLanguage === 'AR' ? `شحن مجاني (للطلبات ≥ ${formattedShippingThreshold})` : `Free Worldwide Shipping Over ${formattedShippingThreshold}`}</span>
             </span>
           </div>
 
@@ -274,7 +314,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             className={`inline-flex items-center gap-1.5 font-medium transition-colors ${theme.headerText} hover:underline`}
           >
             <PenTool className="w-3.5 h-3.5" />
-            <span>Bespoke Laser Monogramming Service</span>
+            <span>{t.nav.laserService}</span>
           </Link>
         </div>
       </div>

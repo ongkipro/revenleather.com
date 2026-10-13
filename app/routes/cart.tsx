@@ -317,7 +317,11 @@ export default function CartRoute() {
               {/* LEFT COLUMN: Line Items & Notes (7 cols on lg) */}
               <div className="lg:col-span-7 space-y-8">
                 {/* Milestone Bar Free Gift & Shipping */}
-                <CartMilestoneBar subtotal={subtotalAmount} isDark={false} />
+                <CartMilestoneBar
+                  subtotal={subtotalAmount}
+                  currencyCode={currencyCode}
+                  isDark={false}
+                />
 
                 {/* Line Items List */}
                 <div className="space-y-1 divide-y divide-[#E8E2D8] border-y border-[#E8E2D8]">

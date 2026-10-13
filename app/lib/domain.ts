@@ -1,12 +1,16 @@
 /**
  * Domain constants and routing utilities for Reven Leather
- * Primary: revenleather.com
+ * Global/US: revenleather.com
+ * Indonesia: revenleather.id
  * Checkout: checkout.revenleather.com
  * Account: account.revenleather.com
  */
 
 export const PRIMARY_DOMAIN = 'revenleather.com';
 export const PRIMARY_URL = 'https://revenleather.com';
+
+export const ID_DOMAIN = 'revenleather.id';
+export const ID_URL = 'https://revenleather.id';
 
 export const CHECKOUT_DOMAIN = 'checkout.revenleather.com';
 export const CHECKOUT_URL = 'https://checkout.revenleather.com';
@@ -15,7 +19,76 @@ export const ACCOUNT_DOMAIN = 'account.revenleather.com';
 export const ACCOUNT_URL = 'https://account.revenleather.com';
 
 /**
- * Ensures checkout URLs route through the dedicated checkout.revenleather.com domain
+ * Resolves the authoritative base URL according to market domain architecture
+ */
+export function getBaseUrl(request?: Request | string, country?: string): string {
+  if (typeof request === 'string') {
+    try {
+      const url = new URL(request);
+      if (url.hostname.includes('localhost') || url.hostname.includes('127.0.0.1')) {
+        return url.origin;
+      }
+      if (url.hostname.endsWith('.id') || url.hostname.includes('revenleather.id')) {
+        return ID_URL;
+      }
+    } catch {
+      // ignore
+    }
+  } else if (request && 'url' in request) {
+    try {
+      const url = new URL(request.url);
+      if (url.hostname.includes('localhost') || url.hostname.includes('127.0.0.1')) {
+        return url.origin;
+      }
+      if (url.hostname.endsWith('.id') || url.hostname.includes('revenleather.id')) {
+        return ID_URL;
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  if (country && country.toUpperCase() === 'ID') {
+    return ID_URL;
+  }
+
+  return PRIMARY_URL;
+}
+
+/**
+ * Returns Google-compliant multi-market hreflang alternate link tags
+ */
+export function getHreflangLinks(pathname: string) {
+  const cleanPath = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  const pathWithoutSlash = cleanPath === '/' ? '' : cleanPath;
+
+  return [
+    {
+      tagName: 'link' as const,
+      rel: 'alternate',
+      hrefLang: 'id-ID',
+      href: `${ID_URL}${pathWithoutSlash}`,
+    },
+    {
+      tagName: 'link' as const,
+      rel: 'alternate',
+      hrefLang: 'en',
+      href: `${PRIMARY_URL}${pathWithoutSlash}`,
+    },
+    {
+      tagName: 'link' as const,
+      rel: 'alternate',
+      hrefLang: 'x-default',
+      href: `${PRIMARY_URL}${pathWithoutSlash}`,
+    },
+  ];
+}
+
+/**
+ * Ensures checkout URLs route through the dedicated checkout.revenleather.com domain.
+ * Shopify returns the market domain (revenleather.com / revenleather.id) as the
+ * checkout host, but both serve Hydrogen, so /cart/c/* there is a 404. Only the
+ * checkout subdomain reaches Shopify checkout (verified live for ID and US markets).
  */
 export function formatCheckoutUrl(rawCheckoutUrl?: string | null): string {
   if (!rawCheckoutUrl) return '';
@@ -37,3 +110,4 @@ export function getAccountUrl(path = ''): string {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   return `${ACCOUNT_URL}${cleanPath}`;
 }
+

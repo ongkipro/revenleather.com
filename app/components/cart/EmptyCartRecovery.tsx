@@ -16,6 +16,8 @@ interface EmptyCartRecoveryProps {
   onQuickAdd: (item: QuickAddItem) => void;
   isAdding?: boolean;
   isDark?: boolean;
+  currencyCode?: string;
+  recommendedProducts?: any[];
 }
 
 const CURATED_ACCESSORIES: QuickAddItem[] = [
@@ -42,11 +44,68 @@ const CURATED_ACCESSORIES: QuickAddItem[] = [
   },
 ];
 
+const FALLBACK_CURATED_PRICES: Record<string, Record<string, number>> = {
+  'saka-card-holder': {
+    USD: 27,
+    IDR: 410000,
+    GBP: 22,
+    EUR: 25,
+    AUD: 42,
+    CAD: 37,
+    SGD: 37,
+    MYR: 120,
+    JPY: 4100,
+  },
+  'batara-id-card': {
+    USD: 29,
+    IDR: 440000,
+    GBP: 24,
+    EUR: 27,
+    AUD: 45,
+    CAD: 40,
+    SGD: 40,
+    MYR: 130,
+    JPY: 4400,
+  },
+  'leather-balm': {
+    USD: 27,
+    IDR: 410000,
+    GBP: 22,
+    EUR: 25,
+    AUD: 42,
+    CAD: 37,
+    SGD: 37,
+    MYR: 120,
+    JPY: 4100,
+  },
+};
+
 export function EmptyCartRecovery({
   onQuickAdd,
   isAdding = false,
   isDark = false,
+  currencyCode = 'USD',
+  recommendedProducts,
 }: EmptyCartRecoveryProps) {
+  const displayItems: QuickAddItem[] = React.useMemo(() => {
+    if (recommendedProducts && recommendedProducts.length > 0) {
+      return recommendedProducts.slice(0, 3).map((p: any) => ({
+        title: (p.title || '').replace(/^Reven\s+/i, ''),
+        category: p.productType || 'Curated Leather Piece',
+        price: parseFloat(p.priceRange?.minVariantPrice?.amount || '0'),
+        handle: p.handle,
+        variantId: p.variants?.nodes?.[0]?.id || '',
+      }));
+    }
+    return CURATED_ACCESSORIES.map((item) => ({
+      ...item,
+      price:
+        FALLBACK_CURATED_PRICES[item.handle]?.[currencyCode.toUpperCase()] ??
+        FALLBACK_CURATED_PRICES[item.handle]?.USD ??
+        item.price,
+    }));
+  }, [recommendedProducts, currencyCode]);
+
   return (
     <div className="py-6 px-2 text-center">
       {/* Empty State Hero */}
@@ -85,7 +144,7 @@ export function EmptyCartRecovery({
           <span>Curated Leather Essentials (Quick Add):</span>
         </div>
 
-        {CURATED_ACCESSORIES.map((item) => (
+        {displayItems.map((item) => (
           <div
             key={item.handle}
             className={`flex items-center justify-between p-3 rounded-none border transition-colors ${
@@ -114,7 +173,7 @@ export function EmptyCartRecovery({
                   isDark ? 'text-white' : 'text-text-primary'
                 }`}
               >
-                {formatMoney(item.price, 'USD')}
+                {formatMoney(item.price, currencyCode)}
               </span>
             </div>
 

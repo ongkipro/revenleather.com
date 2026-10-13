@@ -1,20 +1,36 @@
 import React, {useState, useMemo} from 'react';
-import type {MetaFunction} from 'react-router';
-import {Link} from 'react-router';
+import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
+import {Link, useRouteLoaderData, useLoaderData} from 'react-router';
 import {ArrowRight, ShieldCheck, Award, PenTool, Truck, Sparkles} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';
+import {formatMoney} from '~/lib/currency';
+import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {getOptimizedShopifyImage} from '~/lib/images';
+import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
-export const meta: MetaFunction = () => {
-  const title = 'Curated Leather Collections - Reven Leather';
-  const description =
-    'Explore the complete curation of handcrafted 100% full-grain leather goods by Reven Leather artisans: clutches, crossbodies, wallets, backpacks, and accessories. 1-year warranty.';
-  const canonicalUrl = 'https://revenleather.com/collections';
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isAR = data?.locale?.language === 'AR';
+
+  const title = isID
+    ? 'Koleksi Produk Kulit Asli - Reven Leather'
+    : isAR
+      ? 'تشكيلات الجلد الفاخر - ريفين ليزر'
+      : 'Curated Leather Collections - Reven Leather';
+
+  const description = isID
+    ? 'Jelajahi koleksi lengkap tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain karya pengrajin Reven Leather. Garansi resmi 1 tahun.'
+    : isAR
+      ? 'استكشف التشكيلة الكاملة من المنتجات الجلدية الفاخرة المصنوعة يدوياً من الجلد الطبيعي 100% مع ضمان رسمي لمدة عام.'
+      : 'Explore the complete curation of handcrafted 100% full-grain leather goods by Reven Leather artisans: clutches, crossbodies, wallets, backpacks, and accessories. 1-year warranty.';
+
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const canonicalUrl = `${baseUrl}/collections`;
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
 
@@ -22,6 +38,7 @@ export const meta: MetaFunction = () => {
     {title},
     {name: 'description', content: description},
     {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    ...getHreflangLinks('/collections'),
     {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
@@ -29,7 +46,7 @@ export const meta: MetaFunction = () => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'en_US'},
+    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -39,14 +56,30 @@ export const meta: MetaFunction = () => {
   ];
 };
 
-export function loader() {
+export function loader({context}: LoaderFunctionArgs) {
   return {
     collections: COLLECTIONS_NAV,
+    locale: context.storefront.i18n,
   };
 }
 
 export default function CollectionsIndexRoute() {
+  const {locale} = useLoaderData<typeof loader>();
   const [activeTab, setActiveTab] = useState<'all' | 'bags' | 'accessories'>('all');
+  const baseUrl = getBaseUrl(undefined, locale?.country);
+
+  const rootData = useRouteLoaderData('root') as {
+    localization?: {
+      country?: {
+        currency?: {
+          isoCode?: string;
+        };
+      };
+    } | null;
+  } | undefined;
+  const currencyCode = rootData?.localization?.country?.currency?.isoCode || 'USD';
+  const shippingThreshold = getMilestoneThresholds(currencyCode).tier2Shipping;
+  const formattedShippingThreshold = formatMoney(shippingThreshold, currencyCode);
 
   const filteredCollections = useMemo(() => {
     if (activeTab === 'bags') {
@@ -70,18 +103,18 @@ export default function CollectionsIndexRoute() {
   }, [activeTab]);
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: 'https://revenleather.com'},
-    {name: 'Collections', url: 'https://revenleather.com/collections'},
+    {name: 'Home', url: baseUrl},
+    {name: 'Collections', url: `${baseUrl}/collections`},
   ]);
 
   const collectionSchema = generateCollectionPageSchema({
     name: 'Curated Leather Collections - Reven Leather',
     description:
       'The complete collection of 100% full-grain cowhide leather goods handcrafted by Reven Leather artisans.',
-    url: 'https://revenleather.com/collections',
+    url: `${baseUrl}/collections`,
     products: COLLECTIONS_NAV.map((c) => ({
       name: c.title,
-      url: `https://revenleather.com/collections/${c.handle}`,
+      url: `${baseUrl}/collections/${c.handle}`,
       image: c.image,
     })),
   });
@@ -262,7 +295,7 @@ export default function CollectionsIndexRoute() {
             <div className="flex flex-col items-center">
               <Truck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Free Shipping Over $85
+                Free Shipping Over {formattedShippingThreshold}
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
                 Worldwide express door-to-door delivery

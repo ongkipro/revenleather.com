@@ -21,12 +21,12 @@ export interface OrganizationSchema {
   sameAs?: string[];
 }
 
-export function generateOrganizationSchema(): OrganizationSchema {
+export function generateOrganizationSchema(baseUrl = 'https://revenleather.com'): OrganizationSchema {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Reven Leather',
-    url: 'https://revenleather.com',
+    url: baseUrl,
     logo: 'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png',
     description:
       'Handcrafted 100% full-grain cowhide leather bags, wallets, and accessories backed by a 1-year master craftsman warranty.',
@@ -51,17 +51,17 @@ export function generateOrganizationSchema(): OrganizationSchema {
   };
 }
 
-export function generateWebSiteSchema() {
+export function generateWebSiteSchema(baseUrl = 'https://revenleather.com') {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Reven Leather',
-    url: 'https://revenleather.com',
+    url: baseUrl,
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: 'https://revenleather.com/search?q={search_term_string}',
+        urlTemplate: `${baseUrl}/search?q={search_term_string}`,
       },
       'query-input': 'required name=search_term_string',
     },

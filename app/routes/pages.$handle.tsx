@@ -26,6 +26,7 @@ import {
 import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
+import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
 const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
   'tentang-kami': 'about-us',
@@ -42,12 +43,15 @@ const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const handle = data?.handle || '';
+  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isAR = data?.locale?.language === 'AR';
   const rawTitle = data?.title || 'Page';
   const title = data?.seo?.title || `${rawTitle} - Reven Leather`;
   const description =
     data?.seo?.description ||
     'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.';
-  const canonicalUrl = `https://revenleather.com/pages/${handle}`;
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const canonicalUrl = `${baseUrl}/pages/${handle}`;
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
 
@@ -55,6 +59,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {title},
     {name: 'description', content: description},
     {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    ...getHreflangLinks(`/pages/${handle}`),
     {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
@@ -62,7 +67,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'en_US'},
+    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -191,11 +196,12 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     };
   }
 
-  return {title, body, handle, seo};
+  return {title, body, handle, seo, locale: storefront.i18n};
 }
 
 export default function PageRoute() {
-  const {title, body, handle, seo} = useLoaderData<typeof loader>();
+  const {title, body, handle, seo, locale} = useLoaderData<typeof loader>();
+  const baseUrl = getBaseUrl(undefined, locale?.country);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const toggleFaq = (idx: number) => {
@@ -228,13 +234,13 @@ export default function PageRoute() {
   };
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: 'https://revenleather.com'},
-    {name: title, url: `https://revenleather.com/pages/${handle}`},
+    {name: 'Home', url: baseUrl},
+    {name: title, url: `${baseUrl}/pages/${handle}`},
   ]);
   const pageSchema = generateWebPageSchema({
     title,
     description: seo?.description || undefined,
-    url: `https://revenleather.com/pages/${handle}`,
+    url: `${baseUrl}/pages/${handle}`,
   });
 
   return (

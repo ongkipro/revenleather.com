@@ -6,6 +6,7 @@ import {ShieldCheck} from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
+import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
 const LEGACY_POLICY_REDIRECTS: Record<string, string> = {
   'kebijakan-privasi': 'privacy-policy',
@@ -17,12 +18,15 @@ const LEGACY_POLICY_REDIRECTS: Record<string, string> = {
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const handle = data?.handle || '';
+  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isAR = data?.locale?.language === 'AR';
   const rawTitle = data?.title || 'Policy';
   const title = `${rawTitle} - Reven Leather`;
   const description =
     data?.description ||
     'Official policies, 1-year craftsman warranty standards, and terms of service from Reven Leather.';
-  const canonicalUrl = `https://revenleather.com/policies/${handle}`;
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const canonicalUrl = `${baseUrl}/policies/${handle}`;
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
 
@@ -30,6 +34,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {title},
     {name: 'description', content: description},
     {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    ...getHreflangLinks(`/policies/${handle}`),
     {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
@@ -37,7 +42,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'en_US'},
+    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -216,20 +221,21 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     console.error(e);
   }
 
-  return {title, body, handle, description};
+  return {title, body, handle, description, locale: storefront.i18n};
 }
 
 export default function PolicyRoute() {
-  const {title, body, handle, description} = useLoaderData<typeof loader>();
+  const {title, body, handle, description, locale} = useLoaderData<typeof loader>();
+  const baseUrl = getBaseUrl(undefined, locale?.country);
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: 'https://revenleather.com'},
-    {name: title, url: `https://revenleather.com/policies/${handle}`},
+    {name: 'Home', url: baseUrl},
+    {name: title, url: `${baseUrl}/policies/${handle}`},
   ]);
   const pageSchema = generateWebPageSchema({
     title,
     description,
-    url: `https://revenleather.com/policies/${handle}`,
+    url: `${baseUrl}/policies/${handle}`,
   });
 
   return (

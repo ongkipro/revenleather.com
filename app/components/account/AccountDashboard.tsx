@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {
   Package,
   MapPin,
@@ -15,6 +16,7 @@ interface OrderMock {
   orderNumber: string;
   date: string;
   total: number;
+  currencyCode?: string;
   financialStatus: 'PAID' | 'PENDING';
   fulfillmentStatus: 'DELIVERED' | 'IN_TRANSIT' | 'PROCESSING';
   trackingNumber?: string;
@@ -70,6 +72,16 @@ const SAMPLE_ORDERS: OrderMock[] = [
 
 export function AccountDashboard() {
   const [activeTab, setActiveTab] = useState<'orders' | 'addresses' | 'warranty'>('orders');
+  const rootData = useRouteLoaderData('root') as {
+    localization?: {
+      country?: {
+        currency?: {
+          isoCode?: string;
+        };
+      };
+    } | null;
+  } | undefined;
+  const currencyCode = rootData?.localization?.country?.currency?.isoCode || 'USD';
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14 select-none">
@@ -218,7 +230,7 @@ export function AccountDashboard() {
                       )}
                     </div>
                     <span className="font-mono font-bold text-text-primary">
-                      {formatMoney(item.price, 'USD')}
+                      {formatMoney(item.price, order.currencyCode || currencyCode)}
                     </span>
                   </div>
                 ))}
@@ -232,7 +244,7 @@ export function AccountDashboard() {
                 <div className="text-right">
                   <span className="text-xs text-text-tertiary mr-2">Total Due:</span>
                   <span className="font-mono font-bold text-base text-accent-cognac">
-                    {formatMoney(order.total, 'USD')}
+                    {formatMoney(order.total, order.currencyCode || currencyCode)}
                   </span>
                 </div>
               </div>

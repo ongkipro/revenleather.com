@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import {Link, useLocation} from 'react-router';
+import {Link, useLocation, useRouteLoaderData} from 'react-router';
 import {
   X,
   ArrowRight,
@@ -8,8 +8,10 @@ import {
 } from 'lucide-react';
 import {ACCOUNT_URL} from '~/lib/domain';
 import {Drawer, DrawerContent} from '~/components/ui/Drawer';
-import {COLLECTIONS_NAV} from '~/lib/navigation';
+import {COLLECTIONS_NAV, getLocalizedCollectionsNav} from '~/lib/navigation';
 import {CountrySelector} from './CountrySelector';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 export interface MobileDrawerProps {
   isOpen: boolean;
@@ -26,6 +28,15 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
 }) => {
   const location = useLocation();
   const isHome = location.pathname === '/' || location.pathname === '';
+  const rootData = useRouteLoaderData('root') as any;
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage);
+  const localizedCollections = getLocalizedCollectionsNav(currentLanguage);
 
   // Automatically close drawer when route changes
   useEffect(() => {
@@ -139,7 +150,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
               className={`text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-50 ${theme.primaryLink}`}
             >
-              Home
+              {currentLanguage === 'ID' ? 'Beranda' : currentLanguage === 'AR' ? 'الرئيسية' : 'Home'}
             </Link>
 
             <Link
@@ -147,11 +158,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
               className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-100 ${theme.primaryLink}`}
             >
-              <span>All Collections</span>
+              <span>{t.nav.allCollections}</span>
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.pillBadge}`}
               >
-                Collections
+                {t.nav.collections}
               </span>
             </Link>
 
@@ -160,7 +171,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
               className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-125 ${theme.primaryLink}`}
             >
-              <span>All Products</span>
+              <span>{t.nav.archive}</span>
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.pillBadge}`}
               >
@@ -173,7 +184,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
               className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-150 ${theme.primaryLink}`}
             >
-              <span>Laser Monogramming</span>
+              <span>{t.nav.laserService}</span>
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.goldBadge}`}
               >
@@ -186,7 +197,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] pt-2 animate-mobile-reveal delay-200 ${theme.secondaryLink}`}
             >
-              Our Heritage &amp; Story
+              {t.nav.heritage}
             </Link>
 
             <Link
@@ -194,7 +205,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-250 ${theme.secondaryLink}`}
             >
-              Material &amp; Craftsmanship
+              {t.nav.craftsmanship}
             </Link>
 
             <Link
@@ -202,7 +213,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-300 ${theme.secondaryLink}`}
             >
-              Leather Care Guide
+              {t.nav.leatherCare}
             </Link>
 
             <Link
@@ -210,7 +221,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
               className={`text-xl sm:text-2xl font-serif font-light transition-all active:scale-[0.98] animate-mobile-reveal delay-300 ${theme.secondaryLink}`}
             >
-              1-Year Official Warranty
+              {t.nav.warranty}
             </Link>
           </nav>
 
@@ -220,19 +231,19 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               <span
                 className={`text-xs font-mono uppercase tracking-[0.3em] font-semibold ${theme.kicker}`}
               >
-                Product Collections
+                {t.nav.collections}
               </span>
               <Link
                 to="/collections/all"
                 onClick={onClose}
                 className={`text-xs font-mono tracking-wider uppercase transition-opacity hover:underline active:opacity-75 ${theme.secondaryLink}`}
               >
-                View All
+                {currentLanguage === 'ID' ? 'Lihat Semua' : currentLanguage === 'AR' ? 'عرض الكل' : 'View All'}
               </Link>
             </div>
 
             <div className="grid grid-cols-1 gap-y-3 sm:gap-y-4">
-              {COLLECTIONS_NAV.map((col) => (
+              {localizedCollections.map((col) => (
                 <Link
                   key={col.handle}
                   to={`/collections/${col.handle}`}
@@ -254,10 +265,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               <ShieldCheck className={`w-5 h-5 shrink-0 mt-0.5 ${theme.guaranteeIcon}`} />
               <div className="space-y-1">
                 <h4 className={`text-sm font-semibold tracking-wide ${theme.guaranteeTitle}`}>
-                  1-Year Master Craftsman Warranty
+                  {t.accordions.warrantyTitle}
                 </h4>
                 <p className={`text-xs font-light leading-relaxed ${theme.guaranteeDesc}`}>
-                  100% full-grain cowhide leather atelier. Complimentary stitching, zipper, and hardware repairs directly from our workshop.
+                  {t.accordions.defaultWarrantyText}
                 </p>
               </div>
             </div>
@@ -265,9 +276,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
 
           {/* Shipping Destination & Currency Selector */}
           <div className="pt-4 pb-6 border-t border-black/[0.08] dark:border-white/10 animate-mobile-reveal delay-250 flex items-center justify-between">
-            <span className={`text-xs font-mono ${theme.guaranteeDesc}`}>Shipping To:</span>
+            <span className={`text-xs font-mono ${theme.guaranteeDesc}`}>Localization:</span>
             <CountrySelector
               currentCountry={country}
+              currentLanguage={currentLanguage}
               availableCountries={availableCountries}
               isDark={isHome}
             />

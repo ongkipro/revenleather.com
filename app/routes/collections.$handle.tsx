@@ -12,6 +12,9 @@ import type {ProductCardFragment} from 'storefrontapi.generated';
 import {ShieldCheck, Truck, PenTool, Award} from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
+import {formatMoney} from '~/lib/currency';
+import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.collection && !data?.isAllProducts) {
@@ -22,6 +25,8 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     ];
   }
 
+  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isAR = data?.locale?.language === 'AR';
   const rawTitle = data.collection?.title || (data.isAllProducts ? 'All Products' : 'Collections');
   const cleanTitle = rawTitle.replace(/^Reven\s+/i, '');
   const seoTitle =
@@ -32,7 +37,8 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     data.collection?.description ||
     `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`;
 
-  const canonicalUrl = `https://revenleather.com/collections/${data.handle}`;
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const canonicalUrl = `${baseUrl}/collections/${data.handle}`;
   const ogImage =
     data.collection?.image?.url ||
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
@@ -41,6 +47,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {title: seoTitle},
     {name: 'description', content: seoDesc},
     {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    ...getHreflangLinks(`/collections/${data.handle}`),
     {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:title', content: seoTitle},
     {property: 'og:description', content: seoDesc},
@@ -48,7 +55,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'en_US'},
+    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: seoTitle},
     {name: 'twitter:description', content: seoDesc},
@@ -160,6 +167,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     curatedTitle: curatedMeta?.title,
     curatedDescription: curatedMeta?.description,
     curatedCount: curatedMeta?.count || products.length,
+    locale: storefront.i18n,
   };
 }
 
@@ -172,11 +180,14 @@ export default function CollectionRoute() {
     curatedTitle,
     curatedDescription,
     curatedCount,
+    locale,
   } = useLoaderData<typeof loader>();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
   const currencyCode = products[0]?.priceRange?.minVariantPrice?.currencyCode || 'USD';
+  const shippingThreshold = getMilestoneThresholds(currencyCode).tier2Shipping;
+  const formattedShippingThreshold = formatMoney(shippingThreshold, currencyCode);
 
   // Compute dynamic price range bounds from loaded products
   const {minPriceBound, maxPriceBound} = React.useMemo(() => {
@@ -387,13 +398,15 @@ export default function CollectionRoute() {
     collection?.description ||
     'Handcrafted from 100% genuine full-grain cowhide leather by master artisans.';
 
+  const baseUrl = getBaseUrl(undefined, locale?.country);
+
   const collectionSchema = generateCollectionPageSchema({
     name: displayTitle,
     description: displayDescription,
-    url: `https://revenleather.com/collections/${handle}`,
+    url: `${baseUrl}/collections/${handle}`,
     products: products.slice(0, 16).map((p) => ({
       name: p.title.replace(/^Reven\s+/i, ''),
-      url: `https://revenleather.com/products/${p.handle}`,
+      url: `${baseUrl}/products/${p.handle}`,
       image: p.featuredImage?.url || undefined,
       price: p.priceRange?.minVariantPrice?.amount
         ? parseFloat(p.priceRange.minVariantPrice.amount)
@@ -402,9 +415,9 @@ export default function CollectionRoute() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: 'https://revenleather.com'},
-    {name: 'Collections', url: 'https://revenleather.com/collections'},
-    {name: displayTitle, url: `https://revenleather.com/collections/${handle}`},
+    {name: 'Home', url: baseUrl},
+    {name: 'Collections', url: `${baseUrl}/collections`},
+    {name: displayTitle, url: `${baseUrl}/collections/${handle}`},
   ]);
 
   return (
@@ -479,7 +492,7 @@ export default function CollectionRoute() {
             <div className="flex flex-col items-center">
               <Truck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
               <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Free Shipping Over $85
+                Free Shipping Over {formattedShippingThreshold}
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
                 Worldwide express door-to-door delivery

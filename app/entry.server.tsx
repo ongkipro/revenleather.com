@@ -45,6 +45,8 @@ export default async function handleRequest(
       'https://euzdfv-ur.myshopify.com',
       'https://revenleather.com',
       'https://*.revenleather.com',
+      'https://revenleather.id',
+      'https://*.revenleather.id',
       'https://checkout.revenleather.com',
       'https://account.revenleather.com',
     ],

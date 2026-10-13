@@ -3,6 +3,8 @@ import {Button} from '~/components/ui/Button';
 import {formatMoney} from '~/lib/currency';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import {ShoppingBag} from 'lucide-react';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 type VariantNode = NonNullable<ProductCardFragment['variants']>['nodes'][number];
@@ -19,6 +21,7 @@ interface StickyMobileBuyBarProps {
   isVisible: boolean;
   onAddToCart: () => void;
   isLoading?: boolean;
+  language?: LanguageCode;
 }
 
 export function StickyMobileBuyBar({
@@ -27,8 +30,10 @@ export function StickyMobileBuyBar({
   isVisible,
   onAddToCart,
   isLoading = false,
+  language = 'EN',
 }: StickyMobileBuyBarProps) {
   if (!isVisible) return null;
+  const t = getTranslations(language).product;
 
   const priceAmount = parseFloat(selectedVariant.price.amount);
   const currencyCode = selectedVariant.price.currencyCode || 'USD';
@@ -80,7 +85,7 @@ export function StickyMobileBuyBar({
           className="rounded-none px-5 h-11 shrink-0 bg-[#1A1614] hover:bg-[#8F4820] text-white font-mono tracking-[0.2em] text-[11px] uppercase transition-colors shadow-xs active:scale-[0.98]"
         >
           <ShoppingBag className="w-3.5 h-3.5 mr-1.5 text-[#C29B4A]" />
-          <span>{isAvailable ? 'Add to Bag' : 'Sold Out'}</span>
+          <span>{isAvailable ? (isLoading ? t.addingToBag : t.addToBag) : t.soldOut}</span>
         </Button>
       </div>
     </div>

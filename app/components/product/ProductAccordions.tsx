@@ -14,17 +14,22 @@ import {
   Box,
 } from 'lucide-react';
 import {parseProductDescription} from '~/lib/productDescriptionParser';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 interface ProductAccordionsProps {
   productTitle?: string;
   descriptionHtml?: string;
+  language?: LanguageCode;
 }
 
 export function ProductAccordions({
   productTitle,
   descriptionHtml,
+  language = 'EN',
 }: ProductAccordionsProps) {
   const parsed = parseProductDescription(descriptionHtml);
+  const t = getTranslations(language).accordions;
 
   return (
     <div className="w-full mt-2">
@@ -44,7 +49,7 @@ export function ProductAccordions({
               <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
                 <span className="flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-accent-cognac" />
-                  Material &amp; Specifications
+                  {t.specsTitle}
                 </span>
               </AccordionTrigger>
               <AccordionContent className="pt-1 pb-4">
@@ -76,7 +81,7 @@ export function ProductAccordions({
               <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
                 <span className="flex items-center gap-2">
                   <ListOrdered className="w-4 h-4 text-accent-cognac" />
-                  Key Architectural Features
+                  {t.featuresTitle}
                 </span>
               </AccordionTrigger>
               <AccordionContent className="pt-1 pb-4 space-y-3 text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -105,14 +110,14 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <Box className="w-4 h-4 text-accent-cognac" />
-                Packaging &amp; 1-Year Warranty
+                {t.packagingTitle}
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-1 pb-4 space-y-4 text-xs sm:text-sm text-text-secondary leading-relaxed">
               {parsed.packageItems.length > 0 && (
                 <div>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block mb-2">
-                    Unboxing Inclusions:
+                    {t.unboxingLabel}
                   </span>
                   <ul className="space-y-1.5 pl-0 list-none">
                     {parsed.packageItems.map((pkg, idx) => (
@@ -127,11 +132,10 @@ export function ProductAccordions({
 
               <div className="pt-3 border-t border-neutral-200/60">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block mb-1">
-                  Official Warranty Coverage:
+                  {t.warrantyCoverageLabel}
                 </span>
                 <p className="text-text-primary">
-                  {parsed.warrantyText ||
-                    'Every piece from Reven Leather is protected by an official 1-Year Global Warranty covering leather grain integrity, seam stitching, and zipper mechanisms. Crafted to endure a lifetime of daily carry.'}
+                  {parsed.warrantyText || t.defaultWarrantyText}
                 </p>
               </div>
             </AccordionContent>
@@ -142,18 +146,16 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-accent-cognac" />
-                Leather Care &amp; Preservation Guide
+                {t.careTitle}
               </span>
             </AccordionTrigger>
             <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2 pt-1 pb-4 leading-relaxed">
-              <p>
-                Natural full-grain cowhide develops a rich, personal <em>patina</em> over time. Follow these recommendations to maintain its suppleness and luster:
-              </p>
+              <p>{t.careIntro}</p>
               <ul className="space-y-1.5 list-disc pl-4 text-xs">
-                <li>Dust regularly with a dry microfiber cloth or soft horsehair brush.</li>
-                <li>Apply natural leather balm or beeswax conditioner every 2–3 months to replenish essential hide moisture.</li>
-                <li>If exposed to water, blot gently with a dry cotton cloth and let air-dry naturally away from direct heaters or intense sunlight.</li>
-                <li>Store in a cool, ventilated room using the provided breathable cotton dust bag.</li>
+                <li>{t.careTip1}</li>
+                <li>{t.careTip2}</li>
+                <li>{t.careTip3}</li>
+                <li>{t.careTip4}</li>
               </ul>
             </AccordionContent>
           </AccordionItem>
@@ -173,7 +175,7 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-accent-cognac" />
-                Product Description &amp; Specifications
+                {t.fallbackDescriptionTitle}
               </span>
             </AccordionTrigger>
             <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-3 pt-1 pb-4 leading-relaxed">
@@ -203,24 +205,13 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-accent-cognac" />
-                Packaging &amp; 1-Year Warranty
+                {t.packagingTitle}
               </span>
             </AccordionTrigger>
             <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2.5 pt-1 pb-4">
-              <ul className="space-y-2 list-none pl-0">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Unboxing Package:</strong> 1x Authentic Reven Leather item, 1x Luxury Rigid Hardbox, 1x Official Warranty Card, 1x Breathable Dust Bag.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
-                  <span>
-                    <strong>1-Year Warranty:</strong> Complimentary repair service for stitching, zippers, and solid alloy hardware components.
-                  </span>
-                </li>
-              </ul>
+              <p className="text-text-primary text-xs leading-relaxed">
+                {t.defaultWarrantyText}
+              </p>
             </AccordionContent>
           </AccordionItem>
 
@@ -228,13 +219,17 @@ export function ProductAccordions({
             <AccordionTrigger className="text-sm font-semibold text-text-primary py-3.5 hover:no-underline">
               <span className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-accent-cognac" />
-                Leather Care &amp; Preservation Guide
+                {t.careTitle}
               </span>
             </AccordionTrigger>
             <AccordionContent className="text-xs sm:text-sm text-text-secondary space-y-2 pt-1 pb-4 leading-relaxed">
-              <p>
-                Natural cowhide forms a personal, lustrous patina with wear. Clean periodically with a soft dry cloth and condition with natural leather balm every 2–3 months.
-              </p>
+              <p>{t.careIntro}</p>
+              <ul className="space-y-1.5 list-disc pl-4 text-xs">
+                <li>{t.careTip1}</li>
+                <li>{t.careTip2}</li>
+                <li>{t.careTip3}</li>
+                <li>{t.careTip4}</li>
+              </ul>
             </AccordionContent>
           </AccordionItem>
         </Accordion>

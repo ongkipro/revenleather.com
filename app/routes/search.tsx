@@ -6,16 +6,32 @@ import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {ProductGrid} from '~/components/collection/ProductGrid';
 import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
+import {getBaseUrl} from '~/lib/domain';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const searchTerm = data?.searchTerm || '';
+  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isAR = data?.locale?.language === 'AR';
+
   const title = searchTerm
-    ? `Search: "${searchTerm}" - Reven Leather`
-    : 'Search Handcrafted Leather Goods - Reven Leather';
-  const description =
-    'Search and discover our curated collection of handcrafted full-grain leather bags, wallets, and accessories from Reven Leather.';
-  const canonicalUrl = 'https://revenleather.com/search';
+    ? isID
+      ? `Pencarian: "${searchTerm}" - Reven Leather`
+      : isAR
+        ? `البحث: "${searchTerm}" - ريفين ليزر`
+        : `Search: "${searchTerm}" - Reven Leather`
+    : isID
+      ? 'Cari Produk Kulit Asli - Reven Leather'
+      : isAR
+        ? 'البحث في المنتجات الجلدية الفاخرة - ريفين ليزر'
+        : 'Search Handcrafted Leather Goods - Reven Leather';
+
+  const description = isID
+    ? 'Cari dan temukan koleksi pilihan tas, dompet, dan aksesoris kulit sapi asli 100% full-grain dari Reven Leather.'
+    : 'Search and discover our curated collection of handcrafted full-grain leather bags, wallets, and accessories from Reven Leather.';
+
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const canonicalUrl = `${baseUrl}/search`;
 
   return [
     {title},
@@ -26,7 +42,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:description', content: description},
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: canonicalUrl},
-    {property: 'og:locale', content: 'en_US'},
+    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -70,7 +86,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     }
   }
 
-  return {searchTerm: q, products};
+  return {searchTerm: q, products, locale: storefront.i18n};
 }
 
 export default function SearchRoute() {

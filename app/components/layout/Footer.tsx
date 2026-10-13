@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Link} from 'react-router';
+import {Link, useRouteLoaderData} from 'react-router';
 import {
   MapPin,
   Clock,
@@ -10,80 +10,47 @@ import {
   ArrowRight,
 } from 'lucide-react';
 
-const COLLECTION_LINKS = [
-  {
-    to: '/collections',
-    label: 'All Collections',
-    isHighlight: true,
-  },
-  {
-    to: '/collections/all',
-    label: 'All Products Archive',
-    isHighlight: true,
-  },
-  {
-    to: '/collections/handbag-clutch',
-    label: 'Clutches & Daily Pouches',
-  },
-  {
-    to: '/collections/sling-bag',
-    label: 'Crossbody & Sling Bags',
-  },
-  {
-    to: '/collections/dompet-wallet',
-    label: 'Wallets & Cardholders',
-  },
-  {
-    to: '/collections/ikat-pinggang-belt',
-    label: 'Full-Grain Leather Belts',
-  },
-  {
-    to: '/collections/backpack-tas-ransel',
-    label: 'Backpacks & Rucksacks',
-  },
-  {
-    to: '/collections/laptop-sleeve',
-    label: 'Leather Laptop Sleeves',
-  },
-];
-
-const SERVICE_LINKS = [
-  {
-    to: '/pages/about-us',
-    label: 'About the Atelier',
-  },
-  {
-    to: '/pages/our-heritage',
-    label: 'Our Heritage & Story',
-  },
-  {
-    to: '/pages/materials-craftsmanship',
-    label: 'Materials & Craftsmanship',
-  },
-  {
-    to: '/pages/warranty',
-    label: '1-Year Official Warranty',
-  },
-  {
-    to: '/pages/leather-care',
-    label: 'Leather Care & Maintenance',
-  },
-  {
-    to: '/pages/contact-us',
-    label: 'Contact & Atelier Inquiries',
-  },
-  {
-    to: '/pages/bespoke-corporate',
-    label: 'Bespoke & Corporate Inquiries',
-  },
-  {
-    to: '/products/grafir-nama',
-    label: 'Laser Monogramming Service',
-    isHighlight: true,
-  },
-];
 
 import {CountrySelector} from './CountrySelector';
+import {LOCALIZED_TITLES} from '~/lib/navigation';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
+
+const FOOTER_EXTRA: Record<
+  LanguageCode,
+  {motto: string; intro: string; directions: string; channels: string; localization: string; delivery: string; payments: string}
+> = {
+  EN: {
+    motto: 'More Than Leather, It’s Character.',
+    intro:
+      'Handcrafted 100% full-grain Indonesian cowhide leather goods. Meticulously made by master artisans in Malang, East Java.',
+    directions: 'Get Directions on Google Maps',
+    channels: 'Official Channels:',
+    localization: 'Localization:',
+    delivery: 'Global Express Delivery',
+    payments: 'Shopify Payments Multi-Currency',
+  },
+  ID: {
+    motto: 'Lebih dari Sekadar Kulit, Ini Karakter.',
+    intro:
+      'Produk kulit sapi asli 100% full-grain buatan tangan pengrajin ahli di Malang, Jawa Timur.',
+    directions: 'Petunjuk Arah di Google Maps',
+    channels: 'Kanal Resmi:',
+    localization: 'Wilayah:',
+    delivery: 'Pengiriman ke Seluruh Indonesia',
+    payments: 'Pembayaran Aman dalam Rupiah',
+  },
+  AR: {
+    motto: 'أكثر من مجرد جلد، إنها شخصية.',
+    intro:
+      'منتجات جلدية مصنوعة يدوياً من جلد البقر الطبيعي الكامل 100% على أيدي حرفيين مهرة في مالانج، جاوة الشرقية.',
+    directions: 'الاتجاهات على خرائط Google',
+    channels: 'القنوات الرسمية:',
+    localization: 'المنطقة:',
+    delivery: 'شحن دولي سريع',
+    payments: 'الدفع بعملتك المحلية',
+  },
+};
 
 export interface FooterProps {
   country?: string;
@@ -94,10 +61,92 @@ export const Footer: React.FC<FooterProps> = ({
   country = 'US',
   availableCountries,
 }) => {
+  const rootData = useRouteLoaderData('root') as any;
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     collections: false,
     services: false,
   });
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage);
+  const fx = FOOTER_EXTRA[currentLanguage];
+
+  const collectionLinks = [
+    {
+      to: '/collections',
+      label: t.nav.allCollections,
+      isHighlight: true,
+    },
+    {
+      to: '/collections/all',
+      label: t.nav.archive,
+      isHighlight: true,
+    },
+    {
+      to: '/collections/handbag-clutch',
+      label: LOCALIZED_TITLES['handbag-clutch']?.[currentLanguage] || 'Clutches & Daily Pouches',
+    },
+    {
+      to: '/collections/sling-bag',
+      label: LOCALIZED_TITLES['sling-bag']?.[currentLanguage] || 'Crossbody & Sling Bags',
+    },
+    {
+      to: '/collections/dompet-wallet',
+      label: LOCALIZED_TITLES['dompet-wallet']?.[currentLanguage] || 'Wallets & Cardholders',
+    },
+    {
+      to: '/collections/ikat-pinggang-belt',
+      label: LOCALIZED_TITLES['ikat-pinggang-belt']?.[currentLanguage] || 'Full-Grain Leather Belts',
+    },
+    {
+      to: '/collections/backpack-tas-ransel',
+      label: LOCALIZED_TITLES['backpack-tas-ransel']?.[currentLanguage] || 'Backpacks & Rucksacks',
+    },
+    {
+      to: '/collections/laptop-sleeve',
+      label: LOCALIZED_TITLES['laptop-sleeve']?.[currentLanguage] || 'Leather Laptop Sleeves',
+    },
+  ];
+
+  const serviceLinks = [
+    {
+      to: '/pages/about-us',
+      label: currentLanguage === 'ID' ? 'Tentang Atelier' : currentLanguage === 'AR' ? 'عن الورشة الحرفية' : 'About the Atelier',
+    },
+    {
+      to: '/pages/our-heritage',
+      label: t.nav.heritage,
+    },
+    {
+      to: '/pages/materials-craftsmanship',
+      label: t.nav.craftsmanship,
+    },
+    {
+      to: '/pages/warranty',
+      label: t.nav.warranty,
+    },
+    {
+      to: '/pages/leather-care',
+      label: t.nav.leatherCare,
+    },
+    {
+      to: '/pages/contact-us',
+      label: t.nav.contact,
+    },
+    {
+      to: '/pages/bespoke-corporate',
+      label: currentLanguage === 'ID' ? 'Layanan Korporat & Kustom' : currentLanguage === 'AR' ? 'طلبات الشركات والطلبات الخاصة' : 'Bespoke & Corporate Inquiries',
+    },
+    {
+      to: '/products/grafir-nama',
+      label: t.nav.laserService,
+      isHighlight: true,
+    },
+  ];
 
   const toggleSection = (id: 'collections' | 'services') => {
     setOpenSections((prev) => ({
@@ -141,10 +190,10 @@ export const Footer: React.FC<FooterProps> = ({
               />
             </Link>
             <p className="text-sm md:text-xs text-[#C29B4A]/90 font-serif italic tracking-wide">
-              More Than Leather, It’s Character.
+              {fx.motto}
             </p>
             <p className="text-sm md:text-xs text-neutral-400 font-light leading-relaxed max-w-xs">
-              Handcrafted 100% full-grain Indonesian cowhide leather goods. Meticulously made by master artisans in Malang, East Java.
+              {fx.intro}
             </p>
           </div>
 
@@ -155,7 +204,7 @@ export const Footer: React.FC<FooterProps> = ({
                 CV Reven Kreatif Industri
               </h4>
               <p className="text-neutral-300 leading-relaxed text-sm md:text-xs">
-                Dedicated atelier for 100% authentic full-grain cowhide (Waxed Crazy Horse, Pull-Up, and Napa) backed by a 1-year global craftsmanship warranty.
+                {t.footer.heritageDescription}
               </p>
             </div>
 
@@ -165,7 +214,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <MapPin className="w-4 h-4 text-[#C29B4A] shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p className="leading-relaxed">
-                    Jl. Pahlawan I No. 90, Karangrejo, Bululawang, Malang Regency, East Java 65171, Indonesia
+                    {t.footer.addressLabel}
                   </p>
                   <a
                     href="https://maps.google.com/?q=CV+Reven+Kreatif+Industri+Bululawang+Malang"
@@ -173,7 +222,7 @@ export const Footer: React.FC<FooterProps> = ({
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm md:text-xs text-[#C29B4A] hover:text-[#E5BA82] transition-colors font-medium underline underline-offset-4"
                   >
-                    <span>Get Directions on Google Maps</span>
+                    <span>{fx.directions}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -182,14 +231,14 @@ export const Footer: React.FC<FooterProps> = ({
               {/* Operating Hours */}
               <div className="flex items-center gap-2.5 text-neutral-400 pt-1">
                 <Clock className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                <span>Monday – Saturday: 08:00 – 17:00 (GMT+7)</span>
+                <span>{t.footer.atelierHours}</span>
               </div>
             </div>
 
             {/* Social Media Links */}
             <div className="space-y-2 pt-1">
               <span className="text-xs md:text-[11px] font-mono tracking-wider uppercase text-neutral-400 block font-medium">
-                Official Channels:
+                {fx.channels}
               </span>
               <div className="flex flex-wrap items-center gap-5 text-neutral-300 text-sm md:text-xs">
                 <a
@@ -250,7 +299,7 @@ export const Footer: React.FC<FooterProps> = ({
                 aria-expanded={openSections.collections}
               >
                 <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
-                  Curated Collections
+                  {t.footer.curatedCollections}
                 </h4>
                 <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
                   {openSections.collections ? (
@@ -263,7 +312,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <div className={`${openSections.collections ? 'block' : 'hidden'} md:block pt-2 md:pt-0`}>
                 <ul className="space-y-2 md:space-y-2.5 text-base md:text-xs text-neutral-300 font-light">
-                  {COLLECTION_LINKS.map((item) => (
+                  {collectionLinks.map((item) => (
                     <li key={item.to} className="md:whitespace-nowrap leading-snug">
                       <Link
                         to={item.to}
@@ -293,7 +342,7 @@ export const Footer: React.FC<FooterProps> = ({
                 aria-expanded={openSections.services}
               >
                 <h4 className="font-serif text-xl md:text-base text-white font-medium tracking-wide">
-                  Atelier &amp; Services
+                  {t.footer.atelierServices}
                 </h4>
                 <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
                   {openSections.services ? (
@@ -306,7 +355,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <div className={`${openSections.services ? 'block' : 'hidden'} md:block pt-2 md:pt-0`}>
                 <ul className="space-y-2 md:space-y-2.5 text-base md:text-xs text-neutral-300 font-light">
-                  {SERVICE_LINKS.map((item) => (
+                  {serviceLinks.map((item) => (
                     <li key={item.to} className="md:whitespace-nowrap leading-snug">
                       <Link
                         to={item.to}
@@ -332,43 +381,44 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Localization & Global Commerce Banner */}
         <div className="pt-8 pb-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono text-neutral-400">Shipping To:</span>
+            <span className="text-xs font-mono text-neutral-400">{fx.localization}</span>
             <CountrySelector
               currentCountry={country}
+              currentLanguage={currentLanguage}
               availableCountries={availableCountries}
               isDark={true}
             />
           </div>
 
           <div className="flex items-center gap-4 text-xs font-mono text-neutral-400">
-            <span>Global Express Delivery</span>
+            <span>{fx.delivery}</span>
             <span className="text-neutral-700">•</span>
-            <span>Shopify Payments Multi-Currency</span>
+            <span>{fx.payments}</span>
           </div>
         </div>
 
         {/* Bottom Legal Policies & Copyright */}
         <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs md:text-xs text-neutral-400 font-light">
-          <p>© 2026 REVEN LEATHER. CV REVEN KREATIF INDUSTRI.</p>
+          <p>{t.footer.rightsReserved}</p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs md:text-[11px] text-neutral-400">
             <Link to="/policies/privacy-policy" className="hover:text-white transition-colors">
-              Privacy Policy
+              {t.footer.privacyPolicy}
             </Link>
             <span className="text-neutral-600">•</span>
             <Link to="/policies/terms-of-service" className="hover:text-white transition-colors">
-              Terms of Service
+              {t.footer.termsOfService}
             </Link>
             <span className="text-neutral-600">•</span>
             <Link to="/policies/refund-policy" className="hover:text-white transition-colors">
-              Refund &amp; Warranty Policy
+              {t.footer.warrantyPolicy}
             </Link>
             <span className="text-neutral-600">•</span>
             <Link to="/policies/shipping-policy" className="hover:text-white transition-colors">
-              Worldwide Shipping Policy
+              {t.footer.shippingPolicy}
             </Link>
           </div>
           <p className="font-mono text-xs md:text-[11px] text-neutral-500 uppercase tracking-wider">
-            Handcrafted Genuine Leather Goods
+            {t.footer.tagline}
           </p>
         </div>
       </div>

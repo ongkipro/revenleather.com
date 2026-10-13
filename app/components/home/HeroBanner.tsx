@@ -1,11 +1,57 @@
 import React, {useState, useRef} from 'react';
-import {Link} from 'react-router';
+import {Link, useRouteLoaderData} from 'react-router';
 import {ArrowRight, Play, Pause, ChevronDown} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
+import {formatMoney} from '~/lib/currency';
 
 export const HeroBanner: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const rootData = useRouteLoaderData('root') as {
+    spotlightProduct?: {
+      id: string;
+      title: string;
+      handle: string;
+      priceRange: {
+        minVariantPrice: {
+          amount: string;
+          currencyCode: string;
+        };
+      };
+    } | null;
+    localization?: {
+      country?: {
+        currency?: {
+          isoCode?: string;
+        };
+      };
+    } | null;
+  } | undefined;
+
+  const FALLBACK_SPOTLIGHT_PRICES: Record<string, number> = {
+    USD: 122,
+    IDR: 1850000,
+    GBP: 98,
+    EUR: 112,
+    AUD: 188,
+    CAD: 165,
+    SGD: 165,
+    MYR: 560,
+    JPY: 18500,
+  };
+
+  const spotlight = rootData?.spotlightProduct;
+  const spotlightPrice = spotlight?.priceRange?.minVariantPrice?.amount;
+  const spotlightCurrency =
+    spotlight?.priceRange?.minVariantPrice?.currencyCode ||
+    rootData?.localization?.country?.currency?.isoCode ||
+    'USD';
+  const fallbackPrice =
+    FALLBACK_SPOTLIGHT_PRICES[spotlightCurrency.toUpperCase()] ?? 122;
+  const formattedSpotlightPrice = spotlightPrice
+    ? formatMoney(spotlightPrice, spotlightCurrency)
+    : formatMoney(fallbackPrice, spotlightCurrency);
 
   const togglePlayback = () => {
     if (!videoRef.current) return;
@@ -113,7 +159,7 @@ export const HeroBanner: React.FC = () => {
               </span>
               <span className="text-white/20 text-[10px]">•</span>
               <span className="text-[11px] font-mono text-[#E5BA82] font-semibold">
-                $122.00
+                {formattedSpotlightPrice}
               </span>
             </div>
             <h4 className="font-serif text-sm font-normal text-[#F8F5F0] group-hover:text-[#E5BA82] transition-colors leading-tight">

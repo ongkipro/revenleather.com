@@ -1,8 +1,14 @@
 import React, {useState, useMemo} from 'react';
 import {useLocation, Form} from 'react-router';
 import * as Dialog from '@radix-ui/react-dialog';
-import {Globe, Search, Check, X, ChevronDown} from 'lucide-react';
-import {getCountryFlag, POPULAR_COUNTRIES} from '~/lib/i18n';
+import {Globe, Search, Check, X, ChevronDown, Languages} from 'lucide-react';
+import {
+  getCountryFlag,
+  POPULAR_COUNTRIES,
+  SUPPORTED_LANGUAGES,
+  type LanguageCode,
+} from '~/lib/i18n';
+import {getTranslations} from '~/lib/translations';
 
 export interface CountryOption {
   isoCode: string;
@@ -15,18 +21,22 @@ export interface CountryOption {
 
 export interface CountrySelectorProps {
   currentCountry?: string;
+  currentLanguage?: LanguageCode;
   availableCountries?: CountryOption[];
   isDark?: boolean;
 }
 
 export const CountrySelector: React.FC<CountrySelectorProps> = ({
   currentCountry = 'US',
+  currentLanguage = 'EN',
   availableCountries,
   isDark = true,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'market' | 'language'>('market');
   const [searchQuery, setSearchQuery] = useState('');
   const location = useLocation();
+  const tModal = getTranslations(currentLanguage).modal;
 
   // Combine Storefront API available countries with fallback metadata
   const countryList = useMemo(() => {
@@ -80,18 +90,20 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-none text-xs font-mono tracking-wider transition-all duration-200 cursor-pointer ${
+          className={`group inline-flex items-center gap-1.5 py-1 px-1 text-xs font-mono tracking-wider transition-colors duration-200 cursor-pointer select-none outline-none ${
             isDark
-              ? 'bg-white/5 border border-white/10 text-neutral-300 hover:text-white hover:border-[#C29B4A]/50 hover:bg-white/10'
-              : 'bg-black/5 border border-black/10 text-neutral-700 hover:text-black hover:border-black/30'
+              ? 'text-neutral-300 hover:text-white'
+              : 'text-neutral-700 hover:text-black'
           }`}
-          aria-label="Change destination country and currency"
+          aria-label="Change country and currency"
         >
-          <span className="text-sm leading-none">{activeCountry.flag}</span>
-          <span className="font-medium">
-            {activeCountry.isoCode} • {activeCountry.currencyCode} ({activeCountry.currencySymbol})
+          <span className="text-sm leading-none transition-transform duration-200 group-hover:scale-110">
+            {activeCountry.flag}
           </span>
-          <ChevronDown className="w-3.5 h-3.5 opacity-60 ml-0.5" />
+          <span className="font-medium text-xs tracking-wide">
+            {activeCountry.currencyCode}
+          </span>
+          <ChevronDown className="w-3 h-3 opacity-50 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all text-[#C29B4A]" />
         </button>
       </Dialog.Trigger>
 
@@ -103,95 +115,182 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
             <div>
               <Dialog.Title className="font-serif text-xl sm:text-2xl text-white font-medium flex items-center gap-2.5">
                 <Globe className="w-5 h-5 text-[#C29B4A]" />
-                Shipping Destination &amp; Currency
+                {tModal.title}
               </Dialog.Title>
               <Dialog.Description className="text-xs text-neutral-400 mt-1 font-light">
-                Prices and checkout currency adapt dynamically via Shopify Payments.
+                {tModal.subtitle}
               </Dialog.Description>
             </div>
             <Dialog.Close asChild>
               <button
                 type="button"
                 className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer"
-                aria-label="Close country selector dialog"
+                aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
               </button>
             </Dialog.Close>
           </div>
 
-          {/* Search Box */}
-          <div className="py-4">
-            <div className="relative">
-              <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search country, code, or currency (e.g. GB, Euro, Yen)..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 text-white placeholder-neutral-500 pl-10 pr-4 py-2.5 text-xs font-mono rounded-none focus:outline-none focus:border-[#C29B4A] transition-colors"
-              />
-            </div>
+          {/* Navigation Tabs */}
+          <div className="flex border-b border-white/10 mt-4 mb-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('market')}
+              className={`flex-1 pb-2.5 text-xs font-mono uppercase tracking-wider font-semibold border-b-2 transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                activeTab === 'market'
+                  ? 'border-[#C29B4A] text-[#C29B4A]'
+                  : 'border-transparent text-neutral-400 hover:text-white'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              {tModal.tabMarket}
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('language')}
+              className={`flex-1 pb-2.5 text-xs font-mono uppercase tracking-wider font-semibold border-b-2 transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                activeTab === 'language'
+                  ? 'border-[#C29B4A] text-[#C29B4A]'
+                  : 'border-transparent text-neutral-400 hover:text-white'
+              }`}
+            >
+              <Languages className="w-3.5 h-3.5" />
+              {tModal.tabLanguage}
+            </button>
           </div>
 
-          {/* Country Selection List */}
-          <div className="flex-1 overflow-y-auto pr-1 space-y-1 divide-y divide-white/5 max-h-[50vh] scrollbar-thin scrollbar-thumb-white/20">
-            {filteredCountries.length === 0 ? (
-              <div className="py-12 text-center text-xs text-neutral-500 font-mono">
-                No matching country found.
+          {/* TAB 1: MARKET & CURRENCY */}
+          {activeTab === 'market' && (
+            <>
+              {/* Search Box */}
+              <div className="py-3">
+                <div className="relative">
+                  <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder={tModal.searchPlaceholder}
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full bg-white/5 border border-white/10 text-white placeholder-neutral-500 pl-10 pr-4 py-2.5 text-xs font-mono rounded-none focus:outline-none focus:border-[#C29B4A] transition-colors"
+                  />
+                </div>
               </div>
-            ) : (
-              filteredCountries.map((c) => {
-                const isSelected = c.isoCode === activeCountry.isoCode;
-                return (
-                  <Form
-                    key={c.isoCode}
-                    method="POST"
-                    action="/api/country"
-                    onSubmit={() => setIsOpen(false)}
-                    className="w-full"
-                  >
-                    <input type="hidden" name="country" value={c.isoCode} />
-                    <input type="hidden" name="returnTo" value={currentPath} />
-                    <button
-                      type="submit"
-                      className={`w-full flex items-center justify-between px-3.5 py-3 text-left transition-colors cursor-pointer rounded-none group ${
-                        isSelected
-                          ? 'bg-[#C29B4A]/15 text-white'
-                          : 'hover:bg-white/5 text-neutral-300 hover:text-white'
-                      }`}
+
+              {/* Country Selection List */}
+              <div className="flex-1 overflow-y-auto pr-1 space-y-1 divide-y divide-white/5 max-h-[45vh] scrollbar-thin scrollbar-thumb-white/20">
+                {filteredCountries.length === 0 ? (
+                  <div className="py-12 text-center text-xs text-neutral-500 font-mono">
+                    {tModal.noResults}
+                  </div>
+                ) : (
+                  filteredCountries.map((c) => {
+                    const isSelected = c.isoCode === activeCountry.isoCode;
+                    return (
+                      <Form
+                        key={c.isoCode}
+                        method="POST"
+                        action="/api/country"
+                        onSubmit={() => setIsOpen(false)}
+                        className="w-full"
+                      >
+                        <input type="hidden" name="country" value={c.isoCode} />
+                        <input type="hidden" name="returnTo" value={currentPath} />
+                        <button
+                          type="submit"
+                          className={`w-full flex items-center justify-between px-3.5 py-3 text-left transition-colors cursor-pointer rounded-none group ${
+                            isSelected
+                              ? 'bg-[#C29B4A]/15 text-white'
+                              : 'hover:bg-white/5 text-neutral-300 hover:text-white'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="text-xl leading-none shrink-0">{c.flag}</span>
+                            <div className="min-w-0 truncate">
+                              <p className="text-sm font-medium tracking-wide truncate group-hover:text-[#E5BA82] transition-colors">
+                                {c.name}
+                              </p>
+                              <p className="text-[11px] font-mono text-neutral-400">
+                                {c.isoCode}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3 shrink-0 ml-4">
+                            <span className="font-mono text-xs text-neutral-300 font-medium">
+                              {c.currencyCode} ({c.currencySymbol})
+                            </span>
+                            {isSelected && (
+                              <Check className="w-4 h-4 text-[#C29B4A] shrink-0" />
+                            )}
+                          </div>
+                        </button>
+                      </Form>
+                    );
+                  })
+                )}
+              </div>
+            </>
+          )}
+
+          {/* TAB 2: STOREFRONT LANGUAGE */}
+          {activeTab === 'language' && (
+            <div className="py-4 space-y-3">
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Choose your preferred catalog and navigation language. Product titles, descriptions, and checkout details adapt automatically.
+              </p>
+
+              <div className="space-y-2 mt-4">
+                {SUPPORTED_LANGUAGES.map((lang) => {
+                  const isSelected = lang.code === currentLanguage;
+                  return (
+                    <Form
+                      key={lang.code}
+                      method="POST"
+                      action="/api/country"
+                      onSubmit={() => setIsOpen(false)}
+                      className="w-full"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="text-xl leading-none shrink-0">{c.flag}</span>
-                        <div className="min-w-0 truncate">
-                          <p className="text-sm font-medium tracking-wide truncate group-hover:text-[#E5BA82] transition-colors">
-                            {c.name}
-                          </p>
-                          <p className="text-[11px] font-mono text-neutral-400">
-                            {c.isoCode}
-                          </p>
+                      <input type="hidden" name="language" value={lang.code} />
+                      <input type="hidden" name="returnTo" value={currentPath} />
+                      <button
+                        type="submit"
+                        className={`w-full flex items-center justify-between p-4 border transition-all cursor-pointer rounded-none group ${
+                          isSelected
+                            ? 'bg-[#C29B4A]/15 border-[#C29B4A] text-white shadow-lg'
+                            : 'bg-white/5 border-white/10 text-neutral-300 hover:bg-white/10 hover:border-white/25 hover:text-white'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5">
+                          <span className="text-2xl leading-none">{lang.flag}</span>
+                          <div className="text-left">
+                            <p className="text-sm font-medium tracking-wide group-hover:text-[#E5BA82] transition-colors">
+                              {lang.localName}
+                            </p>
+                            <p className="text-[11px] font-mono text-neutral-400">
+                              {lang.name} ({lang.code}) • {lang.dir === 'rtl' ? 'RTL Layout' : 'Standard'}
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="flex items-center gap-3 shrink-0 ml-4">
-                        <span className="font-mono text-xs text-neutral-300 font-medium">
-                          {c.currencyCode} ({c.currencySymbol})
-                        </span>
                         {isSelected && (
-                          <Check className="w-4 h-4 text-[#C29B4A] stroke-[2.5]" />
+                          <div className="flex items-center gap-1.5 text-[#C29B4A] font-mono text-xs">
+                            <Check className="w-4 h-4" />
+                            <span>{tModal.active}</span>
+                          </div>
                         )}
-                      </div>
-                    </button>
-                  </Form>
-                );
-              })
-            )}
-          </div>
+                      </button>
+                    </Form>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
-          {/* Footer Note */}
-          <div className="pt-4 mt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-            <span>Powered by Shopify Payments</span>
-            <span>Worldwide Insured Delivery</span>
+          {/* Footer note */}
+          <div className="pt-4 mt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-neutral-500 font-mono">
+            <span>{tModal.poweredBy}</span>
+            <span>Real-time Multi-Currency &amp; I18n</span>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

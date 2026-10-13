@@ -1,5 +1,6 @@
 import type {LoaderFunctionArgs} from 'react-router';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
+import {getBaseUrl} from '~/lib/domain';
 
 const SITEMAP_QUERY = `#graphql
   query SitemapData($country: CountryCode, $language: LanguageCode)
@@ -21,12 +22,7 @@ interface SitemapEntry {
 }
 
 export async function loader({request, context}: LoaderFunctionArgs) {
-  const url = new URL(request.url);
-  const host = url.host;
-  const baseUrl =
-    host.includes('localhost') || host.includes('127.0.0.1')
-      ? url.origin
-      : 'https://revenleather.com';
+  const baseUrl = getBaseUrl(request);
 
   const {storefront} = context;
 

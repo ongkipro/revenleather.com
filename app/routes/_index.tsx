@@ -9,13 +9,26 @@ import {PatinaShowcase} from '~/components/home/PatinaShowcase';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateOrganizationSchema, generateWebSiteSchema} from '~/lib/seo';
+import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
-export const meta: MetaFunction = () => {
-  const title = 'Reven Leather - Handcrafted Full-Grain Leather Goods';
-  const description =
-    'Makers of handcrafted 100% full-grain cowhide leather bags, wallets, backpacks, and accessories. Built to endure with an official 1-year craftsman warranty. Free worldwide shipping over $85.';
-  const canonicalUrl = 'https://revenleather.com';
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isAR = data?.locale?.language === 'AR';
+
+  const title = isID
+    ? 'Reven Leather - Karya Kulit Sapi Asli Berkualitas Indonesia'
+    : isAR
+      ? 'ريفين ليزر - منتجات جلدية طبيعية يدوية الصنع'
+      : 'Reven Leather - Handcrafted Full-Grain Leather Goods';
+
+  const description = isID
+    ? 'Karya tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain buatan tangan pengrajin lokal Bululawang, Malang. Garansi resmi 1 tahun keaslian kulit dan jahitan.'
+    : isAR
+      ? 'صناع الحقائب والمحافظ والإكسسوارات الفاخرة من الجلد الطبيعي الأصلي 100%. ضمان الحرفي المعتمد لمدة عام كامل.'
+      : 'Makers of handcrafted 100% full-grain cowhide leather bags, wallets, backpacks, and accessories. Built to endure with an official 1-year craftsman warranty. Free worldwide shipping over $85.';
+
+  const canonicalUrl = getBaseUrl(undefined, data?.locale?.country);
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
 
@@ -23,6 +36,7 @@ export const meta: MetaFunction = () => {
     {title},
     {name: 'description', content: description},
     {tagName: 'link', rel: 'canonical', href: canonicalUrl},
+    ...getHreflangLinks('/'),
     {
       name: 'robots',
       content:
@@ -39,7 +53,7 @@ export const meta: MetaFunction = () => {
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: 'en_US'},
+    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -73,6 +87,7 @@ export async function loader({context}: LoaderFunctionArgs) {
 
   return {
     products: (data?.products?.nodes || []) as ProductCardFragment[],
+    locale: storefront.i18n,
   };
 }
 

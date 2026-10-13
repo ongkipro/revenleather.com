@@ -1,12 +1,36 @@
 import React from 'react';
 import {Check, Info} from 'lucide-react';
 import {formatMoney} from '~/lib/currency';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 interface LaserEngravingCustomizerProps {
   enabled: boolean;
   onToggle: (enabled: boolean) => void;
   engravedName: string;
   onNameChange: (name: string) => void;
+  currencyCode?: string;
+  language?: LanguageCode;
+}
+
+export const ENGRAVING_FEES: Record<string, number> = {
+  USD: 5,
+  IDR: 75000,
+  SAR: 20,
+  AED: 20,
+  GBP: 4,
+  EUR: 5,
+  AUD: 8,
+  CAD: 7,
+  SGD: 7,
+  MYR: 25,
+  JPY: 750,
+  CHF: 5,
+  NZD: 8,
+};
+
+export function getEngravingFee(currencyCode: string = 'USD'): number {
+  return ENGRAVING_FEES[currencyCode.toUpperCase()] ?? 5;
 }
 
 export const ENGRAVING_FEE = 5;
@@ -16,7 +40,10 @@ export function LaserEngravingCustomizer({
   onToggle,
   engravedName,
   onNameChange,
+  currencyCode = 'USD',
+  language = 'EN',
 }: LaserEngravingCustomizerProps) {
+  const t = getTranslations(language).product;
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     // Alphanumeric + spaces only, uppercase, max 15 characters
     const cleanValue = e.target.value
@@ -52,14 +79,14 @@ export function LaserEngravingCustomizer({
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-sm font-semibold text-text-primary">
-                Bespoke Laser Monogramming
+                {t.laserEngravingTitle}
               </span>
               <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
-                +{formatMoney(ENGRAVING_FEE, 'USD')}
+                +{formatMoney(getEngravingFee(currencyCode), currencyCode)}
               </span>
             </div>
             <p className="text-xs text-text-tertiary mt-0.5 font-light">
-              Personalize with custom initials or your name, precision laser-engraved permanently into the leather.
+              {t.laserEngravingSubtitle}
             </p>
           </div>
         </label>
@@ -74,7 +101,7 @@ export function LaserEngravingCustomizer({
                 htmlFor="engraving-name"
                 className="font-mono text-[11px] uppercase tracking-wider text-text-secondary"
               >
-                Enter Initials / Name (Max 15 Characters):
+                {t.laserEngravingInputLabel}
               </label>
               <span className="text-text-tertiary font-mono text-[11px]">
                 {engravedName.length}/15
@@ -87,14 +114,14 @@ export function LaserEngravingCustomizer({
                 type="text"
                 value={engravedName}
                 onChange={handleInputChange}
-                placeholder="E.G. ALEXANDER W."
+                placeholder={t.laserEngravingPlaceholder}
                 maxLength={15}
                 className="w-full uppercase font-mono tracking-widest px-4 py-2.5 rounded-none bg-white border border-neutral-300 text-text-primary text-xs focus:outline-none focus:border-accent-cognac transition-all placeholder:text-text-tertiary"
               />
             </div>
             <p className="text-[11px] text-text-tertiary mt-1.5 flex items-start gap-1.5 leading-relaxed">
               <Info className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
-              <span>Uppercase letters, numbers, and spaces. Permanently debossed by CNC laser into the hide.</span>
+              <span>{t.laserEngravingNote}</span>
             </p>
           </div>
 

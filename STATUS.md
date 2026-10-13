@@ -22,8 +22,13 @@
 | **Live Route Health** | HTTP 200 OK across Home, Collections, PDP, Blog, Pages | `curl -I https://revenleather.com/*` | 🟢 **PASS (HTTP 200)** |
 | **Structured Data** | Schema.org JSON-LD (Product, Article, Collection, Org) | Google Rich Results / Schema Validator | 🟢 **PASS (Valid)** |
 | **Title Conventions** | Pure hyphen `-` separator (`[Title] - Reven Leather`) | Automated route inspection | 🟢 **PASS (Zero pipes)** |
-| **Content Integrity** | Pure Markdown with zero raw HTML tags | Automated regex scan in `content/` | 🟢 **PASS (0 HTML tags)** |
-| **Git Remote Sync** | `main` branch pushed to `origin` | `git push origin main` | 🟢 **SYNCED (`e424dad`)** |
+| **Multi-Market i18n & Currency** | Adaptive locale resolution, localized navigation & Shopify Payments multi-currency | Live Storefront API query + edge header tests (`ID`, `US`, `AE`, `SA`) | 🟢 **PASS (IDR, USD, AED, SAR Adaptive)** |
+| **Dual Domain Architecture** | Indonesia: `revenleather.id` • Global: `revenleather.com` (both live on Oxygen) | SSR canonical + hreflang probe (`cf-ipcountry` ID/US), live `curl -I` of both domains | 🟢 **PASS (local SSR)** • production HTML **UNVERIFIED** until deploy |
+| **Checkout Handoff** | All markets hand off via `checkout.revenleather.com` | Live probe 2026-10-13: Shopify returns `revenleather.id`/`.com` `/cart/c/*` → **404** (Hydrogen); `checkout.revenleather.com` → 302 Shopify checkout (`en-id`, `en-us`) | 🟢 **PASS** (`formatCheckoutUrl` rewrites every market) |
+| **Locale Session** | Session stores explicit switcher choice only; no `Set-Cookie` on plain visits | `curl -D -` geo request (no cookie) vs `?country=id&lang=id` (cookie set) | 🟢 **PASS (local)** |
+| **Country Selector UI** | Minimal frameless Quiet Luxury trigger (`{flag} {currency}`) with subtle chevron | SSR markup only | 🟡 **UNVERIFIED in browser** |
+| **Homepage i18n** | Homepage body sections localized for ID/AR | SSR text scan | 🔴 **OPEN** — Hero, CollectionsGrid, ScrollingHeroImages, TrustBento, PatinaShowcase render English for all markets |
+| **Git Remote Sync** | `main` branch status | `git status` | 🟡 **Uncommitted local changes** (multi-market work) |
 
 ---
 
@@ -105,11 +110,15 @@
 - **Total Active Products**: 80 (Published to Headless channel)
 - **Total SKUs / Variants**: 209 (Synchronized with inventory)
 - **Total Curated Collections**: 10
-- **Total Educational Articles**: 20 (Published to "Jurnal" blog)
 - **Total Institutional Pages**: 9
-- **Total Optimized WebP Images**: 979+
 - **Inventory Policy**: ALL variants set to `CONTINUE` (continue selling when out of stock)
 - **Inventory Tracking**: ALL variants `tracked: true` with unique SKUs
+- **Original Price / Base Data Locations**:
+  - `data/reven_id_live_prices.json`: Live authoritative data scraped from `reven.id` (83 products, updated 2026-10-13, includes 3 new products & updated prices).
+  - `data/products.json` & `data/shopify_products.csv`: Clean normalized IDR catalog (80 products, 209 variants).
+  - `content/products/*.md` & `content/CATALOG.md`: Individual product markdown dossiers with frontmatter specs.
+  - `backup_shopify_live/data/products.json`: Snapshot of Shopify live store before USD quiet luxury migration.
+  - `data/transformed_catalog_preview.json`: Live USD quiet luxury catalog transformed via `scripts/transform_catalog_english_usd.py`.
 
 ---
 

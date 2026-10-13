@@ -9,6 +9,7 @@ import {
   Scripts,
   ScrollRestoration,
   useLoaderData,
+  useRouteLoaderData,
 } from 'react-router';
 import {useNonce} from '@shopify/hydrogen';
 import appStyles from '~/styles/app.css?url';
@@ -36,7 +37,7 @@ export function links() {
     {
       rel: 'preload',
       as: 'style',
-      href: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap',
     },
     {
       rel: 'preload',
@@ -73,6 +74,51 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
           isoCode
           name
           symbol
+        }
+      }
+    }
+    recommendedProducts: products(first: 6, sortKey: BEST_SELLING) {
+      nodes {
+        id
+        title
+        handle
+        vendor
+        productType
+        availableForSale
+        priceRange {
+          minVariantPrice {
+            amount
+            currencyCode
+          }
+        }
+        featuredImage {
+          id
+          url
+          altText
+          width
+          height
+        }
+        variants(first: 1) {
+          nodes {
+            id
+            title
+            availableForSale
+            price {
+              amount
+              currencyCode
+            }
+          }
+        }
+      }
+    }
+    spotlightProduct: product(handle: "osiris-backpack") {
+      id
+      title
+      handle
+      priceRange {
+        minVariantPrice {
+          amount
+          currencyCode
         }
       }
     }
@@ -120,15 +166,21 @@ export async function loader({context}: {context: any}) {
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
     cart: finalCart,
     country: storefront.i18n.country,
+    locale: storefront.i18n,
     localization: localizationData?.localization || null,
+    recommendedProducts: (localizationData?.recommendedProducts?.nodes || []) as any[],
+    spotlightProduct: localizationData?.spotlightProduct || null,
   };
 }
 
 export function Layout({children}: {children?: React.ReactNode}) {
   const nonce = useNonce();
+  const rootData = useRouteLoaderData<typeof loader>('root');
+  const lang = rootData?.locale?.language ? rootData.locale.language.toLowerCase() : 'en';
+  const dir = rootData?.locale?.dir || (lang === 'ar' ? 'rtl' : 'ltr');
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang={lang} dir={dir} className="scroll-smooth">
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -240,6 +292,7 @@ export default function App() {
         onOpenChange={setIsCartOpen}
         cart={activeCart}
         onCartChange={setActiveCart}
+        recommendedProducts={data?.recommendedProducts}
       />
       <SearchModal isOpen={isSearchOpen} onOpenChange={setIsSearchOpen} />
     </PageLayout>
