@@ -38,6 +38,22 @@ export const Header: React.FC<HeaderProps> = ({
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const tNav = getTranslations(currentLanguage).nav;
 
+  const adminLinks = ((rootData?.headerMenu || []) as {title: string; url?: string | null}[])
+    .map((item) => {
+      let path = '/';
+      try {
+        path = new URL(item.url || '/', 'https://revenleather.com').pathname.replace(/^\/(id|ar|en)(?=\/|$)/, '') || '/';
+      } catch {}
+      return {to: path, label: item.title};
+    })
+    .filter((l) => !l.to.startsWith('/collections') && l.to !== '/');
+  const navLinks = adminLinks.length
+    ? adminLinks
+    : [
+        {to: '/pages/materials-craftsmanship', label: tNav.craftsmanship},
+        {to: '/pages/our-heritage', label: tNav.heritage},
+      ];
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 25);
@@ -117,23 +133,17 @@ export const Header: React.FC<HeaderProps> = ({
                 />
               </button>
 
-              {/* 2. Craftsmanship */}
-              <Link
-                to="/pages/materials-craftsmanship"
-                onMouseEnter={() => setIsMegaMenuOpen(false)}
-                className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
-              >
-                {tNav.craftsmanship}
-              </Link>
-
-              {/* 3. Heritage */}
-              <Link
-                to="/pages/our-heritage"
-                onMouseEnter={() => setIsMegaMenuOpen(false)}
-                className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
-              >
-                {tNav.heritage}
-              </Link>
+              {/* 2+. Secondary links: Shopify Admin menu "hydrogen-header", coded fallback */}
+              {navLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onMouseEnter={() => setIsMegaMenuOpen(false)}
+                  className={`${navTextColor} transition-colors py-1 whitespace-nowrap`}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
           </div>
 

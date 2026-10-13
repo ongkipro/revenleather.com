@@ -77,6 +77,13 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
         }
       }
     }
+    headerMenu: menu(handle: "hydrogen-header") {
+      items {
+        id
+        title
+        url
+      }
+    }
     recommendedProducts: products(first: 6, sortKey: BEST_SELLING) {
       nodes {
         id
@@ -170,6 +177,7 @@ export async function loader({context}: {context: any}) {
     localization: localizationData?.localization || null,
     recommendedProducts: (localizationData?.recommendedProducts?.nodes || []) as any[],
     spotlightProduct: localizationData?.spotlightProduct || null,
+    headerMenu: localizationData?.headerMenu?.items || null,
   };
 }
 

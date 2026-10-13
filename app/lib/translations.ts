@@ -105,12 +105,12 @@ export interface StorefrontTranslations {
 export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
   EN: {
     nav: {
-      collections: 'Collections',
+      collections: 'Shop',
       allCollections: 'All Collections',
       archive: 'All Products Archive',
       atelier: 'The Atelier',
-      heritage: 'Our Heritage & Story',
-      craftsmanship: 'Materials & Craftsmanship',
+      heritage: 'Our Story',
+      craftsmanship: 'Craftsmanship',
       warranty: '1-Year Official Warranty',
       leatherCare: 'Leather Care & Maintenance',
       contact: 'Contact & Atelier Inquiries',
@@ -220,12 +220,12 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
 
   ID: {
     nav: {
-      collections: 'Koleksi Kulit',
+      collections: 'Koleksi',
       allCollections: 'Semua Koleksi',
       archive: 'Katalog Seluruh Produk',
       atelier: 'Tentang Atelier',
-      heritage: 'Sejarah & Dedikasi Kami',
-      craftsmanship: 'Material & Keahlian Pengrajin',
+      heritage: 'Kisah Kami',
+      craftsmanship: 'Keahlian',
       warranty: 'Garansi Resmi 1 Tahun',
       leatherCare: 'Panduan Perawatan Kulit Asli',
       contact: 'Kontak & Konsultasi Atelier',
@@ -335,12 +335,12 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
 
   AR: {
     nav: {
-      collections: 'التشكيلات الجلدية',
+      collections: 'المتجر',
       allCollections: 'جميع التشكيلات',
       archive: 'أرشيف جميع المنتجات',
       atelier: 'عن الورشة الحرفية',
-      heritage: 'تراثنا وقصتنا الحرفية',
-      craftsmanship: 'المواد ودقة الصنعة',
+      heritage: 'قصتنا',
+      craftsmanship: 'الحرفية',
       warranty: 'ضمان رسمي لمدة عام كامل',
       leatherCare: 'دليل العناية بالجلد الطبيعي',
       contact: 'تواصل مع الورشة الحرفية',

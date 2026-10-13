@@ -12,6 +12,15 @@ export default {
     executionContext: ExecutionContext,
   ): Promise<Response> {
     try {
+      // Shopify Markets emits language subfolders (/id/..., /ar/...) in menus, emails
+      // and feeds; this storefront resolves language via ?lang=, so normalize them.
+      const url = new URL(request.url);
+      const prefix = url.pathname.match(/^\/(id|ar|en)(?=\/|$)/i);
+      if (prefix) {
+        url.pathname = url.pathname.slice(prefix[0].length) || '/';
+        url.searchParams.set('lang', prefix[1].toLowerCase());
+        return Response.redirect(url.toString(), 301);
+      }
       const hydrogenContext = await createHydrogenRouterContext(
         request,
         env,
