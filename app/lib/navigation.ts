@@ -174,12 +174,66 @@ export const LOCALIZED_TITLES: Record<string, Record<LanguageCode, string>> = {
   },
 };
 
+export const LOCALIZED_DESCRIPTIONS: Record<string, Record<LanguageCode, string>> = {
+  'handbag-clutch': {
+    EN: "Handcrafted men's leather clutches, organizer pouches, and wristlets fashioned from 100% full-grain cowhide. Refined silhouettes engineered for cards, cash, tech essentials, and effortless daily carry.",
+    ID: 'Tas clutch, pouch organizer, dan wristlet kulit sapi asli 100% full-grain untuk pria. Siluet elegan yang dirancang untuk kartu, uang, gadget, dan kepraktisan harian.',
+    AR: 'حقائب يد ومحافظ منظمة وأساور معصم جلدية رجالية مصنوعة يدويًا من جلد البقر الأصلي بنسبة 100%. مصممة للبطاقات والأموال والأجهزة الأساسية.',
+  },
+  'sling-bag': {
+    EN: 'Versatile hands-free leather crossbody and sling bags built from rugged Crazy Horse and supple pull-up cowhide. Ergonomically shaped for daily commutes, travel, and urban exploration.',
+    ID: 'Tas selempang kulit hands-free serbaguna dari kulit Crazy Horse tangguh dan pull-up lentur. Desain ergonomis untuk komuter harian, traveling, dan aktivitas luar ruangan.',
+    AR: 'حقائب كتف جلدية متعددة الاستخدامات بدون استخدام اليدين مصنوعة من جلد كريزي هورس المتين وجلد بول أب المرن للتنقل اليومي والسفر.',
+  },
+  'dompet-wallet': {
+    EN: 'Slim bifold wallets, long breast wallets, and minimalist card cases handcrafted from premium full-grain leather. Compact profiles designed to age gracefully with daily use.',
+    ID: 'Dompet lipat bifold ramping, dompet panjang, dan wadah kartu minimalis dari kulit sapi full-grain terbaik. Desain kompak yang kian menawan seiring pemakaian harian.',
+    AR: 'محافظ ثنائية الطي رفيعة ومحافظ طويلة وحوامل بطاقات بسيطة مصنوعة يدويًا من أجود أنواع الجلد الطبيعي.',
+  },
+  'aksesoris-kulit': {
+    EN: 'Artisanal leather essentials including key organizers, tech accessories, natural leather conditioning balms, and handcrafted small goods designed to complement your carry.',
+    ID: 'Koleksi esensial kulit artisanal meliputi gantungan kunci, ID card holder, balsem perawatan kulit alami, dan pernak-pernik pendukung keseharian Anda.',
+    AR: 'مستلزمات جلدية حرفية تشمل منظمات المفاتيح، وحوامل الهوية، وبلسم ترطيب الجلد الطبيعي، والمقتنيات الصغيرة.',
+  },
+  'ikat-pinggang-belt': {
+    EN: 'Solid single-strip full-grain steerhide leather belts paired with heavy-duty solid brass and gunmetal buckles. Zero fillers, zero bonded layers — built to endure decades.',
+    ID: 'Ikat pinggang selembar utuh dari kulit sapi jantan full-grain solid dipadu buckle kuningan dan gunmetal kokoh. Tanpa lapisan palsu, tahan bertahun-tahun.',
+    AR: 'أحزمة من طبقة واحدة صلبة من جلد البقر الطبيعي بالكامل مع أبازيم نحاسية متينة. تدوم لعقود دون تمزق.',
+  },
+  'waist-bag': {
+    EN: 'Streamlined leather hip packs and waist bags for the modern minimalist. Premium weather-resistant full-grain cowhide with quick-access compartments.',
+    ID: 'Tas pinggang ramping dan fungsional untuk gaya hidup dinamis. Kulit sapi asli tahan cuaca dengan kompartemen akses cepat.',
+    AR: 'حقائب خصر وحقائب ورك انسيابية وعصرية من جلد البقر الطبيعي المقاوم للعوامل الجوية مع جيوب سريعة الوصول.',
+  },
+  'laptop-sleeve': {
+    EN: 'Protective luxury laptop envelopes and document cases crafted from thick full-grain cowhide with plush suede-touch microfiber lining. Available for 13-inch, 14-inch, and 16-inch laptops.',
+    ID: 'Amplop pelindung laptop dan dokumen mewah dari kulit sapi tebal berbalut furing mikrofiber lembut. Tersedia untuk laptop 13, 14, dan 16 inci.',
+    AR: 'أظرف وحافظات لابتوب فاخرة مصنوعة من جلد طبيعي سميك مع بطانة ناعمة من الألياف الدقيقة لأجهزة 13 و14 و16 بوصة.',
+  },
+  'backpack-tas-ransel': {
+    EN: 'Commanding full-grain leather backpacks engineered for business executives, digital nomads, and weekend travelers. Generous padded laptop compartments and ergonomic shoulder straps.',
+    ID: 'Tas ransel kulit sapi full-grain berkarakter gagah untuk profesional, digital nomad, dan traveler. Dilengkapi slot laptop tebal dan tali bahu ergonomis.',
+    AR: 'حقائب ظهر جلدية متينة وفاخرة مخصصة لرجال الأعمال والمسافرين مع جيوب لابتوب مبطنة وأحزمة كتف مريحة.',
+  },
+  'totebag': {
+    EN: 'Spacious multi-pocket leather totebags marrying timeless utility with architectural refinement. Reinforced leather handles capable of carrying heavy loads comfortably.',
+    ID: 'Tas tote kulit berkapasitas lega dengan banyak saku praktis. Gagang kulit kokoh yang nyaman menopang barang bawaan berat.',
+    AR: 'حقائب توت جلدية واسعة متعددة الجيوب تجمع بين الاستخدام العملي والأناقة مع مقابض جلدية معززة للأحمال اليومية.',
+  },
+  'layanan-kustom': {
+    EN: 'Make it distinctly yours. Complimentary laser monogramming and custom engraving services for names, initials, or corporate logos across select Reven Leather goods.',
+    ID: 'Beri sentuhan personal pada karya kulit Anda. Layanan grafir nama, inisial, atau logo perusahaan menggunakan teknologi laser presisi tinggi.',
+    AR: 'أضف لمستك الشخصية على منتجاتك الجلدية. خدمة نقش الأسماء أو الأحرف الأولى بالليزر عالي الدقة.',
+  },
+};
+
 export function getLocalizedCollectionsNav(
   lang: LanguageCode = 'EN',
 ): CollectionNavItem[] {
   return COLLECTIONS_NAV.map((item) => ({
     ...item,
     title: LOCALIZED_TITLES[item.handle]?.[lang] || item.title,
+    description: LOCALIZED_DESCRIPTIONS[item.handle]?.[lang] || item.description,
   }));
 }
 

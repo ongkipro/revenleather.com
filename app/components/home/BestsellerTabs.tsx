@@ -1,6 +1,9 @@
 import React, {useMemo} from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {ProductCard} from '~/components/product/ProductCard';
 import type {ProductCardFragment} from 'storefrontapi.generated';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 export interface BestsellerTabsProps {
   products: ProductCardFragment[];
@@ -13,6 +16,19 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
   onQuickAdd,
   isLoading,
 }) => {
+  const rootData = useRouteLoaderData('root') as {
+    locale?: {
+      language?: string;
+    };
+  } | undefined;
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage).home.bestsellers;
+
   // Hanya tampilkan 4 produk teratas (Best Seller Collection)
   const bestSellerProducts = useMemo(() => {
     return (products || []).slice(0, 4);
@@ -24,7 +40,7 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
         {/* Centered Clean Minimalist Header */}
         <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-[#1A1614]">
-            Signature Best Sellers
+            {t.title}
           </h2>
           <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
         </div>

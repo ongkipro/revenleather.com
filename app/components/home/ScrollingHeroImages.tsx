@@ -1,6 +1,9 @@
-import React, {useRef, useState, useEffect} from 'react';
+import React, {useRef, useState, useEffect, useMemo} from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, Compass} from 'lucide-react';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 interface LeatherStoryScene {
   id: string;
@@ -20,66 +23,79 @@ interface LeatherStoryScene {
   linkUrl: string;
 }
 
-const LEATHER_STORY_SCENES: LeatherStoryScene[] = [
-  {
-    id: 'crazy-horse',
-    code: '01',
-    title: 'Crazy Horse Leather',
-    historicalEra: '19TH-CENTURY EXPEDITION SADDLERY HERITAGE',
-    tagline: 'Rugged Character with a Rich Vintage Patina',
-    story:
-      'Born from the saddlery traditions of 19th-century explorers, full-grain cowhides are steeped in specialized natural oils and waxes. This infusion imparts organic water resistance, while daily scuffs and creases develop an iconic pull-up effect — deepening into an antique, glossy patina through years of exploration.',
-    specs: {
-      thickness: '1.6 — 1.8 mm',
-      finish: 'Waxed Pull-Up',
-      touch: 'Velvety Matte to Glossy Patina',
-    },
-    workshopCare: 'Condition with beeswax leather balm every 3–6 months.',
-    image: '/images/leather/crazy-horse.webp',
-    linkText: 'Explore Crazy Horse Pieces',
-    linkUrl: '/collections/handbag-clutch',
-  },
-  {
-    id: 'full-grain',
-    code: '02',
-    title: 'Full Grain Leather',
-    historicalEra: 'HIGHEST NATURAL FIBER PURITY WITHOUT SANDING',
-    tagline: 'The Strongest Unaltered Layer with Dense Collagen Fibers',
-    story:
-      'Following the world\'s oldest artisanal leathercraft traditions, the uppermost layer of the hide remains completely unbuffed and uncorrected. Natural pores and organic grain patterns stand as undeniable hallmarks of authenticity. Its exceptional collagen density guarantees structural stability and decades of mechanical resilience.',
-    specs: {
-      thickness: '1.8 — 2.0 mm',
-      finish: 'Natural Grain Aniline',
-      touch: 'Substantial, Rich & Structured',
-    },
-    workshopCare: 'Clean with a damp cloth, then apply pure leather conditioner.',
-    image: '/images/leather/full-grain.webp',
-    linkText: 'Discover Full-Grain Craft',
-    linkUrl: '/collections/backpack-tas-ransel',
-  },
-  {
-    id: 'nappa',
-    code: '03',
-    title: 'Nappa Leather',
-    historicalEra: 'MODERN CONTINENTAL ATELIER REFINEMENT',
-    tagline: 'Supple & Delicate Handfeel for Formal Elegance',
-    story:
-      'Originating from drum-dyeing techniques refined for aristocrats in the late 19th century, select hides are milled to achieve extraordinary softness without compromising structural fiber density. It yields sleek, uniform micro-pores that feel silky in the hand — refined luxury for modern formal carry.',
-    specs: {
-      thickness: '1.4 — 1.6 mm',
-      finish: 'Smooth Drum-Dyed',
-      touch: 'Supple & Ultra-Soft',
-    },
-    workshopCare: 'Apply protective leather cream to maintain fiber hydration.',
-    image: '/images/leather/nappa.webp',
-    linkText: 'Experience Milled Nappa',
-    linkUrl: '/collections/sling-bag',
-  },
-];
-
 export const ScrollingHeroImages: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+
+  const rootData = useRouteLoaderData('root') as {
+    locale?: {
+      language?: string;
+    };
+  } | undefined;
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage).home.leatherStories;
+
+  const leatherScenes: LeatherStoryScene[] = useMemo(
+    () => [
+      {
+        id: 'crazy-horse',
+        code: '01',
+        title: t.crazyHorse.title,
+        historicalEra: t.crazyHorse.era,
+        tagline: t.crazyHorse.tagline,
+        story: t.crazyHorse.story,
+        specs: {
+          thickness: '1.6 — 1.8 mm',
+          finish: t.crazyHorse.finish,
+          touch: t.crazyHorse.touch,
+        },
+        workshopCare: '',
+        image: '/images/leather/crazy-horse.webp',
+        linkText: t.crazyHorse.linkText,
+        linkUrl: '/collections/handbag-clutch',
+      },
+      {
+        id: 'full-grain',
+        code: '02',
+        title: t.fullGrain.title,
+        historicalEra: t.fullGrain.era,
+        tagline: t.fullGrain.tagline,
+        story: t.fullGrain.story,
+        specs: {
+          thickness: '1.8 — 2.0 mm',
+          finish: t.fullGrain.finish,
+          touch: t.fullGrain.touch,
+        },
+        workshopCare: '',
+        image: '/images/leather/full-grain.webp',
+        linkText: t.fullGrain.linkText,
+        linkUrl: '/collections/backpack-tas-ransel',
+      },
+      {
+        id: 'nappa',
+        code: '03',
+        title: t.nappa.title,
+        historicalEra: t.nappa.era,
+        tagline: t.nappa.tagline,
+        story: t.nappa.story,
+        specs: {
+          thickness: '1.4 — 1.6 mm',
+          finish: t.nappa.finish,
+          touch: t.nappa.touch,
+        },
+        workshopCare: '',
+        image: '/images/leather/nappa.webp',
+        linkText: t.nappa.linkText,
+        linkUrl: '/collections/sling-bag',
+      },
+    ],
+    [t],
+  );
 
   useEffect(() => {
     let ticking = false;
@@ -110,7 +126,7 @@ export const ScrollingHeroImages: React.FC = () => {
     };
   }, []);
 
-  const totalScenes = LEATHER_STORY_SCENES.length;
+  const totalScenes = leatherScenes.length;
 
   const scrollToChapter = (index: number) => {
     if (containerRef.current) {
@@ -131,7 +147,7 @@ export const ScrollingHeroImages: React.FC = () => {
       {/* Pinned Viewport Container */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         {/* Full-Width Background Visuals with Soft Zoom & Crossfade */}
-        {LEATHER_STORY_SCENES.map((scene, idx) => {
+        {leatherScenes.map((scene, idx) => {
           const slotSize = 1 / totalScenes;
           const slotStart = idx * slotSize;
           const slotEnd = (idx + 1) * slotSize;
@@ -206,7 +222,7 @@ export const ScrollingHeroImages: React.FC = () => {
         <div className="absolute top-6 left-6 sm:top-10 sm:left-10 z-20 flex items-center gap-3">
           <div className="w-1.5 h-1.5 bg-[#C29B4A] rotate-45" />
           <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-[#E5BA82] font-semibold">
-            Three Signatures of Authentic Leather • Reven Atelier
+            {t.archiveHallmark}
           </span>
         </div>
 
@@ -214,13 +230,13 @@ export const ScrollingHeroImages: React.FC = () => {
         <div className="absolute top-6 right-6 sm:top-10 sm:right-10 z-20 hidden sm:flex items-center gap-2 text-neutral-400">
           <Compass className="w-3.5 h-3.5 text-[#C29B4A]" />
           <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-neutral-300">
-            Historical Story
+            {t.historicalStory}
           </span>
         </div>
 
         {/* Foreground Content: Smoothly Rising & Fading Historical Stories */}
         <div className="relative z-20 max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 text-center pointer-events-none">
-          {LEATHER_STORY_SCENES.map((scene, idx) => {
+          {leatherScenes.map((scene, idx) => {
             const slotSize = 1 / totalScenes;
             const slotStart = idx * slotSize;
             const slotEnd = (idx + 1) * slotSize;
@@ -310,7 +326,7 @@ export const ScrollingHeroImages: React.FC = () => {
                 <div className="max-w-2xl mx-auto mb-6 sm:mb-8 border-y border-white/15 divide-y divide-white/10 text-left bg-black/35 backdrop-blur-sm px-4 sm:px-6 py-1">
                   <div className="flex items-center justify-between py-2.5 text-[11px] sm:text-xs">
                     <span className="text-neutral-400 font-mono uppercase tracking-wider">
-                      Grain Thickness
+                      {t.specsThickness}
                     </span>
                     <span className="font-mono text-[#E5BA82] font-medium">
                       {scene.specs.thickness}
@@ -318,7 +334,7 @@ export const ScrollingHeroImages: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-between py-2.5 text-[11px] sm:text-xs">
                     <span className="text-neutral-400 font-mono uppercase tracking-wider">
-                      Finishing Formulation
+                      {t.specsFinish}
                     </span>
                     <span className="font-mono text-white font-medium">
                       {scene.specs.finish}
@@ -326,7 +342,7 @@ export const ScrollingHeroImages: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-between py-2.5 text-[11px] sm:text-xs">
                     <span className="text-neutral-400 font-mono uppercase tracking-wider">
-                      Tactile Feel
+                      {t.specsTouch}
                     </span>
                     <span className="font-mono text-neutral-200">
                       {scene.specs.touch}
@@ -353,7 +369,7 @@ export const ScrollingHeroImages: React.FC = () => {
         <div className="absolute bottom-6 sm:bottom-8 inset-x-6 sm:inset-x-12 z-20 flex items-center justify-between pointer-events-auto">
           {/* Chapter Navigation Chips */}
           <div className="flex items-center gap-4 sm:gap-8">
-            {LEATHER_STORY_SCENES.map((scene, idx) => {
+            {leatherScenes.map((scene, idx) => {
               const slotSize = 1 / totalScenes;
               const slotStart = idx * slotSize;
               const slotEnd = (idx + 1) * slotSize;

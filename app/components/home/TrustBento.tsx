@@ -1,7 +1,23 @@
 import React from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 export const TrustBento: React.FC = () => {
+  const rootData = useRouteLoaderData('root') as {
+    locale?: {
+      language?: string;
+    };
+  } | undefined;
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage).home.pillars;
+
   return (
     <section id="features" className="py-16 sm:py-20 bg-[#F5F2EB] select-none text-[#1A1614]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,13 +35,13 @@ export const TrustBento: React.FC = () => {
               REVEN LEATHERCRAFT
             </span>
             <span className="absolute bottom-2.5 right-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
-              EST. 2018
+              EST. 2014
             </span>
 
             {/* Header: Pure Classical Title */}
             <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#1A1614]">
-                Four Pillars of Atelier Craftsmanship
+                {t.title}
               </h2>
               <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
             </div>
@@ -36,10 +52,10 @@ export const TrustBento: React.FC = () => {
               <div className="space-y-2.5 pt-6 sm:pt-0 sm:px-4 first:pl-0">
                 <span className="font-serif text-lg text-[#8F4820] italic block">I.</span>
                 <h3 className="font-serif text-lg font-normal text-[#1A1614] leading-snug">
-                  1-Year Craftsman Warranty
+                  {t.warrantyTitle}
                 </h3>
                 <p className="text-xs text-[#5E564E] leading-relaxed font-light">
-                  Complimentary repair coverage for structural seams, precision zipper mechanics, and solid metal hardware.
+                  {t.warrantyDesc}
                 </p>
               </div>
 
@@ -47,10 +63,10 @@ export const TrustBento: React.FC = () => {
               <div className="space-y-2.5 pt-6 sm:pt-0 sm:px-4">
                 <span className="font-serif text-lg text-[#8F4820] italic block">II.</span>
                 <h3 className="font-serif text-lg font-normal text-[#1A1614] leading-snug">
-                  100% Full-Grain Cowhide
+                  {t.cowhideTitle}
                 </h3>
                 <p className="text-xs text-[#5E564E] leading-relaxed font-light">
-                  Guaranteed authentic natural steerhide. Never bonded, never faux, engineered to age without cracking or peeling.
+                  {t.cowhideDesc}
                 </p>
               </div>
 
@@ -58,16 +74,16 @@ export const TrustBento: React.FC = () => {
               <div className="space-y-2.5 pt-6 sm:pt-0 sm:px-4">
                 <span className="font-serif text-lg text-[#8F4820] italic block">III.</span>
                 <h3 className="font-serif text-lg font-normal text-[#1A1614] leading-snug">
-                  Precision Laser Monogramming
+                  {t.laserTitle}
                 </h3>
                 <p className="text-xs text-[#5E564E] leading-relaxed font-light">
-                  Personalize your piece with custom names, initials, or bespoke insignias etched with high-precision fiber laser.
+                  {t.laserDesc}
                 </p>
                 <Link
                   to="/products/grafir-nama"
                   className="text-[11px] font-mono text-[#8F4820] hover:underline inline-block pt-1"
                 >
-                  Bespoke Engraving →
+                  {t.laserLink}
                 </Link>
               </div>
 
@@ -75,10 +91,10 @@ export const TrustBento: React.FC = () => {
               <div className="space-y-2.5 pt-6 sm:pt-0 sm:px-4 last:pr-0">
                 <span className="font-serif text-lg text-[#8F4820] italic block">IV.</span>
                 <h3 className="font-serif text-lg font-normal text-[#1A1614] leading-snug">
-                  Rigid Hardbox & Unboxing
+                  {t.unboxingTitle}
                 </h3>
                 <p className="text-xs text-[#5E564E] leading-relaxed font-light">
-                  Every bag arrives in an architectural luxury presentation box, complete with physical warranty card and keepsake.
+                  {t.unboxingDesc}
                 </p>
               </div>
             </div>

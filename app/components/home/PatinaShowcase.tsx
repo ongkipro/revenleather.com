@@ -1,26 +1,8 @@
-import React, {useRef, useState, useEffect} from 'react';
+import React, {useRef, useState, useEffect, useMemo} from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {Pause, Play} from 'lucide-react';
-
-const PATINA_PHASES = [
-  {
-    roman: 'I',
-    duration: 'MONTHS 01 — 03',
-    name: 'Matte & Waxed',
-    desc: 'Richly textured with natural artisanal waxes. The initial matte surface registers the very first marks of your personal journey.',
-  },
-  {
-    roman: 'II',
-    duration: 'MONTHS 06 — 12',
-    name: 'Warm Transition',
-    desc: 'Fibers soften and mold to your daily grip. Natural hand oils nourish the hide, deepening the tones along every fold.',
-  },
-  {
-    roman: 'III',
-    duration: 'YEAR 02 & BEYOND',
-    name: 'Antique Amber Sheen',
-    desc: 'Develops a deep, lustrous amber sheen unique to you. An heirloom piece that grows increasingly distinguished with time.',
-  },
-];
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 export const PatinaShowcase: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -28,6 +10,43 @@ export const PatinaShowcase: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [parallaxOffset, setParallaxOffset] = useState(0);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  const rootData = useRouteLoaderData('root') as {
+    locale?: {
+      language?: string;
+    };
+  } | undefined;
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage).home.patina;
+
+  const phases = useMemo(
+    () => [
+      {
+        roman: 'I',
+        duration: t.phase1Duration,
+        name: t.phase1Name,
+        desc: t.phase1Desc,
+      },
+      {
+        roman: 'II',
+        duration: t.phase2Duration,
+        name: t.phase2Name,
+        desc: t.phase2Desc,
+      },
+      {
+        roman: 'III',
+        duration: t.phase3Duration,
+        name: t.phase3Name,
+        desc: t.phase3Desc,
+      },
+    ],
+    [t],
+  );
 
   // Lazy-load video payload when approaching viewport
   useEffect(() => {
@@ -132,18 +151,18 @@ export const PatinaShowcase: React.FC = () => {
       <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-20">
         <button
           onClick={togglePlayback}
-          aria-label={isPlaying ? 'Pause patina film' : 'Play patina film'}
+          aria-label={isPlaying ? t.pause : t.play}
           className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-black/40 hover:bg-black/60 backdrop-blur-md text-[9px] font-mono uppercase tracking-[0.22em] text-neutral-300 hover:text-[#E5BA82] transition-colors duration-300 cursor-pointer select-none group"
         >
           {isPlaying ? (
             <>
               <Pause className="w-2.5 h-2.5 text-[#C29B4A]" />
-              <span>Pause</span>
+              <span>{t.pause}</span>
             </>
           ) : (
             <>
               <Play className="w-2.5 h-2.5 text-[#C29B4A] translate-x-0.5" />
-              <span>Play</span>
+              <span>{t.play}</span>
             </>
           )}
         </button>
@@ -154,7 +173,7 @@ export const PatinaShowcase: React.FC = () => {
         {/* Header: Pure Classical Title */}
         <div className="mb-10 sm:mb-14">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
-            Aging Gracefully Over Time
+            {t.title}
           </h2>
           <div className="w-12 h-px bg-[#C29B4A] mx-auto mt-3 shadow-sm" />
         </div>
@@ -163,7 +182,7 @@ export const PatinaShowcase: React.FC = () => {
         <div className="relative mb-12 sm:mb-14">
           <div className="hidden sm:block absolute top-3 left-[15%] right-[15%] h-px bg-white/25" />
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
-            {PATINA_PHASES.map((phase) => (
+            {phases.map((phase) => (
               <div
                 key={phase.roman}
                 className="flex flex-col items-center space-y-2.5"
@@ -192,7 +211,7 @@ export const PatinaShowcase: React.FC = () => {
         {/* Vintage Single-Line Epigram */}
         <div className="pt-6 border-t border-white/20 max-w-lg mx-auto">
           <p className="font-serif italic text-sm sm:text-base text-[#E5BA82] font-light drop-shadow-md">
-            “Synthetic leather degrades with time; full-grain leather grows priceless.”
+            {t.quote}
           </p>
         </div>
       </div>

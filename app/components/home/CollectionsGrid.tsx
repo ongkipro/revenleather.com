@@ -1,9 +1,12 @@
 import React from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight} from 'lucide-react';
-import {COLLECTIONS_NAV} from '~/lib/navigation';
+import {getLocalizedCollectionsNav} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';
 import {getOptimizedShopifyImage} from '~/lib/images';
+import {getTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 interface CollectionCardProps {
   collection: CollectionNavItem;
@@ -62,15 +65,29 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
 };
 
 export const CollectionsGrid: React.FC = () => {
+  const rootData = useRouteLoaderData('root') as {
+    locale?: {
+      language?: string;
+    };
+  } | undefined;
+
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const t = getTranslations(currentLanguage).home.collections;
+
+  const collections = getLocalizedCollectionsNav(currentLanguage);
   // Duplicated set for seamless continuous marquee on desktop
-  const marqueeCollections = [...COLLECTIONS_NAV, ...COLLECTIONS_NAV];
+  const marqueeCollections = [...collections, ...collections];
 
   return (
     <section id="collections-grid" className="py-12 sm:py-16 lg:py-20 bg-canvas select-none overflow-hidden">
       {/* Centered Clean Minimalist Header */}
       <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 px-4 sm:px-6">
         <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-[#1A1614]">
-          Explore Curated Collections
+          {t.title}
         </h2>
         <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
       </div>
@@ -84,7 +101,7 @@ export const CollectionsGrid: React.FC = () => {
         {/* Continuous Flow Track */}
         <div className="animate-collections-marquee py-2">
           {marqueeCollections.map((col, idx) => {
-            const rawIndex = (idx % COLLECTIONS_NAV.length) + 1;
+            const rawIndex = (idx % collections.length) + 1;
             const archiveNumber = String(rawIndex).padStart(2, '0');
 
             return (
@@ -105,7 +122,7 @@ export const CollectionsGrid: React.FC = () => {
       {/* 2. MOBILE VIEW: 1-Line Native Horizontal Swipe / Scroll (Kiri Kanan) */}
       <div className="block md:hidden px-4 sm:px-6">
         <div className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-4 pb-4 -mx-4 px-4 touch-pan-x">
-          {COLLECTIONS_NAV.map((col, idx) => {
+          {collections.map((col, idx) => {
             const archiveNumber = String(idx + 1).padStart(2, '0');
 
             return (

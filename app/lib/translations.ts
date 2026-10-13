@@ -100,6 +100,86 @@ export interface StorefrontTranslations {
     active: string;
     poweredBy: string;
   };
+  home: {
+    hero: {
+      kicker: string;
+      headline1: string;
+      headline2: string;
+      exploreCta: string;
+      inFilm: string;
+      spotlightMaterial: string;
+      scrollToExplore: string;
+      play: string;
+      pause: string;
+    };
+    collections: {
+      title: string;
+    };
+    bestsellers: {
+      title: string;
+    };
+    leatherStories: {
+      archiveHallmark: string;
+      historicalStory: string;
+      specsThickness: string;
+      specsFinish: string;
+      specsTouch: string;
+      crazyHorse: {
+        title: string;
+        era: string;
+        tagline: string;
+        story: string;
+        finish: string;
+        touch: string;
+        linkText: string;
+      };
+      fullGrain: {
+        title: string;
+        era: string;
+        tagline: string;
+        story: string;
+        finish: string;
+        touch: string;
+        linkText: string;
+      };
+      nappa: {
+        title: string;
+        era: string;
+        tagline: string;
+        story: string;
+        finish: string;
+        touch: string;
+        linkText: string;
+      };
+    };
+    pillars: {
+      title: string;
+      warrantyTitle: string;
+      warrantyDesc: string;
+      cowhideTitle: string;
+      cowhideDesc: string;
+      laserTitle: string;
+      laserDesc: string;
+      laserLink: string;
+      unboxingTitle: string;
+      unboxingDesc: string;
+    };
+    patina: {
+      title: string;
+      phase1Duration: string;
+      phase1Name: string;
+      phase1Desc: string;
+      phase2Duration: string;
+      phase2Name: string;
+      phase2Desc: string;
+      phase3Duration: string;
+      phase3Name: string;
+      phase3Desc: string;
+      quote: string;
+      play: string;
+      pause: string;
+    };
+  };
 }
 
 export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
@@ -216,6 +296,96 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       active: 'Active',
       poweredBy: 'Powered by Shopify Markets',
     },
+    home: {
+      hero: {
+        kicker: 'Handcrafted Leathercraft • Est. 2014',
+        headline1: 'Crafted with Precision.',
+        headline2: 'Aged with Character.',
+        exploreCta: 'Explore Collections',
+        inFilm: 'In Film',
+        spotlightMaterial: '100% Crazy Horse Cowhide',
+        scrollToExplore: 'Scroll to Explore',
+        play: 'Play',
+        pause: 'Pause',
+      },
+      collections: {
+        title: 'Explore Curated Collections',
+      },
+      bestsellers: {
+        title: 'Signature Best Sellers',
+      },
+      leatherStories: {
+        archiveHallmark: 'Three Signatures of Authentic Leather • Reven Atelier',
+        historicalStory: 'Historical Story',
+        specsThickness: 'Grain Thickness',
+        specsFinish: 'Finishing Formulation',
+        specsTouch: 'Tactile Feel',
+        crazyHorse: {
+          title: 'Crazy Horse Leather',
+          era: '19TH-CENTURY EXPEDITION SADDLERY HERITAGE',
+          tagline: 'Rugged Character with a Rich Vintage Patina',
+          story:
+            'Born from the saddlery traditions of 19th-century explorers, full-grain cowhides are steeped in specialized natural oils and waxes. This infusion imparts organic water resistance, while daily scuffs and creases develop an iconic pull-up effect — deepening into an antique, glossy patina through years of exploration.',
+          finish: 'Waxed Pull-Up',
+          touch: 'Velvety Matte to Glossy Patina',
+          linkText: 'Explore Crazy Horse Pieces',
+        },
+        fullGrain: {
+          title: 'Full Grain Leather',
+          era: 'HIGHEST NATURAL FIBER PURITY WITHOUT SANDING',
+          tagline: 'The Strongest Unaltered Layer with Dense Collagen Fibers',
+          story:
+            "Following the world's oldest artisanal leathercraft traditions, the uppermost layer of the hide remains completely unbuffed and uncorrected. Natural pores and organic grain patterns stand as undeniable hallmarks of authenticity. Its exceptional collagen density guarantees structural stability and decades of mechanical resilience.",
+          finish: 'Natural Grain Aniline',
+          touch: 'Substantial, Rich & Structured',
+          linkText: 'Discover Full-Grain Craft',
+        },
+        nappa: {
+          title: 'Nappa Leather',
+          era: 'MODERN CONTINENTAL ATELIER REFINEMENT',
+          tagline: 'Supple & Delicate Handfeel for Formal Elegance',
+          story:
+            'Originating from drum-dyeing techniques refined for aristocrats in the late 19th century, select hides are milled to achieve extraordinary softness without compromising structural fiber density. It yields sleek, uniform micro-pores that feel silky in the hand — refined luxury for modern formal carry.',
+          finish: 'Smooth Drum-Dyed',
+          touch: 'Supple & Ultra-Soft',
+          linkText: 'Experience Milled Nappa',
+        },
+      },
+      pillars: {
+        title: 'Four Pillars of Atelier Craftsmanship',
+        warrantyTitle: '1-Year Craftsman Warranty',
+        warrantyDesc:
+          'Complimentary repair coverage for structural seams, precision zipper mechanics, and solid metal hardware.',
+        cowhideTitle: '100% Full-Grain Cowhide',
+        cowhideDesc:
+          'Guaranteed authentic natural steerhide. Never bonded, never faux, engineered to age without cracking or peeling.',
+        laserTitle: 'Precision Laser Monogramming',
+        laserDesc:
+          'Personalize your piece with custom names, initials, or bespoke insignias etched with high-precision fiber laser.',
+        laserLink: 'Bespoke Engraving →',
+        unboxingTitle: 'Rigid Hardbox & Unboxing',
+        unboxingDesc:
+          'Every bag arrives in an architectural luxury presentation box, complete with physical warranty card and keepsake.',
+      },
+      patina: {
+        title: 'Aging Gracefully Over Time',
+        phase1Duration: 'MONTHS 01 — 03',
+        phase1Name: 'Matte & Waxed',
+        phase1Desc:
+          'Richly textured with natural artisanal waxes. The initial matte surface registers the very first marks of your personal journey.',
+        phase2Duration: 'MONTHS 06 — 12',
+        phase2Name: 'Warm Transition',
+        phase2Desc:
+          'Fibers soften and mold to your daily grip. Natural hand oils nourish the hide, deepening the tones along every fold.',
+        phase3Duration: 'YEAR 02 & BEYOND',
+        phase3Name: 'Antique Amber Sheen',
+        phase3Desc:
+          'Develops a deep, lustrous amber sheen unique to you. An heirloom piece that grows increasingly distinguished with time.',
+        quote: '“Synthetic leather degrades with time; full-grain leather grows priceless.”',
+        play: 'Play',
+        pause: 'Pause',
+      },
+    },
   },
 
   ID: {
@@ -331,6 +501,96 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       active: 'Aktif',
       poweredBy: 'Didukung oleh Shopify Markets',
     },
+    home: {
+      hero: {
+        kicker: 'Karya Kulit Sapi Asli • Est. 2014',
+        headline1: 'Diciptakan dengan Presisi.',
+        headline2: 'Menua Penuh Karakter.',
+        exploreCta: 'Jelajahi Koleksi',
+        inFilm: 'Dalam Sorotan',
+        spotlightMaterial: '100% Kulit Sapi Crazy Horse Asli',
+        scrollToExplore: 'Gulir untuk Menjelajah',
+        play: 'Putar',
+        pause: 'Jeda',
+      },
+      collections: {
+        title: 'Jelajahi Koleksi Terpilih',
+      },
+      bestsellers: {
+        title: 'Koleksi Terlaris',
+      },
+      leatherStories: {
+        archiveHallmark: 'Tiga Karakter Kulit Sapi Asli • Reven Atelier',
+        historicalStory: 'Kisah Sejarah',
+        specsThickness: 'Ketebalan Kulit',
+        specsFinish: 'Formula Finishing',
+        specsTouch: 'Karakter Tekstur',
+        crazyHorse: {
+          title: 'Kulit Crazy Horse',
+          era: 'WARISAN PELANA EKSPEDISI ABAD KE-19',
+          tagline: 'Karakter Tangguh dengan Patina Vintage yang Kaya',
+          story:
+            'Terlahir dari tradisi pelana penjelajah abad ke-19, kulit sapi asli full-grain direndam dalam minyak alami dan lilin lebah khusus. Perendaman ini menghasilkan ketahanan air alami, sementara goresan harian menciptakan efek pull-up unik yang berubah menjadi patina antik mengkilap setelah bertahun-tahun dipakai.',
+          finish: 'Waxed Pull-Up Alami',
+          touch: 'Matte Halus Menuju Patina Mengkilap',
+          linkText: 'Jelajahi Koleksi Crazy Horse',
+        },
+        fullGrain: {
+          title: 'Kulit Full Grain',
+          era: 'KEMURNIAN SERAT TERTINGGI TANPA AMPELAS',
+          tagline: 'Lapisan Terkuat Alami dengan Kerapatan Serat Kolagen Tinggi',
+          story:
+            'Mengikuti tradisi kerajinan kulit tertua dunia, lapisan kulit terluar dibiarkan utuh tanpa diamplas atau ditutupi lapisan buatan. Pori-pori alami dan tekstur serat asli menjadi bukti keaslian mutlak. Kerapatan kolagennya menjamin struktur kokoh dan ketahanan luar biasa selama puluhan tahun.',
+          finish: 'Anilin Serat Alami',
+          touch: 'Padat, Kokoh & Berbobot',
+          linkText: 'Jelajahi Karya Full-Grain',
+        },
+        nappa: {
+          title: 'Kulit Nappa',
+          era: 'KEMEWAHAN ATELIER KONTINENTAL MODERN',
+          tagline: 'Tekstur Lembut & Halus untuk Keanggunan Formal',
+          story:
+            'Berasal dari teknik drum-dyeing yang disempurnakan untuk kalangan bangsawan di akhir abad ke-19, kulit pilihan digiling hingga mencapai kelembutan istimewa tanpa mengorbankan kekuatan serat. Menghasilkan mikro-pori halus yang terasa selembut sutra di tangan — kemewahan sejati untuk gaya formal modern.',
+          finish: 'Drum-Dyed Halus',
+          touch: 'Sangat Lentur & Halus di Tangan',
+          linkText: 'Rasakan Kelembutan Nappa',
+        },
+      },
+      pillars: {
+        title: 'Empat Pilar Keahlian Bengkel Kulit Kami',
+        warrantyTitle: 'Garansi Resmi 1 Tahun',
+        warrantyDesc:
+          'Layanan perbaikan gratis untuk jahitan struktural, mekanis resleting presisi, dan aksesoris logam solid.',
+        cowhideTitle: '100% Kulit Sapi Asli Berkualitas',
+        cowhideDesc:
+          'Jaminan kulit sapi asli murni. Tanpa kulit sintetis, tanpa lapisan imitasi, dirancang menua tanpa pecah atau terkelupas.',
+        laserTitle: 'Layanan Grafir Laser Presisi',
+        laserDesc:
+          'Personalisasi karya kulit Anda dengan ukiran nama, inisial, atau logo menggunakan teknologi laser fiber presisi tinggi.',
+        laserLink: 'Layanan Grafir Nama →',
+        unboxingTitle: 'Kemasan Hardbox Eksklusif',
+        unboxingDesc:
+          'Setiap tas dikemas dalam hardbox kokoh nan mewah, lengkap dengan kartu garansi fisik resmi dan dustbag.',
+      },
+      patina: {
+        title: 'Menua Menawan Seiring Waktu',
+        phase1Duration: 'BULAN 01 — 03',
+        phase1Name: 'Matte & Berlapisan Lilin Alami',
+        phase1Desc:
+          'Kaya akan tekstur lilin alami pengrajin. Permukaan matte awal mulai merekam jejak langkah perjalanan pribadi Anda.',
+        phase2Duration: 'BULAN 06 — 12',
+        phase2Name: 'Transisi Hangat & Lentur',
+        phase2Desc:
+          'Serat kulit melunak dan menyesuaikan genggaman harian Anda. Minyak alami tangan menutrisi kulit, memperdalam kilau di setiap lipatan.',
+        phase3Duration: 'TAHUN 02 KE ATAS',
+        phase3Name: 'Kilau Amber Antik yang Memikat',
+        phase3Desc:
+          'Menghasilkan kilau amber mendalam yang khas milik Anda. Karya berharga turun-temurun yang semakin istimewa seiring berlalunya waktu.',
+        quote: '“Kulit sintetis rusak termakan waktu; kulit sapi asli tumbuh makin bernilai.”',
+        play: 'Putar',
+        pause: 'Jeda',
+      },
+    },
   },
 
   AR: {
@@ -445,6 +705,96 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       noResults: 'لم يتم العثور على الدولة المطلوبة.',
       active: 'نشط',
       poweredBy: 'بدعم من Shopify Markets',
+    },
+    home: {
+      hero: {
+        kicker: 'صناعة جلدية يدوية • تأسست عام 2014',
+        headline1: 'صُنعت بدقة وإتقان.',
+        headline2: 'تزداد عراقة مع الزمن.',
+        exploreCta: 'استكشف التشكيلات',
+        inFilm: 'في الفيلم',
+        spotlightMaterial: 'جلد طبيعي 100% كريزي هورس',
+        scrollToExplore: 'مرر للاستكشاف',
+        play: 'تشغيل',
+        pause: 'إيقاف',
+      },
+      collections: {
+        title: 'استكشف التشكيلات المميزة',
+      },
+      bestsellers: {
+        title: 'القطع الأكثر طلباً',
+      },
+      leatherStories: {
+        archiveHallmark: 'ثلاث بصمات للجلد الطبيعي الأصلي • ورشة ريفين',
+        historicalStory: 'تاريخ الحرفة',
+        specsThickness: 'سماكة الجلد',
+        specsFinish: 'معالجة السطح',
+        specsTouch: 'الملمس والإحساس',
+        crazyHorse: {
+          title: 'جلد كريزي هورس',
+          era: 'تراث سروج رحلات الاستكشاف في القرن التاسع عشر',
+          tagline: 'طابع جريء مع طبقة عتيقة غنية تزداد جمالاً',
+          story:
+            'وُلد هذا الجلد من تقاليد صناعة سروج الخيل في القرن التاسع عشر، حيث يُنقع جلد البقر الطبيعي في زيوت وشمع طبيعي يمنحه مقاومة طبيعية للماء، وتتحول الخدوش اليومية إلى تأثير عتيق فائق الجمال يدوم لسنوات.',
+          finish: 'معالجة بالشمع والزيوت الطبيعية',
+          touch: 'ملمس مخملي غير لامع يتحول لبريق جذاب',
+          linkText: 'استكشف قطع كريزي هورس',
+        },
+        fullGrain: {
+          title: 'جلد طبيعي كامل الحبيبات (فول جرين)',
+          era: 'أعلى درجات النقاء الطبيعي دون صنفرة أو معالجة صناعية',
+          tagline: 'الطبقة الطبيعية الأقوى بكثافة ألياف كولاجين استثنائية',
+          story:
+            'وفق أقدم تقاليد الدباغة اليدوية، تبقى الطبقة العليا من الجلد دون إزالة أو تعديل. مسام الجلد وعروقه الطبيعية هي دليل قاطع على أصالته المطلقة، وتضمن كثافة الألياف متانة فائقة تدوم لعقود.',
+          finish: 'أنيلين طبيعي الحبيبات',
+          touch: 'متين وذو هيكل صلب وفخم',
+          linkText: 'اكتشف روائع الفول جرين',
+        },
+        nappa: {
+          title: 'جلد نابا الفاخر',
+          era: 'فخامة ورش الدباغة الأوروبية الحديثة',
+          tagline: 'ملمس ناعم ومرن للغاية للأناقة الرسمية',
+          story:
+            'تقنية دباغة في البراميل تعود لأواخر القرن التاسع عشر، يتم طحن جلود مختارة لتحقيق نعومة فائقة دون التضحية بمتانة الألياف. تمنح مسام دقيقة ناعمة كالحرير لتمنحك فخامة عصرية راقية.',
+          finish: 'مصبوغ في البراميل بنعومة فائقة',
+          touch: 'مرن وفائق النعومة في اليد',
+          linkText: 'جرّب نعومة جلد النابا',
+        },
+      },
+      pillars: {
+        title: 'الأركان الأربعة لحرفية ورشتنا',
+        warrantyTitle: 'ضمان الحرفي لمدة عام كامل',
+        warrantyDesc:
+          'تغطية صيانة وإصلاح مجانية للدرزات الهيكلية، وسحابات الإغلاق المتينة، والإكسسوارات المعدنية الأصلية.',
+        cowhideTitle: 'جلد بقر طبيعي أصلي 100%',
+        cowhideDesc:
+          'جلد بقر طبيعي مضمون 100%. خالٍ تماماً من المواد الصناعية أو الجلد المقلد، لا يتشقق ولا يتقشر بمرور السنين.',
+        laserTitle: 'نقش مخصص بالليزر عالي الدقة',
+        laserDesc:
+          'أضف طابعك الشخصي بحفر اسمك، أو حروفك الأولى، أو شعارك الخاص بتقنية ألياف الليزر فائقة الدقة.',
+        laserLink: 'طلب النقش بالليزر ←',
+        unboxingTitle: 'صندوق هدايا فاخر وبطاقة ضمان',
+        unboxingDesc:
+          'تصل كل قطعة في صندوق هدايا صلب فاخر مع بطاقة الضمان الرسمية المعتمدة وحقيبة حفظ قطنية.',
+      },
+      patina: {
+        title: 'تزداد جمالاً وعراقة مع مرور السنين',
+        phase1Duration: 'الأشهر 01 — 03',
+        phase1Name: 'ملمس مخملي معالج بالشمع',
+        phase1Desc:
+          'غني بلمسات الشمع الطبيعي الحرفي. يبدأ السطح غير اللامع بتسجيل أولى بصمات رحلتك الخاصة.',
+        phase2Duration: 'الأشهر 06 — 12',
+        phase2Name: 'تحول دافئ وملمس مرن',
+        phase2Desc:
+          'تلين ألياف الجلد وتتشكل حسب استخدامك اليومي. تتغذى المسام بزيوت اليدين الطبيعية مما يعمق درجات اللون عند كل ثنية.',
+        phase3Duration: 'العام الثاني وما بعده',
+        phase3Name: 'بريق عنبري عتيق لا مثيل له',
+        phase3Desc:
+          'يكتسب بريقاً عنبرياً دافئاً وفريداً بك وحدك. قطعة تراثية نفيسة تزداد تميزاً وأناقة بمرور الأعوام.',
+        quote: '«الجلد الصناعي يبلى مع الوقت؛ أما الجلد الطبيعي فيزداد قيمة وعراقة.»',
+        play: 'تشغيل',
+        pause: 'إيقاف',
+      },
     },
   },
 };
