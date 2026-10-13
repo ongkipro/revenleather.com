@@ -82,6 +82,24 @@ export async function loader({request, context}: LoaderFunctionArgs) {
         },
       });
       products = (data?.products?.nodes || []) as ProductCardFragment[];
+
+      // Fallback to EN if non-EN search (e.g. Arabic market) returned 0 results
+      if (products.length === 0 && storefront.i18n.language !== 'EN') {
+        try {
+          const fallbackData = await storefront.query(SEARCH_QUERY, {
+            variables: {
+              query: q,
+              country: storefront.i18n.country,
+              language: 'EN',
+            },
+          });
+          if (fallbackData?.products?.nodes?.length) {
+            products = fallbackData.products.nodes as ProductCardFragment[];
+          }
+        } catch {
+          // keep empty
+        }
+      }
     } catch (e) {
       console.error(e);
     }

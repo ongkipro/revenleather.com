@@ -51,10 +51,31 @@ export async function loader({request, context}: LoaderFunctionArgs) {
       },
     });
 
-    const rawProducts = (data?.predictiveSearch?.products || []) as any[];
+    let rawProducts = (data?.predictiveSearch?.products || []) as any[];
+    let collections = data?.predictiveSearch?.collections || [];
+
+    // Fallback to EN catalog index if non-EN language returned 0 products (e.g. Arabic market)
+    if (rawProducts.length === 0 && storefront.i18n.language !== 'EN') {
+      try {
+        const fallbackData = await storefront.query(PREDICTIVE_SEARCH_QUERY, {
+          variables: {
+            query: q,
+            country: storefront.i18n.country,
+            language: 'EN',
+          },
+        });
+        if (fallbackData?.predictiveSearch?.products?.length) {
+          rawProducts = fallbackData.predictiveSearch.products;
+          collections = fallbackData.predictiveSearch.collections || [];
+        }
+      } catch {
+        // keep empty
+      }
+    }
+
     return Response.json({
       products: localizeProducts(rawProducts, storefront.i18n.country),
-      collections: data?.predictiveSearch?.collections || [],
+      collections,
     });
   } catch (error) {
     console.error('Predictive search error:', error);

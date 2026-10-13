@@ -73,6 +73,12 @@ export function getHreflangLinks(pathname: string) {
     {
       tagName: 'link' as const,
       rel: 'alternate',
+      hrefLang: 'id',
+      href: `${ID_URL}${pathWithoutSlash}`,
+    },
+    {
+      tagName: 'link' as const,
+      rel: 'alternate',
       hrefLang: 'id-ID',
       href: `${ID_URL}${pathWithoutSlash}`,
     },
