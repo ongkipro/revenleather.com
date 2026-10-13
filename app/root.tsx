@@ -248,11 +248,9 @@ export default function App() {
     events.forEach((evt) =>
       window.addEventListener(evt, injectFonts, {once: true, passive: true}),
     );
-    const timer = window.setTimeout(injectFonts, 3500);
 
     return () => {
       events.forEach((evt) => window.removeEventListener(evt, injectFonts));
-      window.clearTimeout(timer);
     };
   }, [data?.locale?.language]);
 
