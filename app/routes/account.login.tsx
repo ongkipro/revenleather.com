@@ -1,5 +1,5 @@
 import React from 'react';
-import {Link} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {Lock, ArrowRight} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 

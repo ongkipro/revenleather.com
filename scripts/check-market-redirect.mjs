@@ -18,4 +18,10 @@ assert.equal(getMarketRedirect(req('https://revenleather.com/', {'oxygen-buyer-c
 assert.equal(getMarketRedirect(req('https://revenleather.com/', {'oxygen-buyer-country': 'ID', 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)'}), none), null);
 assert.equal(getMarketRedirect(req('https://revenleather.com/api/2026-04/graphql.json', {'oxygen-buyer-country': 'ID', accept: 'application/json'}), none), null);
 assert.equal(getMarketRedirect(req('http://localhost:3000/', {'oxygen-buyer-country': 'ID'}), none), null);
-console.log('market redirect: all 11 cases pass');
+assert.equal(getMarketRedirect(req('https://revenleather.com/products/x', {'oxygen-buyer-country': 'SA'}), none), 'https://revenleather.com/ar/products/x');
+assert.equal(getMarketRedirect(req('https://revenleather.com/', {'oxygen-buyer-country': 'AE'}), none), 'https://revenleather.com/ar');
+assert.equal(getMarketRedirect(req('https://revenleather.com/ar/products/x', {'oxygen-buyer-country': 'SA'}), none), null);
+assert.equal(getMarketRedirect(req('https://revenleather.com/ar/products/x', {'oxygen-buyer-country': 'ID'}), none), 'https://revenleather.id/products/x');
+assert.equal(getMarketRedirect(req('https://revenleather.id/', {'oxygen-buyer-country': 'SA'}), none), 'https://revenleather.com/ar');
+assert.equal(getMarketRedirect(req('https://revenleather.com/ar', {'oxygen-buyer-country': 'US'}), none), null);
+console.log('market redirect: all 17 cases pass');

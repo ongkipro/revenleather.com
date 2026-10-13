@@ -75,28 +75,9 @@ export function getDefaultLanguageForCountry(countryCode: string): LanguageCode 
 }
 
 /**
- * Validates whether a specific language is officially published and supported
- * for a given country market to prevent cross-market catalog leakage.
- */
-export function isLanguageSupportedForCountry(
-  language: LanguageCode,
-  countryCode: string,
-): boolean {
-  const upper = countryCode.toUpperCase();
-  if (upper === 'ID') return language === 'ID' || language === 'EN';
-  if (['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'EG', 'JO', 'LB'].includes(upper)) {
-    return language === 'AR' || language === 'EN';
-  }
-  return language === 'EN';
-}
-
-/**
- * Resolves the buyer's locale dynamically with strict market isolation:
- * 1. URL search parameter (?country=XX & ?lang=YY)
- * 2. Country-to-Language coupling (e.g. ID -> ID, AE/SA -> AR, US/Global -> EN)
- * 3. Session cookie (user's explicit selection validated against country)
- * 4. Oxygen / Cloudflare Geolocation Edge headers
- * 5. Fallback to US / EN
+ * Resolves country (currency) and language following the Shopify Markets setup.
+ * Country: ?country -> revenleather.id domain -> switcher session -> edge geo -> Accept-Language -> US.
+ * Language: Indonesia market = Indonesian; /ar path (or ?lang=ar) = Arabic; otherwise English.
  */
 export function getLocaleFromRequest(
   request: Request,
@@ -115,15 +96,9 @@ export function getLocaleFromRequest(
     country = queryCountry;
   }
 
-  // 2. Process query language: if language strictly implies a native market, bind country if absent
-  if (queryLang && LANGUAGE_REGEX.test(queryLang)) {
-    if (!country) {
-      if (queryLang === 'ID') {
-        country = 'ID';
-      } else if (queryLang === 'AR') {
-        country = 'AE';
-      }
-    }
+  // 2. Indonesian is only served by the Indonesia market; Arabic keeps the visitor's own country/currency
+  if (!country && queryLang === 'ID') {
+    country = 'ID';
   }
 
   // 3. Detect country from domain / hostname (e.g. revenleather.id -> ID)
@@ -170,30 +145,20 @@ export function getLocaleFromRequest(
 
   const finalCountry = country || DEFAULT_LOCALE.country;
 
-  // 5. Determine Language with Strict Market Support Validation
-  // Case A: Explicit query lang is valid for this country
-  if (queryLang && LANGUAGE_REGEX.test(queryLang) && isLanguageSupportedForCountry(queryLang, finalCountry)) {
-    language = queryLang;
-  } else if (queryCountry && !queryLang) {
-    // When a country is explicitly specified in the URL without a language, lock directly to that country's native language
-    language = getDefaultLanguageForCountry(finalCountry);
-  } else if (!language && session) {
-    // Case B: Session lang is valid for this country during regular browsing
-    const sessionLang = session.get('language');
-    if (
-      sessionLang &&
-      typeof sessionLang === 'string' &&
-      LANGUAGE_REGEX.test(sessionLang)
-    ) {
-      const parsedLang = sessionLang.toUpperCase() as LanguageCode;
-      if (isLanguageSupportedForCountry(parsedLang, finalCountry)) {
-        language = parsedLang;
-      }
-    }
+  // Language follows the Shopify Markets URL structure, currency follows the country:
+  //   revenleather.com/ar/... (or ?lang=ar) -> Arabic, local currency of the visitor
+  //   Indonesia market (revenleather.id)     -> always Indonesian
+  //   every other market on revenleather.com -> English
+  const isArabicPath = /^\/ar(?=\/|$)/.test(url.pathname);
+  if (finalCountry === 'ID') {
+    language = 'ID';
+  } else if (isArabicPath || queryLang === 'AR') {
+    language = 'AR';
+  } else {
+    language = 'EN';
   }
 
-  // Case C: Fallback to the country's native default language
-  const finalLanguage = language || getDefaultLanguageForCountry(finalCountry);
+  const finalLanguage = language;
 
   // Persist only an explicit buyer choice (URL params written by the country switcher).
   // Geo/domain guesses must stay guesses, and unchanged values must not emit Set-Cookie.

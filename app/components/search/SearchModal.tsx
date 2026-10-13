@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useRef} from 'react';
-import {useNavigate, useLocation, Link} from 'react-router';
+import {useNavigate, useLocation} from 'react-router';
+import {Link, localizePath} from '~/components/ui/LocaleLink';
 import {Search, X, ArrowRight, Loader2, ShieldCheck, ArrowUpRight} from 'lucide-react';
 import {
   Dialog,
@@ -130,7 +131,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
 
   const handleSelectLink = (path: string) => {
     onOpenChange(false);
-    navigate(path);
+    navigate(localizePath(path, location.pathname));
   };
 
   // Smoked Obsidian Glass Theme (Precise alignment with Header & Mega Menu)

@@ -1,5 +1,5 @@
 import React from 'react';
-import {Link} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight} from 'lucide-react';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';

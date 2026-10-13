@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
-import {useLoaderData, useFetcher, Link} from 'react-router';
+import {useLoaderData, useFetcher} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {
   Lock,
   ArrowRight,

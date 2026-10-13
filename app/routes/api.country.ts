@@ -23,10 +23,8 @@ export async function action({request, context}: ActionFunctionArgs) {
     if (!resolvedCountry) {
       if (language === 'ID' && currentSessionCountry !== 'ID') {
         resolvedCountry = 'ID';
-      } else if (
-        language === 'AR' &&
-        (!currentSessionCountry || !['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'EG'].includes(currentSessionCountry))
-      ) {
+      } else if (language === 'AR' && currentSessionCountry === 'ID') {
+        // Arabic is not served on revenleather.id; otherwise Arabic keeps the buyer's own currency
         resolvedCountry = 'AE';
       } else if (language === 'EN' && currentSessionCountry === 'ID') {
         resolvedCountry = 'US';
@@ -66,8 +64,16 @@ export async function action({request, context}: ActionFunctionArgs) {
     const returnUrl = new URL(returnTo, requestUrl.origin);
     const finalLang = session.get('language') as string | undefined;
     const finalCtry = session.get('country') as string | undefined;
-    if (finalLang) returnUrl.searchParams.set('lang', finalLang.toLowerCase());
+    returnUrl.searchParams.delete('lang');
     if (finalCtry) returnUrl.searchParams.set('country', finalCtry.toLowerCase());
+
+    // Shopify Markets URL structure: Arabic = revenleather.com/ar/..., Indonesia = revenleather.id
+    const basePath = returnUrl.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
+    if (finalCtry === 'ID') {
+      returnUrl.pathname = basePath;
+    } else {
+      returnUrl.pathname = finalLang === 'AR' ? `/ar${basePath === '/' ? '' : basePath}` : basePath;
+    }
 
     if (!isLocal) {
       if (finalCtry === 'ID') {

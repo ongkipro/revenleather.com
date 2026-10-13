@@ -1,5 +1,5 @@
 import React, {useRef, useState, useEffect} from 'react';
-import {Link} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, Compass} from 'lucide-react';
 
 interface LeatherStoryScene {

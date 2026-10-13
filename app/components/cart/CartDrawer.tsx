@@ -1,5 +1,6 @@
 import React from 'react';
-import {useFetcher, useRouteLoaderData, useLocation, Link} from 'react-router';
+import {useFetcher, useRouteLoaderData, useLocation} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {
   Drawer,
   DrawerContent,

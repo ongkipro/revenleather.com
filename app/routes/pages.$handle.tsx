@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
-import {useLoaderData, Link, redirect} from 'react-router';
+import {useLoaderData, redirect} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {
   ShieldCheck,
   Award,
@@ -50,7 +51,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const description =
     data?.seo?.description ||
     'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.';
-  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/pages/${handle}`;
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
@@ -201,7 +202,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 
 export default function PageRoute() {
   const {title, body, handle, seo, locale} = useLoaderData<typeof loader>();
-  const baseUrl = getBaseUrl(undefined, locale?.country);
+  const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const toggleFaq = (idx: number) => {

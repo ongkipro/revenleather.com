@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
-import {useLoaderData, useFetcher, Link} from 'react-router';
+import {useLoaderData, useFetcher} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {ProductGallery} from '~/components/product/ProductGallery';
 import {VariantSelector} from '~/components/product/VariantSelector';
 import {
@@ -56,7 +57,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     product.seo?.description ||
     `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by master artisans. Includes official 1-year warranty and complimentary gift box.`;
 
-  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/products/${product.handle}`;
   const ogImage =
     product.featuredImage?.url ||
@@ -627,7 +628,7 @@ export default function ProductDetailRoute() {
     ? parseFloat(selectedVariant.compareAtPrice.amount)
     : undefined;
 
-  const baseUrl = getBaseUrl(undefined, locale?.country);
+  const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
   const productSchema = generateProductSchema({
     title: product.title.replace(/^Reven\s+/i, ''),

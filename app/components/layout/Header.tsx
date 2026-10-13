@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
-import {Link, useLocation, useRouteLoaderData} from 'react-router';
+import {useLocation, useRouteLoaderData} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {Search, Menu, ChevronDown, User} from 'lucide-react';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {MegaMenu} from './MegaMenu';

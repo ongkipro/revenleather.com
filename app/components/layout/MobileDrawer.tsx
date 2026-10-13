@@ -1,5 +1,6 @@
 import React, {useEffect} from 'react';
-import {Link, useLocation, useRouteLoaderData} from 'react-router';
+import {useLocation, useRouteLoaderData} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {
   X,
   ArrowRight,

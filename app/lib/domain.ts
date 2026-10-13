@@ -21,7 +21,7 @@ export const ACCOUNT_URL = 'https://account.revenleather.com';
 /**
  * Resolves the authoritative base URL according to market domain architecture
  */
-export function getBaseUrl(request?: Request | string, country?: string): string {
+export function getBaseUrl(request?: Request | string, country?: string, language?: string): string {
   if (typeof request === 'string') {
     try {
       const url = new URL(request);
@@ -52,6 +52,11 @@ export function getBaseUrl(request?: Request | string, country?: string): string
     return ID_URL;
   }
 
+  // Arabic market lives in the /ar subfolder of revenleather.com (Shopify Markets)
+  if (language && language.toUpperCase() === 'AR') {
+    return `${PRIMARY_URL}/ar`;
+  }
+
   return PRIMARY_URL;
 }
 
@@ -74,6 +79,12 @@ export function getHreflangLinks(pathname: string) {
       rel: 'alternate',
       hrefLang: 'en',
       href: `${PRIMARY_URL}${pathWithoutSlash}`,
+    },
+    {
+      tagName: 'link' as const,
+      rel: 'alternate',
+      hrefLang: 'ar',
+      href: `${PRIMARY_URL}/ar${pathWithoutSlash}`,
     },
     {
       tagName: 'link' as const,

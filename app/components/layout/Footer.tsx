@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
-import {Link, useRouteLoaderData} from 'react-router';
+import {useRouteLoaderData} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {
   MapPin,
   Clock,

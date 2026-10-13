@@ -37,7 +37,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     data.collection?.description ||
     `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`;
 
-  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections/${data.handle}`;
   const ogImage =
     data.collection?.image?.url ||
@@ -398,7 +398,7 @@ export default function CollectionRoute() {
     collection?.description ||
     'Handcrafted from 100% genuine full-grain cowhide leather by master artisans.';
 
-  const baseUrl = getBaseUrl(undefined, locale?.country);
+  const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
   const collectionSchema = generateCollectionPageSchema({
     name: displayTitle,

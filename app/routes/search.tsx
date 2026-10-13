@@ -30,7 +30,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     ? 'Cari dan temukan koleksi pilihan tas, dompet, dan aksesoris kulit sapi asli 100% full-grain dari Reven Leather.'
     : 'Search and discover our curated collection of handcrafted full-grain leather bags, wallets, and accessories from Reven Leather.';
 
-  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/search`;
 
   return [

@@ -1,5 +1,6 @@
 import React, {useState, useRef} from 'react';
-import {Link, useRouteLoaderData} from 'react-router';
+import {useRouteLoaderData} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, Play, Pause, ChevronDown} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 import {formatMoney} from '~/lib/currency';

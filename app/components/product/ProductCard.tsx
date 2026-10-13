@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Link} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {Plus} from 'lucide-react';
 import {Price} from '~/components/ui/Price';
 import {Badge} from '~/components/ui/Badge';

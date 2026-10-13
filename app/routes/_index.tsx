@@ -28,7 +28,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       ? 'صناع الحقائب والمحافظ والإكسسوارات الفاخرة من الجلد الطبيعي الأصلي 100%. ضمان الحرفي المعتمد لمدة عام كامل.'
       : 'Makers of handcrafted 100% full-grain cowhide leather bags, wallets, backpacks, and accessories. Built to endure with an official 1-year craftsman warranty. Free worldwide shipping over $85.';
 
-  const canonicalUrl = getBaseUrl(undefined, data?.locale?.country);
+  const canonicalUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
 

@@ -13,10 +13,10 @@ export default {
     executionContext: ExecutionContext,
   ): Promise<Response> {
     try {
-      // Shopify Markets emits language subfolders (/id/..., /ar/...) in menus, emails
-      // and feeds; this storefront resolves language via ?lang=, so normalize them.
+      // Shopify Markets emits /id/... and /en/... subfolders; on this storefront the
+      // domain carries those languages, so normalize them. /ar is a real route segment.
       const url = new URL(request.url);
-      const prefix = url.pathname.match(/^\/(id|ar|en)(?=\/|$)/i);
+      const prefix = url.pathname.match(/^\/(id|en)(?=\/|$)/i);
       if (prefix) {
         url.pathname = url.pathname.slice(prefix[0].length) || '/';
         url.searchParams.set('lang', prefix[1].toLowerCase());

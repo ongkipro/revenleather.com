@@ -1,6 +1,7 @@
 import React, {useState, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
-import {Link, useRouteLoaderData, useLoaderData} from 'react-router';
+import {useRouteLoaderData, useLoaderData} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, ShieldCheck, Award, PenTool, Truck, Sparkles} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
@@ -29,7 +30,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       ? 'استكشف التشكيلة الكاملة من المنتجات الجلدية الفاخرة المصنوعة يدوياً من الجلد الطبيعي 100% مع ضمان رسمي لمدة عام.'
       : 'Explore the complete curation of handcrafted 100% full-grain leather goods by Reven Leather artisans: clutches, crossbodies, wallets, backpacks, and accessories. 1-year warranty.';
 
-  const baseUrl = getBaseUrl(undefined, data?.locale?.country);
+  const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections`;
   const ogImage =
     'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
@@ -66,7 +67,7 @@ export function loader({context}: LoaderFunctionArgs) {
 export default function CollectionsIndexRoute() {
   const {locale} = useLoaderData<typeof loader>();
   const [activeTab, setActiveTab] = useState<'all' | 'bags' | 'accessories'>('all');
-  const baseUrl = getBaseUrl(undefined, locale?.country);
+  const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
   const rootData = useRouteLoaderData('root') as {
     localization?: {

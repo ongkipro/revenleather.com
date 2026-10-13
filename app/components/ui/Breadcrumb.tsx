@@ -1,5 +1,5 @@
 import React from 'react';
-import {Link} from 'react-router';
+import {Link} from '~/components/ui/LocaleLink';
 import {Home, ChevronRight} from 'lucide-react';
 import {clsx} from 'clsx';
 
