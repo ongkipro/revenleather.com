@@ -16,6 +16,7 @@ import {CountrySelector} from './CountrySelector';
 import {LOCALIZED_TITLES} from '~/lib/navigation';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
+import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
 
 const FOOTER_EXTRA: Record<
   LanguageCode,
@@ -163,12 +164,33 @@ export const Footer: React.FC<FooterProps> = ({
         aria-hidden="true"
         className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0 flex flex-col items-center justify-start text-center w-full overflow-hidden pt-1 sm:pt-2"
       >
-        <span className="font-display font-black uppercase tracking-[0.14em] sm:tracking-[0.18em] md:tracking-[0.22em] text-[18vw] sm:text-[16vw] lg:text-[14vw] leading-none text-white/[0.035] select-none whitespace-nowrap">
-          REVEN
-        </span>
-        <span className="font-serif italic font-normal text-[9vw] sm:text-[8vw] lg:text-[7vw] leading-none text-[#C29B4A]/[0.08] tracking-wider select-none whitespace-nowrap -mt-[5vw] sm:-mt-[4.5vw] lg:-mt-[4vw]">
-          Leather
-        </span>
+        <svg
+          aria-hidden="true"
+          role="presentation"
+          viewBox="0 0 1200 260"
+          className="w-full max-w-[1400px] h-auto overflow-visible select-none"
+        >
+          <text
+            x="50%"
+            y="150"
+            textAnchor="middle"
+            fill="rgba(255,255,255,0.035)"
+            className="font-display font-black uppercase tracking-[0.2em]"
+            fontSize="165"
+          >
+            REVEN
+          </text>
+          <text
+            x="50%"
+            y="220"
+            textAnchor="middle"
+            fill="rgba(194,155,74,0.08)"
+            className="font-serif italic font-normal tracking-wider"
+            fontSize="88"
+          >
+            Leather
+          </text>
+        </svg>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -182,11 +204,12 @@ export const Footer: React.FC<FooterProps> = ({
               aria-label="Reven Leather - Home"
             >
               <img
-                src="/logo-header-white.webp?v=white"
+                src={logoWhiteUrl}
                 alt="Reven Leather"
-                width={240}
-                height={312}
+                width={160}
+                height={208}
                 loading="lazy"
+                decoding="async"
                 className="h-28 sm:h-36 lg:h-44 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
               />
             </Link>

@@ -30,7 +30,7 @@ import {trackProductView, trackAddToCart} from '~/lib/analytics';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl, getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
-import {getOptimizedShopifyImage} from '~/lib/images';
+import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import type {ProductCardFragment} from 'storefrontapi.generated';
@@ -111,7 +111,10 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
             tagName: 'link' as const,
             rel: 'preload',
             as: 'image',
-            href: getOptimizedShopifyImage(ogImage, 700),
+            href: getOptimizedShopifyImage(ogImage, 720),
+            imageSrcSet: getShopifySrcSet(ogImage, [360, 540, 720]),
+            imageSizes: '(min-width: 1024px) 30vw, 100vw',
+            fetchPriority: 'high',
             type: 'image/webp',
           },
         ]

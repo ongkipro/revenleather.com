@@ -4,7 +4,7 @@ import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight} from 'lucide-react';
 import {getLocalizedCollectionsNav} from '~/lib/navigation';
 import type {CollectionNavItem} from '~/lib/navigation';
-import {getOptimizedShopifyImage} from '~/lib/images';
+import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 
@@ -25,10 +25,12 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
       {/* 1:1 Aspect Ratio Photo Container - Clean Borderless Flat Luxury */}
       <div className="relative aspect-square w-full rounded-none overflow-hidden bg-[#F5F2ED] transition-all duration-700">
         <img
-          src={getOptimizedShopifyImage(collection.image, 500)}
+          src={getOptimizedShopifyImage(collection.image, 400)}
+          srcSet={getShopifySrcSet(collection.image, [280, 400, 500])}
+          sizes="(min-width: 768px) 320px, 74vw"
           alt={collection.title}
-          width={500}
-          height={500}
+          width={400}
+          height={400}
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"

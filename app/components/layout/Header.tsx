@@ -8,6 +8,8 @@ import {CountrySelector} from './CountrySelector';
 import {ACCOUNT_URL} from '~/lib/domain';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
+import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
+import logoDarkUrl from '~/assets/logo-header.webp?url';
 
 export interface HeaderProps {
   cartQuantity?: number;
@@ -156,10 +158,10 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="Reven Leather - Home"
             >
               <img
-                src={isHome ? '/logo-header-white.webp?v=white' : '/logo-header.webp'}
+                src={isHome ? logoWhiteUrl : logoDarkUrl}
                 alt="Reven Leather"
-                width={240}
-                height={312}
+                width={160}
+                height={208}
                 className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
                   isHome ? 'brightness-0 invert' : ''
                 } ${

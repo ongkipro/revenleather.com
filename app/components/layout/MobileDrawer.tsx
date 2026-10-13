@@ -13,6 +13,8 @@ import {COLLECTIONS_NAV, getLocalizedCollectionsNav} from '~/lib/navigation';
 import {CountrySelector} from './CountrySelector';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
+import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
+import logoDarkUrl from '~/assets/logo-header.webp?url';
 
 export interface MobileDrawerProps {
   isOpen: boolean;
@@ -50,7 +52,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   const theme = isHome
     ? {
         bg: 'bg-[#0E0C0A]/95 backdrop-blur-2xl text-white',
-        logoSrc: '/logo-header-white.webp?v=white',
+        logoSrc: logoWhiteUrl,
         logoFilter: 'brightness-0 invert',
         closeBtn:
           'text-neutral-300 hover:text-white bg-white/10 hover:bg-white/15',
@@ -78,7 +80,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
       }
     : {
         bg: 'bg-[#FAF8F5]/96 backdrop-blur-2xl text-neutral-900',
-        logoSrc: '/logo-header.webp',
+        logoSrc: logoDarkUrl,
         logoFilter: '',
         closeBtn:
           'text-neutral-600 hover:text-neutral-900 bg-black/[0.05] hover:bg-black/[0.08]',

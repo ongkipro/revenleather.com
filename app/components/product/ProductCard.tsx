@@ -45,6 +45,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   fetchPriority = 'auto',
 }) => {
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
   const variants = product.variants?.nodes || [];
   const activeVariant = variants[selectedVariantIndex] || variants[0];
 
@@ -78,7 +79,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const displayTitle = product.title.replace(/^Reven\s+/i, '');
 
   return (
-    <div className="group flex flex-col bg-transparent select-none animate-fade-in-cards">
+    <div
+      className="group flex flex-col bg-transparent select-none animate-fade-in-cards"
+      onMouseEnter={() => setIsHovered(true)}
+    >
       {/* 1:1 Aspect Ratio Image Frame */}
       <Link
         to={`/products/${product.handle}`}
@@ -87,9 +91,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {primaryImage ? (
           <>
             <img
-              src={getOptimizedShopifyImage(primaryImage, 500)}
-              srcSet={getShopifySrcSet(primaryImage, [300, 500])}
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              src={getOptimizedShopifyImage(primaryImage, 360)}
+              srcSet={getShopifySrcSet(primaryImage, [220, 360, 500])}
+              sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 44vw"
               alt={displayTitle}
               width={500}
               height={500}
@@ -99,11 +103,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               decoding="async"
               className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
-            {secondaryImage && secondaryImage !== primaryImage && (
+            {isHovered && secondaryImage && secondaryImage !== primaryImage && (
               <img
                 src={getOptimizedShopifyImage(secondaryImage, 500)}
-                srcSet={getShopifySrcSet(secondaryImage, [300, 500])}
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                srcSet={getShopifySrcSet(secondaryImage, [360, 500])}
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 44vw"
                 alt={`${displayTitle} - Alternate view`}
                 width={500}
                 height={500}
@@ -175,10 +179,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           />
         </div>
 
-        {/* 3. Modern Leather Swatch Chips */}
+        {/* 3. Modern Leather Swatch Chips (24x24px accessible touch target wrapping 14x14px visual chip) */}
         {hasMultipleColors && (
-          <div className="flex items-center justify-center gap-2 pt-1 w-full">
-            <div className="flex items-center justify-center gap-1.5">
+          <div className="flex items-center justify-center gap-1 pt-0.5 w-full">
+            <div className="flex items-center justify-center gap-0.5">
               {variants.slice(0, 5).map((v, idx) => {
                 const colorHex = getVariantColor(v.title);
                 const isSelected = idx === selectedVariantIndex;
@@ -195,19 +199,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     onMouseEnter={() => setSelectedVariantIndex(idx)}
                     title={v.title}
                     aria-label={`Select color ${v.title}`}
-                    className={`w-3.5 h-3.5 rounded-none transition-all duration-150 cursor-pointer relative ${
-                      isSelected
-                        ? 'ring-1.5 ring-offset-1 ring-neutral-900 scale-105'
-                        : 'ring-1 ring-inset ring-black/15 hover:scale-110 opacity-80 hover:opacity-100'
-                    }`}
-                    style={{backgroundColor: colorHex}}
-                  />
+                    className="w-6 h-6 flex items-center justify-center cursor-pointer outline-none group/swatch"
+                  >
+                    <span
+                      className={`w-3.5 h-3.5 rounded-none transition-all duration-150 block ${
+                        isSelected
+                          ? 'ring-1.5 ring-offset-1 ring-neutral-900 scale-105'
+                          : 'ring-1 ring-inset ring-black/15 group-hover/swatch:scale-110 opacity-80 group-hover/swatch:opacity-100'
+                      }`}
+                      style={{backgroundColor: colorHex}}
+                    />
+                  </button>
                 );
               })}
             </div>
 
             {variants.length > 5 && (
-              <span className="text-[10px] font-mono text-neutral-400">
+              <span className="text-[10px] font-mono text-neutral-500">
                 +{variants.length - 5}
               </span>
             )}

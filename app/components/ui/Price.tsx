@@ -45,7 +45,7 @@ export const Price: React.FC<PriceProps> = ({
       </span>
 
       {compareAtAmount && (
-        <span className="font-mono text-text-muted line-through text-xs md:text-sm">
+        <span className="font-mono text-[#6B645C] line-through text-xs md:text-sm">
           {formatMoney(compareAtAmount, currencyCode)}
         </span>
       )}

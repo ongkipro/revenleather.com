@@ -25,16 +25,16 @@ export const TrustBento: React.FC = () => {
         <div className="border border-[#DCD5C8] p-2 bg-[#FAF8F4]">
           <div className="border border-[#DCD5C8] p-8 sm:p-12 lg:p-14 relative">
             {/* Cartographic Coordinates in 4 Corners */}
-            <span className="absolute top-2.5 left-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
+            <span className="absolute top-2.5 left-3 font-mono text-[9px] text-[#6B6255] tracking-widest uppercase select-none">
               08°05'S • 112°38'E
             </span>
-            <span className="absolute top-2.5 right-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
+            <span className="absolute top-2.5 right-3 font-mono text-[9px] text-[#6B6255] tracking-widest uppercase select-none">
               MALANG, INDONESIA
             </span>
-            <span className="absolute bottom-2.5 left-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
+            <span className="absolute bottom-2.5 left-3 font-mono text-[9px] text-[#6B6255] tracking-widest uppercase select-none">
               REVEN LEATHERCRAFT
             </span>
-            <span className="absolute bottom-2.5 right-3 font-mono text-[9px] text-[#A69B89] tracking-widest uppercase select-none">
+            <span className="absolute bottom-2.5 right-3 font-mono text-[9px] text-[#6B6255] tracking-widest uppercase select-none">
               EST. 2014
             </span>
 

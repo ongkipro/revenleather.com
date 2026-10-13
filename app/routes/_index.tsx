@@ -12,6 +12,19 @@ import {generateOrganizationSchema, generateWebSiteSchema} from '~/lib/seo';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import {localizeProducts} from '~/lib/pricing';
 import type {ProductCardFragment} from 'storefrontapi.generated';
+import heroPosterUrl from '~/assets/videos/reven-hero-bg-poster.webp?url';
+
+export function links() {
+  return [
+    {
+      rel: 'preload',
+      as: 'image',
+      href: heroPosterUrl,
+      type: 'image/webp',
+      fetchPriority: 'high' as const,
+    },
+  ];
+}
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';

@@ -95,7 +95,6 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
               ? 'text-neutral-300 hover:text-white'
               : 'text-neutral-700 hover:text-black'
           }`}
-          aria-label="Change country and currency"
         >
           <span className="text-sm leading-none transition-transform duration-200 group-hover:scale-110">
             {activeCountry.flag}
@@ -103,6 +102,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
           <span className="font-medium text-xs tracking-wide">
             {activeCountry.currencyCode}
           </span>
+          <span className="sr-only"> - Change country and currency</span>
           <ChevronDown className="w-3 h-3 opacity-50 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all text-[#C29B4A]" />
         </button>
       </Dialog.Trigger>

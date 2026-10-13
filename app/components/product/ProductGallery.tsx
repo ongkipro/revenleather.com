@@ -144,16 +144,15 @@ export function ProductGallery({
           onTouchEnd={handleTouchEnd}
         >
           <img
-            src={getOptimizedShopifyImage(currentImage.url, 700)}
+            src={getOptimizedShopifyImage(currentImage.url, 720)}
             srcSet={getShopifySrcSet(currentImage.url, [360, 540, 720])}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(min-width: 1024px) 30vw, 100vw"
             alt={currentImage.altText || `${title} photo ${selectedIndex + 1}`}
-            width={700}
-            height={700}
+            width={720}
+            height={720}
             loading="eager"
-            // @ts-ignore
-            fetchpriority="high"
-            decoding="async"
+            fetchPriority="high"
+            decoding="sync"
             className="w-full h-full object-cover object-center pointer-events-none select-none"
           />
 
@@ -269,15 +268,14 @@ export function ProductGallery({
               >
                 {/* Product Photo - 1:1 Crop */}
                 <img
-                  src={getOptimizedShopifyImage(img.url, 700)}
-                  srcSet={getShopifySrcSet(img.url, [350, 500, 700])}
-                  sizes="(min-width: 1024px) 30vw, 50vw"
+                  src={getOptimizedShopifyImage(img.url, 720)}
+                  srcSet={getShopifySrcSet(img.url, [360, 540, 720])}
+                  sizes="(min-width: 1024px) 30vw, 100vw"
                   alt={img.altText || `${title} photograph ${idx + 1}`}
-                  width={700}
-                  height={700}
-                  loading={idx < 2 ? 'eager' : 'lazy'}
-                  // @ts-ignore
-                  fetchpriority={idx === 0 ? 'high' : 'auto'}
+                  width={720}
+                  height={720}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
                   decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />

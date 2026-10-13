@@ -60,9 +60,9 @@ export function StickyMobileBuyBar({
           )}
 
           <div className="min-w-0 flex-1">
-            <h4 className="text-xs font-serif font-normal text-[#1A1614] truncate">
+            <p className="text-xs font-serif font-normal text-[#1A1614] truncate">
               {displayTitle}
-            </h4>
+            </p>
             <div className="flex items-center gap-1.5 text-xs">
               <span className="font-mono font-semibold text-[#8F4820]">
                 {formatMoney(priceAmount, currencyCode)}

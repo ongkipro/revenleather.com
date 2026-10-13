@@ -4,6 +4,9 @@ import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, Compass} from 'lucide-react';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
+import crazyHorseUrl from '~/assets/leather/crazy-horse.webp?url';
+import fullGrainUrl from '~/assets/leather/full-grain.webp?url';
+import nappaUrl from '~/assets/leather/nappa.webp?url';
 
 interface LeatherStoryScene {
   id: string;
@@ -26,6 +29,7 @@ interface LeatherStoryScene {
 export const ScrollingHeroImages: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [shouldLoadScenes, setShouldLoadScenes] = useState(false);
 
   const rootData = useRouteLoaderData('root') as {
     locale?: {
@@ -55,7 +59,7 @@ export const ScrollingHeroImages: React.FC = () => {
           touch: t.crazyHorse.touch,
         },
         workshopCare: '',
-        image: '/images/leather/crazy-horse.webp',
+        image: crazyHorseUrl,
         linkText: t.crazyHorse.linkText,
         linkUrl: '/collections/handbag-clutch',
       },
@@ -72,7 +76,7 @@ export const ScrollingHeroImages: React.FC = () => {
           touch: t.fullGrain.touch,
         },
         workshopCare: '',
-        image: '/images/leather/full-grain.webp',
+        image: fullGrainUrl,
         linkText: t.fullGrain.linkText,
         linkUrl: '/collections/backpack-tas-ransel',
       },
@@ -89,13 +93,28 @@ export const ScrollingHeroImages: React.FC = () => {
           touch: t.nappa.touch,
         },
         workshopCare: '',
-        image: '/images/leather/nappa.webp',
+        image: nappaUrl,
         linkText: t.nappa.linkText,
         linkUrl: '/collections/sling-bag',
       },
     ],
     [t],
   );
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setShouldLoadScenes(true);
+          observer.disconnect();
+        }
+      },
+      {rootMargin: '400px'},
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -198,18 +217,21 @@ export const ScrollingHeroImages: React.FC = () => {
                 zIndex: bgOpacity > 0 ? 5 : 0,
               }}
             >
-              <img
-                src={scene.image}
-                alt={`${scene.title} - ${scene.tagline}`}
-                width={1440}
-                height={810}
-                loading="lazy"
-                className="w-full h-full object-cover object-center transform will-change-transform"
-                style={{
-                  transform: `scale(${scale.toFixed(4)})`,
-                  transition: 'transform 0.15s ease-out',
-                }}
-              />
+              {shouldLoadScenes && (
+                <img
+                  src={scene.image}
+                  alt={`${scene.title} - ${scene.tagline}`}
+                  width={1440}
+                  height={810}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center transform will-change-transform"
+                  style={{
+                    transform: `scale(${scale.toFixed(4)})`,
+                    transition: 'transform 0.15s ease-out',
+                  }}
+                />
+              )}
 
               {/* Clean Atmospheric Scrim - Background photo is bright, clear & textured! */}
               <div className="absolute inset-0 bg-black/25" />
@@ -379,11 +401,11 @@ export const ScrollingHeroImages: React.FC = () => {
               return (
                 <button
                   key={`btn-${scene.id}`}
+                  type="button"
                   onClick={() => scrollToChapter(idx)}
                   className={`flex items-center gap-2 text-left cursor-pointer transition-all duration-300 outline-none group ${
                     isActive ? 'text-[#E5BA82]' : 'text-white/40 hover:text-white/80'
                   }`}
-                  aria-label={`Navigate to chapter ${scene.title}`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rotate-45 transition-colors ${
@@ -393,7 +415,8 @@ export const ScrollingHeroImages: React.FC = () => {
                   <span className="text-[10px] sm:text-xs font-mono tracking-[0.2em] uppercase font-semibold">
                     {scene.code}
                   </span>
-                  <span className="hidden md:inline text-[9px] font-mono tracking-wider uppercase text-neutral-300">
+                  <span className="sr-only md:not-sr-only md:inline text-[9px] font-mono tracking-wider uppercase text-neutral-300">
+                    {' - '}
                     {scene.title}
                   </span>
                 </button>

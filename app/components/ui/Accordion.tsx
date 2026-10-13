@@ -22,20 +22,22 @@ export const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
 >(({className, children, ...props}, ref) => (
-  <AccordionPrimitive.Header className="flex">
-    <AccordionPrimitive.Trigger
-      ref={ref}
-      className={twMerge(
-        clsx(
-          'flex flex-1 items-center justify-between py-4 font-sans font-medium text-sm text-text-primary transition-all hover:text-accent-cognac text-left [&[data-state=open]>svg]:rotate-180 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac rounded-none',
-          className,
-        ),
-      )}
-      {...props}
-    >
-      {children}
-      <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-text-muted" />
-    </AccordionPrimitive.Trigger>
+  <AccordionPrimitive.Header asChild>
+    <h2 className="flex">
+      <AccordionPrimitive.Trigger
+        ref={ref}
+        className={twMerge(
+          clsx(
+            'flex flex-1 items-center justify-between py-4 font-sans font-medium text-sm text-text-primary transition-all hover:text-accent-cognac text-left [&[data-state=open]>svg]:rotate-180 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac rounded-none',
+            className,
+          ),
+        )}
+        {...props}
+      >
+        {children}
+        <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-text-muted" />
+      </AccordionPrimitive.Trigger>
+    </h2>
   </AccordionPrimitive.Header>
 ));
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;

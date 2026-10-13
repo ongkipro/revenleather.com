@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import {useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, Play, Pause, ChevronDown} from 'lucide-react';
@@ -6,10 +6,39 @@ import {Button} from '~/components/ui/Button';
 import {formatMoney} from '~/lib/currency';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
+import heroPosterUrl from '~/assets/videos/reven-hero-bg-poster.webp?url';
 
 export const HeroBanner: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(true);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    let loaded = false;
+    const triggerVideoLoad = () => {
+      if (loaded) return;
+      loaded = true;
+      setShouldLoadVideo(true);
+    };
+
+    const events = ['scroll', 'pointermove', 'touchstart', 'keydown'] as const;
+    events.forEach((evt) =>
+      window.addEventListener(evt, triggerVideoLoad, {once: true, passive: true}),
+    );
+
+    return () => {
+      events.forEach((evt) => window.removeEventListener(evt, triggerVideoLoad));
+    };
+  }, []);
+
+  useEffect(() => {
+    if (shouldLoadVideo && videoRef.current) {
+      videoRef.current.load();
+      if (isPlaying) {
+        videoRef.current.play().catch(() => {});
+      }
+    }
+  }, [shouldLoadVideo]);
 
   const rootData = useRouteLoaderData('root') as {
     locale?: {
@@ -69,31 +98,49 @@ export const HeroBanner: React.FC = () => {
     : formatMoney(fallbackPrice, spotlightCurrency);
 
   const togglePlayback = () => {
+    if (!shouldLoadVideo) {
+      setShouldLoadVideo(true);
+      setIsPlaying(true);
+      return;
+    }
     if (!videoRef.current) return;
     if (isPlaying) {
       videoRef.current.pause();
       setIsPlaying(false);
     } else {
-      videoRef.current.play();
+      videoRef.current.play().catch(() => {});
       setIsPlaying(true);
     }
   };
 
   return (
     <section className="relative w-full h-[calc(100dvh-2rem)] sm:h-[calc(100dvh-2.25rem)] min-h-[580px] flex items-center justify-center bg-[#0E0C0A] text-white overflow-hidden select-none">
-      {/* 1. Full-Width Uncropped Video Background */}
+      {/* 1. Full-Width Uncropped Video Background with Explicit High-Priority LCP Poster */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <img
+          src={heroPosterUrl}
+          alt="Reven Leather - Time to Explore Outdoor Expedition Heritage"
+          width={1600}
+          height={900}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+        />
         <video
           ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          poster="/videos/reven-hero-bg-poster.webp"
-          className="w-full h-full object-cover object-center scale-[1.01] transition-transform duration-1000"
+          preload="none"
+          poster={heroPosterUrl}
+          className="relative w-full h-full object-cover object-center scale-[1.01] transition-transform duration-1000"
           aria-label="Reven Leather - Time to Explore Outdoor Expedition Heritage Video"
         >
-          <source src="/videos/reven-hero-bg.mp4" type="video/mp4" />
+          {shouldLoadVideo && (
+            <source src="/videos/reven-hero-bg.mp4" type="video/mp4" />
+          )}
         </video>
 
         {/* Dual Cinematic Scrim Overlays - Lighter & crystal clear for video appreciation */}

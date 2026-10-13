@@ -3,6 +3,7 @@ import {useRouteLoaderData} from 'react-router';
 import {Pause, Play} from 'lucide-react';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
+import patinaPosterUrl from '~/assets/videos/patina-aging-poster.webp?url';
 
 export const PatinaShowcase: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -129,7 +130,7 @@ export const PatinaShowcase: React.FC = () => {
           loop
           playsInline
           preload="none"
-          poster="/videos/patina-aging-poster.webp"
+          poster={shouldLoadVideo ? patinaPosterUrl : undefined}
           className="w-full h-full object-cover object-center scale-105 will-change-transform"
           style={{
             transform: `translate3d(0, ${parallaxOffset.toFixed(1)}px, 0) scale(1.06)`,
