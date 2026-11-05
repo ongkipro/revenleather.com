@@ -219,6 +219,18 @@ export type RootLocalizationQuery = {
   headerMenu?: StorefrontAPI.Maybe<{
     items: Array<Pick<StorefrontAPI.MenuItem, 'id' | 'title' | 'url'>>;
   }>;
+  collections: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Collection,
+        'id' | 'handle' | 'title' | 'description'
+      > & {
+        image?: StorefrontAPI.Maybe<
+          Pick<StorefrontAPI.Image, 'url' | 'altText'>
+        >;
+      }
+    >;
+  };
   recommendedProducts: {
     nodes: Array<
       Pick<
@@ -602,6 +614,27 @@ export type AllProductsQuery = {
   };
 };
 
+export type CollectionsIndexQueryVariables = StorefrontAPI.Exact<{
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type CollectionsIndexQuery = {
+  collections: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Collection,
+        'id' | 'handle' | 'title' | 'description'
+      > & {
+        image?: StorefrontAPI.Maybe<
+          Pick<StorefrontAPI.Image, 'url' | 'altText'>
+        >;
+        products: {nodes: Array<Pick<StorefrontAPI.Product, 'id'>>};
+      }
+    >;
+  };
+};
+
 export type PageQueryVariables = StorefrontAPI.Exact<{
   handle: StorefrontAPI.Scalars['String']['input'];
   country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
@@ -638,6 +671,9 @@ export type ShopPoliciesQuery = {
       Pick<StorefrontAPI.ShopPolicy, 'id' | 'title' | 'body'>
     >;
   };
+  shippingPage?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Page, 'id' | 'title' | 'body'>
+  >;
 };
 
 export type ProductDetailQueryVariables = StorefrontAPI.Exact<{
@@ -855,10 +891,14 @@ export type SitemapDataQueryVariables = StorefrontAPI.Exact<{
 
 export type SitemapDataQuery = {
   products: {nodes: Array<Pick<StorefrontAPI.Product, 'handle' | 'updatedAt'>>};
+  collections: {
+    nodes: Array<Pick<StorefrontAPI.Collection, 'handle' | 'updatedAt'>>;
+  };
+  pages: {nodes: Array<Pick<StorefrontAPI.Page, 'handle' | 'updatedAt'>>};
 };
 
 interface GeneratedQueryTypes {
-  '#graphql\n  query RootLocalization(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    localization {\n      country {\n        isoCode\n        name\n        currency {\n          isoCode\n          name\n          symbol\n        }\n      }\n      availableCountries {\n        isoCode\n        name\n        currency {\n          isoCode\n          name\n          symbol\n        }\n      }\n    }\n    headerMenu: menu(handle: "hydrogen-header") {\n      items {\n        id\n        title\n        url\n      }\n    }\n    recommendedProducts: products(first: 6, sortKey: BEST_SELLING) {\n      nodes {\n        id\n        title\n        handle\n        vendor\n        productType\n        availableForSale\n        priceRange {\n          minVariantPrice {\n            amount\n            currencyCode\n          }\n        }\n        featuredImage {\n          id\n          url\n          altText\n          width\n          height\n        }\n        variants(first: 1) {\n          nodes {\n            id\n            title\n            availableForSale\n            price {\n              amount\n              currencyCode\n            }\n          }\n        }\n      }\n    }\n    spotlightProduct: product(handle: "osiris-backpack") {\n      id\n      title\n      handle\n      priceRange {\n        minVariantPrice {\n          amount\n          currencyCode\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query RootLocalization(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    localization {\n      country {\n        isoCode\n        name\n        currency {\n          isoCode\n          name\n          symbol\n        }\n      }\n      availableCountries {\n        isoCode\n        name\n        currency {\n          isoCode\n          name\n          symbol\n        }\n      }\n    }\n    headerMenu: menu(handle: "main-menu") {\n      items {\n        id\n        title\n        url\n      }\n    }\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n      }\n    }\n    recommendedProducts: products(first: 6, sortKey: BEST_SELLING) {\n      nodes {\n        id\n        title\n        handle\n        vendor\n        productType\n        availableForSale\n        priceRange {\n          minVariantPrice {\n            amount\n            currencyCode\n          }\n        }\n        featuredImage {\n          id\n          url\n          altText\n          width\n          height\n        }\n        variants(first: 1) {\n          nodes {\n            id\n            title\n            availableForSale\n            price {\n              amount\n              currencyCode\n            }\n          }\n        }\n      }\n    }\n    spotlightProduct: product(handle: "osiris-backpack") {\n      id\n      title\n      handle\n      priceRange {\n        minVariantPrice {\n          amount\n          currencyCode\n        }\n      }\n    }\n  }\n': {
     return: RootLocalizationQuery;
     variables: RootLocalizationQueryVariables;
   };
@@ -882,11 +922,15 @@ interface GeneratedQueryTypes {
     return: AllProductsQuery;
     variables: AllProductsQueryVariables;
   };
+  '#graphql\n  query CollectionsIndex(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n        products(first: 100) {\n          nodes {\n            id\n          }\n        }\n      }\n    }\n  }\n': {
+    return: CollectionsIndexQuery;
+    variables: CollectionsIndexQueryVariables;
+  };
   '#graphql\n  query Page(\n    $handle: String!\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    page(handle: $handle) {\n      id\n      title\n      body\n      seo {\n        title\n        description\n      }\n    }\n  }\n': {
     return: PageQuery;
     variables: PageQueryVariables;
   };
-  '#graphql\n  query ShopPolicies(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    shop {\n      privacyPolicy {\n        id\n        title\n        body\n      }\n      refundPolicy {\n        id\n        title\n        body\n      }\n      termsOfService {\n        id\n        title\n        body\n      }\n      shippingPolicy {\n        id\n        title\n        body\n      }\n    }\n  }\n': {
+  '#graphql\n  query ShopPolicies(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    shop {\n      privacyPolicy {\n        id\n        title\n        body\n      }\n      refundPolicy {\n        id\n        title\n        body\n      }\n      termsOfService {\n        id\n        title\n        body\n      }\n      shippingPolicy {\n        id\n        title\n        body\n      }\n    }\n    shippingPage: page(handle: "shipping") {\n      id\n      title\n      body\n    }\n  }\n': {
     return: ShopPoliciesQuery;
     variables: ShopPoliciesQueryVariables;
   };
@@ -898,7 +942,7 @@ interface GeneratedQueryTypes {
     return: SearchProductsQuery;
     variables: SearchProductsQueryVariables;
   };
-  '#graphql\n  query SitemapData($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    products(first: 250) {\n      nodes {\n        handle\n        updatedAt\n      }\n    }\n  }\n': {
+  '#graphql\n  query SitemapData($country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    products(first: 250) {\n      nodes {\n        handle\n        updatedAt\n      }\n    }\n    collections(first: 50) {\n      nodes {\n        handle\n        updatedAt\n      }\n    }\n    pages(first: 50) {\n      nodes {\n        handle\n        updatedAt\n      }\n    }\n  }\n': {
     return: SitemapDataQuery;
     variables: SitemapDataQueryVariables;
   };

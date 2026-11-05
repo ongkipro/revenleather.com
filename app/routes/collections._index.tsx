@@ -2,10 +2,8 @@ import React, {useState, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useRouteLoaderData, useLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
-import {ArrowRight, ShieldCheck, Award, PenTool, Truck, Sparkles} from 'lucide-react';
+import {ArrowRight, ShieldCheck, Award, PenTool, Truck} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
-import {COLLECTIONS_NAV} from '~/lib/navigation';
-import type {CollectionNavItem} from '~/lib/navigation';
 import {formatMoney} from '~/lib/currency';
 import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 
@@ -58,15 +56,59 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   ];
 };
 
-export function loader({context}: LoaderFunctionArgs) {
+const COLLECTIONS_INDEX_QUERY = `#graphql
+  query CollectionsIndex(
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    collections(first: 20) {
+      nodes {
+        id
+        handle
+        title
+        description
+        image {
+          url
+          altText
+        }
+        products(first: 100) {
+          nodes {
+            id
+          }
+        }
+      }
+    }
+  }
+` as const;
+
+export async function loader({context}: LoaderFunctionArgs) {
+  const {storefront} = context;
+  const data = await storefront.query(COLLECTIONS_INDEX_QUERY, {
+    variables: {
+      country: storefront.i18n.country,
+      language: storefront.i18n.language,
+    },
+    cache: storefront.CacheLong(),
+  });
+
+  const collections = ((data?.collections?.nodes || []) as any[])
+    .filter((c) => c.handle && c.handle !== 'frontpage')
+    .map((c) => ({
+      handle: String(c.handle),
+      title: String(c.title || ''),
+      description: String(c.description || ''),
+      image: String(c.image?.url || ''),
+      count: Array.isArray(c.products?.nodes) ? c.products.nodes.length : 0,
+    }));
+
   return {
-    collections: COLLECTIONS_NAV,
-    locale: context.storefront.i18n,
+    collections,
+    locale: storefront.i18n,
   };
 }
 
 export default function CollectionsIndexRoute() {
-  const {locale} = useLoaderData<typeof loader>();
+  const {collections, locale} = useLoaderData<typeof loader>();
   const [activeTab, setActiveTab] = useState<'all' | 'bags' | 'accessories'>('all');
   const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
@@ -85,7 +127,7 @@ export default function CollectionsIndexRoute() {
 
   const filteredCollections = useMemo(() => {
     if (activeTab === 'bags') {
-      return COLLECTIONS_NAV.filter((c) =>
+      return collections.filter((c) =>
         [
           'handbag-clutch',
           'sling-bag',
@@ -97,12 +139,12 @@ export default function CollectionsIndexRoute() {
       );
     }
     if (activeTab === 'accessories') {
-      return COLLECTIONS_NAV.filter((c) =>
+      return collections.filter((c) =>
         ['dompet-wallet', 'ikat-pinggang-belt', 'aksesoris-kulit'].includes(c.handle),
       );
     }
-    return COLLECTIONS_NAV;
-  }, [activeTab]);
+    return collections;
+  }, [activeTab, collections]);
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     {name: 'Home', url: baseUrl},
@@ -114,7 +156,7 @@ export default function CollectionsIndexRoute() {
     description:
       'The complete collection of 100% full-grain cowhide leather goods handcrafted by Reven Leather artisans.',
     url: `${baseUrl}/collections`,
-    products: COLLECTIONS_NAV.map((c) => ({
+    products: collections.map((c) => ({
       name: c.title,
       url: `${baseUrl}/collections/${c.handle}`,
       image: c.image,
@@ -152,7 +194,7 @@ export default function CollectionsIndexRoute() {
                   : 'bg-[#FAF8F5] text-[#57534E] hover:text-[#1A1614]'
               }`}
             >
-              All ({COLLECTIONS_NAV.length})
+              All ({collections.length})
             </button>
             <button
               type="button"

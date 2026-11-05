@@ -6,7 +6,6 @@ import {FilterToolbar} from '~/components/collection/FilterToolbar';
 import {ProductGrid} from '~/components/collection/ProductGrid';
 import {EmptyFilterState} from '~/components/collection/EmptyFilterState';
 import type {FilterValues} from '~/components/collection/FilterDrawer';
-import {COLLECTIONS_NAV} from '~/lib/navigation';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import {ShieldCheck, Truck, PenTool, Award} from 'lucide-react';
@@ -18,7 +17,7 @@ import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  if (!data?.collection && !data?.isAllProducts && !data?.curatedTitle) {
+  if (!data?.collection && !data?.isAllProducts) {
     return [
       {title: 'Collection Not Found - Reven Leather'},
       {name: 'description', content: 'The collection you are seeking could not be found.'},
@@ -31,22 +30,26 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const rawTitle = data.collection?.title || (data.isAllProducts ? 'All Products' : 'Collections');
   const cleanTitle = rawTitle.replace(/^Reven\s+/i, '');
   const adminSeoTitle = data.collection?.seo?.title?.replace(/\s*\|\s*/g, ' - ');
-  const seoTitle = isID
-    ? `${cleanTitle} - Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather`
-    : isAR
-      ? `${cleanTitle} - منتجات جلدية طبيعية فاخرة - ريفين ليذر`
-      : adminSeoTitle ||
-        `${cleanTitle} - Handcrafted Full-Grain Leather - Reven Leather`;
-  const seoDesc = isID
-    ? data.curatedDescription ||
-      `Jelajahi koleksi ${cleanTitle} buatan tangan dari 100% kulit sapi asli full-grain dengan garansi pengrajin 1 tahun.`
-    : isAR
-      ? data.curatedDescription ||
-        `استكشف مجموعة ${cleanTitle} المصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية لمدة عام.`
-      : data.collection?.seo?.description ||
-        data.curatedDescription ||
-        data.collection?.description ||
-        `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`;
+  const adminSeoDesc = data.collection?.seo?.description;
+  const seoTitle =
+    adminSeoTitle && adminSeoTitle.length >= 45 && adminSeoTitle.length <= 65
+      ? adminSeoTitle
+      : isID
+        ? `${cleanTitle} - Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather`
+        : isAR
+          ? `${cleanTitle} - منتجات جلدية طبيعية فاخرة - ريفين ليذر`
+          : adminSeoTitle ||
+            `${cleanTitle} - Handcrafted Full-Grain Leather - Reven Leather`;
+  const seoDesc =
+    adminSeoDesc && adminSeoDesc.length >= 120 && adminSeoDesc.length <= 158
+      ? adminSeoDesc
+      : isID
+        ? `Jelajahi koleksi ${cleanTitle} buatan tangan dari 100% kulit sapi asli full-grain dengan garansi pengrajin 1 tahun di Reven Leather.`
+        : isAR
+          ? `استكشف مجموعة ${cleanTitle} المصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية لمدة عام لدى ريفين ليزر.`
+          : adminSeoDesc ||
+            data.collection?.description ||
+            `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`;
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections/${data.handle}`;
@@ -130,9 +133,6 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     throw new Response('Collection handle required', {status: 400});
   }
 
-  // Find curated metadata
-  const curatedMeta = COLLECTIONS_NAV.find((item) => item.handle === handle);
-
   let collection = null;
   let products: ProductCardFragment[] = [];
   let isAllProducts = false;
@@ -160,16 +160,6 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     if (data?.collection) {
       collection = data.collection;
       products = (data.collection.products?.nodes || []) as ProductCardFragment[];
-    } else if (curatedMeta) {
-      // If a curated collection is not yet populated in Shopify, fallback to query all products for client-side filtering
-      const fallbackData = await storefront.query(ALL_PRODUCTS_QUERY, {
-        variables: {
-          country: storefront.i18n.country,
-          language: storefront.i18n.language,
-        },
-        cache: storefront.CacheLong(),
-      });
-      products = (fallbackData?.products?.nodes || []) as ProductCardFragment[];
     } else {
       throw new Response('Collection not found', {status: 404});
     }
@@ -180,9 +170,6 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     collection,
     isAllProducts,
     products: localizeProducts(products, storefront.i18n.country),
-    curatedTitle: curatedMeta?.title,
-    curatedDescription: curatedMeta?.description,
-    curatedCount: curatedMeta?.count || products.length,
     locale: storefront.i18n,
   };
 }
@@ -193,9 +180,6 @@ export default function CollectionRoute() {
     collection,
     isAllProducts,
     products,
-    curatedTitle,
-    curatedDescription,
-    curatedCount,
     locale,
   } = useLoaderData<typeof loader>();
 
@@ -408,9 +392,8 @@ export default function CollectionRoute() {
   };
 
   const displayTitle =
-    collection?.title || curatedTitle || (isAllProducts ? 'All Products' : 'Curated Leather');
+    collection?.title || (isAllProducts ? 'All Products' : 'Curated Leather');
   const displayDescription =
-    curatedDescription ||
     collection?.description ||
     'Handcrafted from 100% genuine full-grain cowhide leather by master artisans.';
 
@@ -443,7 +426,7 @@ export default function CollectionRoute() {
       <CollectionHeader
         title={displayTitle}
         description={displayDescription}
-        productCount={curatedCount || filteredProducts.length}
+        productCount={filteredProducts.length}
       />
 
       {/* 2. Filter & Sort Toolbar */}

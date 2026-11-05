@@ -72,11 +72,23 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
         }
       }
     }
-    headerMenu: menu(handle: "hydrogen-header") {
+    headerMenu: menu(handle: "main-menu") {
       items {
         id
         title
         url
+      }
+    }
+    collections(first: 20) {
+      nodes {
+        id
+        handle
+        title
+        description
+        image {
+          url
+          altText
+        }
       }
     }
     recommendedProducts: products(first: 6, sortKey: BEST_SELLING) {
@@ -167,6 +179,15 @@ export async function loader({request, context}: {request: Request; context: any
 
   const rawRecommended = (localizationData?.recommendedProducts?.nodes || []) as any[];
   const rawSpotlight = localizationData?.spotlightProduct || null;
+  const rawCollections = (localizationData?.collections?.nodes || []) as any[];
+  const collections = rawCollections
+    .filter((c) => c.handle && c.handle !== 'frontpage')
+    .map((c) => ({
+      handle: String(c.handle),
+      title: String(c.title || ''),
+      description: String(c.description || ''),
+      image: String(c.image?.url || ''),
+    }));
 
   return {
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
@@ -174,6 +195,7 @@ export async function loader({request, context}: {request: Request; context: any
     country: storefront.i18n.country,
     locale: storefront.i18n,
     localization: localizationData?.localization || null,
+    collections,
     recommendedProducts: localizeProducts(rawRecommended, storefront.i18n.country),
     spotlightProduct: rawSpotlight
       ? localizeProduct(rawSpotlight, storefront.i18n.country)

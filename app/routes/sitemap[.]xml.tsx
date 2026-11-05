@@ -1,11 +1,22 @@
 import type {LoaderFunctionArgs} from 'react-router';
-import {COLLECTIONS_NAV} from '~/lib/navigation';
 import {getHreflangLinks, ID_URL, PRIMARY_URL} from '~/lib/domain';
 
 const SITEMAP_QUERY = `#graphql
   query SitemapData($country: CountryCode, $language: LanguageCode)
   @inContext(country: $country, language: $language) {
     products(first: 250) {
+      nodes {
+        handle
+        updatedAt
+      }
+    }
+    collections(first: 50) {
+      nodes {
+        handle
+        updatedAt
+      }
+    }
+    pages(first: 50) {
       nodes {
         handle
         updatedAt
@@ -30,25 +41,14 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     {path: ''},
     {path: '/collections'},
     {path: '/collections/all'},
-    {path: '/pages/about-us'},
-    {path: '/pages/our-heritage'},
-    {path: '/pages/materials-craftsmanship'},
-    {path: '/pages/warranty'},
-    {path: '/pages/contact-us'},
-    {path: '/pages/leather-care'},
-    {path: '/pages/faq'},
-    {path: '/pages/bespoke-corporate'},
-    {path: '/pages/shipping'},
     {path: '/policies/privacy-policy'},
     {path: '/policies/terms-of-service'},
     {path: '/policies/refund-policy'},
     {path: '/policies/shipping-policy'},
   ];
 
-  const collectionUrls: SitemapEntry[] = COLLECTIONS_NAV.map((c) => ({
-    path: `/collections/${c.handle}`,
-  }));
-
+  let collectionUrls: SitemapEntry[] = [];
+  let pageUrls: SitemapEntry[] = [];
   let productUrls: SitemapEntry[] = [];
 
   try {
@@ -57,7 +57,26 @@ export async function loader({request, context}: LoaderFunctionArgs) {
         country: storefront.i18n.country,
         language: storefront.i18n.language,
       },
+      cache: storefront.CacheLong(),
     });
+
+    if (data?.collections?.nodes) {
+      collectionUrls = data.collections.nodes
+        .filter((c: any) => c.handle && c.handle !== 'frontpage')
+        .map((c: any) => ({
+          path: `/collections/${c.handle}`,
+          lastmod: c.updatedAt ? c.updatedAt.split('T')[0] : undefined,
+        }));
+    }
+
+    if (data?.pages?.nodes) {
+      pageUrls = data.pages.nodes
+        .filter((p: any) => p.handle && p.handle !== 'data-sharing-opt-out')
+        .map((p: any) => ({
+          path: `/pages/${p.handle}`,
+          lastmod: p.updatedAt ? p.updatedAt.split('T')[0] : undefined,
+        }));
+    }
 
     if (data?.products?.nodes) {
       productUrls = data.products.nodes.map((p: any) => ({
@@ -71,6 +90,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 
   const allEntries = [
     ...staticPages,
+    ...pageUrls,
     ...collectionUrls,
     ...productUrls,
   ];

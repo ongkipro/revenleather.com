@@ -2,14 +2,19 @@ import React, {useRef, useState, useEffect} from 'react';
 import {useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight} from 'lucide-react';
-import {getLocalizedCollectionsNav} from '~/lib/navigation';
-import type {CollectionNavItem} from '~/lib/navigation';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 
+interface CollectionItem {
+  title: string;
+  handle: string;
+  description: string;
+  image: string;
+}
+
 interface CollectionCardProps {
-  collection: CollectionNavItem;
+  collection: CollectionItem;
   archiveNumber: string;
   shouldLoadImage: boolean;
 }
@@ -112,6 +117,7 @@ export const CollectionsGrid: React.FC = () => {
     locale?: {
       language?: string;
     };
+    collections?: CollectionItem[];
   } | undefined;
 
   const rawLang = rootData?.locale?.language
@@ -121,7 +127,7 @@ export const CollectionsGrid: React.FC = () => {
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const t = getTranslations(currentLanguage).home.collections;
 
-  const collections = getLocalizedCollectionsNav(currentLanguage);
+  const collections = rootData?.collections || [];
   // Duplicated set for seamless continuous marquee on desktop
   const marqueeCollections = [...collections, ...collections];
 

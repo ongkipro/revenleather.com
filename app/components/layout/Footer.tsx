@@ -13,7 +13,6 @@ import {
 
 
 import {CountrySelector} from './CountrySelector';
-import {LOCALIZED_TITLES} from '~/lib/navigation';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
@@ -68,6 +67,18 @@ export const Footer: React.FC<FooterProps> = ({
   const t = getTranslations(currentLanguage);
   const fx = FOOTER_EXTRA[currentLanguage];
 
+  const liveCollections = ((rootData?.collections || []) as Array<{handle: string; title: string}>).filter(
+    (c) =>
+      [
+        'handbag-clutch',
+        'sling-bag',
+        'dompet-wallet',
+        'ikat-pinggang-belt',
+        'backpack-tas-ransel',
+        'laptop-sleeve',
+      ].includes(c.handle),
+  );
+
   const collectionLinks = [
     {
       to: '/collections',
@@ -79,30 +90,11 @@ export const Footer: React.FC<FooterProps> = ({
       label: t.nav.archive,
       isHighlight: true,
     },
-    {
-      to: '/collections/handbag-clutch',
-      label: LOCALIZED_TITLES['handbag-clutch']?.[currentLanguage] || 'Clutches & Daily Pouches',
-    },
-    {
-      to: '/collections/sling-bag',
-      label: LOCALIZED_TITLES['sling-bag']?.[currentLanguage] || 'Crossbody & Sling Bags',
-    },
-    {
-      to: '/collections/dompet-wallet',
-      label: LOCALIZED_TITLES['dompet-wallet']?.[currentLanguage] || 'Wallets & Cardholders',
-    },
-    {
-      to: '/collections/ikat-pinggang-belt',
-      label: LOCALIZED_TITLES['ikat-pinggang-belt']?.[currentLanguage] || 'Full-Grain Leather Belts',
-    },
-    {
-      to: '/collections/backpack-tas-ransel',
-      label: LOCALIZED_TITLES['backpack-tas-ransel']?.[currentLanguage] || 'Backpacks & Rucksacks',
-    },
-    {
-      to: '/collections/laptop-sleeve',
-      label: LOCALIZED_TITLES['laptop-sleeve']?.[currentLanguage] || 'Leather Laptop Sleeves',
-    },
+    ...liveCollections.map((c) => ({
+      to: `/collections/${c.handle}`,
+      label: c.title,
+      isHighlight: false,
+    })),
   ];
 
   const serviceLinks = [

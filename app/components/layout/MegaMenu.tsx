@@ -2,7 +2,6 @@ import React from 'react';
 import {useLocation, useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, ShieldCheck, Truck, PenTool} from 'lucide-react';
-import {COLLECTIONS_NAV, getLocalizedCollectionsNav} from '~/lib/navigation';
 import {formatMoney} from '~/lib/currency';
 import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getTranslations} from '~/lib/translations';
@@ -25,7 +24,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const t = getTranslations(currentLanguage);
-  const localizedCollections = getLocalizedCollectionsNav(currentLanguage);
+  const localizedCollections = (rootData?.collections || []) as Array<{
+    handle: string;
+    title: string;
+  }>;
 
   const FALLBACK_SPOTLIGHT_PRICES: Record<string, number> = {
     USD: 170,

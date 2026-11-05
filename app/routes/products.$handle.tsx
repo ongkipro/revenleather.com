@@ -50,19 +50,26 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const isAR = data?.locale?.language === 'AR';
   const rawTitle = product.title.replace(/^Reven\s+/i, '');
   const adminSeoTitle = product.seo?.title?.replace(/\s*\|\s*/g, ' - ');
-  const seoTitle = isID
-    ? `${rawTitle} - Kulit Sapi Asli Full-Grain - Reven Leather`
-    : isAR
-      ? `${rawTitle} - جلد بقري طبيعي كامل الحبيبات - ريفين ليذر`
-      : adminSeoTitle ||
-        `${rawTitle} - Handcrafted Full-Grain Leather - Reven Leather`;
+  const adminSeoDesc = product.seo?.description;
+  const seoTitle =
+    adminSeoTitle && adminSeoTitle.length >= 45 && adminSeoTitle.length <= 65
+      ? adminSeoTitle
+      : isID
+        ? `${rawTitle} - Kulit Sapi Asli Full-Grain - Reven Leather`
+        : isAR
+          ? `${rawTitle} - جلد بقري طبيعي كامل الحبيبات - ريفين ليذر`
+          : adminSeoTitle ||
+            `${rawTitle} - Handcrafted Full-Grain Leather - Reven Leather`;
 
-  const seoDesc = isID
-    ? `Miliki ${rawTitle} buatan tangan dari 100% kulit sapi asli full-grain oleh pengrajin Malang. Dilengkapi garansi resmi 1 tahun dan kotak eksklusif.`
-    : isAR
-      ? `اكتشف ${rawTitle} المصنوع يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% لدى ريفين ليزر مع ضمان الحرفية الرسمي لمدة عام وصندوق هدايا فاخر.`
-      : product.seo?.description ||
-        `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by Reven Leather. Includes a 1-year warranty and complimentary gift box.`;
+  const seoDesc =
+    adminSeoDesc && adminSeoDesc.length >= 120 && adminSeoDesc.length <= 158
+      ? adminSeoDesc
+      : isID
+        ? `Miliki ${rawTitle} buatan tangan dari 100% kulit sapi asli full-grain oleh pengrajin Malang. Dilengkapi garansi resmi 1 tahun dan kotak eksklusif.`
+        : isAR
+          ? `اكتشف ${rawTitle} المصنوع يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% لدى ريفين ليزر مع ضمان الحرفية الرسمي لمدة عام وصندوق هدايا فاخر.`
+          : adminSeoDesc ||
+            `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by Reven Leather. Includes a 1-year warranty and complimentary gift box.`;
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/products/${product.handle}`;

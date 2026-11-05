@@ -9,7 +9,6 @@ import {
 } from '~/components/ui/Dialog';
 import {ZeroSearchResult} from './ZeroSearchResult';
 import {formatMoney} from '~/lib/currency';
-import {COLLECTIONS_NAV} from '~/lib/navigation';
 import {getOptimizedShopifyImage} from '~/lib/images';
 
 interface SearchModalProps {
@@ -61,12 +60,13 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
   const rootData = useRouteLoaderData('root') as {
     country?: string;
     locale?: {country?: string; language?: string};
+    collections?: Array<{handle: string; title: string; image: string}>;
   } | undefined;
   const searchCountry = rootData?.locale?.country || rootData?.country || 'US';
   const searchLang = rootData?.locale?.language || (location.pathname.startsWith('/ar') ? 'AR' : 'EN');
 
-  // 4 Featured Collection Banners from authentic navigation catalog
-  const featuredCollections = COLLECTIONS_NAV.filter((c) =>
+  // 4 Featured Collection Banners from live Shopify collections
+  const featuredCollections = (rootData?.collections || []).filter((c) =>
     ['handbag-clutch', 'sling-bag', 'dompet-wallet', 'backpack-tas-ransel'].includes(
       c.handle,
     ),

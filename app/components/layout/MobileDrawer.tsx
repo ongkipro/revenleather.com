@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import {ACCOUNT_URL} from '~/lib/domain';
 import {Drawer, DrawerContent} from '~/components/ui/Drawer';
-import {COLLECTIONS_NAV, getLocalizedCollectionsNav} from '~/lib/navigation';
 import {CountrySelector} from './CountrySelector';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
@@ -39,7 +38,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const t = getTranslations(currentLanguage);
-  const localizedCollections = getLocalizedCollectionsNav(currentLanguage);
+  const localizedCollections = (rootData?.collections || []) as Array<{
+    handle: string;
+    title: string;
+  }>;
 
   // Automatically close drawer when route changes
   useEffect(() => {
