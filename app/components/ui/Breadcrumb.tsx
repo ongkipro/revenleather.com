@@ -23,14 +23,14 @@ export function Breadcrumb({items, className}: BreadcrumbProps) {
     <nav
       aria-label="Breadcrumb"
       className={clsx(
-        'flex items-center gap-1.5 text-xs text-[#7A736B] whitespace-nowrap overflow-hidden select-none',
+        'flex items-center gap-1.5 text-xs text-[#686159] whitespace-nowrap overflow-hidden select-none',
         className,
       )}
     >
       {/* Root: Home Icon with expanded touch target via pseudo-element without layout shift */}
       <Link
         to="/"
-        className="relative text-[#7A736B] hover:text-[#8F4820] transition-colors duration-150 shrink-0 inline-flex items-center justify-center rounded-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A] before:absolute before:-inset-2 before:content-['']"
+        className="relative text-[#686159] hover:text-[#8F4820] transition-colors duration-150 shrink-0 inline-flex items-center justify-center rounded-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A] before:absolute before:-inset-2 before:content-['']"
         aria-label="Beranda"
         title="Beranda"
       >

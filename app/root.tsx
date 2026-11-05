@@ -12,13 +12,20 @@ import {
   useRouteLoaderData,
 } from 'react-router';
 import {useNonce} from '@shopify/hydrogen';
-import appStyles from '~/styles/app.css?url';
+import appStyles from '~/styles/app.css?inline';
 import {PageLayout} from '~/components/layout/PageLayout';
-import {CartDrawer} from '~/components/cart/CartDrawer';
-import {SearchModal} from '~/components/search/SearchModal';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {getMarketSuggestion} from '~/lib/market-suggestion.server';
 import {localizeProduct, localizeProducts} from '~/lib/pricing';
+
+const CartDrawer = React.lazy(() =>
+  import('~/components/cart/CartDrawer').then((m) => ({default: m.CartDrawer})),
+);
+const SearchModal = React.lazy(() =>
+  import('~/components/search/SearchModal').then((m) => ({
+    default: m.SearchModal,
+  })),
+);
 
 export const shouldRevalidate: ShouldRevalidateFunction = ({
   formMethod,
@@ -34,7 +41,6 @@ export function links() {
   return [
     {rel: 'preconnect', href: 'https://cdn.shopify.com'},
     {rel: 'dns-prefetch', href: 'https://cdn.shopify.com'},
-    {rel: 'stylesheet', href: appStyles},
     {rel: 'icon', type: 'image/x-icon', href: '/favicon.ico'},
     {rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon.png'},
     {rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png'},
@@ -133,7 +139,7 @@ export async function loader({request, context}: {request: Request; context: any
           country: storefront.i18n.country,
           language: storefront.i18n.language,
         },
-        cache: storefront.CacheShort(),
+        cache: storefront.CacheLong(),
       })
       .catch((e: any) => {
         console.error('Failed to load root localization:', e);
@@ -201,6 +207,10 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <meta name="publisher" content="Reven Leather" />
         <Meta />
         <Links />
+        <style
+          nonce={nonce}
+          dangerouslySetInnerHTML={{__html: appStyles}}
+        />
         <noscript>
           <link
             rel="stylesheet"
@@ -224,6 +234,17 @@ export default function App() {
   );
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [hasOpenedCart, setHasOpenedCart] = useState(false);
+  const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
+
+  const openCart = () => {
+    setHasOpenedCart(true);
+    setIsCartOpen(true);
+  };
+  const openSearch = () => {
+    setHasOpenedSearch(true);
+    setIsSearchOpen(true);
+  };
 
   // Load Google Fonts on first interaction or after initial LCP settle to avoid render-blocking & font-swap CLS
   useEffect(() => {
@@ -275,10 +296,14 @@ export default function App() {
       if (e.detail?.cart) {
         setActiveCart(e.detail.cart);
       }
+      setHasOpenedCart(true);
       setIsCartOpen(true);
     };
 
-    const handleOpenSearch = () => setIsSearchOpen(true);
+    const handleOpenSearch = () => {
+      setHasOpenedSearch(true);
+      setIsSearchOpen(true);
+    };
 
     window.addEventListener('cart-updated', handleCartUpdated as EventListener);
     window.addEventListener('open-cart', handleOpenCart as EventListener);
@@ -302,20 +327,28 @@ export default function App() {
   return (
     <PageLayout
       cartQuantity={cartQuantity}
-      onOpenCart={() => setIsCartOpen(true)}
-      onOpenSearch={() => setIsSearchOpen(true)}
+      onOpenCart={openCart}
+      onOpenSearch={openSearch}
       country={data?.country}
       availableCountries={data?.localization?.availableCountries}
     >
       <Outlet />
-      <CartDrawer
-        isOpen={isCartOpen}
-        onOpenChange={setIsCartOpen}
-        cart={activeCart}
-        onCartChange={setActiveCart}
-        recommendedProducts={data?.recommendedProducts}
-      />
-      <SearchModal isOpen={isSearchOpen} onOpenChange={setIsSearchOpen} />
+      {hasOpenedCart && (
+        <React.Suspense fallback={null}>
+          <CartDrawer
+            isOpen={isCartOpen}
+            onOpenChange={setIsCartOpen}
+            cart={activeCart}
+            onCartChange={setActiveCart}
+            recommendedProducts={data?.recommendedProducts}
+          />
+        </React.Suspense>
+      )}
+      {hasOpenedSearch && (
+        <React.Suspense fallback={null}>
+          <SearchModal isOpen={isSearchOpen} onOpenChange={setIsSearchOpen} />
+        </React.Suspense>
+      )}
     </PageLayout>
   );
 }

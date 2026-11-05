@@ -39,7 +39,7 @@ export function ProductGrid({
         <div className="mt-14 sm:mt-18 flex flex-col items-center justify-center text-center select-none">
           {displayTotal > products.length && (
             <div className="mb-3.5 flex flex-col items-center">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#A69B89]">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#686159]">
                 Showing {products.length} of {displayTotal} creations
               </span>
               {/* Minimalist parchment progress bar without border */}
@@ -78,7 +78,7 @@ export function ProductGrid({
       {!hasMore && displayTotal > 12 && (
         <div className="mt-14 sm:mt-18 flex flex-col items-center justify-center text-center select-none">
           <div className="w-1.5 h-1.5 rotate-45 bg-[#C29B4A]/60 mb-2.5" />
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A69B89]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#686159]">
             All {displayTotal} creations presented
           </p>
         </div>

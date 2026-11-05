@@ -13,6 +13,7 @@ export interface ProductCardProps {
   isLoading?: boolean;
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
+  shouldLoadImage?: boolean;
 }
 
 const COLOR_MAP: Record<string, string> = {
@@ -43,6 +44,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   isLoading = false,
   loading = 'lazy',
   fetchPriority = 'auto',
+  shouldLoadImage = true,
 }) => {
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -89,33 +91,35 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         className="relative aspect-square w-full overflow-hidden rounded-none bg-[#F5F2ED] block"
       >
         {primaryImage ? (
-          <>
-            <img
-              src={getOptimizedShopifyImage(primaryImage, 300)}
-              srcSet={getShopifySrcSet(primaryImage, [220, 300, 460])}
-              sizes="(min-width: 1024px) 20vw, (min-width: 640px) 28vw, 40vw"
-              alt={displayTitle}
-              width={500}
-              height={500}
-              loading={loading}
-              fetchPriority={fetchPriority}
-              decoding="async"
-              className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            {isHovered && secondaryImage && secondaryImage !== primaryImage && (
+          shouldLoadImage ? (
+            <>
               <img
-                src={getOptimizedShopifyImage(secondaryImage, 500)}
-                srcSet={getShopifySrcSet(secondaryImage, [360, 500])}
-                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 44vw"
-                alt={`${displayTitle} - Alternate view`}
+                src={getOptimizedShopifyImage(primaryImage, 240)}
+                srcSet={getShopifySrcSet(primaryImage, [200, 260, 360])}
+                sizes="(min-width: 1024px) 200px, (min-width: 640px) 240px, 38vw"
+                alt={displayTitle}
                 width={500}
                 height={500}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover object-center transition-opacity duration-500 ease-out absolute inset-0 opacity-0 group-hover:opacity-100"
+                loading={loading}
+                fetchPriority={fetchPriority}
+                decoding={fetchPriority === 'high' ? 'sync' : 'async'}
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
-            )}
-          </>
+              {isHovered && secondaryImage && secondaryImage !== primaryImage && (
+                <img
+                  src={getOptimizedShopifyImage(secondaryImage, 500)}
+                  srcSet={getShopifySrcSet(secondaryImage, [360, 500])}
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 44vw"
+                  alt={`${displayTitle} - Alternate view`}
+                  width={500}
+                  height={500}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center transition-opacity duration-500 ease-out absolute inset-0 opacity-0 group-hover:opacity-100"
+                />
+              )}
+            </>
+          ) : null
         ) : (
           <div className="w-full h-full flex items-center justify-center text-text-muted font-serif text-base">
             Reven Leather

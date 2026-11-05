@@ -131,6 +131,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
         country: storefront.i18n.country,
         language: storefront.i18n.language,
       },
+      cache: storefront.CacheLong(),
     });
 
     if (data?.page) {

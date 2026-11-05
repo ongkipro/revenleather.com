@@ -226,6 +226,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
       country: storefront.i18n.country,
       language: storefront.i18n.language,
     },
+    cache: storefront.CacheLong(),
   });
 
   const product = data?.product;
@@ -632,7 +633,7 @@ export default function ProductDetailRoute() {
                 Atelier Leathercraft
               </span>
               <span className="text-neutral-300 shrink-0">•</span>
-              <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-neutral-400 shrink-0">
+              <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-neutral-600 shrink-0">
                 Handmade in Indonesia
               </span>
             </div>

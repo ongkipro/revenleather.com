@@ -19,8 +19,8 @@ export const Badge: React.FC<BadgeProps> = ({
 
   const variants = {
     default: 'bg-surface text-text-primary border border-border-subtle',
-    cognac: 'bg-accent-cognac/10 text-accent-cognac border border-accent-cognac/30',
-    saddle: 'bg-accent-saddle/15 text-accent-saddle border border-accent-saddle/30',
+    cognac: 'bg-accent-cognac/10 text-[#85461E] border border-accent-cognac/30',
+    saddle: 'bg-accent-saddle/15 text-[#85461E] border border-accent-saddle/30',
     brass: 'bg-accent-brass/10 text-[#84672D] border border-accent-brass/30',
     success: 'bg-status-success/10 text-status-success border border-status-success/30',
     warning: 'bg-status-warning/10 text-status-warning border border-status-warning/30',

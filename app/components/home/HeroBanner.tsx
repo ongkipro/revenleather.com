@@ -115,13 +115,13 @@ export const HeroBanner: React.FC = () => {
   };
 
   return (
-    <section className="relative w-full h-[calc(100dvh-2rem)] sm:h-[calc(100dvh-2.25rem)] min-h-[580px] flex items-center justify-center bg-[#0E0C0A] text-white overflow-hidden select-none">
+    <section className="relative w-full h-dvh min-h-[600px] flex items-center justify-center bg-[#0E0C0A] text-white overflow-hidden select-none">
       {/* 1. Full-Width Uncropped Video Background with Explicit High-Priority LCP Poster */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <img
           src={heroPosterMobileUrl}
-          srcSet={`${heroPosterMobileUrl} 640w, ${heroPosterUrl} 1600w`}
-          sizes="100vw"
+          srcSet={`${heroPosterMobileUrl} 800w, ${heroPosterUrl} 1600w`}
+          sizes="(max-width: 767px) 420px, 100vw"
           alt="Reven Leather - Time to Explore Outdoor Expedition Heritage"
           width={1600}
           height={900}
@@ -227,9 +227,9 @@ export const HeroBanner: React.FC = () => {
                 {formattedSpotlightPrice}
               </span>
             </div>
-            <h4 className="font-serif text-sm font-normal text-[#F8F5F0] group-hover:text-[#E5BA82] transition-colors leading-tight">
+            <p className="font-serif text-sm font-normal text-[#F8F5F0] group-hover:text-[#E5BA82] transition-colors leading-tight">
               Osiris Backpack
-            </h4>
+            </p>
             <p className="text-[10px] text-neutral-400 font-light">
               {t.spotlightMaterial}
             </p>

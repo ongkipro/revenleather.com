@@ -49,7 +49,7 @@ export function VariantSelector({
       {hasMultipleVariants && (
         <div>
           <div className="flex items-baseline gap-2 text-xs mb-2.5 select-none">
-            <span className="text-neutral-400 font-mono uppercase tracking-[0.2em] text-[11px]">
+            <span className="text-neutral-600 font-mono uppercase tracking-[0.2em] text-[11px]">
               {labels.select}:
             </span>
             <span className="font-serif text-sm font-medium text-text-primary tracking-tight">

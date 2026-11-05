@@ -28,9 +28,9 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
       <div className="relative aspect-square w-full rounded-none overflow-hidden bg-[#F5F2ED] transition-all duration-700">
         {shouldLoadImage && (
           <img
-            src={getOptimizedShopifyImage(collection.image, 360)}
-            srcSet={getShopifySrcSet(collection.image, [260, 360, 460])}
-            sizes="(min-width: 768px) 280px, 55vw"
+            src={getOptimizedShopifyImage(collection.image, 300)}
+            srcSet={getShopifySrcSet(collection.image, [220, 300, 380])}
+            sizes="(min-width: 768px) 220px, 42vw"
             alt={collection.title}
             width={400}
             height={400}
@@ -96,7 +96,7 @@ export const CollectionsGrid: React.FC = () => {
             observer?.disconnect();
           }
         },
-        {rootMargin: '50px'},
+        {rootMargin: '0px', threshold: 0.1},
       );
       observer.observe(sectionRef.current);
     }

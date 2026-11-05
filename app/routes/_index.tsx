@@ -21,8 +21,8 @@ export function links() {
       rel: 'preload',
       as: 'image',
       href: heroPosterMobileUrl,
-      imageSrcSet: `${heroPosterMobileUrl} 640w, ${heroPosterUrl} 1600w`,
-      imageSizes: '100vw',
+      imageSrcSet: `${heroPosterMobileUrl} 800w, ${heroPosterUrl} 1600w`,
+      imageSizes: '(max-width: 767px) 420px, 100vw',
       type: 'image/webp',
       fetchPriority: 'high' as const,
     },
@@ -84,7 +84,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 const HOME_QUERY = `#graphql
   query HomeData($country: CountryCode, $language: LanguageCode)
   @inContext(country: $country, language: $language) {
-    products(first: 16, sortKey: BEST_SELLING) {
+    products(first: 4, sortKey: BEST_SELLING) {
       nodes {
         ...ProductCard
       }
@@ -101,6 +101,7 @@ export async function loader({context}: LoaderFunctionArgs) {
       country: storefront.i18n.country,
       language: storefront.i18n.language,
     },
+    cache: storefront.CacheLong(),
   });
 
   return {

@@ -32,7 +32,7 @@ export const PRODUCT_CARD_FRAGMENT = `#graphql
       width
       height
     }
-    images(first: 4) {
+    images(first: 2) {
       nodes {
         id
         url
