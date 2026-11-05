@@ -73,6 +73,7 @@ export const PRODUCT_CARD_FRAGMENT = `#graphql
 export const CART_QUERY_FRAGMENT = `#graphql
   fragment CartApiQuery on Cart {
     id
+    updatedAt
     checkoutUrl
     totalQuantity
     note
@@ -107,6 +108,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
           ... on ProductVariant {
             id
             title
+            sku
             availableForSale
             price {
               amount
@@ -121,6 +123,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
               title
               handle
               vendor
+              productType
             }
             selectedOptions {
               name
@@ -147,6 +150,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
 export const CART_MUTATE_FRAGMENT = `#graphql
   fragment CartApiMutation on Cart {
     id
+    updatedAt
     checkoutUrl
     totalQuantity
     note
@@ -181,6 +185,7 @@ export const CART_MUTATE_FRAGMENT = `#graphql
           ... on ProductVariant {
             id
             title
+            sku
             availableForSale
             price {
               amount
@@ -195,6 +200,7 @@ export const CART_MUTATE_FRAGMENT = `#graphql
               title
               handle
               vendor
+              productType
             }
             selectedOptions {
               name

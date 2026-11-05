@@ -1,6 +1,7 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, useSearchParams} from 'react-router';
+import {Analytics} from '@shopify/hydrogen';
 import {CollectionHeader} from '~/components/collection/CollectionHeader';
 import {FilterToolbar} from '~/components/collection/FilterToolbar';
 import {ProductGrid} from '~/components/collection/ProductGrid';
@@ -449,6 +450,16 @@ export default function CollectionRoute() {
 
   return (
     <div className="flex flex-col min-h-screen bg-canvas">
+      {collection?.id && (
+        <Analytics.CollectionView
+          data={{
+            collection: {
+              id: collection.id,
+              handle: collection.handle,
+            },
+          }}
+        />
+      )}
       <StructuredData schema={[collectionSchema as any, breadcrumbSchema as any]} />
       {/* 1. Collection Hero Header */}
       <CollectionHeader

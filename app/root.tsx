@@ -12,13 +12,13 @@ import {
   useRouteLoaderData,
   useLocation,
 } from 'react-router';
-import {useNonce} from '@shopify/hydrogen';
+import {useNonce, getShopAnalytics, Analytics} from '@shopify/hydrogen';
 import appStyles from '~/styles/app.css?inline';
 import {PageLayout} from '~/components/layout/PageLayout';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {getMarketSuggestion} from '~/lib/market-suggestion.server';
 import {localizeProduct, localizeProducts} from '~/lib/pricing';
-import {initMetaPixel, trackPageView, captureMetaAttribution} from '~/lib/analytics';
+import {captureMetaAttribution} from '~/lib/analytics';
 
 const CartDrawer = React.lazy(() =>
   import('~/components/cart/CartDrawer').then((m) => ({default: m.CartDrawer})),
@@ -193,7 +193,17 @@ export async function loader({request, context}: {request: Request; context: any
 
   return {
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
-    metaPixelId: env.PUBLIC_META_PIXEL_ID || '',
+    shop: getShopAnalytics({
+      storefront,
+      publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
+    }),
+    consent: {
+      checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN || 'checkout.revenleather.com',
+      storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
+      withPrivacyBanner: false,
+      country: storefront.i18n.country,
+      language: storefront.i18n.language,
+    },
     cart: finalCart,
     country: storefront.i18n.country,
     locale: storefront.i18n,
@@ -263,14 +273,10 @@ export default function App() {
   const [hasOpenedCart, setHasOpenedCart] = useState(false);
   const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
 
-  // Capture _fbp / _fbc (from fbclid) and dispatch Meta Pixel PageView on route navigation
+  // Capture _fbp / _fbc (from fbclid) on route navigation so cookies carry into Shopify Checkout & Meta App CAPI
   useEffect(() => {
     captureMetaAttribution();
-    if (data?.metaPixelId) {
-      initMetaPixel(data.metaPixelId);
-    }
-    trackPageView(window.location.href);
-  }, [data?.metaPixelId, location.pathname, location.search]);
+  }, [location.pathname, location.search]);
 
   const openCart = () => {
     setHasOpenedCart(true);
@@ -360,31 +366,37 @@ export default function App() {
   const cartQuantity = activeCart?.totalQuantity || 0;
 
   return (
-    <PageLayout
-      cartQuantity={cartQuantity}
-      onOpenCart={openCart}
-      onOpenSearch={openSearch}
-      country={data?.country}
-      availableCountries={data?.localization?.availableCountries}
+    <Analytics.Provider
+      cart={activeCart as any}
+      shop={data?.shop}
+      consent={data?.consent}
     >
-      <Outlet />
-      {hasOpenedCart && (
-        <React.Suspense fallback={null}>
-          <CartDrawer
-            isOpen={isCartOpen}
-            onOpenChange={setIsCartOpen}
-            cart={activeCart}
-            onCartChange={setActiveCart}
-            recommendedProducts={data?.recommendedProducts}
-          />
-        </React.Suspense>
-      )}
-      {hasOpenedSearch && (
-        <React.Suspense fallback={null}>
-          <SearchModal isOpen={isSearchOpen} onOpenChange={setIsSearchOpen} />
-        </React.Suspense>
-      )}
-    </PageLayout>
+      <PageLayout
+        cartQuantity={cartQuantity}
+        onOpenCart={openCart}
+        onOpenSearch={openSearch}
+        country={data?.country}
+        availableCountries={data?.localization?.availableCountries}
+      >
+        <Outlet />
+        {hasOpenedCart && (
+          <React.Suspense fallback={null}>
+            <CartDrawer
+              isOpen={isCartOpen}
+              onOpenChange={setIsCartOpen}
+              cart={activeCart}
+              onCartChange={setActiveCart}
+              recommendedProducts={data?.recommendedProducts}
+            />
+          </React.Suspense>
+        )}
+        {hasOpenedSearch && (
+          <React.Suspense fallback={null}>
+            <SearchModal isOpen={isSearchOpen} onOpenChange={setIsSearchOpen} />
+          </React.Suspense>
+        )}
+      </PageLayout>
+    </Analytics.Provider>
   );
 }
 

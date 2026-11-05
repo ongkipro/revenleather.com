@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
 import {useLoaderData, useFetcher} from 'react-router';
+import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
 import {
   Lock,
@@ -274,6 +275,7 @@ export default function CartRoute() {
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-14 select-none">
+      <Analytics.CartView />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: 'Shopping Bag'}]} />

@@ -1,6 +1,7 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, Form} from 'react-router';
+import {Analytics} from '@shopify/hydrogen';
 import {Search} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {ProductGrid} from '~/components/collection/ProductGrid';
@@ -138,6 +139,7 @@ export default function SearchRoute() {
 
   return (
     <div className="min-h-screen bg-canvas py-8 md:py-14">
+      <Analytics.SearchView data={{searchTerm, searchResults: products}} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <Breadcrumb

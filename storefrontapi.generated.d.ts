@@ -54,7 +54,7 @@ export type ProductCardFragment = Pick<
 
 export type CartApiQueryFragment = Pick<
   StorefrontAPI.Cart,
-  'id' | 'checkoutUrl' | 'totalQuantity' | 'note'
+  'id' | 'updatedAt' | 'checkoutUrl' | 'totalQuantity' | 'note'
 > & {
   buyerIdentity: Pick<StorefrontAPI.CartBuyerIdentity, 'countryCode'>;
   cost: {
@@ -72,7 +72,7 @@ export type CartApiQueryFragment = Pick<
           };
           merchandise: Pick<
             StorefrontAPI.ProductVariant,
-            'id' | 'title' | 'availableForSale'
+            'id' | 'title' | 'sku' | 'availableForSale'
           > & {
             price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
             compareAtPrice?: StorefrontAPI.Maybe<
@@ -80,7 +80,7 @@ export type CartApiQueryFragment = Pick<
             >;
             product: Pick<
               StorefrontAPI.Product,
-              'id' | 'title' | 'handle' | 'vendor'
+              'id' | 'title' | 'handle' | 'vendor' | 'productType'
             >;
             selectedOptions: Array<
               Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -100,7 +100,7 @@ export type CartApiQueryFragment = Pick<
           };
           merchandise: Pick<
             StorefrontAPI.ProductVariant,
-            'id' | 'title' | 'availableForSale'
+            'id' | 'title' | 'sku' | 'availableForSale'
           > & {
             price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
             compareAtPrice?: StorefrontAPI.Maybe<
@@ -108,7 +108,7 @@ export type CartApiQueryFragment = Pick<
             >;
             product: Pick<
               StorefrontAPI.Product,
-              'id' | 'title' | 'handle' | 'vendor'
+              'id' | 'title' | 'handle' | 'vendor' | 'productType'
             >;
             selectedOptions: Array<
               Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -128,7 +128,7 @@ export type CartApiQueryFragment = Pick<
 
 export type CartApiMutationFragment = Pick<
   StorefrontAPI.Cart,
-  'id' | 'checkoutUrl' | 'totalQuantity' | 'note'
+  'id' | 'updatedAt' | 'checkoutUrl' | 'totalQuantity' | 'note'
 > & {
   buyerIdentity: Pick<StorefrontAPI.CartBuyerIdentity, 'countryCode'>;
   cost: {
@@ -146,7 +146,7 @@ export type CartApiMutationFragment = Pick<
           };
           merchandise: Pick<
             StorefrontAPI.ProductVariant,
-            'id' | 'title' | 'availableForSale'
+            'id' | 'title' | 'sku' | 'availableForSale'
           > & {
             price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
             compareAtPrice?: StorefrontAPI.Maybe<
@@ -154,7 +154,7 @@ export type CartApiMutationFragment = Pick<
             >;
             product: Pick<
               StorefrontAPI.Product,
-              'id' | 'title' | 'handle' | 'vendor'
+              'id' | 'title' | 'handle' | 'vendor' | 'productType'
             >;
             selectedOptions: Array<
               Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -174,7 +174,7 @@ export type CartApiMutationFragment = Pick<
           };
           merchandise: Pick<
             StorefrontAPI.ProductVariant,
-            'id' | 'title' | 'availableForSale'
+            'id' | 'title' | 'sku' | 'availableForSale'
           > & {
             price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
             compareAtPrice?: StorefrontAPI.Maybe<
@@ -182,7 +182,7 @@ export type CartApiMutationFragment = Pick<
             >;
             product: Pick<
               StorefrontAPI.Product,
-              'id' | 'title' | 'handle' | 'vendor'
+              'id' | 'title' | 'handle' | 'vendor' | 'productType'
             >;
             selectedOptions: Array<
               Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>

@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
 import {useLoaderData, useFetcher} from 'react-router';
+import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
 import {ProductGallery} from '~/components/product/ProductGallery';
 import {VariantSelector} from '~/components/product/VariantSelector';
@@ -613,6 +614,21 @@ export default function ProductDetailRoute() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Analytics.ProductView
+        data={{
+          products: [
+            {
+              id: product.id,
+              title: product.title,
+              price: selectedVariant.price.amount || '0',
+              vendor: product.vendor,
+              variantId: selectedVariant.id || '',
+              variantTitle: selectedVariant.title || '',
+              quantity: 1,
+            },
+          ],
+        }}
+      />
       <StructuredData schema={[productSchema as any, breadcrumbSchema as any]} />
       {/* Breadcrumb Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 sm:py-6">
