@@ -46,7 +46,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   }
 
   const {product} = data;
-  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isID = data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
   const rawTitle = product.title.replace(/^Reven\s+/i, '');
   const adminSeoTitle = product.seo?.title?.replace(/\s*\|\s*/g, ' - ');

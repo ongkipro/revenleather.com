@@ -3,7 +3,7 @@ import {ID_URL, PRIMARY_URL} from '~/lib/domain';
 
 export function loader({request, context}: LoaderFunctionArgs) {
   const isID =
-    context.storefront.i18n.country === 'ID' ||
+    context.storefront.i18n.language === 'ID' ||
     new URL(request.url).hostname.endsWith('.id');
   const baseUrl = isID ? ID_URL : PRIMARY_URL;
 

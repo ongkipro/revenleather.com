@@ -33,7 +33,7 @@ interface SitemapEntry {
 export async function loader({request, context}: LoaderFunctionArgs) {
   const {storefront} = context;
   const isID =
-    storefront.i18n.country === 'ID' ||
+    storefront.i18n.language === 'ID' ||
     new URL(request.url).hostname.endsWith('.id');
   const baseUrl = isID ? ID_URL : PRIMARY_URL;
 

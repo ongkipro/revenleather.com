@@ -12,7 +12,7 @@ import type {ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const searchTerm = data?.searchTerm || '';
-  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isID = data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
 
   const title = searchTerm

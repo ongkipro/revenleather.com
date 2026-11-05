@@ -31,7 +31,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     ];
   }
   const handle = data.handle;
-  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isID = data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
   const rawTitle = data?.title || 'Page';
   const adminSeoTitle = data?.seo?.title?.replace(/\s*\|\s*/g, ' - ');

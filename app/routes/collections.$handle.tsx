@@ -25,7 +25,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     ];
   }
 
-  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isID = data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
   const rawTitle = data.collection?.title || (data.isAllProducts ? 'All Products' : 'Collections');
   const cleanTitle = rawTitle.replace(/^Reven\s+/i, '');

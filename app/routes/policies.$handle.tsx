@@ -94,7 +94,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     ];
   }
   const handle = data.handle;
-  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isID = data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
   const langKey: 'ID' | 'AR' | 'EN' = isID ? 'ID' : isAR ? 'AR' : 'EN';
   const seoMeta = POLICY_META[langKey][handle] || POLICY_META.EN[handle];

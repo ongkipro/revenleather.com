@@ -116,13 +116,17 @@ export function getLocaleFromRequest(
   }
 
   // 5. Fallback to Edge Geolocation headers (Cloudflare, Oxygen) if country unknown
+  const isComHost = /(^|\.)revenleather\.com$/.test(url.hostname);
+  const isArabicPath = /^\/ar(?=\/|$)/.test(url.pathname);
   if (!country) {
     const headerCountry =
       request.headers.get('cf-ipcountry')?.toUpperCase() ||
       request.headers.get('oxygen-buyer-country')?.toUpperCase() ||
       request.headers.get('x-country-code')?.toUpperCase();
 
-    if (headerCountry && COUNTRY_REGEX.test(headerCountry)) {
+    // On revenleather.com, geo IP 'ID' belongs to revenleather.id (suggested via MarketSuggestionBanner),
+    // so keep revenleather.com on International/US market unless ?country=ID was explicitly chosen.
+    if (headerCountry && COUNTRY_REGEX.test(headerCountry) && !(isComHost && headerCountry === 'ID')) {
       country = headerCountry;
     }
   }
@@ -130,27 +134,28 @@ export function getLocaleFromRequest(
   // 6. Fallback to browser Accept-Language header if still unresolved
   if (!country) {
     const acceptLang = request.headers.get('accept-language')?.toLowerCase() || '';
-    if (acceptLang.startsWith('id') || acceptLang.includes(',id')) {
+    if (!isComHost && (acceptLang.startsWith('id') || acceptLang.includes(',id'))) {
       country = 'ID';
     } else if (acceptLang.startsWith('ar') || acceptLang.includes(',ar')) {
       country = 'AE';
     }
   }
 
-  const finalCountry = country || 'US';
+  let finalCountry = country || (isArabicPath || queryLang === 'AR' ? 'AE' : 'US');
 
   // Language follows the Shopify Markets URL structure, currency follows the country:
   //   revenleather.com/ar/... (or ?lang=ar) -> Arabic, local currency of the visitor
   //   Indonesia market (revenleather.id)     -> always Indonesian
   //   every other market on revenleather.com -> English
-  const isArabicPath = /^\/ar(?=\/|$)/.test(url.pathname);
-  // revenleather.com never serves Indonesian (that market lives on revenleather.id),
-  // even when a crawler or opted-out visitor reaches it from an Indonesian IP.
-  const isComHost = /(^|\.)revenleather\.com$/.test(url.hostname);
   if (finalCountry === 'ID' && !isComHost) {
     language = 'ID';
   } else if (isArabicPath || queryLang === 'AR') {
     language = 'AR';
+    // In Shopify Markets, 'AR' is published on the International market (not Indonesia),
+    // so ensure @inContext uses an International market country when rendering Arabic.
+    if (finalCountry === 'ID') {
+      finalCountry = 'AE';
+    }
   } else {
     language = 'EN';
   }

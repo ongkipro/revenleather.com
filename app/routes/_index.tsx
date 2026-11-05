@@ -30,7 +30,7 @@ export function links() {
 }
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
+  const isID = data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
 
   const title = isID
