@@ -75,7 +75,7 @@ export function ProductGrid({
       )}
 
       {/* Reached End of Catalog */}
-      {!hasMore && displayTotal > 8 && (
+      {!hasMore && displayTotal > 12 && (
         <div className="mt-14 sm:mt-18 flex flex-col items-center justify-center text-center select-none">
           <div className="w-1.5 h-1.5 rotate-45 bg-[#C29B4A]/60 mb-2.5" />
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A69B89]">

@@ -42,6 +42,8 @@ export const meta: MetaFunction = () => {
         'Review your selected handcrafted leather pieces before proceeding to secure checkout.',
     },
     {name: 'robots', content: 'noindex, nofollow'},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 

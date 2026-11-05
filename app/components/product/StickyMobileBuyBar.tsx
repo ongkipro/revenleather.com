@@ -67,9 +67,12 @@ export function StickyMobileBuyBar({
               <span className="font-mono font-semibold text-[#8F4820]">
                 {formatMoney(priceAmount, currencyCode)}
               </span>
-              <span className="text-[10px] font-mono text-[#78716C] truncate">
-                • {selectedVariant.title}
-              </span>
+              {selectedVariant.title &&
+                !selectedVariant.title.toLowerCase().includes('default') && (
+                  <span className="text-[10px] font-mono text-[#78716C] truncate">
+                    • {selectedVariant.title}
+                  </span>
+                )}
             </div>
           </div>
         </div>

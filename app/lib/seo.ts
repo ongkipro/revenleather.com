@@ -27,7 +27,7 @@ export function generateOrganizationSchema(baseUrl = 'https://revenleather.com')
     '@type': 'Organization',
     name: 'Reven Leather',
     url: baseUrl,
-    logo: 'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png',
+    logo: `${baseUrl}/logo.webp`,
     description:
       'Handcrafted 100% full-grain cowhide leather bags, wallets, and accessories backed by a 1-year master craftsman warranty.',
     address: {
@@ -41,7 +41,7 @@ export function generateOrganizationSchema(baseUrl = 'https://revenleather.com')
       telephone: '+62-812-3344-5636',
       contactType: 'customer service',
       areaServed: 'Worldwide',
-      availableLanguage: ['English', 'Indonesian'],
+      availableLanguage: ['English', 'Indonesian', 'Arabic'],
     },
     sameAs: [
       'https://www.instagram.com/revenleather',
@@ -216,7 +216,7 @@ export function generateArticleSchema({
       name: 'Reven Leather',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png',
+        url: 'https://revenleather.com/logo.webp',
       },
     },
     mainEntityOfPage: {

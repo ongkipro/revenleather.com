@@ -47,6 +47,8 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {name: 'twitter:card', content: 'summary'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -115,7 +117,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 export default function SearchRoute() {
   const {searchTerm, products} = useLoaderData<typeof loader>();
 
-  const PAGE_SIZE = 8;
+  const PAGE_SIZE = 12;
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
 
   React.useEffect(() => {

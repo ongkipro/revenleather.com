@@ -19,21 +19,20 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const isAR = data?.locale?.language === 'AR';
 
   const title = isID
-    ? 'Koleksi Produk Kulit Asli - Reven Leather'
+    ? 'Koleksi Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather'
     : isAR
-      ? 'تشكيلات الجلد الفاخر - ريفين ليزر'
-      : 'Curated Leather Collections - Reven Leather';
+      ? 'تشكيلات المنتجات الجلدية الفاخرة المصنوعة يدوياً - ريفين ليزر'
+      : 'Curated Handcrafted Leather Collections - Reven Leather';
 
   const description = isID
     ? 'Jelajahi koleksi lengkap tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain karya pengrajin Reven Leather. Garansi resmi 1 tahun.'
     : isAR
-      ? 'استكشف التشكيلة الكاملة من المنتجات الجلدية الفاخرة المصنوعة يدوياً من الجلد الطبيعي 100% مع ضمان رسمي لمدة عام.'
-      : 'Explore the complete curation of handcrafted 100% full-grain leather goods by Reven Leather artisans: clutches, crossbodies, wallets, backpacks, and accessories. 1-year warranty.';
+      ? 'استكشف التشكيلة الكاملة من الحقائب والمحافظ والإكسسوارات المصنوعة يدوياً من الجلد الطبيعي الأصلي 100% لدى ريفين ليزر مع ضمان رسمي لمدة عام كامل.'
+      : 'Explore the complete curation of handcrafted 100% full-grain cowhide leather bags, clutches, wallets, backpacks, and accessories with a 1-year warranty.';
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections`;
-  const ogImage =
-    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+  const ogImage = `${baseUrl}/logo.webp`;
 
   return [
     {title},
@@ -46,12 +45,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
+    {property: 'og:image:alt', content: title},
     {property: 'og:site_name', content: 'Reven Leather'},
     {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
     {name: 'twitter:image', content: ogImage},
+    {name: 'twitter:image:alt', content: title},
     {name: 'author', content: 'Reven Leather'},
     {name: 'publisher', content: 'Reven Leather'},
   ];

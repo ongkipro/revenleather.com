@@ -32,19 +32,35 @@ const POLICY_META: Record<'ID' | 'AR', Record<string, {title: string; descriptio
   },
 };
 
+const POLICY_SEO_TITLES: Record<string, string> = {
+  'privacy-policy': 'Privacy Policy & Patron Data Protection Standards - Reven Leather',
+  'terms-of-service': 'Official Terms of Service & Atelier Conditions - Reven Leather',
+  'refund-policy': 'Refund, Return & 1-Year Craftsman Warranty Policy - Reven Leather',
+  'shipping-policy': 'Worldwide Shipping, Dispatch & Delivery Policy - Reven Leather',
+};
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  const handle = data?.handle || '';
+  if (!data?.handle) {
+    return [
+      {title: 'Policy Not Found - Reven Leather'},
+      {name: 'description', content: 'The policy you are looking for could not be found.'},
+      {name: 'robots', content: 'noindex, nofollow'},
+    ];
+  }
+  const handle = data.handle;
   const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
   const rawTitle = data?.title || 'Policy';
-  const title = `${rawTitle} - Reven Leather`;
+  const title =
+    !isID && !isAR && POLICY_SEO_TITLES[handle]
+      ? POLICY_SEO_TITLES[handle]
+      : `${rawTitle} - Reven Leather`;
   const description =
     data?.description ||
-    'Official policies, 1-year craftsman warranty standards, and terms of service from Reven Leather.';
+    'Official atelier policies, 1-year master craftsman warranty standards, and global terms of service for handcrafted leather goods from Reven Leather.';
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/policies/${handle}`;
-  const ogImage =
-    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+  const ogImage = `${baseUrl}/logo.webp`;
 
   return [
     {title},
@@ -57,12 +73,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:type', content: 'article'},
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
+    {property: 'og:image:alt', content: title},
     {property: 'og:site_name', content: 'Reven Leather'},
     {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
     {name: 'twitter:image', content: ogImage},
+    {name: 'twitter:image:alt', content: title},
     {name: 'author', content: 'Reven Leather'},
     {name: 'publisher', content: 'Reven Leather'},
   ];
@@ -98,7 +116,14 @@ const POLICIES_QUERY = `#graphql
   }
 ` as const;
 
-export async function loader({params, context}: LoaderFunctionArgs) {
+const VALID_POLICY_HANDLES = new Set([
+  'privacy-policy',
+  'terms-of-service',
+  'refund-policy',
+  'shipping-policy',
+]);
+
+export async function loader({request, params, context}: LoaderFunctionArgs) {
   const {handle} = params;
   const {storefront} = context;
 
@@ -108,7 +133,13 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 
   // 301 Permanent Redirect for legacy Indonesian handles
   if (LEGACY_POLICY_REDIRECTS[handle]) {
-    return redirect(`/policies/${LEGACY_POLICY_REDIRECTS[handle]}`, 301);
+    const pathname = new URL(request.url).pathname;
+    const prefix = pathname === '/ar' || pathname.startsWith('/ar/') ? '/ar' : '';
+    return redirect(`${prefix}/policies/${LEGACY_POLICY_REDIRECTS[handle]}`, 301);
+  }
+
+  if (!VALID_POLICY_HANDLES.has(handle)) {
+    throw new Response('Policy not found', {status: 404});
   }
 
   let title = 'Atelier Policy';
@@ -129,7 +160,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     if (handle === 'privacy-policy') {
       title = shop?.privacyPolicy?.title || 'Privacy Policy';
       description =
-        'Understand how Reven Leather protects your personal information, encrypted transactions, and ordering data.';
+        'Understand how Reven Leather protects your personal information, 256-bit SSL encrypted transactions, and international order fulfillment data.';
       body =
         shop?.privacyPolicy?.body ||
         `<h3>1. Privacy Commitment & Scope</h3>
@@ -161,7 +192,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     } else if (handle === 'terms-of-service') {
       title = shop?.termsOfService?.title || 'Terms of Service';
       description =
-        'Official terms of service, natural cowhide leather characteristics, and ordering policies from Reven Leather.';
+        'Official terms of service, natural 100% full-grain cowhide leather characteristics, bespoke monogramming rules, and ordering policies at Reven Leather.';
       body =
         shop?.termsOfService?.body ||
         `<h3>1. Agreement to Terms</h3>
@@ -184,7 +215,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     } else if (handle === 'refund-policy') {
       title = shop?.refundPolicy?.title || 'Refund & Warranty Policy';
       description =
-        'Our 30-day return policy, 10x leather authenticity guarantee, and 1-year craftsman warranty coverage.';
+        'Our 30-day structural defect exchange policy, 10x full-grain leather authenticity guarantee, and official 1-year master craftsman warranty coverage.';
       body =
         shop?.refundPolicy?.body ||
         `<h3>1. 10x Leather Authenticity Guarantee</h3>
@@ -207,7 +238,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     } else if (handle === 'shipping-policy') {
       title = shop?.shippingPolicy?.title || 'Worldwide Shipping Policy';
       description =
-        'Worldwide shipping information, complimentary delivery over $85 USD, unboxing packaging standards, and 100% transit insurance.';
+        'Worldwide shipping information, complimentary priority delivery over $85 USD, rigid hardbox packaging standards, and 100% transit loss insurance.';
       body =
         shop?.shippingPolicy?.body ||
         `<h3>1. Atelier Dispatch & Fulfillment Center</h3>

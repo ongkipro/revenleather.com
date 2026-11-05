@@ -1,7 +1,17 @@
 import React from 'react';
+import type {MetaFunction} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {Lock, ArrowRight} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
+
+export const meta: MetaFunction = () => {
+  return [
+    {title: 'Sign In - Atelier Account - Reven Leather'},
+    {name: 'robots', content: 'noindex, nofollow'},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
+  ];
+};
 
 export default function AccountLoginRoute() {
   return (

@@ -41,7 +41,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     return [
       {title: 'Product Not Found - Reven Leather'},
       {name: 'description', content: 'Handcrafted leather piece could not be found.'},
-      {name: 'robots', content: 'noindex, follow'},
+      {name: 'robots', content: 'noindex, nofollow'},
     ];
   }
 
@@ -58,18 +58,18 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
         `${rawTitle} - Handcrafted Full-Grain Leather - Reven Leather`;
 
   const seoDesc = isID
-    ? `Miliki ${rawTitle} buatan tangan dari 100% kulit sapi asli full-grain oleh pengrajin ahli Malang. Dilengkapi garansi resmi 1 tahun dan kotak eksklusif.`
+    ? `Miliki ${rawTitle} buatan tangan dari 100% kulit sapi asli full-grain oleh pengrajin Malang. Dilengkapi garansi resmi 1 tahun dan kotak eksklusif.`
     : isAR
-      ? `اكتشف ${rawTitle} المصنوع يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية الرسمي لمدة عام وصندوق هدايا فاخر.`
+      ? `اكتشف ${rawTitle} المصنوع يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% لدى ريفين ليزر مع ضمان الحرفية الرسمي لمدة عام وصندوق هدايا فاخر.`
       : product.seo?.description ||
-        `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by master artisans. Includes official 1-year warranty and complimentary gift box.`;
+        `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by Reven Leather. Includes a 1-year warranty and complimentary gift box.`;
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/products/${product.handle}`;
   const ogImage =
     product.featuredImage?.url ||
     product.images?.nodes?.[0]?.url ||
-    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+    `${baseUrl}/logo.webp`;
   const minPrice = product.priceRange?.minVariantPrice?.amount;
   const currencyCode =
     product.priceRange?.minVariantPrice?.currencyCode || 'USD';
@@ -212,90 +212,6 @@ const PRODUCT_DETAIL_QUERY = `#graphql
   ${PRODUCT_CARD_FRAGMENT}
 ` as const;
 
-const FALLBACK_PRODUCT_QUERY = `#graphql
-  query FallbackProduct(
-    $country: CountryCode
-    $language: LanguageCode
-  ) @inContext(country: $country, language: $language) {
-    products(first: 1) {
-      nodes {
-        id
-        title
-        handle
-        vendor
-        productType
-        descriptionHtml
-        availableForSale
-        collections(first: 5) {
-          nodes {
-            id
-            title
-            handle
-          }
-        }
-        priceRange {
-          minVariantPrice {
-            amount
-            currencyCode
-          }
-        }
-        compareAtPriceRange {
-          minVariantPrice {
-            amount
-            currencyCode
-          }
-        }
-        featuredImage {
-          id
-          url
-          altText
-          width
-          height
-        }
-        images(first: 10) {
-          nodes {
-            id
-            url
-            altText
-            width
-            height
-          }
-        }
-        variants(first: 20) {
-          nodes {
-            id
-            title
-            availableForSale
-            price {
-              amount
-              currencyCode
-            }
-            compareAtPrice {
-              amount
-              currencyCode
-            }
-            selectedOptions {
-              name
-              value
-            }
-            image {
-              id
-              url
-              altText
-              width
-              height
-            }
-          }
-        }
-        seo {
-          title
-          description
-        }
-      }
-    }
-  }
-` as const;
-
 export async function loader({params, context}: LoaderFunctionArgs) {
   const {handle} = params;
   const {storefront} = context;
@@ -312,18 +228,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     },
   });
 
-  let product = data?.product;
-
-  if (!product) {
-    // Fallback product so routes never crash if Shopify dummy handles are tested
-    const fallbackData = await storefront.query(FALLBACK_PRODUCT_QUERY, {
-      variables: {
-        country: storefront.i18n.country,
-        language: storefront.i18n.language,
-      },
-    });
-    product = fallbackData?.products?.nodes?.[0] || null;
-  }
+  const product = data?.product;
 
   if (!product) {
     throw new Response('Product not found', {status: 404});
@@ -559,6 +464,7 @@ export default function ProductDetailRoute() {
       id: product.id,
       title: product.title,
       price: parseFloat(selectedVariant.price.amount),
+      currencyCode: selectedVariant.price.currencyCode,
       variantTitle: selectedVariant.title,
       vendor: product.vendor,
     });
@@ -615,6 +521,7 @@ export default function ProductDetailRoute() {
       title: product.title,
       price: parseFloat(selectedVariant.price.amount),
       quantity,
+      currencyCode: selectedVariant.price.currencyCode,
       variantTitle: selectedVariant.title,
       engravedName: engravingEnabled ? engravedName : undefined,
     });
@@ -638,6 +545,7 @@ export default function ProductDetailRoute() {
       title: product.title,
       price: parseFloat(selectedVariant.price.amount),
       quantity,
+      currencyCode: selectedVariant.price.currencyCode,
       variantTitle: selectedVariant.title,
       engravedName: engravingEnabled ? engravedName : undefined,
     });
@@ -846,7 +754,8 @@ export default function ProductDetailRoute() {
                       <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                     </span>
                     <span className="font-light tracking-wide text-neutral-700">
-                      {selectedVariant.title && selectedVariant.title !== 'Default'
+                      {selectedVariant.title &&
+                      !selectedVariant.title.toLowerCase().includes('default')
                         ? `${selectedVariant.title} • `
                         : ''}
                       {currentLanguage === 'ID'

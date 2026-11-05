@@ -35,19 +35,26 @@ export function trackProductView(product: {
   id: string;
   title: string;
   price: number;
+  currencyCode?: string;
   variantTitle?: string;
   vendor?: string;
 }) {
   if (typeof window === 'undefined') return;
 
+  const currency = product.currencyCode || 'USD';
+  const variantTitle =
+    product.variantTitle && !product.variantTitle.toLowerCase().includes('default')
+      ? product.variantTitle
+      : undefined;
+
   const payload = {
-    currency: 'IDR',
+    currency,
     value: product.price,
     items: [
       {
         item_id: product.id,
         item_name: product.title,
-        item_variant: product.variantTitle,
+        item_variant: variantTitle,
         item_brand: product.vendor || 'Reven Leather',
         price: product.price,
         quantity: 1,
@@ -69,7 +76,7 @@ export function trackProductView(product: {
       content_ids: [product.id],
       content_type: 'product',
       value: product.price,
-      currency: 'IDR',
+      currency,
     });
   }
 }
@@ -79,19 +86,26 @@ export function trackAddToCart(line: {
   title: string;
   price: number;
   quantity: number;
+  currencyCode?: string;
   variantTitle?: string;
   engravedName?: string;
 }) {
   if (typeof window === 'undefined') return;
 
+  const currency = line.currencyCode || 'USD';
+  const variantTitle =
+    line.variantTitle && !line.variantTitle.toLowerCase().includes('default')
+      ? line.variantTitle
+      : undefined;
+
   const payload = {
-    currency: 'IDR',
+    currency,
     value: line.price * line.quantity,
     items: [
       {
         item_id: line.id,
         item_name: line.title,
-        item_variant: line.variantTitle,
+        item_variant: variantTitle,
         item_brand: 'Reven Leather',
         price: line.price,
         quantity: line.quantity,
@@ -113,7 +127,7 @@ export function trackAddToCart(line: {
       content_ids: [line.id],
       content_type: 'product',
       value: line.price * line.quantity,
-      currency: 'IDR',
+      currency,
     });
   }
 }

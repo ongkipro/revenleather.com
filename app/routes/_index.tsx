@@ -36,18 +36,17 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const title = isID
     ? 'Reven Leather - Karya Kulit Sapi Asli Berkualitas Indonesia'
     : isAR
-      ? 'ريفين ليزر - منتجات جلدية طبيعية يدوية الصنع'
-      : 'Reven Leather - Handcrafted Full-Grain Leather Goods';
+      ? 'ريفين ليزر - منتجات جلدية طبيعية فاخرة يدوية الصنع من الجلد'
+      : 'Reven Leather - Handcrafted 100% Full-Grain Leather Goods';
 
   const description = isID
-    ? 'Karya tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain buatan tangan pengrajin lokal Bululawang, Malang. Garansi resmi 1 tahun keaslian kulit dan jahitan.'
+    ? 'Karya tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain buatan tangan pengrajin Malang. Dilengkapi garansi resmi pengrajin 1 tahun.'
     : isAR
-      ? 'صناع الحقائب والمحافظ والإكسسوارات الفاخرة من الجلد الطبيعي الأصلي 100%. ضمان الحرفي المعتمد لمدة عام كامل.'
-      : 'Makers of handcrafted 100% full-grain cowhide leather bags, wallets, backpacks, and accessories. Built to endure with an official 1-year craftsman warranty. Free worldwide shipping over $85.';
+      ? 'صناع الحقائب والمحافظ والإكسسوارات الفاخرة المصنوعة يدوياً من الجلد الطبيعي الأصلي 100% في مالانج بإندونيسيا مع ضمان الحرفي المعتمد لمدة عام كامل.'
+      : 'Handcrafted 100% full-grain cowhide leather bags, wallets, backpacks, and accessories by Reven Leather. Backed by an official 1-year craftsman warranty.';
 
   const canonicalUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
-  const ogImage =
-    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+  const ogImage = `${canonicalUrl}/logo.webp`;
 
   return [
     {title},
@@ -69,12 +68,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
+    {property: 'og:image:alt', content: title},
     {property: 'og:site_name', content: 'Reven Leather'},
     {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
     {name: 'twitter:image', content: ogImage},
+    {name: 'twitter:image:alt', content: title},
     {name: 'author', content: 'Reven Leather'},
     {name: 'publisher', content: 'Reven Leather'},
   ];
@@ -112,14 +113,15 @@ export async function loader({context}: LoaderFunctionArgs) {
 }
 
 export default function IndexRoute() {
-  const {products} = useLoaderData<typeof loader>();
+  const {products, locale} = useLoaderData<typeof loader>();
+  const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
   return (
     <div className="flex flex-col w-full">
       <StructuredData
         schema={[
-          generateOrganizationSchema() as any,
-          generateWebSiteSchema() as any,
+          generateOrganizationSchema(baseUrl) as any,
+          generateWebSiteSchema(baseUrl) as any,
         ]}
       />
       <HeroBanner />

@@ -1,6 +1,6 @@
 import type {LoaderFunctionArgs} from 'react-router';
 import {COLLECTIONS_NAV} from '~/lib/navigation';
-import {getBaseUrl, getHreflangLinks, ID_URL} from '~/lib/domain';
+import {getHreflangLinks, ID_URL, PRIMARY_URL} from '~/lib/domain';
 
 const SITEMAP_QUERY = `#graphql
   query SitemapData($country: CountryCode, $language: LanguageCode)
@@ -16,39 +16,37 @@ const SITEMAP_QUERY = `#graphql
 
 interface SitemapEntry {
   path: string;
-  priority: string;
-  changefreq: string;
   lastmod?: string;
 }
 
 export async function loader({request, context}: LoaderFunctionArgs) {
-  const baseUrl = getBaseUrl(request);
-
   const {storefront} = context;
+  const isID =
+    storefront.i18n.country === 'ID' ||
+    new URL(request.url).hostname.endsWith('.id');
+  const baseUrl = isID ? ID_URL : PRIMARY_URL;
 
   const staticPages: SitemapEntry[] = [
-    {path: '', priority: '1.0', changefreq: 'daily'},
-    {path: '/collections', priority: '0.9', changefreq: 'daily'},
-    {path: '/collections/all', priority: '0.9', changefreq: 'daily'},
-    {path: '/pages/about-us', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/our-heritage', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/materials-craftsmanship', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/warranty', priority: '0.8', changefreq: 'monthly'},
-    {path: '/pages/contact-us', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/leather-care', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/faq', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/bespoke-corporate', priority: '0.7', changefreq: 'monthly'},
-    {path: '/pages/shipping', priority: '0.7', changefreq: 'monthly'},
-    {path: '/policies/privacy-policy', priority: '0.5', changefreq: 'yearly'},
-    {path: '/policies/terms-of-service', priority: '0.5', changefreq: 'yearly'},
-    {path: '/policies/refund-policy', priority: '0.5', changefreq: 'yearly'},
-    {path: '/policies/shipping-policy', priority: '0.5', changefreq: 'yearly'},
+    {path: ''},
+    {path: '/collections'},
+    {path: '/collections/all'},
+    {path: '/pages/about-us'},
+    {path: '/pages/our-heritage'},
+    {path: '/pages/materials-craftsmanship'},
+    {path: '/pages/warranty'},
+    {path: '/pages/contact-us'},
+    {path: '/pages/leather-care'},
+    {path: '/pages/faq'},
+    {path: '/pages/bespoke-corporate'},
+    {path: '/pages/shipping'},
+    {path: '/policies/privacy-policy'},
+    {path: '/policies/terms-of-service'},
+    {path: '/policies/refund-policy'},
+    {path: '/policies/shipping-policy'},
   ];
 
   const collectionUrls: SitemapEntry[] = COLLECTIONS_NAV.map((c) => ({
     path: `/collections/${c.handle}`,
-    priority: '0.8',
-    changefreq: 'weekly',
   }));
 
   let productUrls: SitemapEntry[] = [];
@@ -64,8 +62,6 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     if (data?.products?.nodes) {
       productUrls = data.products.nodes.map((p: any) => ({
         path: `/products/${p.handle}`,
-        priority: '0.9',
-        changefreq: 'weekly',
         lastmod: p.updatedAt ? p.updatedAt.split('T')[0] : undefined,
       }));
     }
@@ -87,12 +83,12 @@ export async function loader({request, context}: LoaderFunctionArgs) {
       const alternates = getHreflangLinks(entry.path || '/').map(
         (l) => `    <xhtml:link rel="alternate" hreflang="${l.hrefLang}" href="${l.href}"/>`,
       );
+      const locPath = `${prefix}${entry.path}` || '/';
+      const fullLoc = locPath === '/' ? baseUrl : `${baseUrl}${locPath}`;
       const lines = [
-        `    <loc>${baseUrl}${prefix}${entry.path}</loc>`,
+        `    <loc>${fullLoc}</loc>`,
         ...alternates,
         entry.lastmod ? `    <lastmod>${entry.lastmod}</lastmod>` : null,
-        `    <changefreq>${entry.changefreq}</changefreq>`,
-        `    <priority>${entry.priority}</priority>`,
       ].filter(Boolean);
       return `  <url>\n${lines.join('\n')}\n  </url>`;
     }),

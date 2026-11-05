@@ -1,8 +1,11 @@
 import type {LoaderFunctionArgs} from 'react-router';
-import {getBaseUrl} from '~/lib/domain';
+import {ID_URL, PRIMARY_URL} from '~/lib/domain';
 
-export function loader({request}: LoaderFunctionArgs) {
-  const baseUrl = getBaseUrl(request);
+export function loader({request, context}: LoaderFunctionArgs) {
+  const isID =
+    context.storefront.i18n.country === 'ID' ||
+    new URL(request.url).hostname.endsWith('.id');
+  const baseUrl = isID ? ID_URL : PRIMARY_URL;
 
   const robots = `
 User-agent: *

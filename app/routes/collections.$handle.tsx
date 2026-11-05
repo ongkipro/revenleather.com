@@ -18,11 +18,11 @@ import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  if (!data?.collection && !data?.isAllProducts) {
+  if (!data?.collection && !data?.isAllProducts && !data?.curatedTitle) {
     return [
       {title: 'Collection Not Found - Reven Leather'},
       {name: 'description', content: 'The collection you are seeking could not be found.'},
-      {name: 'robots', content: 'noindex, follow'},
+      {name: 'robots', content: 'noindex, nofollow'},
     ];
   }
 
@@ -50,9 +50,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections/${data.handle}`;
-  const ogImage =
-    data.collection?.image?.url ||
-    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+  const ogImage = data.collection?.image?.url || `${baseUrl}/logo.webp`;
 
   return [
     {title: seoTitle},
@@ -65,12 +63,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
+    {property: 'og:image:alt', content: seoTitle},
     {property: 'og:site_name', content: 'Reven Leather'},
     {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: seoTitle},
     {name: 'twitter:description', content: seoDesc},
     {name: 'twitter:image', content: ogImage},
+    {name: 'twitter:image:alt', content: seoTitle},
     {name: 'author', content: 'Reven Leather'},
     {name: 'publisher', content: 'Reven Leather'},
   ];
@@ -158,8 +158,8 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     if (data?.collection) {
       collection = data.collection;
       products = (data.collection.products?.nodes || []) as ProductCardFragment[];
-    } else {
-      // If Shopify collection not yet populated, fallback to query all products for smooth development preview
+    } else if (curatedMeta) {
+      // If a curated collection is not yet populated in Shopify, fallback to query all products for client-side filtering
       const fallbackData = await storefront.query(ALL_PRODUCTS_QUERY, {
         variables: {
           country: storefront.i18n.country,
@@ -167,6 +167,8 @@ export async function loader({params, context}: LoaderFunctionArgs) {
         },
       });
       products = (fallbackData?.products?.nodes || []) as ProductCardFragment[];
+    } else {
+      throw new Response('Collection not found', {status: 404});
     }
   }
 
@@ -373,7 +375,7 @@ export default function CollectionRoute() {
     return result;
   }, [products, filters]);
 
-  const PAGE_SIZE = 8;
+  const PAGE_SIZE = 12;
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
   const [isLoadingMore, setIsLoadingMore] = React.useState(false);
 

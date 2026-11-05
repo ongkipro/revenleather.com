@@ -43,18 +43,25 @@ const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
 };
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  const handle = data?.handle || '';
+  if (!data?.handle) {
+    return [
+      {title: 'Page Not Found - Reven Leather'},
+      {name: 'description', content: 'The page you are looking for could not be found.'},
+      {name: 'robots', content: 'noindex, nofollow'},
+    ];
+  }
+  const handle = data.handle;
   const isID = data?.locale?.country === 'ID' || data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
   const rawTitle = data?.title || 'Page';
-  const title = data?.seo?.title || `${rawTitle} - Reven Leather`;
+  const adminSeoTitle = data?.seo?.title?.replace(/\s*\|\s*/g, ' - ');
+  const title = adminSeoTitle || `${rawTitle} - Reven Leather`;
   const description =
     data?.seo?.description ||
     'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.';
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/pages/${handle}`;
-  const ogImage =
-    'https://cdn.shopify.com/s/files/1/0951/4172/4454/files/reven-leather-logo.png';
+  const ogImage = `${baseUrl}/logo.webp`;
 
   return [
     {title},
@@ -67,12 +74,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:type', content: 'article'},
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
+    {property: 'og:image:alt', content: title},
     {property: 'og:site_name', content: 'Reven Leather'},
     {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
     {name: 'twitter:image', content: ogImage},
+    {name: 'twitter:image:alt', content: title},
     {name: 'author', content: 'Reven Leather'},
     {name: 'publisher', content: 'Reven Leather'},
   ];
@@ -96,7 +105,7 @@ const PAGE_QUERY = `#graphql
   }
 ` as const;
 
-export async function loader({params, context}: LoaderFunctionArgs) {
+export async function loader({request, params, context}: LoaderFunctionArgs) {
   const {handle} = params;
   const {storefront} = context;
 
@@ -106,7 +115,9 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 
   // 301 Permanent Redirect for legacy Indonesian handles
   if (LEGACY_PAGE_REDIRECTS[handle]) {
-    return redirect(`/pages/${LEGACY_PAGE_REDIRECTS[handle]}`, 301);
+    const pathname = new URL(request.url).pathname;
+    const prefix = pathname === '/ar' || pathname.startsWith('/ar/') ? '/ar' : '';
+    return redirect(`${prefix}/pages/${LEGACY_PAGE_REDIRECTS[handle]}`, 301);
   }
 
   let title = 'Reven Leather';
@@ -139,66 +150,68 @@ export async function loader({params, context}: LoaderFunctionArgs) {
   if (handle === 'about-us') {
     title = 'About the Atelier';
     seo = {
-      title: 'About the Atelier & Craftsmen Profile - Reven Leather',
+      title: 'About Our Malang Leather Atelier & Craftsmen - Reven Leather',
       description:
-        'Discover the craftsmanship and dedication of Reven Leather in Malang, East Java. Creating 100% full-grain leather companions backed by a 1-year craftsman warranty.',
+        'Discover the craftsmanship and dedication of Reven Leather in Malang, East Java. Creating 100% full-grain leather goods with a 1-year warranty.',
     };
   } else if (handle === 'our-heritage') {
     title = 'Our Heritage';
     seo = {
-      title: 'Our Heritage & Journey - Reven Leather',
+      title: 'Our Heritage & Artisanal Leathercraft Journey - Reven Leather',
       description:
-        'The authentic founding journey of Reven Leather since 2014 from Malang, East Java, empowering local artisans and shipping full-grain leather goods worldwide.',
+        'The founding journey of Reven Leather since 2014 from Malang, East Java, empowering local artisans and shipping full-grain leather goods worldwide.',
     };
   } else if (handle === 'materials-craftsmanship') {
     title = 'Materials & Craftsmanship';
     seo = {
-      title: 'Materials & Craftsmanship Standards - Reven Leather',
+      title: 'Full-Grain Leather Materials & Craftsmanship - Reven Leather',
       description:
         'Explore our signature Crazy Horse, Pull-Up, and Milled Nappa leather hides, paired with bonded nylon stitching and solid antiqued brass hardware.',
     };
   } else if (handle === 'warranty') {
     title = '1-Year Official Warranty';
     seo = {
-      title: '1-Year Master Craftsman Warranty - Reven Leather',
+      title: 'Official 1-Year Master Craftsman Warranty - Reven Leather',
       description:
-        'Official 1-year warranty coverage on all Reven Leather pieces: 10x leather authenticity guarantee, complimentary zipper repairs, and lifetime hardware servicing.',
+        'Official 1-year warranty coverage on all Reven Leather pieces: 10x leather authenticity guarantee, zipper repairs, and lifetime hardware servicing.',
     };
   } else if (handle === 'contact-us') {
     title = 'Contact Our Atelier';
     seo = {
-      title: 'Contact Workshop & Customer Concierge - Reven Leather',
+      title: 'Contact Our Malang Atelier & Concierge Desk - Reven Leather',
       description:
         'Direct communication channels with the Reven Leather atelier in Malang. Inquire about product specifications, bespoke orders, and concierge support.',
     };
   } else if (handle === 'leather-care') {
     title = 'Leather Care Guide';
     seo = {
-      title: 'Leather Care & Maintenance Guide - Reven Leather',
+      title: 'Full-Grain Cowhide Leather Care & Maintenance - Reven Leather',
       description:
         'Comprehensive guide to caring for your full-grain Crazy Horse, Pull-Up, and Nappa leather goods to nurture a deep, timeless patina over decades.',
     };
   } else if (handle === 'faq') {
     title = 'Frequently Asked Questions';
     seo = {
-      title: 'Frequently Asked Questions & Support - Reven Leather',
+      title: 'Frequently Asked Questions & Atelier Support - Reven Leather',
       description:
         'Answers regarding 100% full-grain leather authenticity, global shipping, 1-year warranty, custom laser monogramming, and ordering procedures.',
     };
   } else if (handle === 'bespoke-corporate') {
     title = 'Bespoke & Corporate Commissions';
     seo = {
-      title: 'Bespoke Monogramming & Corporate Orders - Reven Leather',
+      title: 'Bespoke Monogramming & Corporate Commissions - Reven Leather',
       description:
         'Precision laser monogramming and custom corporate leather gifts crafted from 100% genuine full-grain cowhide with official corporate invoice.',
     };
   } else if (handle === 'shipping') {
     title = 'Shipping & Delivery Policy';
     seo = {
-      title: 'Global Shipping & Delivery Protocol - Reven Leather',
+      title: 'Worldwide Shipping & Atelier Delivery Protocol - Reven Leather',
       description:
-        'Worldwide shipping information, complimentary worldwide delivery on orders over $85 USD, unboxing packaging standards, and 100% transit loss insurance.',
+        'Worldwide shipping information, complimentary delivery on orders over $85 USD, rigid hardbox packaging standards, and 100% transit loss insurance.',
     };
+  } else if (!shopifyTitle) {
+    throw new Response('Page not found', {status: 404});
   }
 
   if (storefront.i18n.language !== 'EN') {

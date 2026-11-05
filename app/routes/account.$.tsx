@@ -10,6 +10,9 @@ export const meta: MetaFunction = () => {
       content:
         'Manage your order history, carrier tracking numbers, addresses, and 1-year craftsman warranty records.',
     },
+    {name: 'robots', content: 'noindex, nofollow'},
+    {name: 'author', content: 'Reven Leather'},
+    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
