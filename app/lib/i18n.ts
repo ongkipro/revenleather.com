@@ -9,12 +9,6 @@ export interface I18nLocale extends I18nBase {
   dir: 'ltr' | 'rtl';
 }
 
-export const DEFAULT_LOCALE: I18nLocale = {
-  language: 'EN',
-  country: 'US',
-  dir: 'ltr',
-};
-
 export const COUNTRY_REGEX = /^[A-Z]{2}$/;
 export const LANGUAGE_REGEX = /^(EN|ID|AR)$/i;
 
@@ -143,7 +137,7 @@ export function getLocaleFromRequest(
     }
   }
 
-  const finalCountry = country || DEFAULT_LOCALE.country;
+  const finalCountry = country || 'US';
 
   // Language follows the Shopify Markets URL structure, currency follows the country:
   //   revenleather.com/ar/... (or ?lang=ar) -> Arabic, local currency of the visitor

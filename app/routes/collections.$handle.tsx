@@ -480,36 +480,36 @@ export default function CollectionRoute() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="flex flex-col items-center">
               <ShieldCheck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h3 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
+              <h2 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
                 1-Year Warranty
-              </h3>
+              </h2>
               <p className="text-xs text-[#57534E] mt-1 font-light">
                 Complimentary repair on seams &amp; hardware
               </p>
             </div>
             <div className="flex flex-col items-center">
               <Award className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h3 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
+              <h2 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
                 100% Full-Grain Cowhide
-              </h3>
+              </h2>
               <p className="text-xs text-[#57534E] mt-1 font-light">
                 Authenticity guaranteed on every hide
               </p>
             </div>
             <div className="flex flex-col items-center">
               <PenTool className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h3 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
+              <h2 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
                 Laser Monogramming
-              </h3>
+              </h2>
               <p className="text-xs text-[#57534E] mt-1 font-light">
                 Precision fiber laser customization
               </p>
             </div>
             <div className="flex flex-col items-center">
               <Truck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h3 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
+              <h2 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
                 Free Shipping Over {formattedShippingThreshold}
-              </h3>
+              </h2>
               <p className="text-xs text-[#57534E] mt-1 font-light">
                 Worldwide express door-to-door delivery
               </p>

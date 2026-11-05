@@ -13,9 +13,6 @@ export const ID_DOMAIN = 'revenleather.id';
 export const ID_URL = 'https://revenleather.id';
 
 export const CHECKOUT_DOMAIN = 'checkout.revenleather.com';
-export const CHECKOUT_URL = 'https://checkout.revenleather.com';
-
-export const ACCOUNT_DOMAIN = 'account.revenleather.com';
 export const ACCOUNT_URL = 'https://account.revenleather.com';
 
 /**
@@ -119,14 +116,5 @@ export function formatCheckoutUrl(rawCheckoutUrl?: string | null): string {
   } catch {
     return rawCheckoutUrl;
   }
-}
-
-/**
- * Generates customer account links pointing to account.revenleather.com
- */
-export function getAccountUrl(path = ''): string {
-  if (!path || path === '/') return ACCOUNT_URL;
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
-  return `${ACCOUNT_URL}${cleanPath}`;
 }
 

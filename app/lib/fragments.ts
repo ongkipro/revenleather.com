@@ -70,22 +70,6 @@ export const PRODUCT_CARD_FRAGMENT = `#graphql
   }
 ` as const;
 
-export const COLLECTION_ITEM_FRAGMENT = `#graphql
-  fragment CollectionItem on Collection {
-    id
-    title
-    handle
-    description
-    image {
-      id
-      url
-      altText
-      width
-      height
-    }
-  }
-` as const;
-
 export const CART_QUERY_FRAGMENT = `#graphql
   fragment CartApiQuery on Cart {
     id

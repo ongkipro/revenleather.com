@@ -3,34 +3,6 @@
  * Consent-aware event tracking for Google Analytics 4, Meta Pixel, and Shopify standard events.
  */
 
-export interface AnalyticsEvent {
-  eventName: string;
-  payload: Record<string, unknown>;
-}
-
-export function trackPageView(url: string, title?: string) {
-  if (typeof window === 'undefined') return;
-
-  const eventData = {
-    url,
-    title: title || document.title,
-    timestamp: new Date().toISOString(),
-  };
-
-  // Safe window dispatch for Shopify Web Pixels and GTM
-  window.dispatchEvent(
-    new CustomEvent('shopify:page_view', {detail: eventData}),
-  );
-
-  // Send to GA4 if initialized
-  if (typeof (window as any).gtag === 'function') {
-    (window as any).gtag('event', 'page_view', {
-      page_title: eventData.title,
-      page_location: eventData.url,
-    });
-  }
-}
-
 export function trackProductView(product: {
   id: string;
   title: string;

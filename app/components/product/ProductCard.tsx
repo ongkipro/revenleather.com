@@ -88,6 +88,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* 1:1 Aspect Ratio Image Frame */}
       <Link
         to={`/products/${product.handle}`}
+        aria-label={displayTitle}
         className="relative aspect-square w-full overflow-hidden rounded-none bg-[#F5F2ED] block"
       >
         {primaryImage ? (

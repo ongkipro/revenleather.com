@@ -22,6 +22,7 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
   return (
     <Link
       to={`/collections/${collection.handle}`}
+      aria-label={collection.title}
       className="group flex flex-col bg-transparent"
     >
       {/* 1:1 Aspect Ratio Photo Container - Clean Borderless Flat Luxury */}

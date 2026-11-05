@@ -58,22 +58,6 @@ export function formatMoney(
 }
 
 /**
- * Alias for formatMoney for dynamic currency usage
- */
-export const formatCurrency = formatMoney;
-
-/**
- * Backward compatibility alias for legacy call sites.
- * Automatically formats as USD for international global storefront.
- */
-export function formatIDR(
-  amount: number | string | null | undefined,
-  currencyCode: string = 'USD',
-): string {
-  return formatMoney(amount, currencyCode);
-}
-
-/**
  * Calculate discount percentage between current price and compareAtPrice.
  * Example: price 45, compareAt 60 -> -25%
  */

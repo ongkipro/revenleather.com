@@ -177,55 +177,6 @@ export function generateCollectionPageSchema({
   };
 }
 
-export interface ArticleSchemaProps {
-  title: string;
-  description?: string;
-  url: string;
-  image?: string;
-  datePublished?: string;
-  dateModified?: string;
-  authorName?: string;
-}
-
-export function generateArticleSchema({
-  title,
-  description,
-  url,
-  image,
-  datePublished,
-  dateModified,
-  authorName = 'Reven Leather',
-}: ArticleSchemaProps) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description:
-      description ||
-      'Craftsmanship insights, full-grain leather heritage, and leather care guides from Reven Leather Atelier.',
-    url,
-    ...(image ? {image: [image]} : {}),
-    ...(datePublished ? {datePublished} : {}),
-    dateModified: dateModified || datePublished,
-    author: {
-      '@type': 'Person',
-      name: authorName,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Reven Leather',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://revenleather.com/logo.webp',
-      },
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': url,
-    },
-  };
-}
-
 export interface WebPageSchemaProps {
   title: string;
   description?: string;
@@ -246,14 +197,4 @@ export function generateWebPageSchema({
       'Official atelier information, heritage craftsmanship, and customer care from Reven Leather.',
     url,
   };
-}
-
-/**
- * Ensures clean title format with hyphen separator (no pipes)
- */
-export function formatSeoTitle(title: string): string {
-  if (title.toLowerCase().includes('reven leather')) {
-    return title;
-  }
-  return `${title} - Reven Leather Genuine Cowhide`;
 }

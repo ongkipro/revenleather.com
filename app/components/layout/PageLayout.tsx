@@ -2,8 +2,11 @@ import React, {useState} from 'react';
 import {AnnouncementBar} from './AnnouncementBar';
 import {MarketSuggestionBanner} from './MarketSuggestionBanner';
 import {Header} from './Header';
-import {MobileDrawer} from './MobileDrawer';
 import {Footer} from './Footer';
+
+const MobileDrawer = React.lazy(() =>
+  import('./MobileDrawer').then((m) => ({default: m.MobileDrawer})),
+);
 
 export interface PageLayoutProps {
   children?: React.ReactNode;
@@ -23,6 +26,12 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   availableCountries,
 }) => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [hasOpenedMobileNav, setHasOpenedMobileNav] = useState(false);
+
+  const openMobileNav = () => {
+    setHasOpenedMobileNav(true);
+    setIsMobileNavOpen(true);
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-text-primary">
@@ -32,7 +41,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         cartQuantity={cartQuantity}
         onOpenCart={onOpenCart}
         onOpenSearch={onOpenSearch}
-        onOpenMobileNav={() => setIsMobileNavOpen(true)}
+        onOpenMobileNav={openMobileNav}
         country={country}
         availableCountries={availableCountries}
       />
@@ -41,12 +50,16 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
 
       <Footer country={country} availableCountries={availableCountries} />
 
-      <MobileDrawer
-        isOpen={isMobileNavOpen}
-        onClose={() => setIsMobileNavOpen(false)}
-        country={country}
-        availableCountries={availableCountries}
-      />
+      {hasOpenedMobileNav && (
+        <React.Suspense fallback={null}>
+          <MobileDrawer
+            isOpen={isMobileNavOpen}
+            onClose={() => setIsMobileNavOpen(false)}
+            country={country}
+            availableCountries={availableCountries}
+          />
+        </React.Suspense>
+      )}
     </div>
   );
 };
