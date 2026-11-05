@@ -27,29 +27,37 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 
   const isID = data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
-  const rawTitle = data.collection?.title || (data.isAllProducts ? 'All Products' : 'Collections');
+  const rawTitle =
+    data.collection?.title ||
+    (data.isAllProducts
+      ? isID
+        ? 'Semua Produk'
+        : isAR
+          ? 'جميع المنتجات'
+          : 'All Products'
+      : isID
+        ? 'Koleksi'
+        : isAR
+          ? 'المجموعات'
+          : 'Collections');
   const cleanTitle = rawTitle.replace(/^Reven\s+/i, '');
-  const adminSeoTitle = data.collection?.seo?.title?.replace(/\s*\|\s*/g, ' - ');
-  const adminSeoDesc = data.collection?.seo?.description;
+  const adminSeoTitle = data.collection?.seo?.title?.trim().replace(/\s*\|\s*/g, ' - ');
+  const adminSeoDesc = data.collection?.seo?.description?.trim();
   const seoTitle =
-    adminSeoTitle && adminSeoTitle.length >= 45 && adminSeoTitle.length <= 65
-      ? adminSeoTitle
-      : isID
-        ? `${cleanTitle} - Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather`
-        : isAR
-          ? `${cleanTitle} - منتجات جلدية طبيعية فاخرة - ريفين ليذر`
-          : adminSeoTitle ||
-            `${cleanTitle} - Handcrafted Full-Grain Leather - Reven Leather`;
+    adminSeoTitle ||
+    (isID
+      ? `${cleanTitle} - Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather`
+      : isAR
+        ? `${cleanTitle} - منتجات جلدية طبيعية فاخرة - ريفين ليزر`
+        : `${cleanTitle} - Handcrafted Full-Grain Leather - Reven Leather`);
   const seoDesc =
-    adminSeoDesc && adminSeoDesc.length >= 120 && adminSeoDesc.length <= 158
-      ? adminSeoDesc
-      : isID
-        ? `Jelajahi koleksi ${cleanTitle} buatan tangan dari 100% kulit sapi asli full-grain dengan garansi pengrajin 1 tahun di Reven Leather.`
-        : isAR
-          ? `استكشف مجموعة ${cleanTitle} المصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية لمدة عام لدى ريفين ليزر.`
-          : adminSeoDesc ||
-            data.collection?.description ||
-            `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`;
+    adminSeoDesc ||
+    (isID
+      ? `Jelajahi koleksi ${cleanTitle} buatan tangan dari 100% kulit sapi asli full-grain dengan garansi pengrajin 1 tahun di Reven Leather.`
+      : isAR
+        ? `استكشف مجموعة ${cleanTitle} المصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية لمدة عام لدى ريفين ليزر.`
+        : data.collection?.description ||
+          `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`);
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections/${data.handle}`;
@@ -391,11 +399,28 @@ export default function CollectionRoute() {
     }, 150);
   };
 
+  const isID = locale?.language === 'ID';
+  const isAR = locale?.language === 'AR';
   const displayTitle =
-    collection?.title || (isAllProducts ? 'All Products' : 'Curated Leather');
+    collection?.title ||
+    (isAllProducts
+      ? isID
+        ? 'Semua Produk'
+        : isAR
+          ? 'جميع المنتجات'
+          : 'All Products'
+      : isID
+        ? 'Koleksi Kulit Pilihan'
+        : isAR
+          ? 'تشكيلات الجلد الفاخر'
+          : 'Curated Leather');
   const displayDescription =
     collection?.description ||
-    'Handcrafted from 100% genuine full-grain cowhide leather by master artisans.';
+    (isID
+      ? 'Karya kerajinan tangan dari 100% kulit sapi asli full-grain dengan garansi resmi pengrajin 1 tahun.'
+      : isAR
+        ? 'مصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% على يد أمهر الحرفيين مع ضمان لمدة عام.'
+        : 'Handcrafted from 100% genuine full-grain cowhide leather by master artisans.');
 
   const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
@@ -414,8 +439,11 @@ export default function CollectionRoute() {
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: baseUrl},
-    {name: 'Collections', url: `${baseUrl}/collections`},
+    {name: isID ? 'Beranda' : isAR ? 'الرئيسية' : 'Home', url: baseUrl},
+    {
+      name: isID ? 'Koleksi' : isAR ? 'المجموعات' : 'Collections',
+      url: `${baseUrl}/collections`,
+    },
     {name: displayTitle, url: `${baseUrl}/collections/${handle}`},
   ]);
 

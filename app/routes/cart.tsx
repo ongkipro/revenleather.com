@@ -27,20 +27,31 @@ import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {localizeProducts} from '~/lib/pricing';
 import type {CartApiQueryFragment, ProductCardFragment} from 'storefrontapi.generated';
 
-export const meta: MetaFunction = () => {
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const isID = data?.locale?.language === 'ID';
+  const isAR = data?.locale?.language === 'AR';
+  const title = isID
+    ? 'Tas Belanja - Reven Leather'
+    : isAR
+      ? 'حقيبة التسوق - ريفين ليزر'
+      : 'Shopping Bag - Reven Leather';
+  const description = isID
+    ? 'Tinjau pilihan kerajinan kulit sapi asli full-grain Anda, grafir nama laser kustom, dan lanjutkan ke pembayaran aman dengan garansi resmi 1 tahun.'
+    : isAR
+      ? 'راجع اختياراتك من المنتجات الجلدية الفاخرة المصنوعة يدوياً والنقش المخصص بالليزر قبل المتابعة إلى الدفع الآمن مع ضمان الحرفية لمدة عام.'
+      : 'Review your handcrafted leather goods, bespoke laser monogramming, and proceed to secure checkout with our 1-year craftsman warranty.';
   return [
-    {title: 'Shopping Bag - Reven Leather'},
+    {title},
     {
       name: 'description',
-      content:
-        'Review your handcrafted leather goods, bespoke laser monogramming, and proceed to secure checkout with our 1-year craftsman warranty.',
+      content: description,
     },
-    {property: 'og:title', content: 'Shopping Bag - Reven Leather'},
+    {property: 'og:title', content: title},
     {
       property: 'og:description',
-      content:
-        'Review your selected handcrafted leather pieces before proceeding to secure checkout.',
+      content: description,
     },
+    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'robots', content: 'noindex, nofollow'},
     {name: 'author', content: 'Reven Leather'},
     {name: 'publisher', content: 'Reven Leather'},
@@ -85,6 +96,7 @@ export async function loader({context}: LoaderFunctionArgs) {
       recommendedData?.products?.nodes || [],
       storefront.i18n.country,
     ),
+    locale: storefront.i18n,
   };
 }
 

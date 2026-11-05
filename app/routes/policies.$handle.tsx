@@ -231,8 +231,10 @@ export default function PolicyRoute() {
   const {title, body, handle, description, locale} = useLoaderData<typeof loader>();
   const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
+  const isID = locale?.language === 'ID';
+  const isAR = locale?.language === 'AR';
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: baseUrl},
+    {name: isID ? 'Beranda' : isAR ? 'الرئيسية' : 'Home', url: baseUrl},
     {name: title, url: `${baseUrl}/policies/${handle}`},
   ]);
   const pageSchema = generateWebPageSchema({

@@ -33,17 +33,23 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const handle = data.handle;
   const isID = data?.locale?.language === 'ID';
   const isAR = data?.locale?.language === 'AR';
-  const rawTitle = data?.title || 'Page';
-  const adminSeoTitle = data?.seo?.title?.replace(/\s*\|\s*/g, ' - ');
+  const rawTitle = data?.title || (isID ? 'Halaman' : isAR ? 'صفحة' : 'Page');
+  const adminSeoTitle = data?.seo?.title?.trim().replace(/\s*\|\s*/g, ' - ');
   const title =
-    adminSeoTitle && adminSeoTitle.length >= 45 && adminSeoTitle.length <= 65
-      ? adminSeoTitle
-      : `${rawTitle} - Handcrafted Leather Atelier - Reven Leather`;
-  const adminSeoDesc = data?.seo?.description;
+    adminSeoTitle ||
+    (isID
+      ? `${rawTitle} - Kerajinan Kulit Sapi Asli - Reven Leather`
+      : isAR
+        ? `${rawTitle} - مشغولات جلدية طبيعية فاخرة - ريفين ليزر`
+        : `${rawTitle} - Handcrafted Leather Atelier - Reven Leather`);
+  const adminSeoDesc = data?.seo?.description?.trim();
   const description =
-    adminSeoDesc && adminSeoDesc.length >= 120 && adminSeoDesc.length <= 158
-      ? adminSeoDesc
-      : 'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.';
+    adminSeoDesc ||
+    (isID
+      ? `${rawTitle} Reven Leather. Karya kerajinan tangan dari 100% kulit sapi asli full-grain Malang dengan garansi resmi pengrajin 1 tahun.`
+      : isAR
+        ? `${rawTitle} لدى ريفين ليزر. مشغولات جلدية فاخرة مصنوعة يدوياً من الجلد البقري الطبيعي الأصلي 100% مع ضمان الحرفية لمدة عام.`
+        : 'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.');
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/pages/${handle}`;
   const ogImage = `${baseUrl}/logo.webp`;
@@ -131,8 +137,10 @@ export default function PageRoute() {
   const {title, body, handle, seo, locale} = useLoaderData<typeof loader>();
   const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
+  const isID = locale?.language === 'ID';
+  const isAR = locale?.language === 'AR';
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: baseUrl},
+    {name: isID ? 'Beranda' : isAR ? 'الرئيسية' : 'Home', url: baseUrl},
     {name: title, url: `${baseUrl}/pages/${handle}`},
   ]);
   const pageSchema = generateWebPageSchema({

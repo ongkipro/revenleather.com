@@ -21,15 +21,24 @@ export interface OrganizationSchema {
   sameAs?: string[];
 }
 
-export function generateOrganizationSchema(baseUrl = 'https://revenleather.com'): OrganizationSchema {
+export function generateOrganizationSchema(
+  baseUrl = 'https://revenleather.com',
+  language?: string,
+): OrganizationSchema {
+  const lang = language?.toUpperCase();
+  const description =
+    lang === 'ID'
+      ? 'Karya tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain buatan tangan pengrajin Malang dengan garansi resmi 1 tahun.'
+      : lang === 'AR'
+        ? 'صناع الحقائب والمحافظ والإكسسوارات الفاخرة المصنوعة يدوياً من الجلد الطبيعي الأصلي 100% في مالانج بإندونيسيا مع ضمان الحرفي المعتمد لمدة عام كامل.'
+        : 'Handcrafted 100% full-grain cowhide leather bags, wallets, and accessories backed by a 1-year master craftsman warranty.';
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Reven Leather',
     url: baseUrl,
     logo: `${baseUrl}/logo.webp`,
-    description:
-      'Handcrafted 100% full-grain cowhide leather bags, wallets, and accessories backed by a 1-year master craftsman warranty.',
+    description,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Malang',

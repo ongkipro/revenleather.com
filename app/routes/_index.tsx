@@ -121,7 +121,7 @@ export default function IndexRoute() {
     <div className="flex flex-col w-full">
       <StructuredData
         schema={[
-          generateOrganizationSchema(baseUrl) as any,
+          generateOrganizationSchema(baseUrl, locale?.language) as any,
           generateWebSiteSchema(baseUrl) as any,
         ]}
       />

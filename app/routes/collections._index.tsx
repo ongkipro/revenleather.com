@@ -146,15 +146,26 @@ export default function CollectionsIndexRoute() {
     return collections;
   }, [activeTab, collections]);
 
+  const isID = locale?.language === 'ID';
+  const isAR = locale?.language === 'AR';
+  const homeLabel = isID ? 'Beranda' : isAR ? 'الرئيسية' : 'Home';
+  const collectionsLabel = isID ? 'Koleksi' : isAR ? 'المجموعات' : 'Collections';
   const breadcrumbSchema = generateBreadcrumbSchema([
-    {name: 'Home', url: baseUrl},
-    {name: 'Collections', url: `${baseUrl}/collections`},
+    {name: homeLabel, url: baseUrl},
+    {name: collectionsLabel, url: `${baseUrl}/collections`},
   ]);
 
   const collectionSchema = generateCollectionPageSchema({
-    name: 'Curated Leather Collections - Reven Leather',
-    description:
-      'The complete collection of 100% full-grain cowhide leather goods handcrafted by Reven Leather artisans.',
+    name: isID
+      ? 'Koleksi Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather'
+      : isAR
+        ? 'تشكيلات المنتجات الجلدية الفاخرة المصنوعة يدوياً - ريفين ليزر'
+        : 'Curated Handcrafted Leather Collections - Reven Leather',
+    description: isID
+      ? 'Jelajahi koleksi lengkap tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain buatan tangan dengan garansi resmi 1 tahun.'
+      : isAR
+        ? 'استكشف التشكيلة الكاملة من الحقائب والمحافظ وحقائب الظهر والإكسسوارات المصنوعة يدوياً من الجلد الطبيعي الأصلي 100% مع ضمان لمدة عام.'
+        : 'The complete collection of 100% full-grain cowhide leather goods handcrafted by Reven Leather artisans.',
     url: `${baseUrl}/collections`,
     products: collections.map((c) => ({
       name: c.title,
