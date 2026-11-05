@@ -26,7 +26,11 @@ import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
-import {trackProductView, trackAddToCart} from '~/lib/analytics';
+import {
+  trackProductView,
+  trackAddToCart,
+  extractMetaAttributesFromRequest,
+} from '~/lib/analytics';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl, getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
@@ -301,6 +305,15 @@ export async function action({request, context}: ActionFunctionArgs) {
       }
     } catch (e) {
       console.error('Failed to sync cart buyerIdentity on PDP action:', e);
+    }
+  }
+
+  const metaAttrs = extractMetaAttributesFromRequest(request);
+  if (metaAttrs.length > 0 && result.cart.id) {
+    try {
+      await cart.updateAttributes(metaAttrs, {cartId: result.cart.id});
+    } catch {
+      // non-fatal
     }
   }
 

@@ -7,6 +7,7 @@ declare global {
   interface Env {
     PUBLIC_STOREFRONT_ID: string;
     PRIVATE_STOREFRONT_API_TOKEN: string;
+    PUBLIC_META_PIXEL_ID?: string;
   }
 }
 

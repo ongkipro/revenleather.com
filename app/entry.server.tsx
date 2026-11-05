@@ -19,6 +19,11 @@ export default async function handleRequest(
       checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN || 'checkout.revenleather.com',
       storeDomain: context.env.PUBLIC_STORE_DOMAIN || 'revenleather.com',
     },
+    scriptSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'https://connect.facebook.net',
+    ],
     styleSrc: [
       "'self'",
       "'unsafe-inline'",
@@ -37,6 +42,8 @@ export default async function handleRequest(
       'https://shopify.com',
       'https://img.berdu.my.id',
       'https://images.unsplash.com',
+      'https://www.facebook.com',
+      'https://connect.facebook.net',
       'data:',
       'blob:',
     ],
@@ -49,6 +56,8 @@ export default async function handleRequest(
       'https://*.revenleather.id',
       'https://checkout.revenleather.com',
       'https://account.revenleather.com',
+      'https://www.facebook.com',
+      'https://connect.facebook.net',
     ],
   });
 

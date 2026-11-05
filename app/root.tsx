@@ -10,6 +10,7 @@ import {
   ScrollRestoration,
   useLoaderData,
   useRouteLoaderData,
+  useLocation,
 } from 'react-router';
 import {useNonce} from '@shopify/hydrogen';
 import appStyles from '~/styles/app.css?inline';
@@ -17,6 +18,7 @@ import {PageLayout} from '~/components/layout/PageLayout';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {getMarketSuggestion} from '~/lib/market-suggestion.server';
 import {localizeProduct, localizeProducts} from '~/lib/pricing';
+import {initMetaPixel, trackPageView, captureMetaAttribution} from '~/lib/analytics';
 
 const CartDrawer = React.lazy(() =>
   import('~/components/cart/CartDrawer').then((m) => ({default: m.CartDrawer})),
@@ -191,6 +193,7 @@ export async function loader({request, context}: {request: Request; context: any
 
   return {
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+    metaPixelId: env.PUBLIC_META_PIXEL_ID || '',
     cart: finalCart,
     country: storefront.i18n.country,
     locale: storefront.i18n,
@@ -251,6 +254,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
 
 export default function App() {
   const data = useLoaderData<typeof loader>();
+  const location = useLocation();
   const [activeCart, setActiveCart] = useState<CartApiQueryFragment | null>(
     data?.cart || null,
   );
@@ -258,6 +262,15 @@ export default function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [hasOpenedCart, setHasOpenedCart] = useState(false);
   const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
+
+  // Capture _fbp / _fbc (from fbclid) and dispatch Meta Pixel PageView on route navigation
+  useEffect(() => {
+    captureMetaAttribution();
+    if (data?.metaPixelId) {
+      initMetaPixel(data.metaPixelId);
+    }
+    trackPageView(window.location.href);
+  }, [data?.metaPixelId, location.pathname, location.search]);
 
   const openCart = () => {
     setHasOpenedCart(true);

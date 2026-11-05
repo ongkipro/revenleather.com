@@ -23,6 +23,7 @@ import {CheckoutButton} from '~/components/cart/CheckoutButton';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatMoney} from '~/lib/currency';
 import {formatCheckoutUrl} from '~/lib/domain';
+import {extractMetaAttributesFromRequest} from '~/lib/analytics';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {localizeProducts} from '~/lib/pricing';
 import type {CartApiQueryFragment, ProductCardFragment} from 'storefrontapi.generated';
@@ -166,6 +167,15 @@ export async function action({request, context}: ActionFunctionArgs) {
       }
     } catch (e) {
       console.error('Failed to sync cart buyerIdentity on cart action:', e);
+    }
+  }
+
+  const metaAttrs = extractMetaAttributesFromRequest(request);
+  if (metaAttrs.length > 0 && result.cart.id) {
+    try {
+      await cart.updateAttributes(metaAttrs, {cartId: result.cart.id});
+    } catch {
+      // non-fatal
     }
   }
 
