@@ -21,7 +21,8 @@
 | **Lighthouse / PageSpeed** | Mobile & Desktop Performance, Accessibility, Best Practices, SEO | Lighthouse 13.1.0 (`/` + `/products/*` + `/collections/all`) | 🟢 **98–100 Perf / 100 A11y / 100 BP / 100 SEO** |
 | **Direct Shopify Data Sync** | Products, Collections, Menus, Pages, Policies, Blogs, Sitemap queried live from Storefront API | Live Storefront API `@inContext(country, language)` | 🟢 **PASS (Zero Hardcoded Content Fallbacks)** |
 | **Multi-Market i18n & Currency** | Local IDR on `ID`, Global multi-currency (`USD`, `AED`, `SAR`, `EUR`, `GBP`, `SGD`, `AUD`, `MYR`, `JPY`) via Shopify Markets | Live Storefront API (`EN`, `ID`, `AR`) | 🟢 **PASS** |
-| **Dual Domain + Subfolder SEO** | Indonesia: `revenleather.id` (`id` / `id-ID`) • Global: `revenleather.com` (`en` / `x-default`) • Arabic: `revenleather.com/ar` (`ar`, `dir="rtl"`) | Live production SSR canonical + hreflang cluster audit | 🟢 **PASS** |
+| **Dual Domain + Subfolder SEO** | Indonesia: `revenleather.id` (`id` / `id-ID`) • Global: `revenleather.com` (`en` / `x-default`) • Arabic: `revenleather.com/ar` (`ar`, `dir="rtl"`) | Live production SSR canonical + hreflang cluster + localized JSON-LD audit across 24/24 URLs | 🟢 **PASS** |
+| **Native Shopify Analytics & Meta App** | `@shopify/hydrogen` `<Analytics.Provider>` + `getShopAnalytics` synced with Shopify Customer Events & Facebook/Instagram App Web Pixels + CAPI | `<Analytics.Provider>`, `<Analytics.ProductView>`, `<Analytics.CollectionView>`, `<Analytics.CartView>`, `<Analytics.SearchView>` + `_fbp`/`_fbc` cart attributes | 🟢 **PASS** |
 | **Checkout Handoff** | All markets hand off via `checkout.revenleather.com` with synced `buyerIdentity.countryCode` | `formatCheckoutUrl` + `cart.updateBuyerIdentity` | 🟢 **PASS** |
 
 ---
@@ -29,7 +30,7 @@
 ## 2. Direct Shopify Storefront API Architecture
 
 - **Root Navigation & Collections (`app/root.tsx`)**: Queries `collections(first: 20)` and `headerMenu: menu(handle: "main-menu")` directly from Shopify Storefront API with `@inContext(country: $country, language: $language)` and `storefront.CacheLong()`.
-- **Collections Routes (`app/routes/collections._index.tsx`, `app/routes/collections.$handle.tsx`)**: Fetches collection titles, descriptions, images, product counts, and SEO metadata (`collection.seo.title`, `collection.seo.description`) directly from Shopify Storefront API.
+- **Collections Routes (`app/routes/collections._index.tsx`, `app/routes/collections.$handle.tsx`)**: Fetches collection titles, descriptions, images, product counts, and SEO metadata (`collection.seo.title`, `collection.seo.description`) directly from Shopify Storefront API without length truncation filters.
 - **Product Detail Route (`app/routes/products.$handle.tsx`)**: Prioritizes `product.seo.title` and `product.seo.description` directly from Shopify Storefront API across `EN`, `ID`, and `AR`.
 - **Institutional Pages (`app/routes/pages.$handle.tsx`)**: Renders `page.title`, `page.body`, and `page.seo` directly from Shopify Storefront API (`about-us`, `our-heritage`, `materials-craftsmanship`, `warranty`, `contact-us`, `leather-care`, `faq`, `bespoke-corporate`, `shipping`, `data-sharing-opt-out`) with legacy Indonesian slug redirects (`kisah-kami` -> `our-heritage`, etc.).
 - **Store Policies (`app/routes/policies.$handle.tsx`)**: Renders `shop.privacyPolicy`, `shop.termsOfService`, `shop.refundPolicy`, and `shop.shippingPolicy` directly from Shopify Storefront API.
@@ -37,9 +38,35 @@
 
 ---
 
-## 3. Codebase Hygiene & Repository Cleanup
+## 3. Native Shopify Analytics & Facebook/Meta App Sync
+
+- **Root Analytics Provider (`app/root.tsx`)**: Uses `getShopAnalytics({ storefront, publicStorefrontId: env.PUBLIC_STOREFRONT_ID })` and wraps the app in `<Analytics.Provider cart={activeCart} shop={data.shop} consent={data.consent}>`.
+- **Standard Route Events**:
+  - `app/routes/products.$handle.tsx`: `<Analytics.ProductView>` (`product_viewed`)
+  - `app/routes/collections.$handle.tsx`: `<Analytics.CollectionView>` (`collection_viewed`)
+  - `app/routes/cart.tsx`: `<Analytics.CartView />` (`cart_viewed`)
+  - `app/routes/search.tsx`: `<Analytics.SearchView>` (`search_submitted`)
+- **Cart GraphQL Fragment (`app/lib/fragments.ts`)**: Includes `updatedAt`, `merchandise.sku`, and `merchandise.product.productType` required by Hydrogen `CartAnalytics` to automatically emit `cart_updated` / `product_added_to_cart` to Shopify Customer Events and the **Facebook & Instagram by Meta** Shopify App.
+- **First-Party Attribution Persistence (`app/lib/analytics.ts`)**: Captures `fbclid` -> `_fbc` and `_fbp` on the root domain (`.revenleather.com` / `.revenleather.id`, 90-day expiry) and attaches `_fbp`, `_fbc`, `fbclid`, `utm_*`, and `landing_page` to Shopify Cart `attributes` on `LinesAdd` for checkout webhook / Shopify CAPI attribution.
+- **Content Security Policy (`app/entry.server.tsx`)**: Whitelists `https://connect.facebook.net` and `https://www.facebook.com` in `script-src`, `connect-src`, and `img-src`.
+
+---
+
+## 4. Codebase Hygiene & Repository Cleanup
 
 - Removed obsolete local migration dumps (`images/`, `data/`, `content/`, `scripts/`, `docs/`, `SYSTEM-MAP.md`), eliminating ~260 MB (2,120+ unused files) from repository tracking.
 - Removed hardcoded `app/lib/navigation.ts` and over 1,100 lines of hardcoded page/policy fallback HTML in `app/routes/pages.$handle.tsx` and `app/routes/policies.$handle.tsx`.
 - Removed dead components (`AccountDashboard.tsx`, `CraftsmanshipSection.tsx`, `BottomNav.tsx`, `Heading.tsx`, `Image.tsx`, `Text.tsx`), duplicate assets in `public/`, and unused npm dependencies (`@radix-ui/react-tabs`, `graphql-tag`, `react-router-dom`).
 - Flattened `/home/ongki/Documents/Shopify/Reven Leather` so the Hydrogen codebase sits directly at the project root and is linked via `.shopify/project.json` to `euzdfv-ur.myshopify.com` (`ongki.pro ENGINE`).
+
+---
+
+## 5. Release & Update Log (2026-11-05)
+
+| Commit | Summary | Oxygen Deployment Run |
+| :--- | :--- | :--- |
+| `4d3bb68` | **Perf & A11y**: Preload hero LCP (`fetchPriority="high"`), defer journal cards (`loading="lazy"`), cache root layout with `CacheLong()`, fix WCAG AA contrast (`#8E6516`), achieving Lighthouse 98–100/100 Performance & 100/100 Accessibility/Best Practices/SEO. | `24029255005` (🟢 SUCCESS) |
+| `791632e` | **Cleanup & Direct Shopify Sync**: Delete ~260 MB (`2,120+` files) of local migration dumps (`images/`, `data/`, `content/`, `scripts/`, `docs/`) and sync collections, navigation menus, pages, policies, and XML sitemap directly from Shopify Storefront API. | `24032846041` / `42025637373` (🟢 SUCCESS) |
+| `5f15a92` | **Multi-Market i18n Resolution**: Prevent Indonesian geo-IP headers (`country = 'ID'`) from overriding `EN` (`revenleather.com`) and `AR` (`revenleather.com/ar`) Storefront API `@inContext` language resolution; align route `meta` checks to `data?.locale?.language`. | `42026427864` (🟢 SUCCESS) |
+| `eb39c83` | **Multi-Language SEO (`EN`, `ID`, `AR`)**: Remove character-length truncation filters (`45–65` / `120–158` chars) that dropped valid `AR` and `ID` Shopify SEO fields; localize `cart.tsx`, `search.tsx`, and JSON-LD schemas across `EN`, `ID`, and `AR`. | `42029790282` (🟢 SUCCESS) |
+| `3024d32` & `cfd137a` | **Native Shopify Analytics & Meta App Sync**: Wire `getShopAnalytics` and `<Analytics.Provider>` + `<Analytics.ProductView>` / `<Analytics.CollectionView>` / `<Analytics.CartView>` / `<Analytics.SearchView>` to sync directly with Shopify Customer Events and the official Facebook & Instagram by Meta App (Web Pixels + Server-side CAPI), plus first-party `_fbp`/`_fbc` cart attribute forwarding. | `42035749908` (🟢 SUCCESS) |
