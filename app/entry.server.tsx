@@ -55,6 +55,7 @@ export default async function handleRequest(
       'https://www.googleadservices.com',
       'https://www.google.com',
       'https://www.google.co.id',
+      'https://ad.doubleclick.net',
       'data:',
       'blob:',
     ],
@@ -77,8 +78,20 @@ export default async function handleRequest(
       'https://www.googleadservices.com',
       'https://www.google.com',
       'https://www.google.co.id',
+      'https://ad.doubleclick.net',
+      'https://www.merchant-center-analytics.goog',
+      // Meta pixel "OpenBridge" gateway endpoints come from the pixel's remote config
+      // (observed 2026-11-09: *.ecs.us-west-2.on.aws and *.cloud.run). Blocking them
+      // silently drops events, so allow the gateway host families.
+      'https://*.on.aws',
+      'https://*.cloud.run',
     ],
-    frameSrc: ['https://www.googletagmanager.com', 'https://td.doubleclick.net'],
+    // Meta pixel posts /tr through a hidden iframe on www.facebook.com.
+    frameSrc: [
+      'https://www.googletagmanager.com',
+      'https://td.doubleclick.net',
+      'https://www.facebook.com',
+    ],
   });
 
   const body = await renderToReadableStream(
