@@ -5,7 +5,7 @@
 **Production URL**: [https://revenleather.com](https://revenleather.com) • [https://revenleather.id](https://revenleather.id) • [https://revenleather.com/ar](https://revenleather.com/ar)  
 **Shopify Core Store**: `euzdfv-ur.myshopify.com` (`gid://shopify/HydrogenStorefront/1000180487`)  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
-**Last Updated**: 2026-11-05  
+**Last Updated**: 2026-11-09  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---
@@ -20,10 +20,10 @@
 | **Production Build** | Rolldown/Vite client + Oxygen worker SSR bundle (`922 kB` / `261 kB` gzip) | `pnpm run build` | 🟢 **PASS (Clean Bundle)** |
 | **Lighthouse / PageSpeed** | Mobile & Desktop Performance, Accessibility, Best Practices, SEO | Lighthouse 13.1.0 (`/` + `/products/*` + `/collections/all`) | 🟢 **98–100 Perf / 100 A11y / 100 BP / 100 SEO** |
 | **Direct Shopify Data Sync** | Products, Collections, Menus, Pages, Policies, Blogs, Sitemap queried live from Storefront API | Live Storefront API `@inContext(country, language)` | 🟢 **PASS (Zero Hardcoded Content Fallbacks)** |
-| **Markets, prices & shipping (Admin)** | `indonesia` (ID, IDR fixed from reven.id, Rp 20.000 shipping) • `international` + `arabic` (USD = IDR × 3, local currency, USD 1.99 shipping) • `united-states` (USD × 1.25, USD 1.99 shipping) | Admin API + Storefront cart quotes for ID, US, MY, SA, GB on 2026-11-09 | 🟢 **PASS (live in Shopify). Storefront code still shows the old hardcoded ID table until branch `feat/market-lock-ad-signals` deploys** |
+| **Markets, prices & shipping** | `indonesia` (ID, IDR fixed from reven.id, Rp 20.000, free ≥ Rp 1.300.000) • `international` + `arabic` (USD = IDR × 3, local currency, USD 1.99, free ≥ USD 85) • `united-states` (USD × 1.25, USD 1.99, free ≥ USD 85) | Admin API + Storefront cart quotes (ID, US, MY, SA, GB) and live SSR prices on 2026-11-09 | 🟢 **PASS (live, commit `431fcc6`)** |
 | **Dual Domain + Subfolder SEO** | Indonesia: `revenleather.id` (`id` / `id-ID`) • Global: `revenleather.com` (`en` / `x-default`) • Arabic: `revenleather.com/ar` (`ar`, `dir="rtl"`) | Live production SSR canonical + hreflang cluster + localized JSON-LD audit across 24/24 URLs | 🟢 **PASS** |
 | **Native Shopify Analytics** | `<Analytics.Provider>` + `getShopAnalytics` → Shopify analytics (`monorail-edge` produce_batch) | Live browser check 2026-11-09 | 🟢 **PASS** |
-| **Meta / Google storefront ad events** | ViewContent/AddToCart/Search reach Meta and Google from Hydrogen pages | Live browser check 2026-11-09: `window.fbq` undefined, no Google tag | 🔴 **Production: not sent. Fix on branch `feat/market-lock-ad-signals` (TASK-53), needs `PUBLIC_META_PIXEL_ID` / `PUBLIC_GOOGLE_TAG_ID`** |
+| **Meta / Google storefront ad events** | PageView/ViewContent/Search/AddToCart to Meta pixel `1568437321304661` and Google `GT-MBGGB72P` + `AW-18289394255` (app conversion labels), after marketing consent | Live browser check 2026-11-09 on revenleather.id: gtag `view_item`/`page_view`/`add_to_cart` + Ads conversions fired; fbq tracked 3 events (headless browser `navigator.webdriver` suppresses Meta network sends) | 🟡 **Live; confirm Meta in Events Manager → Test Events with a real browser** |
 | **Checkout Handoff** | All markets hand off via `checkout.revenleather.com` with synced `buyerIdentity.countryCode` | `formatCheckoutUrl` + `cart.updateBuyerIdentity` | 🟢 **PASS** |
 
 ---
@@ -48,7 +48,7 @@
   - `app/routes/cart.tsx`: `<Analytics.CartView />` (`cart_viewed`)
   - `app/routes/search.tsx`: `<Analytics.SearchView>` (`search_submitted`)
 - **Cart GraphQL Fragment (`app/lib/fragments.ts`)**: Includes `updatedAt`, `merchandise.sku`, and `merchandise.product.productType` required by Hydrogen `CartAnalytics` to automatically emit `cart_updated` / `product_added_to_cart` to Shopify Customer Events and the **Facebook & Instagram by Meta** Shopify App.
-- **First-Party Attribution Persistence (`app/lib/analytics.ts`)**: Production writes only `_fbp` and `_fbc` to cart attributes (no `fbclid`/`utm_*`/`landing_page`), before consent. Branch `feat/market-lock-ad-signals` writes `_fbp`, `_fbc`, `_gcl_aw`, `_fbclid`, `_gclid`, `_gbraid`, `_wbraid`, `_ttclid`, `_utm_*`, `_landing_page` after marketing consent.
+- **First-Party Attribution Persistence (`app/lib/analytics.ts`)**: After marketing consent, writes `_fbp`, `_fbc`, `_gcl_aw`, `_fbclid`, `_gclid`, `_gbraid`, `_wbraid`, `_ttclid`, `_utm_*`, `_landing_page`, `_landed_at` as hidden cart attributes on every cart mutation (verified live 2026-11-09 on a revenleather.id cart).
 - **Known limit**: `revenleather.id` has no checkout subdomain on the same root domain, so `.id` browser cookies do not reach `checkout.revenleather.com`; Indonesian attribution relies on the cart attributes.
 - **Content Security Policy (`app/entry.server.tsx`)**: Whitelists `https://connect.facebook.net` and `https://www.facebook.com` in `script-src`, `connect-src`, and `img-src`.
 
@@ -63,7 +63,7 @@
 
 ---
 
-## 5. Release & Update Log (2026-11-05)
+## 5. Release & Update Log
 
 | Commit | Summary | Oxygen Deployment Run |
 | :--- | :--- | :--- |
@@ -72,3 +72,4 @@
 | `5f15a92` | **Multi-Market i18n Resolution**: Prevent Indonesian geo-IP headers (`country = 'ID'`) from overriding `EN` (`revenleather.com`) and `AR` (`revenleather.com/ar`) Storefront API `@inContext` language resolution; align route `meta` checks to `data?.locale?.language`. | `42026427864` (🟢 SUCCESS) |
 | `eb39c83` | **Multi-Language SEO (`EN`, `ID`, `AR`)**: Remove character-length truncation filters (`45–65` / `120–158` chars) that dropped valid `AR` and `ID` Shopify SEO fields; localize `cart.tsx`, `search.tsx`, and JSON-LD schemas across `EN`, `ID`, and `AR`. | `42029790282` (🟢 SUCCESS) |
 | `3024d32` & `cfd137a` | **Native Shopify Analytics & Meta App Sync**: Wire `getShopAnalytics` and `<Analytics.Provider>` + `<Analytics.ProductView>` / `<Analytics.CollectionView>` / `<Analytics.CartView>` / `<Analytics.SearchView>` to sync directly with Shopify Customer Events and the official Facebook & Instagram by Meta App (Web Pixels + Server-side CAPI), plus first-party `_fbp`/`_fbc` cart attribute forwarding. | `42035749908` (🟢 SUCCESS) |
+| `431fcc6` | **Country-locked Shopify Markets & ad signals (TASK-53)**: geo market lock + `.com`/`.id` redirect, hardcoded ID price table removed, consent-gated Meta/Google storefront events, click-ID cart attributes, Hydrogen 2026.4.8. Admin same day: market handles renamed, US market split (+25%), ID price list re-attached and synced to reven.id, shipping Rp 20.000 / USD 1.99 with free thresholds, 3 products added. | `42673118521` (🟢 SUCCESS) |
