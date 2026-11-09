@@ -1,6 +1,7 @@
 import * as serverBuild from 'virtual:react-router/server-build';
 import {createRequestHandler, storefrontRedirect} from '@shopify/hydrogen';
 import {createHydrogenRouterContext} from '~/lib/context';
+import {getMarketRedirect, isDevHost} from '~/lib/i18n';
 
 /**
  * Export a fetch handler in module format for Oxygen edge runtime.
@@ -18,9 +19,15 @@ export default {
       const prefix = url.pathname.match(/^\/(id|en)(?=\/|$)/i);
       if (prefix) {
         url.pathname = url.pathname.slice(prefix[0].length) || '/';
-        url.searchParams.set('lang', prefix[1].toLowerCase());
+        if (prefix[1].toLowerCase() === 'id' && !isDevHost(url.hostname)) {
+          url.hostname = 'revenleather.id';
+        }
         return Response.redirect(url.toString(), 301);
       }
+
+      // Country lock: buyers always land on their Shopify market domain.
+      const marketRedirect = getMarketRedirect(request);
+      if (marketRedirect) return marketRedirect;
       const hydrogenContext = await createHydrogenRouterContext(
         request,
         env,

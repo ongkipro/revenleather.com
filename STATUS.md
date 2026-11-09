@@ -20,9 +20,10 @@
 | **Production Build** | Rolldown/Vite client + Oxygen worker SSR bundle (`922 kB` / `261 kB` gzip) | `pnpm run build` | 🟢 **PASS (Clean Bundle)** |
 | **Lighthouse / PageSpeed** | Mobile & Desktop Performance, Accessibility, Best Practices, SEO | Lighthouse 13.1.0 (`/` + `/products/*` + `/collections/all`) | 🟢 **98–100 Perf / 100 A11y / 100 BP / 100 SEO** |
 | **Direct Shopify Data Sync** | Products, Collections, Menus, Pages, Policies, Blogs, Sitemap queried live from Storefront API | Live Storefront API `@inContext(country, language)` | 🟢 **PASS (Zero Hardcoded Content Fallbacks)** |
-| **Multi-Market i18n & Currency** | Local IDR on `ID`, Global multi-currency (`USD`, `AED`, `SAR`, `EUR`, `GBP`, `SGD`, `AUD`, `MYR`, `JPY`) via Shopify Markets | Live Storefront API (`EN`, `ID`, `AR`) | 🟢 **PASS** |
+| **Markets, prices & shipping (Admin)** | `indonesia` (ID, IDR fixed from reven.id, Rp 20.000 shipping) • `international` + `arabic` (USD = IDR × 3, local currency, USD 1.99 shipping) • `united-states` (USD × 1.25, USD 1.99 shipping) | Admin API + Storefront cart quotes for ID, US, MY, SA, GB on 2026-11-09 | 🟢 **PASS (live in Shopify). Storefront code still shows the old hardcoded ID table until branch `feat/market-lock-ad-signals` deploys** |
 | **Dual Domain + Subfolder SEO** | Indonesia: `revenleather.id` (`id` / `id-ID`) • Global: `revenleather.com` (`en` / `x-default`) • Arabic: `revenleather.com/ar` (`ar`, `dir="rtl"`) | Live production SSR canonical + hreflang cluster + localized JSON-LD audit across 24/24 URLs | 🟢 **PASS** |
-| **Native Shopify Analytics & Meta App** | `@shopify/hydrogen` `<Analytics.Provider>` + `getShopAnalytics` synced with Shopify Customer Events & Facebook/Instagram App Web Pixels + CAPI | `<Analytics.Provider>`, `<Analytics.ProductView>`, `<Analytics.CollectionView>`, `<Analytics.CartView>`, `<Analytics.SearchView>` + `_fbp`/`_fbc` cart attributes | 🟢 **PASS** |
+| **Native Shopify Analytics** | `<Analytics.Provider>` + `getShopAnalytics` → Shopify analytics (`monorail-edge` produce_batch) | Live browser check 2026-11-09 | 🟢 **PASS** |
+| **Meta / Google storefront ad events** | ViewContent/AddToCart/Search reach Meta and Google from Hydrogen pages | Live browser check 2026-11-09: `window.fbq` undefined, no Google tag | 🔴 **Production: not sent. Fix on branch `feat/market-lock-ad-signals` (TASK-53), needs `PUBLIC_META_PIXEL_ID` / `PUBLIC_GOOGLE_TAG_ID`** |
 | **Checkout Handoff** | All markets hand off via `checkout.revenleather.com` with synced `buyerIdentity.countryCode` | `formatCheckoutUrl` + `cart.updateBuyerIdentity` | 🟢 **PASS** |
 
 ---
@@ -47,7 +48,8 @@
   - `app/routes/cart.tsx`: `<Analytics.CartView />` (`cart_viewed`)
   - `app/routes/search.tsx`: `<Analytics.SearchView>` (`search_submitted`)
 - **Cart GraphQL Fragment (`app/lib/fragments.ts`)**: Includes `updatedAt`, `merchandise.sku`, and `merchandise.product.productType` required by Hydrogen `CartAnalytics` to automatically emit `cart_updated` / `product_added_to_cart` to Shopify Customer Events and the **Facebook & Instagram by Meta** Shopify App.
-- **First-Party Attribution Persistence (`app/lib/analytics.ts`)**: Captures `fbclid` -> `_fbc` and `_fbp` on the root domain (`.revenleather.com` / `.revenleather.id`, 90-day expiry) and attaches `_fbp`, `_fbc`, `fbclid`, `utm_*`, and `landing_page` to Shopify Cart `attributes` on `LinesAdd` for checkout webhook / Shopify CAPI attribution.
+- **First-Party Attribution Persistence (`app/lib/analytics.ts`)**: Production writes only `_fbp` and `_fbc` to cart attributes (no `fbclid`/`utm_*`/`landing_page`), before consent. Branch `feat/market-lock-ad-signals` writes `_fbp`, `_fbc`, `_gcl_aw`, `_fbclid`, `_gclid`, `_gbraid`, `_wbraid`, `_ttclid`, `_utm_*`, `_landing_page` after marketing consent.
+- **Known limit**: `revenleather.id` has no checkout subdomain on the same root domain, so `.id` browser cookies do not reach `checkout.revenleather.com`; Indonesian attribution relies on the cart attributes.
 - **Content Security Policy (`app/entry.server.tsx`)**: Whitelists `https://connect.facebook.net` and `https://www.facebook.com` in `script-src`, `connect-src`, and `img-src`.
 
 ---

@@ -57,7 +57,7 @@ Re-architect **Reven Leather** into Indonesia's flagship digital-native luxury l
 ### 3.2 Non-Goals (Scope Boundaries)
 - **NG-01**: No custom monolithic backend or custom database (Postgres/MySQL) — 100% of product, collection, inventory, customer, and order data lives in Shopify.
 - **NG-02**: No arbitrary checkout DOM tampering — checkout remains authoritative Shopify-hosted checkout to guarantee PCI-DSS compliance and payment channel security (QRIS, VA, Credit Card, COD).
-- **NG-03**: No heavy third-party client trackers that block main-thread execution; all marketing signals route through Shopify Web Pixels API and server-side edge events.
+- **NG-03**: No heavy third-party client trackers that block main-thread execution. Storefront ad events (Meta Pixel, Google tag) load lazily through Hydrogen's consent-gated analytics bus; checkout and purchase signals stay with the Shopify sales-channel apps (Web Pixels + server-side CAPI / enhanced conversions).
 - **NG-04**: No promotional pop-up spam or disruptive countdown timers that degrade the luxury brand perception.
 
 ---
@@ -71,7 +71,7 @@ Re-architect **Reven Leather** into Indonesia's flagship digital-native luxury l
 - **REQ-04** (Ubiquitous): The system shall render a rotating announcement ticker displaying the 3 primary reassurance pillars: *Garansi Resmi 1 Tahun*, *100% Kulit Sapi Asli*, and *Gratis Ongkir Seluruh Indonesia*.
 
 ### 4.2 Home Page Flagship Experience
-- **REQ-05** (Ubiquitous): The home page shall render an editorial hero carousel dynamically populated from Shopify `hero_slide` Metaobjects with responsive high-resolution WebP images.
+- **REQ-05** (Ubiquitous): The home page shall render an editorial hero with responsive high-resolution WebP images. *(Planned, not built: source the hero from Shopify `hero_slide` Metaobjects; today the hero is code-owned.)*
 - **REQ-06** (Ubiquitous): The home page shall render a 10-collection visual grid displaying high-res photography, collection titles, punchy hero descriptions, and product counts.
 - **REQ-07** (Ubiquitous): The home page shall render an interactive Craftsmanship educational section contrasting Full Grain, Crazy Horse, and Nappa leathers with high-resolution texture inspection.
 - **REQ-08** (Ubiquitous): The home page shall render a Bestseller tabbed showcase (Handbag, Sling Bag, Wallet, Belt) supporting live color swatches and instant cart modal.
@@ -98,6 +98,13 @@ Re-architect **Reven Leather** into Indonesia's flagship digital-native luxury l
 - **REQ-23** (Ubiquitous): The drawer cart shall render a dynamic milestone progress bar showing remaining spend required to unlock Free Leather Card Holder (Rp 500.000 threshold) and Free Shipping (Rp 750.000 threshold).
 - **REQ-24** (Event-driven): When the buyer clicks *"Lanjut ke Checkout"*, the system shall redirect the browser to the authoritative Shopify-hosted checkout URL while preserving UTM marketing tags, customer email, and custom line item attributes.
 - **REQ-25** (Unwanted): If the cart is empty, then the system shall display the Empty Cart Recovery view featuring a leather icon, message *"Keranjang Anda masih kosong"*, and 3 quick-add bestselling accessories.
+
+### 4.5b Country-Locked Markets & Ad Signals
+- **REQ-33** (Ubiquitous): The storefront shall resolve the Shopify market from the buyer's Oxygen geolocation (`oxygen-buyer-country`); buyers cannot switch country or currency. Countries outside Shopify Markets browse the International market (USD), matching Shopify's own resolution.
+- **REQ-34** (Event-driven): When a human document request from Indonesia reaches `revenleather.com`, the system shall 302-redirect to the same path on `revenleather.id`, and vice versa for non-Indonesian buyers on `revenleather.id`. Crawlers are never redirected and receive each domain's default market.
+- **REQ-35** (Ubiquitous): On `revenleather.com` the buyer may switch only the language (English ↔ Arabic `/ar`); the market stays locked.
+- **REQ-36** (Event-driven): When marketing consent is granted, the storefront shall send PageView, ViewContent, Search and AddToCart to Meta and Google using catalog-matching item IDs (Meta: variant ID; Google: `shopify_{COUNTRY}_{productId}_{variantId}`). InitiateCheckout, AddPaymentInfo and Purchase are sent only by the Shopify sales-channel apps on checkout.
+- **REQ-37** (Event-driven): When a buyer lands with `fbclid`, `gclid`, `gbraid`, `wbraid`, `ttclid` or `utm_*`, the system shall persist them (90 days, marketing consent only) and write them with `_fbp`, `_fbc`, `_gcl_aw`, `landing_page` as hidden cart attributes on every cart mutation.
 
 ### 4.6 Predictive Autocomplete Search Modal
 - **REQ-26** (Event-driven): When the buyer presses `⌘K` or clicks the search icon, the system shall open an accessible modal dialog executing predictive queries against products and collections with sub-100ms debounced results.
@@ -149,7 +156,7 @@ Re-architect **Reven Leather** into Indonesia's flagship digital-native luxury l
 ### Decision 4: Shopify-Native Primitives for Merchandising
 - **Why**: Merchandisers manage hero carousels, craftsmanship stories, and warranty badges directly in Shopify Admin via Metaobjects and Metafields, without developer code deployments.
 - **Alternative Rejected**: External headless CMS (Sanity, Contentful, Strapi) which introduces multi-dashboard friction and additional API failure points.
-- **Consequence**: Storefront queries `metaobjects` and `metafields` directly via Storefront API GraphQL.
+- **Consequence**: Storefront queries `metafields` directly via Storefront API GraphQL. Metaobject-driven sections (`hero_slide`, `leather_craft`) are planned, not yet built.
 
 ---
 
@@ -288,8 +295,8 @@ mutation cartLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) {
 
 | Merchandising Feature | Shopify Authority | Admin Location | GraphQL Query Mapping |
 | :--- | :--- | :--- | :--- |
-| **Hero Carousel** | Metaobject `hero_slide` | Content ➔ Metaobjects | `metaobjects(type: "hero_slide") { nodes { fields { key value } } }` |
-| **Craftsmanship Details**| Metaobject `leather_craft`| Content ➔ Metaobjects | `metaobjects(type: "leather_craft") { nodes { fields { key value } } }` |
+| **Hero Carousel** *(planned)* | Metaobject `hero_slide` | Content ➔ Metaobjects | `metaobjects(type: "hero_slide") { nodes { fields { key value } } }` |
+| **Craftsmanship Details** *(planned)*| Metaobject `leather_craft`| Content ➔ Metaobjects | `metaobjects(type: "leather_craft") { nodes { fields { key value } } }` |
 | **Leather Grade & Specs** | Product Metafield | Products ➔ Custom Fields | `metafield(namespace: "custom", key: "leather_spec") { value }` |
 | **Laser Engraving Name** | Line Item Property | Cart / Line Item Attributes | `attributes: [{ key: "_grafir_nama", value: "DIMAS P" }]` |
 | **Gift Packaging Note** | Cart Note Attribute | Cart ➔ Notes | `cartNoteUpdate(cartId: $id, note: $note)` |

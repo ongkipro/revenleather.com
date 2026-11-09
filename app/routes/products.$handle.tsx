@@ -27,11 +27,7 @@ import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
-import {
-  trackProductView,
-  trackAddToCart,
-  extractMetaAttributesFromRequest,
-} from '~/lib/analytics';
+import {getAttributionAttributes} from '~/lib/analytics';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl, getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
@@ -39,7 +35,6 @@ import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import type {ProductCardFragment} from 'storefrontapi.generated';
-import {localizeProduct, localizeProducts} from '~/lib/pricing';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.product) {
@@ -248,12 +243,9 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
-  const localizedProduct = localizeProduct(product, storefront.i18n.country);
-  const localizedRelated = localizeProducts(relatedProducts, storefront.i18n.country);
-
   return {
-    product: localizedProduct,
-    relatedProducts: localizedRelated,
+    product,
+    relatedProducts,
     locale: storefront.i18n,
   };
 }
@@ -309,10 +301,10 @@ export async function action({request, context}: ActionFunctionArgs) {
     }
   }
 
-  const metaAttrs = extractMetaAttributesFromRequest(request);
-  if (metaAttrs.length > 0 && result.cart.id) {
+  const attributionAttrs = getAttributionAttributes(request);
+  if (attributionAttrs.length > 0 && result.cart.id) {
     try {
-      await cart.updateAttributes(metaAttrs, {cartId: result.cart.id});
+      await cart.updateAttributes(attributionAttrs, {cartId: result.cart.id});
     } catch {
       // non-fatal
     }
@@ -477,17 +469,6 @@ export default function ProductDetailRoute() {
     return () => observer.disconnect();
   }, [product.id]);
 
-  useEffect(() => {
-    trackProductView({
-      id: product.id,
-      title: product.title,
-      price: parseFloat(selectedVariant.price.amount),
-      currencyCode: selectedVariant.price.currencyCode,
-      variantTitle: selectedVariant.title,
-      vendor: product.vendor,
-    });
-  }, [product.id, selectedVariant.id]);
-
   // Variant switching: update active photo if variant has matching image
   const handleSelectVariant = (variant: typeof selectedVariant) => {
     setSelectedVariant(variant);
@@ -534,16 +515,6 @@ export default function ProductDetailRoute() {
   const handleAddToCart = () => {
     if (!isAvailable || !selectedVariant.id) return;
 
-    trackAddToCart({
-      id: selectedVariant.id,
-      title: product.title,
-      price: parseFloat(selectedVariant.price.amount),
-      quantity,
-      currencyCode: selectedVariant.price.currencyCode,
-      variantTitle: selectedVariant.title,
-      engravedName: engravingEnabled ? engravedName : undefined,
-    });
-
     fetcher.submit(
       {
         intent: 'add_to_cart',
@@ -557,16 +528,6 @@ export default function ProductDetailRoute() {
 
   const handleBuyNow = () => {
     if (!isAvailable || !selectedVariant.id) return;
-
-    trackAddToCart({
-      id: selectedVariant.id,
-      title: product.title,
-      price: parseFloat(selectedVariant.price.amount),
-      quantity,
-      currencyCode: selectedVariant.price.currencyCode,
-      variantTitle: selectedVariant.title,
-      engravedName: engravingEnabled ? engravedName : undefined,
-    });
 
     fetcher.submit(
       {

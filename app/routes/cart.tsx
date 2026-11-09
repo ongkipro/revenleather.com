@@ -24,9 +24,8 @@ import {CheckoutButton} from '~/components/cart/CheckoutButton';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatMoney} from '~/lib/currency';
 import {formatCheckoutUrl} from '~/lib/domain';
-import {extractMetaAttributesFromRequest} from '~/lib/analytics';
+import {getAttributionAttributes} from '~/lib/analytics';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
-import {localizeProducts} from '~/lib/pricing';
 import type {CartApiQueryFragment, ProductCardFragment} from 'storefrontapi.generated';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -94,10 +93,7 @@ export async function loader({context}: LoaderFunctionArgs) {
 
   return {
     cart: cartData,
-    recommendedProducts: localizeProducts(
-      recommendedData?.products?.nodes || [],
-      storefront.i18n.country,
-    ),
+    recommendedProducts: recommendedData?.products?.nodes || [],
     locale: storefront.i18n,
   };
 }
@@ -171,10 +167,10 @@ export async function action({request, context}: ActionFunctionArgs) {
     }
   }
 
-  const metaAttrs = extractMetaAttributesFromRequest(request);
-  if (metaAttrs.length > 0 && result.cart.id) {
+  const attributionAttrs = getAttributionAttributes(request);
+  if (attributionAttrs.length > 0 && result.cart.id) {
     try {
-      await cart.updateAttributes(metaAttrs, {cartId: result.cart.id});
+      await cart.updateAttributes(attributionAttrs, {cartId: result.cart.id});
     } catch {
       // non-fatal
     }

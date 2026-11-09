@@ -17,7 +17,6 @@ export interface HeaderProps {
   onOpenSearch?: () => void;
   onOpenMobileNav?: () => void;
   country?: string;
-  availableCountries?: any[];
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -26,7 +25,6 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenSearch,
   onOpenMobileNav,
   country = 'US',
-  availableCountries,
 }) => {
   const rootData = useRouteLoaderData('root') as any;
   const [isScrolled, setIsScrolled] = useState(false);
@@ -180,7 +178,6 @@ export const Header: React.FC<HeaderProps> = ({
               <CountrySelector
                 currentCountry={country}
                 currentLanguage={rootData?.locale?.language || 'EN'}
-                availableCountries={availableCountries}
                 isDark={isDarkNav}
               />
             </div>

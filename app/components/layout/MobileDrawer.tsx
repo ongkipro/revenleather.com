@@ -19,14 +19,12 @@ export interface MobileDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   country?: string;
-  availableCountries?: any[];
 }
 
 export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   isOpen,
   onClose,
   country = 'US',
-  availableCountries,
 }) => {
   const location = useLocation();
   const isHome = /^\/(ar\/?)?$/.test(location.pathname);
@@ -285,7 +283,6 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             <CountrySelector
               currentCountry={country}
               currentLanguage={currentLanguage}
-              availableCountries={availableCountries}
               isDark={isHome}
             />
           </div>

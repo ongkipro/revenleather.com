@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
 import {AnnouncementBar} from './AnnouncementBar';
-import {MarketSuggestionBanner} from './MarketSuggestionBanner';
 import {Header} from './Header';
 import {Footer} from './Footer';
 
@@ -14,7 +13,6 @@ export interface PageLayoutProps {
   onOpenCart?: () => void;
   onOpenSearch?: () => void;
   country?: string;
-  availableCountries?: any[];
 }
 
 export const PageLayout: React.FC<PageLayoutProps> = ({
@@ -23,7 +21,6 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   onOpenCart,
   onOpenSearch,
   country = 'US',
-  availableCountries,
 }) => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [hasOpenedMobileNav, setHasOpenedMobileNav] = useState(false);
@@ -35,7 +32,6 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-text-primary">
-      <MarketSuggestionBanner />
       <AnnouncementBar />
       <Header
         cartQuantity={cartQuantity}
@@ -43,12 +39,11 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         onOpenSearch={onOpenSearch}
         onOpenMobileNav={openMobileNav}
         country={country}
-        availableCountries={availableCountries}
       />
 
       <main className="flex-1 flex flex-col">{children}</main>
 
-      <Footer country={country} availableCountries={availableCountries} />
+      <Footer country={country} />
 
       {hasOpenedMobileNav && (
         <React.Suspense fallback={null}>
@@ -56,7 +51,6 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
             isOpen={isMobileNavOpen}
             onClose={() => setIsMobileNavOpen(false)}
             country={country}
-            availableCountries={availableCountries}
           />
         </React.Suspense>
       )}

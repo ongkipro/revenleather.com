@@ -940,5 +940,31 @@
   - Verified XML output structure via Node test runner.
   - Confirmed `npm run typecheck` and `npm run build` pass with 0 errors.
 
+---
 
+### TASK-53: Country-Locked Shopify Markets & Consent-Gated Ad Signals
+- **Status**: `[ ] Implemented on branch feat/market-lock-ad-signals; awaiting deploy approval and Admin setup`
+- **Primary Requirement**: `REQ-33`, `REQ-34`, `REQ-35`, `REQ-36`, `REQ-37`
+- **Target Files**:
+  - `app/lib/i18n.ts`, `server.ts`, `app/components/layout/CountrySelector.tsx`
+  - `app/lib/analytics.ts`, `app/components/AdSignals.tsx`, `app/root.tsx`, `app/entry.server.tsx`
+  - removed: `app/routes/api.country.ts`, `app/lib/market-suggestion.server.ts`, `app/components/layout/MarketSuggestionBanner.tsx`, `app/lib/pricing.ts`
+- **Root Cause / Requirement**:
+  - Buyers could pick any country, including ones without a Shopify market (DE, JP, FR): Shopify silently priced them as US, and an Indonesian buyer could shop `revenleather.com` in USD.
+  - `app/lib/pricing.ts` overrode Indonesia prices with a hardcoded copy of the Shopify price list "Indonesia Local Pricing" (IDR, 209 fixed prices). That price list is detached from every catalog (Admin API 2026-11-09: `catalog: null`, `market(asia).priceList: null`), so Shopify charges USD × FX instead (e.g. Abimana Mini Pouch shown Rp 360.100, charged Rp 1.051.000). Order #1001 (2026-10-02) was charged the price-list price, so the detachment happened after that.
+  - `window.fbq` was never loaded on the storefront, so ViewContent/AddToCart never reached Meta; no Google tag existed; only `_fbp`/`_fbc` reached the cart.
+- **Implementation Blueprint**:
+  - Market = Oxygen geo country mapped to the Shopify Markets list (`SHOPIFY_MARKETS`), with a root-loader drift warning when Shopify resolves differently.
+  - Server-side 302 between `.com` and `.id` for humans; crawlers keep the domain default.
+  - Header/footer show a read-only market badge plus an English ↔ Arabic link.
+  - Prices come only from Shopify Markets (`@inContext`).
+  - Ad events subscribe to the Hydrogen analytics bus and load only after Customer Privacy marketing consent; `withPrivacyBanner: true`.
+- **Done when**: `pnpm run typecheck`, `pnpm test`, and `pnpm run build` pass; the browser shows locked market badges and gated pixels; after deploy, Meta Test Events and Google Tag Assistant show storefront events and checkout events without duplicates.
+- **Admin prerequisites (manual)**:
+  - Tracking IDs come from the installed apps (checkout `webPixelConfigurations`, 2026-11-09) and are code defaults in `app/root.tsx`: Meta pixel `1568437321304661`; Google tags `GT-MBGGB72P`, `AW-18289394255` with the app's own conversion labels. Oxygen env vars only override them.
+  - Settings → Customer privacy → Cookie banner: enable the regions that require consent.
+  - Uninstall the Point of Sale channel manually (Admin → Settings → Apps and sales channels); the Admin API cannot uninstall another app. New products were published to every channel except POS.
+  - Keep the Shopify Markets list in sync with `SHOPIFY_MARKETS` in `app/lib/i18n.ts` (matches Admin `markets` exactly as of 2026-11-09).
+  - Done in Admin 2026-11-09 (see PRICING.md): markets renamed (`indonesia`, `international`, `arabic`) and US split into `united-states`; catalog "Indonesia" with the IDR price list attached; IDR prices synced to reven.id; base USD = IDR × 3; US price list +25%; shipping Rp 20.000 (ID) / USD 1.99 (others).
+  - Follow-up: `CartMilestoneBar`, `EmptyCartRecovery`, `HeroBanner`, `MegaMenu` and `LaserEngravingCustomizer` still hold hardcoded per-currency amounts (free-shipping thresholds, fallback prices, engraving fee). Free shipping is now configured in Shopify to match the bar (Rp 1.300.000 / USD 85 via `freeDeliveryMinimumValue`); the bar's per-currency USD-equivalents remain hand-maintained.
 

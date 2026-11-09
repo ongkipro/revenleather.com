@@ -10,15 +10,12 @@ import {
   ScrollRestoration,
   useLoaderData,
   useRouteLoaderData,
-  useLocation,
 } from 'react-router';
 import {useNonce, getShopAnalytics, Analytics} from '@shopify/hydrogen';
 import appStyles from '~/styles/app.css?inline';
 import {PageLayout} from '~/components/layout/PageLayout';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
-import {getMarketSuggestion} from '~/lib/market-suggestion.server';
-import {localizeProduct, localizeProducts} from '~/lib/pricing';
-import {captureMetaAttribution} from '~/lib/analytics';
+import {AdSignals} from '~/components/AdSignals';
 
 const CartDrawer = React.lazy(() =>
   import('~/components/cart/CartDrawer').then((m) => ({default: m.CartDrawer})),
@@ -56,15 +53,6 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
   ) @inContext(country: $country, language: $language) {
     localization {
       country {
-        isoCode
-        name
-        currency {
-          isoCode
-          name
-          symbol
-        }
-      }
-      availableCountries {
         isoCode
         name
         currency {
@@ -142,8 +130,7 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
 ` as const;
 
 export async function loader({request, context}: {request: Request; context: any}) {
-  const {storefront, env, cart, session} = context;
-  const marketSuggestion = getMarketSuggestion(request, {country: session.get('country')});
+  const {storefront, env, cart} = context;
 
   const [cartData, localizationData] = await Promise.all([
     cart.get(),
@@ -160,6 +147,14 @@ export async function loader({request, context}: {request: Request; context: any
         return null;
       }),
   ]);
+
+  // Drift guard for the hand-mirrored SHOPIFY_MARKETS list in ~/lib/i18n.
+  const resolvedCountry = localizationData?.localization?.country?.isoCode;
+  if (resolvedCountry && resolvedCountry !== storefront.i18n.country) {
+    console.warn(
+      `[markets] Shopify resolved ${storefront.i18n.country} to ${resolvedCountry}; update SHOPIFY_MARKETS.`,
+    );
+  }
 
   let finalCart = cartData;
   if (
@@ -200,7 +195,9 @@ export async function loader({request, context}: {request: Request; context: any
     consent: {
       checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN || 'checkout.revenleather.com',
       storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
-      withPrivacyBanner: false,
+      // Shopify decides per visitor region whether the banner shows
+      // (Admin > Settings > Customer privacy > Cookie banner regions).
+      withPrivacyBanner: true,
       country: storefront.i18n.country,
       language: storefront.i18n.language,
     },
@@ -209,12 +206,22 @@ export async function loader({request, context}: {request: Request; context: any
     locale: storefront.i18n,
     localization: localizationData?.localization || null,
     collections,
-    recommendedProducts: localizeProducts(rawRecommended, storefront.i18n.country),
-    spotlightProduct: rawSpotlight
-      ? localizeProduct(rawSpotlight, storefront.i18n.country)
-      : null,
+    recommendedProducts: rawRecommended,
+    spotlightProduct: rawSpotlight,
     headerMenu: localizationData?.headerMenu?.items || null,
-    marketSuggestion,
+    // Public IDs already configured by the Shopify sales-channel apps (read from the
+    // checkout webPixelConfigurations on 2026-11-09). Storefront events reuse the Google
+    // & YouTube app's own conversion labels so Ads counts them like the app would.
+    tracking: {
+      metaPixelId: env.PUBLIC_META_PIXEL_ID || '1568437321304661',
+      googleTagIds: (env.PUBLIC_GOOGLE_TAG_ID || 'GT-MBGGB72P,AW-18289394255').split(','),
+      googleAdsLabels: {
+        page_view: 'AW-18289394255/bCSuCJuz34cdEM-EiJFE',
+        view_item: 'AW-18289394255/qmPdCJ6z34cdEM-EiJFE',
+        search: 'AW-18289394255/LUvKCKGz34cdEM-EiJFE',
+        add_to_cart: 'AW-18289394255/zr7jCJiz34cdEM-EiJFE',
+      },
+    },
   };
 }
 
@@ -264,7 +271,6 @@ export function Layout({children}: {children?: React.ReactNode}) {
 
 export default function App() {
   const data = useLoaderData<typeof loader>();
-  const location = useLocation();
   const [activeCart, setActiveCart] = useState<CartApiQueryFragment | null>(
     data?.cart || null,
   );
@@ -272,11 +278,6 @@ export default function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [hasOpenedCart, setHasOpenedCart] = useState(false);
   const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
-
-  // Capture _fbp / _fbc (from fbclid) on route navigation so cookies carry into Shopify Checkout & Meta App CAPI
-  useEffect(() => {
-    captureMetaAttribution();
-  }, [location.pathname, location.search]);
 
   const openCart = () => {
     setHasOpenedCart(true);
@@ -371,12 +372,17 @@ export default function App() {
       shop={data?.shop}
       consent={data?.consent}
     >
+      <AdSignals
+        metaPixelId={data?.tracking?.metaPixelId || ''}
+        googleTagIds={data?.tracking?.googleTagIds || []}
+        googleAdsLabels={data?.tracking?.googleAdsLabels || {}}
+        country={data?.country || 'US'}
+      />
       <PageLayout
         cartQuantity={cartQuantity}
         onOpenCart={openCart}
         onOpenSearch={openSearch}
         country={data?.country}
-        availableCountries={data?.localization?.availableCountries}
       >
         <Outlet />
         {hasOpenedCart && (

@@ -1,5 +1,4 @@
 import type {LoaderFunctionArgs} from 'react-router';
-import {localizeProducts} from '~/lib/pricing';
 
 const PREDICTIVE_SEARCH_QUERY = `#graphql
   query PredictiveSearch(
@@ -87,7 +86,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     }
 
     return Response.json({
-      products: localizeProducts(rawProducts, country),
+      products: rawProducts,
       collections,
     });
   } catch (error) {

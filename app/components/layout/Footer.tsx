@@ -46,12 +46,10 @@ const FOOTER_EXTRA: Record<
 
 export interface FooterProps {
   country?: string;
-  availableCountries?: any[];
 }
 
 export const Footer: React.FC<FooterProps> = ({
   country = 'US',
-  availableCountries,
 }) => {
   const rootData = useRouteLoaderData('root') as any;
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
@@ -412,7 +410,6 @@ export const Footer: React.FC<FooterProps> = ({
             <CountrySelector
               currentCountry={country}
               currentLanguage={currentLanguage}
-              availableCountries={availableCountries}
               isDark={true}
             />
           </div>

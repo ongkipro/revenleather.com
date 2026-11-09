@@ -2,7 +2,6 @@ import React from 'react';
 import {ArrowRight, ShieldCheck, Lock} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 import {formatCheckoutUrl} from '~/lib/domain';
-import {trackInitiateCheckout} from '~/lib/analytics';
 
 interface CheckoutButtonProps {
   checkoutUrl?: string;
@@ -26,7 +25,6 @@ export function CheckoutButton({
   isDark = false,
 }: CheckoutButtonProps) {
   const handleCheckout = () => {
-    trackInitiateCheckout({});
     const targetUrl = formatCheckoutUrl(checkoutUrl);
     if (targetUrl) {
       window.location.href = targetUrl;

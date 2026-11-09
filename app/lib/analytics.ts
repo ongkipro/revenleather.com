@@ -1,143 +1,195 @@
 /**
- * Shopify Customer Events (Web Pixels) & Native Facebook/Meta App Bridge
- * - Hydrogen's <Analytics.Provider> connects directly to Shopify Admin Customer Events
- *   and the official "Facebook & Instagram by Meta" Shopify App (Pixel + CAPI).
- * - This helper preserves first-party _fbp & _fbc (from fbclid) across the root domain
- *   (.revenleather.com / .revenleather.id) and forwards them into Shopify Cart Attributes
- *   so checkout.revenleather.com and Shopify's native Meta CAPI receive 100% of ad click attribution.
+ * Ad-platform signal layer for the Hydrogen storefront.
+ *
+ * Responsibility split (Shopify headless):
+ * - Storefront (this file, via <Analytics.Provider> subscribe): PageView, ViewContent,
+ *   Search, AddToCart. These happen only on Hydrogen pages, so only Hydrogen can send them.
+ * - Shopify checkout (checkout.revenleather.com): InitiateCheckout, AddPaymentInfo and
+ *   Purchase come from the Facebook & Instagram app and the Google & YouTube app
+ *   (Web Pixels + server-side CAPI / enhanced conversions). Never fire them here,
+ *   or they double count.
+ * - Click IDs and UTMs ride along as hidden cart attributes, so every order keeps its
+ *   ad source for offline conversion uploads and reporting.
  */
 
-function getCookie(name: string): string | null {
-  if (typeof document === 'undefined') return null;
-  const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
-  return match ? decodeURIComponent(match[1]) : null;
+/** Hidden (underscore) cart attribute keys captured from the landing URL. */
+const CLICK_PARAMS = [
+  'fbclid',
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'ttclid',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+] as const;
+
+const ATTRIBUTION_COOKIE = '_rl_attr';
+const ATTRIBUTION_DAYS = 90;
+const MAX_VALUE_LENGTH = 255;
+
+/** Marketing consent from Shopify's Customer Privacy API (region aware). */
+export function marketingAllowed(): boolean {
+  try {
+    return Boolean((window as any).Shopify?.customerPrivacy?.marketingAllowed?.());
+  } catch {
+    return false;
+  }
 }
 
-function setRootCookie(name: string, value: string, maxAgeDays = 90) {
-  if (typeof document === 'undefined' || typeof window === 'undefined') return;
-  const host = window.location.hostname;
-  const domainPart =
-    host.endsWith('revenleather.com')
-      ? '; domain=.revenleather.com'
-      : host.endsWith('revenleather.id')
-        ? '; domain=.revenleather.id'
-        : '';
-  const maxAge = maxAgeDays * 86400;
-  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAge}; samesite=lax${domainPart}`;
+function rootCookieDomain(hostname: string): string {
+  const match = hostname.match(/(?:^|\.)(revenleather\.(?:com|id))$/);
+  return match ? `; domain=.${match[1]}` : '';
 }
 
 /**
- * Server-side helper to extract _fbp and _fbc cookies from incoming Request
- * so they are synced to Shopify Cart Attributes for Shopify's native Meta App CAPI.
+ * Persists the landing click IDs / UTMs (last click wins) in a first-party cookie on
+ * the root domain. Runs only after marketing consent.
  */
-export function extractMetaAttributesFromRequest(
-  request: Request,
-): Array<{key: string; value: string}> {
+export function captureAttribution(): void {
+  if (typeof window === 'undefined' || !marketingAllowed()) return;
+  const params = new URLSearchParams(window.location.search);
+  const found: Record<string, string> = {};
+  for (const key of CLICK_PARAMS) {
+    const value = params.get(key)?.trim();
+    if (value) found[key] = value.slice(0, MAX_VALUE_LENGTH);
+  }
+  if (!Object.keys(found).length) return;
+
+  found.landing_page = `${window.location.origin}${window.location.pathname}`.slice(0, MAX_VALUE_LENGTH);
+  found.landed_at = new Date().toISOString();
+  document.cookie =
+    `${ATTRIBUTION_COOKIE}=${encodeURIComponent(JSON.stringify(found))}; path=/; ` +
+    `max-age=${ATTRIBUTION_DAYS * 86400}; samesite=lax; secure${rootCookieDomain(window.location.hostname)}`;
+}
+
+function readCookie(cookieHeader: string, name: string): string | null {
+  const match = cookieHeader.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Server side: cart attributes built from attribution cookies (_fbp/_fbc are set by
+ * the Meta pixel, _rl_attr by captureAttribution). Keys are underscore-prefixed so
+ * Shopify hides them from the buyer at checkout but keeps them on the order.
+ *
+ * lazy: cartAttributesUpdate replaces the whole attribute list; this storefront writes
+ * no other cart-level attributes, so sending the full set is safe. Merge with
+ * cart.attributes first if another cart-level attribute is ever added.
+ */
+export function getAttributionAttributes(request: Request): Array<{key: string; value: string}> {
   const cookieHeader = request.headers.get('cookie') || '';
   const attrs: Array<{key: string; value: string}> = [];
-  const fbpMatch = cookieHeader.match(/(?:^|;\s*)_fbp=([^;]+)/);
-  const fbcMatch = cookieHeader.match(/(?:^|;\s*)_fbc=([^;]+)/);
-  if (fbpMatch?.[1]) {
-    attrs.push({key: '_fbp', value: decodeURIComponent(fbpMatch[1])});
+
+  for (const name of ['_fbp', '_fbc', '_gcl_aw', '_ttp']) {
+    const value = readCookie(cookieHeader, name);
+    if (value) attrs.push({key: name, value: value.slice(0, MAX_VALUE_LENGTH)});
   }
-  if (fbcMatch?.[1]) {
-    attrs.push({key: '_fbc', value: decodeURIComponent(fbcMatch[1])});
+
+  const raw = readCookie(cookieHeader, ATTRIBUTION_COOKIE);
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      for (const [key, value] of Object.entries(parsed)) {
+        if (typeof value === 'string' && /^[a-z_]{2,20}$/.test(key) && value) {
+          attrs.push({key: `_${key}`, value: value.slice(0, MAX_VALUE_LENGTH)});
+        }
+      }
+    } catch {
+      // ignore malformed cookie
+    }
   }
   return attrs;
 }
 
+/** Numeric ID from a Shopify GID (gid://shopify/ProductVariant/123 -> 123). */
+export function numericId(gid?: string | null): string {
+  return String(gid || '').split('/').pop() || '';
+}
+
 /**
- * Captures fbclid from landing URL and persists _fbc & _fbp on the root domain
- * so cookies survive handoff to checkout.revenleather.com.
+ * Item IDs must equal the catalog IDs the Shopify sales-channel apps sync:
+ * Meta catalog uses the variant ID, Google Merchant Center uses
+ * shopify_{COUNTRY}_{productId}_{variantId}.
  */
-export function captureMetaAttribution(): {
-  fbp: string | null;
-  fbc: string | null;
-} {
-  if (typeof window === 'undefined') {
-    return {fbp: null, fbc: null};
-  }
-
-  try {
-    const url = new URL(window.location.href);
-    const fbclid = url.searchParams.get('fbclid');
-    if (fbclid && fbclid.trim().length > 0) {
-      const fbcValue = `fb.1.${Date.now()}.${fbclid.trim()}`;
-      setRootCookie('_fbc', fbcValue, 90);
-    }
-
-    let fbp = getCookie('_fbp');
-    if (!fbp) {
-      const randomDigits = Math.floor(1000000000 + Math.random() * 9000000000);
-      fbp = `fb.1.${Date.now()}.${randomDigits}`;
-      setRootCookie('_fbp', fbp, 90);
-    }
-  } catch {
-    // ignore URL parsing errors
-  }
-
-  return {
-    fbp: getCookie('_fbp'),
-    fbc: getCookie('_fbc'),
-  };
+export function metaContentId(variantGid: string): string {
+  return numericId(variantGid);
 }
 
-export function trackProductView(product: {
-  id: string;
-  title: string;
-  price: number;
-  currencyCode?: string;
-  variantTitle?: string;
-  vendor?: string;
-}) {
-  if (typeof window === 'undefined') return;
-  const currency = product.currencyCode || 'USD';
-  if (typeof (window as any).fbq === 'function') {
-    (window as any).fbq('track', 'ViewContent', {
-      content_name: product.title,
-      content_ids: [product.id.replace(/^gid:\/\/shopify\/[^/]+\//, '')],
-      content_type: 'product',
-      value: product.price,
-      currency,
-    });
-  }
+export function googleItemId(country: string, productGid: string, variantGid: string): string {
+  return `shopify_${country}_${numericId(productGid)}_${numericId(variantGid)}`;
 }
 
-export function trackAddToCart(line: {
-  id: string;
-  title: string;
-  price: number;
-  quantity: number;
-  currencyCode?: string;
-  variantTitle?: string;
-  engravedName?: string;
-}) {
-  if (typeof window === 'undefined') return;
-  const currency = line.currencyCode || 'USD';
-  if (typeof (window as any).fbq === 'function') {
-    (window as any).fbq('track', 'AddToCart', {
-      content_name: line.title,
-      content_ids: [line.id.replace(/^gid:\/\/shopify\/[^/]+\//, '')],
-      content_type: 'product',
-      value: line.price * line.quantity,
-      currency,
-    });
+let metaLoaded = false;
+let googleLoaded = false;
+
+/** Loads the Meta pixel (same pixel/dataset as the Facebook & Instagram app). */
+export function ensureMetaPixel(pixelId: string): boolean {
+  if (!pixelId || typeof window === 'undefined') return false;
+  if (metaLoaded) return true;
+  const w = window as any;
+  if (!w.fbq) {
+    const fbq: any = function (...args: unknown[]) {
+      fbq.callMethod ? fbq.callMethod(...args) : fbq.queue.push(args);
+    };
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+    w.fbq = fbq;
+    w._fbq = fbq;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
   }
+  w.fbq('init', pixelId);
+  metaLoaded = true;
+  return true;
 }
 
-export function trackInitiateCheckout(cart: {
-  totalAmount?: number;
-  currencyCode?: string;
-  itemIds?: string[];
-  numItems?: number;
-}) {
-  if (typeof window === 'undefined') return;
-  const currency = cart.currencyCode || 'USD';
-  if (typeof (window as any).fbq === 'function') {
-    (window as any).fbq('track', 'InitiateCheckout', {
-      content_type: 'product',
-      value: cart.totalAmount || 0,
-      currency,
-    });
-  }
+/** Loads gtag.js once with Consent Mode v2 granted (called only after consent). */
+export function ensureGoogleTag(tagIds: string[]): boolean {
+  const [tagId] = tagIds;
+  if (!tagId || typeof window === 'undefined') return false;
+  if (googleLoaded) return true;
+  const w = window as any;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag =
+    w.gtag ||
+    function gtag() {
+      // gtag requires the arguments object, not an array
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer.push(arguments);
+    };
+  w.gtag('consent', 'default', {
+    ad_storage: 'granted',
+    ad_user_data: 'granted',
+    ad_personalization: 'granted',
+    analytics_storage: 'granted',
+  });
+  w.gtag('js', new Date());
+  // send_page_view false: page views are sent from the Hydrogen page_viewed event.
+  for (const id of tagIds) w.gtag('config', id, {send_page_view: false});
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tagId)}`;
+  document.head.appendChild(script);
+  googleLoaded = true;
+  return true;
+}
+
+export function fbq(...args: unknown[]) {
+  (window as any).fbq?.(...args);
+}
+
+export function gtag(...args: unknown[]) {
+  (window as any).gtag?.(...args);
 }

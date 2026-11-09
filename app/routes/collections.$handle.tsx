@@ -13,7 +13,6 @@ import {ShieldCheck, Truck, PenTool, Award} from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {formatMoney} from '~/lib/currency';
-import {localizeProducts} from '~/lib/pricing';
 import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
@@ -178,7 +177,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     handle,
     collection,
     isAllProducts,
-    products: localizeProducts(products, storefront.i18n.country),
+    products: products,
     locale: storefront.i18n,
   };
 }

@@ -14,9 +14,11 @@ Flagship headless e-commerce repository for **Reven Leather**, built with **Shop
 - **Hydrogen Storefront ID**: `gid://shopify/HydrogenStorefront/1000180487` (`ongki.pro ENGINE`)
 - **Hosting / Edge Runtime**: Shopify Oxygen Edge Workers (Global V8 isolates)
 - **Continuous Deployment**: Automated via GitHub Actions (`.github/workflows/oxygen-deployment-1000180487.yml`)
-- **Framework**: Shopify Hydrogen v2025.5.0 (React Router v7 + Vite)
+- **Framework**: Shopify Hydrogen 2026.4.8 (Legacy Hydrogen, React Router 7.16 + Vite)
 - **Styling Architecture**: Tailwind CSS v4 with bespoke Quiet Luxury Leather design tokens
 - **Data Layer**: 100% Live Shopify Storefront API GraphQL (`@inContext(country, language)`) with edge caching
+- **Markets**: Country-locked from Oxygen geolocation (`app/lib/i18n.ts` `SHOPIFY_MARKETS`): Indonesia → `revenleather.id`; International and Arabic markets → `revenleather.com` (`/ar` for Arabic). No manual country switcher.
+- **Ad signals**: Storefront PageView/ViewContent/Search/AddToCart via `app/components/AdSignals.tsx` (consent-gated); checkout + purchase via the Shopify Facebook & Instagram and Google & YouTube apps.
 
 ---
 
@@ -76,7 +78,11 @@ Reven Leather/
    pnpm run codegen
    pnpm run typecheck
    ```
-4. **Production Build**:
+4. **Market lock contract test**:
+   ```bash
+   pnpm test
+   ```
+5. **Production Build**:
    ```bash
    pnpm run build
    ```

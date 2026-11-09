@@ -9,13 +9,14 @@
     "dev": "shopify hydrogen dev --codegen",
     "preview": "shopify hydrogen preview --build",
     "typecheck": "react-router typegen && tsc --noEmit",
-    "codegen": "shopify hydrogen codegen && react-router typegen"
+    "codegen": "shopify hydrogen codegen && react-router typegen",
+    "test": "node scripts/check-market-lock.ts"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.3",
     "@radix-ui/react-dialog": "^1.1.6",
     "@radix-ui/react-slider": "^1.2.3",
-    "@shopify/hydrogen": "2026.4.5",
+    "@shopify/hydrogen": "2026.4.8",
     "clsx": "^2.1.1",
     "graphql": "^16.10.0",
     "isbot": "^5.1.22",

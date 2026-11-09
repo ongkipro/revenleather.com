@@ -10,7 +10,6 @@ import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateOrganizationSchema, generateWebSiteSchema} from '~/lib/seo';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
-import {localizeProducts} from '~/lib/pricing';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import heroPosterUrl from '~/assets/videos/reven-hero-bg-poster.webp?url';
 import heroPosterMobileUrl from '~/assets/videos/reven-hero-bg-poster-mobile.webp?url';
@@ -105,10 +104,7 @@ export async function loader({context}: LoaderFunctionArgs) {
   });
 
   return {
-    products: localizeProducts(
-      (data?.products?.nodes || []) as ProductCardFragment[],
-      storefront.i18n.country,
-    ),
+    products: (data?.products?.nodes || []) as ProductCardFragment[],
     locale: storefront.i18n,
   };
 }
