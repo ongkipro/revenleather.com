@@ -32,7 +32,9 @@ export function ProductAccordions({
   giftLabel,
 }: ProductAccordionsProps) {
   const parsed = parseProductDescription(descriptionHtml);
-  const packageItems = giftLabel ? [...parsed.packageItems, giftLabel] : parsed.packageItems;
+  // Skip the gift line when the (translated) description already lists the bonus.
+  const listsGift = parsed.packageItems.some((item) => /bonus|gift|hadiah|هدية/i.test(item));
+  const packageItems = giftLabel && !listsGift ? [...parsed.packageItems, giftLabel] : parsed.packageItems;
   const t = getTranslations(language).accordions;
 
   return (

@@ -16,6 +16,7 @@ import {CheckoutButton} from '~/components/cart/CheckoutButton';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatMoney} from '~/lib/currency';
 import {getAttributionAttributes} from '~/lib/analytics';
+import {GIFT_LOOKUP_QUERY, giftPackingNote} from '~/lib/packing';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {CartApiQueryFragment, ProductCardFragment} from 'storefrontapi.generated';
 import {useStorefrontTranslations} from '~/lib/translations';
@@ -100,8 +101,25 @@ export async function action({request, context}: ActionFunctionArgs) {
   switch (actionType) {
     case 'LinesAdd': {
       const linesJson = formData.get('lines') as string;
-      const lines = linesJson ? JSON.parse(linesJson) : [];
-      result = await cart.addLines(lines);
+      const lines: Array<{merchandiseId: string; quantity: number; attributes?: Array<{key: string; value: string}>}> =
+        linesJson ? JSON.parse(linesJson) : [];
+      // Quick-add paths (drawer, recommendations) get the same packing note as the PDP.
+      const {nodes} = await storefront.query(GIFT_LOOKUP_QUERY, {
+        variables: {ids: lines.map((l) => l.merchandiseId)},
+        cache: storefront.CacheShort(),
+      });
+      const giftById = new Map<string, string | undefined>(
+        (nodes as Array<{id?: string; product?: {freeGift?: {value?: string} | null}} | null>).flatMap((n) =>
+          n?.id && n.product ? [[n.id, giftPackingNote(n.product.freeGift?.value)] as [string, string | undefined]] : [],
+        ),
+      );
+      result = await cart.addLines(
+        lines.map((l) => {
+          const note = giftById.get(l.merchandiseId);
+          const attributes = [...(l.attributes || []), ...(note ? [{key: '_bonus', value: note}] : [])];
+          return {merchandiseId: l.merchandiseId, quantity: l.quantity, attributes};
+        }),
+      );
       break;
     }
     case 'LinesUpdate': {
@@ -129,55 +147,6 @@ export async function action({request, context}: ActionFunctionArgs) {
     }
     default:
       return Response.json({error: 'Invalid action type'}, {status: 400});
-  }
-
-  // Keep paid engraving lines (`_grafir_for` = parent variant id) in step with their item:
-  // same quantity, removed when the item is removed.
-  if (result?.cart?.lines?.nodes && (actionType === 'LinesUpdate' || actionType === 'LinesRemove')) {
-    const nodes = result.cart.lines.nodes;
-    const qtyByVariant = new Map<string, number>();
-    for (const line of nodes) {
-      if (!line.attributes?.some((a) => a.key === '_grafir_for')) {
-        const id = line.merchandise.id.split('/').pop() || '';
-        qtyByVariant.set(id, (qtyByVariant.get(id) || 0) + line.quantity);
-      }
-    }
-    const drift = nodes
-      .map((line) => {
-        const parent = line.attributes?.find((a) => a.key === '_grafir_for')?.value;
-        if (!parent) return null;
-        const want = qtyByVariant.get(parent) || 0;
-        return want === line.quantity ? null : {id: line.id, quantity: want};
-      })
-      .filter((x): x is {id: string; quantity: number} => x !== null);
-    if (drift.length) {
-      const synced = await cart.updateLines(drift);
-      if (synced?.cart?.id) result = synced;
-    }
-
-    // Engraving fee removed: drop the engraving request from its item so it is not done for free.
-    const paidFor = new Set(
-      result.cart.lines.nodes
-        .map((line) => line.attributes?.find((a) => a.key === '_grafir_for')?.value)
-        .filter(Boolean),
-    );
-    const orphaned = result.cart.lines.nodes.filter(
-      (line) =>
-        !line.attributes?.some((a) => a.key === '_grafir_for') &&
-        line.attributes?.some((a) => a.key === '_grafir_nama') &&
-        !paidFor.has(line.merchandise.id.split('/').pop()),
-    );
-    if (orphaned.length) {
-      const cleaned = await cart.updateLines(
-        orphaned.map((line) => ({
-          id: line.id,
-          attributes: line.attributes
-            .filter((a) => a.key !== '_grafir_nama')
-            .map((a) => ({key: a.key, value: a.value ?? ''})),
-        })),
-      );
-      if (cleaned?.cart?.id) result = cleaned;
-    }
   }
 
   if (!result?.cart?.id) {

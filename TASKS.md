@@ -1006,3 +1006,21 @@
   - Error boundary shows localized copy only and logs the error.
 - **Done when**: typecheck/test/build pass; automated visible-text audit of 9 routes in ID and AR finds no untranslated UI chrome (remaining: Shopify collection names, "Shop Pay", search keywords); no horizontal overflow; PDP 390 px and AR collections 1440 px screenshots reviewed.
 
+---
+
+### TASK-56: Free engraving on approved models, packing notes, product translations
+- **Status**: `[x] Completed (2026-11-10)`
+- **Primary Requirement**: `REQ-15`, `REQ-36`, `REQ-37`
+- **Findings**:
+  - page.revenleather.com (repo `ongkipro/revenleather`, `src/lib/approved-grafir.ts`) offers **free** engraving only on 33 models whose engraving position was validated from reference photos; engraving orders there are prepaid only (no COD). The Shopify checkout has no COD, so no payment change is needed here.
+  - Hydrogen sold engraving on every product as a paid `grafir-nama` line.
+  - Orders carried no note telling the packing team which bonus to include.
+  - 80/83 products, all collections and pages already had ID and AR translations in Shopify; only the 3 new products were missing.
+- **Implementation Blueprint**:
+  - Shopify: metafield `reven.free_engraving=true` + tag `Gratis Grafir` on the 33 models (slug map: 32 exact/fuzzy + `khs` for key-holder-sling-bag); smart collection `gratis-grafir` (EN/ID/AR, published); `grafir-nama` unpublished from every channel.
+  - PDP shows the engraving option only on those models, labelled free; the add-to-cart action reads the metafields server-side, rejects engraving on other products (400), and writes hidden line properties `_grafir_nama`, `_grafir=Gratis`, `_bonus=<gift>` (`app/lib/packing.ts`). Cart quick-add paths add `_bonus` too.
+  - Navigation links to `/collections/gratis-grafir`; copy says "Gratis Grafir Nama" / "Free Name Engraving" on 33 models.
+  - ID and AR translations registered for nerow-backpack, nerow-totebag, virello-wallet.
+- **Done when**: preview shows the option on gio-handbag and not on abimana-mini-pouch; forged engraving request on abimana returns 400; a gio-handbag cart line carries `_bonus`, `_grafir_nama=ONGKI`, `_grafir=Gratis` at Rp 490.100 with no extra line; `/collections/gratis-grafir` lists 33 products.
+- **Open (owner)**: Shopify refund policy still contains the template placeholder `[MASUKKAN ALAMAT PENGEMBALIAN]` and contact number `0812830-98098` differs from the WhatsApp CS on page.revenleather.com (`+6285188577674`) and reven.id (`6285852289466`); confirm the canonical numbers and return address.
+

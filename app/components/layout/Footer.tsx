@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({
       label: currentLanguage === 'ID' ? 'Layanan Korporat & Kustom' : currentLanguage === 'AR' ? 'طلبات الشركات والطلبات الخاصة' : 'Bespoke & Corporate Inquiries',
     },
     {
-      to: '/products/grafir-nama',
+      to: '/collections/gratis-grafir',
       label: t.nav.laserService,
       isHighlight: true,
     },

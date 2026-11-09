@@ -1,6 +1,5 @@
 import React from 'react';
 import {Check, Info} from 'lucide-react';
-import {formatMoney} from '~/lib/currency';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 
@@ -9,8 +8,6 @@ interface LaserEngravingCustomizerProps {
   onToggle: (enabled: boolean) => void;
   engravedName: string;
   onNameChange: (name: string) => void;
-  /** Live price of the `grafir-nama` Shopify product in the buyer's market. */
-  fee: {amount: string; currencyCode: string};
   language?: LanguageCode;
 }
 
@@ -20,7 +17,6 @@ export function LaserEngravingCustomizer({
   onToggle,
   engravedName,
   onNameChange,
-  fee,
   language = 'EN',
 }: LaserEngravingCustomizerProps) {
   const t = getTranslations(language).product;
@@ -62,7 +58,7 @@ export function LaserEngravingCustomizer({
                 {t.laserEngravingTitle}
               </span>
               <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
-                +{formatMoney(fee.amount, fee.currencyCode)}
+                {t.laserEngravingFree}
               </span>
             </div>
             <p className="text-xs text-text-tertiary mt-0.5 font-light">

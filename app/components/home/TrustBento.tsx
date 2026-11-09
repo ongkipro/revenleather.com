@@ -80,7 +80,7 @@ export const TrustBento: React.FC = () => {
                   {t.laserDesc}
                 </p>
                 <Link
-                  to="/products/grafir-nama"
+                  to="/collections/gratis-grafir"
                   className="text-[11px] font-mono text-[#8F4820] hover:underline inline-block pt-1"
                 >
                   {t.laserLink}

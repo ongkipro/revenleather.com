@@ -4,9 +4,9 @@ import {formatMoney} from '~/lib/currency';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 
 const COPY = {
-  EN: {region: 'Atelier Announcement', leather: '100% FULL-GRAIN COWHIDE', warranty: '1-YEAR CRAFTSMANSHIP WARRANTY', laser: 'BESPOKE LASER MONOGRAMMING', shipping: 'FREE WORLDWIDE SHIPPING OVER'},
-  ID: {region: 'Pengumuman Atelier', leather: '100% KULIT SAPI ASLI FULL-GRAIN', warranty: 'GARANSI RESMI 1 TAHUN', laser: 'GRAFIR LASER NAMA', shipping: 'GRATIS ONGKIR DI ATAS'},
-  AR: {region: 'إعلان الأتيليه', leather: 'جلد بقري طبيعي كامل 100%', warranty: 'ضمان الحرفية لمدة عام', laser: 'نقش ليزر مخصص', shipping: 'شحن مجاني للطلبات فوق'},
+  EN: {region: 'Atelier Announcement', leather: '100% FULL-GRAIN COWHIDE', warranty: '1-YEAR CRAFTSMANSHIP WARRANTY', laser: 'FREE NAME ENGRAVING', shipping: 'FREE SHIPPING OVER'},
+  ID: {region: 'Pengumuman Atelier', leather: '100% KULIT SAPI ASLI FULL-GRAIN', warranty: 'GARANSI RESMI 1 TAHUN', laser: 'GRATIS GRAFIR NAMA', shipping: 'GRATIS ONGKIR DI ATAS'},
+  AR: {region: 'إعلان الأتيليه', leather: 'جلد بقري طبيعي كامل 100%', warranty: 'ضمان الحرفية لمدة عام', laser: 'نقش الاسم مجاناً', shipping: 'شحن مجاني للطلبات فوق'},
 } as const;
 
 export const AnnouncementBar: React.FC = () => {

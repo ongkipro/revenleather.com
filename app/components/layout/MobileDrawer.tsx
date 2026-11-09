@@ -185,7 +185,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             </Link>
 
             <Link
-              to="/products/grafir-nama"
+              to="/collections/gratis-grafir"
               onClick={onClose}
               className={`flex items-center justify-between text-3xl sm:text-4xl font-serif font-normal tracking-tight transition-all active:scale-[0.98] animate-mobile-reveal delay-150 ${theme.primaryLink}`}
             >

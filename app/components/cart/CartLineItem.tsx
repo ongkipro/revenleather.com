@@ -35,12 +35,8 @@ export function CartLineItem({
   const engravingAttr = line.attributes?.find(
     (attr) => attr.key === '_grafir_nama' || attr.key === 'engraving',
   );
-  // Fee line for engraving: quantity follows its item (synced in the cart action).
-  const isEngravingFee = Boolean(line.attributes?.some((attr) => attr.key === '_grafir_for'));
-
-  const sanitizedTitle = isEngravingFee
-    ? t.engravingFeeLine
-    : (product.title || '').replace(/^Reven\s+/i, '');
+  const hasGift = line.attributes?.some((attr) => attr.key === '_bonus');
+  const sanitizedTitle = (product.title || '').replace(/^Reven\s+/i, '');
 
   return (
     <div className="flex gap-3 sm:gap-4 py-3 group transition-colors">
@@ -118,18 +114,21 @@ export function CartLineItem({
                   : 'bg-accent-cognac/10 text-accent-cognac'
               }`}
             >
-              <span>{t.engraving}: {engravingAttr.value}</span>
+              <span>
+                {t.engraving}: {engravingAttr.value}
+                {` · ${t.engravingFree}`}
+              </span>
             </div>
+          )}
+          {hasGift && (
+            <p className={`mt-1 text-[10px] font-mono ${isDark ? 'text-[#E5BA82]' : 'text-accent-cognac'}`}>
+              + {t.giftIncluded}
+            </p>
           )}
         </div>
 
         {/* Stepper & Line Price */}
         <div className="flex items-center justify-between mt-3">
-          {isEngravingFee ? (
-            <span className={`text-[11px] font-mono ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
-              × {line.quantity}
-            </span>
-          ) : (
           <div
             className={`flex items-center rounded-none border ${
               isDark
@@ -171,7 +170,6 @@ export function CartLineItem({
               <Plus className="w-3 h-3" />
             </button>
           </div>
-          )}
 
           {/* Line Total Price */}
           <span
