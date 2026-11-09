@@ -327,7 +327,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       trustAuthenticity: '100% full-grain leather, certificate included',
       trustWarranty: '1-year stitching & hardware warranty',
       trustDispatch: 'Tracked dispatch from our Malang workshop',
-      trustConcierge: 'WhatsApp concierge support',
+      trustConcierge: 'Secure checkout by Shopify',
       variant: 'Variant',
       engraving: 'Engraving',
       engravingFree: 'free',
@@ -348,7 +348,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       heritageDescription:
         'Dedicated atelier for 100% authentic full-grain cowhide (Waxed Crazy Horse, Pull-Up, and Napa) backed by a 1-year global craftsmanship warranty.',
       addressLabel:
-        'Jl. Pahlawan I No. 90, Karangrejo, Bululawang, Malang Regency, East Java 65171, Indonesia',
+        'Jl. Pahlawan I Kav. No. 9, Karang Rejo, Bululawang, Malang Regency, East Java 65171, Indonesia',
       atelierHours: 'Monday – Saturday: 08:00 – 17:00 (GMT+7)',
       curatedCollections: 'Curated Collections',
       atelierServices: 'Atelier & Services',
@@ -563,7 +563,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       trustAuthenticity: '100% kulit sapi asli full-grain, bersertifikat',
       trustWarranty: 'Garansi jahitan & aksesoris 1 tahun',
       trustDispatch: 'Dikirim dengan resi dari workshop Malang',
-      trustConcierge: 'Layanan pelanggan via WhatsApp',
+      trustConcierge: 'Checkout aman melalui Shopify',
       variant: 'Varian',
       engraving: 'Grafir',
       engravingFree: 'gratis',
@@ -584,7 +584,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       heritageDescription:
         'Atelier manufaktur spesialis 100% kulit sapi asli (Crazy Horse, Pull-Up, dan Napa) bergaransi resmi 1 tahun untuk pasar Indonesia dan mancanegara.',
       addressLabel:
-        'Jl. Pahlawan I No. 90, Karangrejo, Bululawang, Kabupaten Malang, Jawa Timur 65171, Indonesia',
+        'Jl. Pahlawan I Kav. No. 9, Karang Rejo, Kec. Bululawang, Kabupaten Malang, Jawa Timur 65171, Indonesia',
       atelierHours: 'Senin – Sabtu: 08:00 – 17:00 WIB',
       curatedCollections: 'Kategori Pilihan',
       atelierServices: 'Layanan & Bantuan',
@@ -799,7 +799,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       trustAuthenticity: 'جلد طبيعي 100% مع شهادة أصالة',
       trustWarranty: 'ضمان عام على الخياطة والإكسسوارات',
       trustDispatch: 'شحن مُتتبَّع من ورشتنا في مالانج',
-      trustConcierge: 'دعم العملاء عبر واتساب',
+      trustConcierge: 'دفع آمن عبر Shopify',
       variant: 'الخيار',
       engraving: 'النقش',
       engravingFree: 'مجاناً',
@@ -820,7 +820,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       heritageDescription:
         'ورشة حرفية متخصصة في المشغولات الجلدية الطبيعية 100% (كريزي هورس، بول أب، ونابا) بضمان حرفي عالمي لمدة عام كامل.',
       addressLabel:
-        'شارع باهلاوان 1 رقم 90، كارانجريجو، بولولاوانغ، مالانج، جاوة الشرقية 65171، إندونيسيا',
+        'شارع باهلاوان 1 قطعة رقم 9، كارانج ريجو، بولولاوانغ، مالانج، جاوة الشرقية 65171، إندونيسيا',
       atelierHours: 'الاثنين – السبت: 08:00 – 17:00 (توقيت غرب إندونيسيا)',
       curatedCollections: 'التشكيلات المميزة',
       atelierServices: 'خدمات الورشة والدعم',

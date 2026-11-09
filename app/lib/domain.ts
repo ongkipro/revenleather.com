@@ -119,8 +119,20 @@ export function formatCheckoutUrl(rawCheckoutUrl?: string | null): string {
 }
 
 
-/** Official WhatsApp (same number as reven.id and the Shopify Contact page). */
-export const WHATSAPP_NUMBER = '6285852289466';
+/** Official customer-service number for WhatsApp and calls (confirmed by the owner 2026-11-10). */
+export const WHATSAPP_NUMBER = '62895342749924';
+export const PHONE_DISPLAY = '+62 895-3427-49924';
+export const PHONE_TEL = 'tel:+62895342749924';
+
+/** Official return / workshop address (Mengantar "Utama" pickup point). */
+export const RETURN_ADDRESS = {
+  street: 'Jl. Pahlawan I Kav. No. 9, Karang Rejo',
+  district: 'Kec. Bululawang',
+  city: 'Kabupaten Malang',
+  region: 'Jawa Timur',
+  postalCode: '65171',
+  country: 'ID',
+} as const;
 
 export function whatsappUrl(message?: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ''}`;

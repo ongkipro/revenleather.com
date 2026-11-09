@@ -1045,3 +1045,14 @@
 - **Not taken**: extracting a shared post-mutation cart helper (working, tested code; refactor without behavioural gain).
 - **Verified**: typecheck, market-lock test, build; preview: Vary header present, `/en//evil.com` → `/evil.com`, AR og:image root logo, forged `_grafir` attributes dropped, bad JSON / quantity 1000 / non-variant GID → 400.
 
+---
+
+### TASK-58: Official contact number and return address
+- **Status**: `[x] Completed (2026-11-10)`
+- **Source**: owner, 2026-11-10 — WhatsApp/call **+62 895-3427-49924**; return address (Mengantar "Utama"): Jl. Pahlawan I Kav. No. 9, Karang Rejo, Kec. Bululawang, Kabupaten Malang, Jawa Timur 65171.
+- **Placement rule (owner)**: do not repeat the WhatsApp number across the storefront. It appears only in the footer (WhatsApp link + phone line), the Shopify Contact page, and the legal policies (Refund policy, Contact information). No WhatsApp on cart or buy buttons; other pages link to the Contact page.
+- **Changes**:
+  - Code: `WHATSAPP_NUMBER`, `PHONE_*`, `RETURN_ADDRESS` in `~/lib/domain`; footer address + phone line + maps link; Organization JSON-LD address and telephone; cart trust line no longer advertises WhatsApp; search empty state links to the Contact page.
+  - Shopify: Refund policy rewritten (EN + ID; replaces the `[MASUKKAN ALAMAT PENGEMBALIAN]` template, adds engraving/custom exclusion and EU cooling-off); Contact information policy (EN + ID); pages contact-us, faq, shipping, bespoke-corporate (EN; ID for the first three): old numbers, undeliverable `support@`/`b2b@revenleather.com` (no MX record), "10x money-back", DHL/FedEx express and $9.99/$24.99 rates replaced with the real Shopify rules.
+  - Backup of previous page/policy content: `~/Documents/work/notes/reven-shopify-backup-2026-11-09/`.
+

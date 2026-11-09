@@ -7,7 +7,9 @@ export interface OrganizationSchema {
   description: string;
   address?: {
     '@type': string;
+    streetAddress?: string;
     addressLocality: string;
+    postalCode?: string;
     addressRegion: string;
     addressCountry: string;
   };
@@ -41,13 +43,15 @@ export function generateOrganizationSchema(
     description,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Malang',
-      addressRegion: 'East Java',
+      streetAddress: 'Jl. Pahlawan I Kav. No. 9, Karang Rejo, Bululawang',
+      addressLocality: 'Kabupaten Malang',
+      addressRegion: 'Jawa Timur',
+      postalCode: '65171',
       addressCountry: 'ID',
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+62-812-3344-5636',
+      telephone: '+62-895-3427-49924',
       contactType: 'customer service',
       areaServed: 'Worldwide',
       availableLanguage: ['English', 'Indonesian', 'Arabic'],

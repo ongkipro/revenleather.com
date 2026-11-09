@@ -3,7 +3,7 @@ import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-r
 import {useLoaderData, useFetcher} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
-import {ArrowRight, ShieldCheck, Award, Truck, MessageCircle} from 'lucide-react';
+import {ArrowRight, ShieldCheck, Award, Truck, Lock} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {CartLineItem} from '~/components/cart/CartLineItem';
@@ -469,7 +469,7 @@ export default function CartRoute() {
                     <span>{t.trustDispatch}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                    <Lock className="w-4 h-4 text-[#C29B4A] shrink-0" aria-hidden="true" />
                     <span>{t.trustConcierge}</span>
                   </li>
                 </ul>

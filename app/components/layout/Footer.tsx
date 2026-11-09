@@ -4,6 +4,7 @@ import {Link} from '~/components/ui/LocaleLink';
 import {
   MapPin,
   Clock,
+  Phone,
   ExternalLink,
   MessageCircle,
   Plus,
@@ -13,7 +14,7 @@ import {
 
 
 import {CountrySelector} from './CountrySelector';
-import {whatsappUrl} from '~/lib/domain';
+import {whatsappUrl, PHONE_DISPLAY, PHONE_TEL} from '~/lib/domain';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
@@ -269,7 +270,7 @@ export const Footer: React.FC<FooterProps> = ({
                     {t.footer.addressLabel}
                   </p>
                   <a
-                    href="https://maps.google.com/?q=CV+Reven+Kreatif+Industri+Bululawang+Malang"
+                    href="https://maps.google.com/?q=Jl.+Pahlawan+I+Kav+9+Karang+Rejo+Bululawang+Malang+65171"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs text-[#C29B4A] hover:text-[#E5BA82] transition-colors underline underline-offset-4"
@@ -278,6 +279,13 @@ export const Footer: React.FC<FooterProps> = ({
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 text-neutral-400">
+                <Phone className="w-3.5 h-3.5 text-[#C29B4A] shrink-0" aria-hidden="true" />
+                <a href={PHONE_TEL} className="hover:text-white transition-colors" dir="ltr">
+                  {PHONE_DISPLAY}
+                </a>
               </div>
 
               <div className="flex items-center gap-2.5 text-neutral-400">
