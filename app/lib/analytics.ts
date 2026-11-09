@@ -111,7 +111,8 @@ export function getAttributionAttributes(request: Request): Array<{key: string; 
 
 /** Numeric ID from a Shopify GID (gid://shopify/ProductVariant/123 -> 123). */
 export function numericId(gid?: string | null): string {
-  return String(gid || '').split('/').pop() || '';
+  // CartLine GIDs carry `?cart=<token>`; never leak it into event IDs.
+  return String(gid || '').split('?')[0].split('/').pop() || '';
 }
 
 /**
