@@ -963,6 +963,7 @@
 - **Admin prerequisites (manual)**:
   - Tracking IDs come from the installed apps (checkout `webPixelConfigurations`, 2026-11-09) and are code defaults in `app/root.tsx`: Meta pixel `1568437321304661`; Google tags `GT-MBGGB72P`, `AW-18289394255` with the app's own conversion labels. Oxygen env vars only override them.
   - Settings → Customer privacy → Cookie banner: enable the regions that require consent.
+  - Localize `/cart` and `EmptyCartRecovery` headings (still English on revenleather.id: "Your Shopping Bag", "Order Summary", "Complete Your Carry Collection").
   - Uninstall the Point of Sale channel manually (Admin → Settings → Apps and sales channels); the Admin API cannot uninstall another app. New products were published to every channel except POS.
   - Keep the Shopify Markets list in sync with `SHOPIFY_MARKETS` in `app/lib/i18n.ts` (matches Admin `markets` exactly as of 2026-11-09).
   - Done in Admin 2026-11-09 (see PRICING.md): markets renamed (`indonesia`, `international`, `arabic`) and US split into `united-states`; catalog "Indonesia" with the IDR price list attached; IDR prices synced to reven.id; base USD = IDR × 3; US price list +25%; shipping Rp 20.000 (ID) / USD 1.99 (others).
