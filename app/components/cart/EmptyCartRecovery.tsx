@@ -3,6 +3,7 @@ import {Plus} from 'lucide-react';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {Button} from '~/components/ui/Button';
 import {formatMoney} from '~/lib/currency';
+import {useStorefrontTranslations, fill} from '~/lib/translations';
 
 interface QuickAddItem {
   title: string;
@@ -93,6 +94,7 @@ export function EmptyCartRecovery({
   currencyCode = 'USD',
   recommendedProducts,
 }: EmptyCartRecoveryProps) {
+  const t = useStorefrontTranslations().cart;
   const displayItems: QuickAddItem[] = React.useMemo(() => {
     if (recommendedProducts && recommendedProducts.length > 0) {
       return recommendedProducts.slice(0, 3).map((p: any) => ({
@@ -130,14 +132,14 @@ export function EmptyCartRecovery({
           isDark ? 'text-white' : 'text-text-primary'
         }`}
       >
-        Your Shopping Bag Is Empty
+        {t.emptyBagTitle}
       </h3>
       <p
         className={`text-xs max-w-xs mx-auto mb-6 font-light ${
           isDark ? 'text-neutral-400' : 'text-text-tertiary'
         }`}
       >
-        Discover our handcrafted everyday leather goods and atelier accessories:
+        {t.emptyDrawerBody}
       </p>
 
       {/* 3 Quick-Add Accessory Items */}
@@ -147,7 +149,7 @@ export function EmptyCartRecovery({
             isDark ? 'text-neutral-400' : 'text-text-tertiary'
           }`}
         >
-          <span>Curated Leather Essentials (Quick Add):</span>
+          <span>{t.quickAddLabel}</span>
         </div>
 
         {displayItems.map((item) => (
@@ -196,7 +198,7 @@ export function EmptyCartRecovery({
               }`}
             >
               <Plus className="w-3.5 h-3.5 mr-1" />
-              <span>Add</span>
+              <span>{t.add}</span>
             </Button>
           </div>
         ))}

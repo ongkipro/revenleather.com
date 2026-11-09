@@ -2,6 +2,7 @@ import React from 'react';
 import {ArrowRight, ShieldCheck, Lock} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 import {formatCheckoutUrl} from '~/lib/domain';
+import {useStorefrontTranslations, fill} from '~/lib/translations';
 
 interface CheckoutButtonProps {
   checkoutUrl?: string;
@@ -16,7 +17,6 @@ const PAYMENT_BADGES = [
   'Apple Pay',
   'Google Pay',
   'Shop Pay',
-  'PayPal',
 ];
 
 export function CheckoutButton({
@@ -24,6 +24,7 @@ export function CheckoutButton({
   disabled = false,
   isDark = false,
 }: CheckoutButtonProps) {
+  const t = useStorefrontTranslations().cart;
   const handleCheckout = () => {
     const targetUrl = formatCheckoutUrl(checkoutUrl);
     if (targetUrl) {
@@ -47,8 +48,8 @@ export function CheckoutButton({
         }`}
       >
         <Lock className="w-4 h-4 text-[#C29B4A]" />
-        <span>Proceed to Secure Checkout</span>
-        <ArrowRight className="w-4 h-4" />
+        <span>{t.secureCheckout}</span>
+        <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
       </Button>
 
       {/* Security & Payment Methods */}
@@ -63,7 +64,7 @@ export function CheckoutButton({
               isDark ? 'text-emerald-400' : 'text-[#C29B4A]'
             }`}
           />
-          <span>256-Bit Encrypted Official Shopify Checkout</span>
+          <span>{t.sslNote}</span>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-1.5">

@@ -3,6 +3,7 @@ import {Minus, Plus, Trash2} from 'lucide-react';
 import {formatMoney} from '~/lib/currency';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
+import {useStorefrontTranslations, fill} from '~/lib/translations';
 
 type CartLine = NonNullable<CartApiQueryFragment['lines']>['nodes'][number];
 
@@ -21,6 +22,7 @@ export function CartLineItem({
   isUpdating = false,
   isDark = false,
 }: CartLineItemProps) {
+  const t = useStorefrontTranslations().cart;
   const merchandise = line.merchandise;
   if (!merchandise || !('product' in merchandise)) return null;
 
@@ -33,8 +35,12 @@ export function CartLineItem({
   const engravingAttr = line.attributes?.find(
     (attr) => attr.key === '_grafir_nama' || attr.key === 'engraving',
   );
+  // Fee line for engraving: quantity follows its item (synced in the cart action).
+  const isEngravingFee = Boolean(line.attributes?.some((attr) => attr.key === '_grafir_for'));
 
-  const sanitizedTitle = (product.title || '').replace(/^Reven\s+/i, '');
+  const sanitizedTitle = isEngravingFee
+    ? t.engravingFeeLine
+    : (product.title || '').replace(/^Reven\s+/i, '');
 
   return (
     <div className="flex gap-3 sm:gap-4 py-3 group transition-colors">
@@ -81,12 +87,12 @@ export function CartLineItem({
               type="button"
               disabled={isUpdating}
               onClick={() => onRemove(line.id)}
-              className={`p-1 transition-colors cursor-pointer disabled:opacity-40 ${
+              className={`-m-1.5 p-2.5 transition-colors cursor-pointer disabled:opacity-40 ${
                 isDark
                   ? 'text-neutral-400 hover:text-red-400'
                   : 'text-text-tertiary hover:text-red-500'
               }`}
-              aria-label={`Remove ${sanitizedTitle}`}
+              aria-label={`${t.removeItem} ${sanitizedTitle}`}
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
@@ -99,7 +105,7 @@ export function CartLineItem({
                 isDark ? 'text-neutral-400' : 'text-text-tertiary'
               }`}
             >
-              Variant: {merchandise.title}
+              {t.variant}: {merchandise.title}
             </p>
           )}
 
@@ -112,14 +118,18 @@ export function CartLineItem({
                   : 'bg-accent-cognac/10 text-accent-cognac'
               }`}
             >
-              <span>Engraving: {engravingAttr.value}</span>
+              <span>{t.engraving}: {engravingAttr.value}</span>
             </div>
           )}
         </div>
 
         {/* Stepper & Line Price */}
         <div className="flex items-center justify-between mt-3">
-          {/* Quantity Stepper */}
+          {isEngravingFee ? (
+            <span className={`text-[11px] font-mono ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}>
+              × {line.quantity}
+            </span>
+          ) : (
           <div
             className={`flex items-center rounded-none border ${
               isDark
@@ -131,12 +141,12 @@ export function CartLineItem({
               type="button"
               disabled={isUpdating || line.quantity <= 1}
               onClick={() => onUpdateQuantity(line.id, line.quantity - 1)}
-              className={`w-7 h-7 flex items-center justify-center disabled:opacity-30 cursor-pointer ${
+              className={`w-9 h-9 flex items-center justify-center disabled:opacity-30 cursor-pointer ${
                 isDark
                   ? 'text-neutral-400 hover:text-white'
                   : 'text-text-secondary hover:text-text-primary'
               }`}
-              aria-label="Decrease quantity"
+              aria-label={t.decreaseQty}
             >
               <Minus className="w-3 h-3" />
             </button>
@@ -145,22 +155,23 @@ export function CartLineItem({
                 isDark ? 'text-white' : 'text-text-primary'
               }`}
             >
-              {line.quantity}
+              <span aria-live="polite">{line.quantity}</span>
             </span>
             <button
               type="button"
               disabled={isUpdating}
               onClick={() => onUpdateQuantity(line.id, line.quantity + 1)}
-              className={`w-7 h-7 flex items-center justify-center disabled:opacity-30 cursor-pointer ${
+              className={`w-9 h-9 flex items-center justify-center disabled:opacity-30 cursor-pointer ${
                 isDark
                   ? 'text-neutral-400 hover:text-white'
                   : 'text-text-secondary hover:text-text-primary'
               }`}
-              aria-label="Increase quantity"
+              aria-label={t.increaseQty}
             >
               <Plus className="w-3 h-3" />
             </button>
           </div>
+          )}
 
           {/* Line Total Price */}
           <span

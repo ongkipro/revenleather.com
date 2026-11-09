@@ -129,10 +129,26 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
   }
 ` as const;
 
+// Kuwait sits in the Arabic market without a local currency, so it prices in the store's
+// base USD. Comparing it with the buyer's market price gives Shopify's own FX + rounding,
+// which is what checkout uses to convert the USD free-shipping minimum.
+const BASE_USD_REFERENCE_QUERY = `#graphql
+  query BaseUsdReference @inContext(country: KW) {
+    product(handle: "osiris-backpack") {
+      priceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+    }
+  }
+` as const;
+
 export async function loader({request, context}: {request: Request; context: any}) {
   const {storefront, env, cart} = context;
 
-  const [cartData, localizationData] = await Promise.all([
+  const [cartData, localizationData, baseUsdData] = await Promise.all([
     cart.get(),
     storefront
       .query(ROOT_LOCALIZATION_QUERY, {
@@ -146,7 +162,17 @@ export async function loader({request, context}: {request: Request; context: any
         console.error('Failed to load root localization:', e);
         return null;
       }),
+    storefront
+      .query(BASE_USD_REFERENCE_QUERY, {cache: storefront.CacheLong()})
+      .catch(() => null),
   ]);
+
+  const baseUsd = baseUsdData?.product?.priceRange?.minVariantPrice;
+  const localRef = localizationData?.spotlightProduct?.priceRange?.minVariantPrice;
+  const usdRate =
+    baseUsd?.currencyCode === 'USD' && localRef && Number(baseUsd.amount) > 0
+      ? Number(localRef.amount) / Number(baseUsd.amount)
+      : 1;
 
   // Drift guard for the hand-mirrored SHOPIFY_MARKETS list in ~/lib/i18n.
   const resolvedCountry = localizationData?.localization?.country?.isoCode;
@@ -205,6 +231,7 @@ export async function loader({request, context}: {request: Request; context: any
     country: storefront.i18n.country,
     locale: storefront.i18n,
     localization: localizationData?.localization || null,
+    usdRate,
     collections,
     recommendedProducts: rawRecommended,
     spotlightProduct: rawSpotlight,

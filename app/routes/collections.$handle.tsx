@@ -13,7 +13,7 @@ import {ShieldCheck, Truck, PenTool, Award} from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {formatMoney} from '~/lib/currency';
-import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -194,7 +194,7 @@ export default function CollectionRoute() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const currencyCode = products[0]?.priceRange?.minVariantPrice?.currencyCode || 'USD';
-  const shippingThreshold = getMilestoneThresholds(currencyCode).tier2Shipping;
+  const shippingThreshold = useMilestoneThresholds(currencyCode).tier2Shipping;
   const formattedShippingThreshold = formatMoney(shippingThreshold, currencyCode);
 
   // Compute dynamic price range bounds from loaded products
@@ -532,7 +532,7 @@ export default function CollectionRoute() {
                 Free Shipping Over {formattedShippingThreshold}
               </h2>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                Worldwide express door-to-door delivery
+                Tracked door-to-door delivery
               </p>
             </div>
           </div>

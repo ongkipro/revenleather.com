@@ -3,7 +3,7 @@ import {useLocation, useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, ShieldCheck, Truck, PenTool} from 'lucide-react';
 import {formatMoney} from '~/lib/currency';
-import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 
@@ -54,7 +54,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
   const formattedSpotlightPrice = spotlightPrice
     ? formatMoney(spotlightPrice, spotlightCurrency)
     : formatMoney(fallbackPrice, spotlightCurrency);
-  const shippingThreshold = getMilestoneThresholds(spotlightCurrency).tier2Shipping;
+  const shippingThreshold = useMilestoneThresholds(spotlightCurrency).tier2Shipping;
   const formattedShippingThreshold = formatMoney(shippingThreshold, spotlightCurrency);
 
   if (!isOpen) return null;

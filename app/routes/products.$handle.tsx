@@ -5,10 +5,7 @@ import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
 import {ProductGallery} from '~/components/product/ProductGallery';
 import {VariantSelector} from '~/components/product/VariantSelector';
-import {
-  LaserEngravingCustomizer,
-  ENGRAVING_FEE,
-} from '~/components/product/LaserEngravingCustomizer';
+import {LaserEngravingCustomizer} from '~/components/product/LaserEngravingCustomizer';
 import {ObjectionBadges} from '~/components/product/ObjectionBadges';
 import {ProductAccordions} from '~/components/product/ProductAccordions';
 import {Price} from '~/components/ui/Price';
@@ -211,6 +208,18 @@ const PRODUCT_DETAIL_QUERY = `#graphql
         ...ProductCard
       }
     }
+    engraving: product(handle: "grafir-nama") {
+      variants(first: 1) {
+        nodes {
+          id
+          availableForSale
+          price {
+            amount
+            currencyCode
+          }
+        }
+      }
+    }
   }
   ${PRODUCT_CARD_FRAGMENT}
 ` as const;
@@ -243,12 +252,31 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
+  const engravingVariant = data?.engraving?.variants?.nodes?.[0];
+
   return {
     product,
     relatedProducts,
     locale: storefront.i18n,
+    // Engraving is billed as the Shopify product `grafir-nama` (market price list),
+    // so the fee shown on the PDP is exactly what checkout charges.
+    engraving: engravingVariant?.availableForSale ? engravingVariant : null,
   };
 }
+
+const ENGRAVING_HANDLE_QUERY = `#graphql
+  query EngravingVariant($country: CountryCode, $language: LanguageCode)
+  @inContext(country: $country, language: $language) {
+    product(handle: "grafir-nama") {
+      variants(first: 1) {
+        nodes {
+          id
+          availableForSale
+        }
+      }
+    }
+  }
+` as const;
 
 export async function action({request, context}: ActionFunctionArgs) {
   const {cart, storefront} = context;
@@ -259,18 +287,38 @@ export async function action({request, context}: ActionFunctionArgs) {
   const quantity = parseInt((formData.get('quantity') as string) || '1', 10);
   const engravingName = formData.get('engravingName') as string;
 
+  const engraving = engravingName?.trim().toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 15) || '';
   const attributes: Array<{key: string; value: string}> = [];
-  if (engravingName && engravingName.trim()) {
-    attributes.push({key: '_grafir_nama', value: engravingName.trim()});
+  const lines: Array<{
+    merchandiseId: string;
+    quantity: number;
+    attributes: Array<{key: string; value: string}>;
+  }> = [];
+  if (engraving) {
+    attributes.push({key: '_grafir_nama', value: engraving});
+    // Resolve the fee line server-side so the client cannot pick another variant.
+    const {product: engravingProduct} = await storefront.query(ENGRAVING_HANDLE_QUERY, {
+      variables: {country: storefront.i18n.country, language: storefront.i18n.language},
+      cache: storefront.CacheLong(),
+    });
+    const engravingVariant = engravingProduct?.variants?.nodes?.[0];
+    if (!engravingVariant?.availableForSale) {
+      return Response.json(
+        {cart: null, success: false, userErrors: [{message: 'Engraving is unavailable right now'}]},
+        {status: 400},
+      );
+    }
+    lines.push({
+      merchandiseId: engravingVariant.id,
+      quantity,
+      attributes: [
+        {key: '_grafir_nama', value: engraving},
+        {key: '_grafir_for', value: merchandiseId.split('/').pop() || ''},
+      ],
+    });
   }
 
-  const result = await cart.addLines([
-    {
-      merchandiseId,
-      quantity,
-      attributes,
-    },
-  ]);
+  const result = await cart.addLines([{merchandiseId, quantity, attributes}, ...lines]);
 
   if (!result?.cart?.id) {
     console.error('cart.addLines failed or returned null cart:', JSON.stringify(result));
@@ -394,7 +442,7 @@ export function resolveProductCollection(product: {
 }
 
 export default function ProductDetailRoute() {
-  const {product, relatedProducts = [], locale} = useLoaderData<typeof loader>();
+  const {product, relatedProducts = [], locale, engraving} = useLoaderData<typeof loader>();
   const rawLang = locale?.language ? String(locale.language).toUpperCase() : 'EN';
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
@@ -659,14 +707,16 @@ export default function ProductDetailRoute() {
 
             {/* Laser Name Engraving Customizer */}
             <div className="my-2">
-              <LaserEngravingCustomizer
-                enabled={engravingEnabled}
-                onToggle={setEngravingEnabled}
-                engravedName={engravedName}
-                onNameChange={setEngravedName}
-                currencyCode={selectedVariant.price?.currencyCode || 'USD'}
-                language={currentLanguage}
-              />
+              {engraving && (
+                <LaserEngravingCustomizer
+                  enabled={engravingEnabled}
+                  onToggle={setEngravingEnabled}
+                  engravedName={engravedName}
+                  onNameChange={setEngravedName}
+                  fee={engraving.price}
+                  language={currentLanguage}
+                />
+              )}
             </div>
 
             {/* Primary Buy Box Container */}

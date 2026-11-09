@@ -5,7 +5,7 @@ import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight, ShieldCheck, Award, PenTool, Truck} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {formatMoney} from '~/lib/currency';
-import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
@@ -122,7 +122,7 @@ export default function CollectionsIndexRoute() {
     } | null;
   } | undefined;
   const currencyCode = rootData?.localization?.country?.currency?.isoCode || 'USD';
-  const shippingThreshold = getMilestoneThresholds(currencyCode).tier2Shipping;
+  const shippingThreshold = useMilestoneThresholds(currencyCode).tier2Shipping;
   const formattedShippingThreshold = formatMoney(shippingThreshold, currencyCode);
 
   const filteredCollections = useMemo(() => {
@@ -353,7 +353,7 @@ export default function CollectionsIndexRoute() {
                 Free Shipping Over {formattedShippingThreshold}
               </h4>
               <p className="text-xs text-[#57534E] mt-1 font-light">
-                Worldwide express door-to-door delivery
+                Tracked door-to-door delivery
               </p>
             </div>
           </div>

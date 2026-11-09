@@ -1,3 +1,4 @@
+import {useRouteLoaderData} from 'react-router';
 import type {LanguageCode} from './i18n';
 
 export interface StorefrontTranslations {
@@ -38,6 +39,7 @@ export interface StorefrontTranslations {
     laserEngravingInputLabel: string;
     laserEngravingPlaceholder: string;
     laserEngravingNote: string;
+    laserEngravingPreview: string;
     relatedCreationsTitle: string;
     relatedCreationsSubtitle: string;
     viewAllCreations: string;
@@ -75,6 +77,52 @@ export interface StorefrontTranslations {
     freeShippingQualified: string;
     orderNotesLabel: string;
     orderNotesPlaceholder: string;
+    pageKicker: string;
+    pageTitle: string;
+    continueShopping: string;
+    returnToCatalog: string;
+    emptyPageBody: string;
+    emptyDrawerBody: string;
+    quickAddLabel: string;
+    add: string;
+    recommendationsKicker: string;
+    recommendationsTitle: string;
+    pairingsKicker: string;
+    pairingsTitle: string;
+    drawerPairWith: string;
+    orderSummary: string;
+    itemSubtotal: string;
+    warrantyLine: string;
+    complimentary: string;
+    estimatedShipping: string;
+    freeShipping: string;
+    calculatedAtCheckout: string;
+    totalDue: string;
+    totalNote: string;
+    secureCheckout: string;
+    sslNote: string;
+    safeCheckout: string;
+    trustAuthenticity: string;
+    trustWarranty: string;
+    trustDispatch: string;
+    trustConcierge: string;
+    variant: string;
+    engraving: string;
+    engravingFeeLine: string;
+    decreaseQty: string;
+    increaseQty: string;
+    removeItem: string;
+    closeBag: string;
+    notesToggle: string;
+    notesHint: string;
+    notesSaved: string;
+    saving: string;
+    milestoneAllUnlocked: string;
+    milestoneGiftUnlocked: string;
+    milestoneAddForShipping: string;
+    milestoneAddForGift: string;
+    milestoneGift: string;
+    milestoneShipping: string;
   };
   footer: {
     heritageHeadline: string;
@@ -212,7 +260,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       colorLabel: 'Color',
       sizeLabel: 'Size',
       inStock: 'In Stock & Ready to Dispatch',
-      freeShippingBadge: 'Free Worldwide Express Delivery',
+      freeShippingBadge: 'Free Shipping on Qualifying Orders',
       warrantyBadge: '1-Year Master Craftsman Warranty',
       leatherBadge: '100% Full-Grain Natural Cowhide',
       handcraftedBadge: 'Handcrafted in Malang, East Java',
@@ -223,6 +271,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingPlaceholder: 'E.G. ALEXANDER W.',
       laserEngravingNote:
         'Uppercase letters, numbers, and spaces. Permanently debossed by CNC laser into the hide.',
+      laserEngravingPreview: 'Live monogram preview',
       relatedCreationsTitle: 'Curated Recommendations',
       relatedCreationsSubtitle:
         'Complements handcrafted from identical hides and finishes by our artisans.',
@@ -264,11 +313,57 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       viewFullBag: 'View Full Bag & Summary',
       remove: 'Remove',
       freeGiftUnlock: 'Add to receive Complimentary Leather Gift',
-      freeShippingUnlock: 'Add to unlock Free Express Delivery',
-      freeShippingQualified: 'You have unlocked Free Express Delivery',
+      freeShippingUnlock: 'Add more to unlock free shipping',
+      freeShippingQualified: 'You have unlocked free shipping',
       orderNotesLabel: 'Order Notes & Gift Inscriptions (Optional)',
       orderNotesPlaceholder:
         'Special requests, delivery instructions, or gift messages...',
+      pageKicker: 'Atelier Shopping Bag',
+      pageTitle: 'Your Shopping Bag',
+      continueShopping: 'Continue Shopping',
+      returnToCatalog: 'Return to Catalog',
+      emptyPageBody: 'Nothing in your bag yet. Every hide in our workshop is waiting to join your daily journeys.',
+      emptyDrawerBody: 'Start with an everyday essential:',
+      quickAddLabel: 'Quick add',
+      add: 'Add',
+      recommendationsKicker: 'Atelier Recommendations',
+      recommendationsTitle: 'Most Coveted Leather Pieces',
+      pairingsKicker: 'Atelier Pairings',
+      pairingsTitle: 'Complete Your Carry',
+      drawerPairWith: 'Pair with',
+      orderSummary: 'Order Summary',
+      itemSubtotal: 'Subtotal',
+      warrantyLine: '1-Year Craftsman Warranty',
+      complimentary: 'Included',
+      estimatedShipping: 'Shipping',
+      freeShipping: 'Free',
+      calculatedAtCheckout: 'Calculated at checkout',
+      totalDue: 'Estimated Total',
+      totalNote: 'Taxes included. Shipping and duties confirmed at checkout.',
+      secureCheckout: 'Secure Checkout',
+      sslNote: 'Encrypted Shopify checkout',
+      safeCheckout: 'Accepted payments',
+      trustAuthenticity: '100% full-grain leather, certificate included',
+      trustWarranty: '1-year stitching & hardware warranty',
+      trustDispatch: 'Tracked dispatch from our Malang workshop',
+      trustConcierge: 'WhatsApp concierge support',
+      variant: 'Variant',
+      engraving: 'Engraving',
+      engravingFeeLine: 'Laser name engraving',
+      decreaseQty: 'Decrease quantity',
+      increaseQty: 'Increase quantity',
+      removeItem: 'Remove',
+      closeBag: 'Close shopping bag',
+      notesToggle: 'Order notes & gift message',
+      notesHint: 'Saved automatically when you leave the field',
+      notesSaved: 'Saved',
+      saving: 'Saving…',
+      milestoneAllUnlocked: 'Free shipping & leather gift unlocked',
+      milestoneGiftUnlocked: 'Leather gift unlocked',
+      milestoneAddForShipping: 'Add {amount} for free shipping',
+      milestoneAddForGift: 'Add {amount} for a complimentary leather gift',
+      milestoneGift: 'Leather gift',
+      milestoneShipping: 'Free shipping',
     },
     footer: {
       heritageHeadline: 'CV REVEN KREATIF INDUSTRI',
@@ -417,7 +512,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       colorLabel: 'Pilihan Warna',
       sizeLabel: 'Ukuran',
       inStock: 'Stok Tersedia & Siap Kirim Hari Ini',
-      freeShippingBadge: 'Gratis Pengiriman Seluruh Indonesia',
+      freeShippingBadge: 'Gratis Ongkir untuk Pesanan Memenuhi Syarat',
       warrantyBadge: 'Garansi Resmi Pengrajin 1 Tahun',
       leatherBadge: '100% Kulit Sapi Asli Berkualitas',
       handcraftedBadge: 'Karya Asli Pengrajin Bululawang, Malang',
@@ -428,6 +523,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingPlaceholder: 'CONTOH: RADEN ONGKI',
       laserEngravingNote:
         'Huruf kapital, angka, dan spasi. Terukir permanen langsung di lapisan kulit sapi.',
+      laserEngravingPreview: 'Pratinjau grafir',
       relatedCreationsTitle: 'Rekomendasi Pilihan Master Craftsman',
       relatedCreationsSubtitle:
         'Koleksi pelengkap dari material kulit dan sentuhan finishing yang senada.',
@@ -474,6 +570,52 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       orderNotesLabel: 'Catatan Pesanan & Permintaan Khusus (Opsional)',
       orderNotesPlaceholder:
         'Pesan pengiriman khusus, ucapan kartu hadiah, dll...',
+      pageKicker: 'Keranjang Belanja Atelier',
+      pageTitle: 'Keranjang Belanja',
+      continueShopping: 'Lanjut Belanja',
+      returnToCatalog: 'Kembali ke Katalog',
+      emptyPageBody: 'Keranjang Anda masih kosong. Setiap lembar kulit di workshop kami siap menemani aktivitas harian Anda.',
+      emptyDrawerBody: 'Mulai dengan perlengkapan harian:',
+      quickAddLabel: 'Tambah cepat',
+      add: 'Tambah',
+      recommendationsKicker: 'Rekomendasi Atelier',
+      recommendationsTitle: 'Koleksi Kulit Paling Diminati',
+      pairingsKicker: 'Padu Padan',
+      pairingsTitle: 'Lengkapi Koleksi Anda',
+      drawerPairWith: 'Cocok dipadukan',
+      orderSummary: 'Ringkasan Pesanan',
+      itemSubtotal: 'Subtotal',
+      warrantyLine: 'Garansi Pengrajin 1 Tahun',
+      complimentary: 'Termasuk',
+      estimatedShipping: 'Ongkos kirim',
+      freeShipping: 'Gratis',
+      calculatedAtCheckout: 'Dihitung saat checkout',
+      totalDue: 'Estimasi Total',
+      totalNote: 'Sudah termasuk pajak. Ongkir dikonfirmasi saat checkout.',
+      secureCheckout: 'Checkout Aman',
+      sslNote: 'Checkout Shopify terenkripsi',
+      safeCheckout: 'Metode pembayaran',
+      trustAuthenticity: '100% kulit sapi asli full-grain, bersertifikat',
+      trustWarranty: 'Garansi jahitan & aksesoris 1 tahun',
+      trustDispatch: 'Dikirim dengan resi dari workshop Malang',
+      trustConcierge: 'Layanan pelanggan via WhatsApp',
+      variant: 'Varian',
+      engraving: 'Grafir',
+      engravingFeeLine: 'Grafir laser nama',
+      decreaseQty: 'Kurangi jumlah',
+      increaseQty: 'Tambah jumlah',
+      removeItem: 'Hapus',
+      closeBag: 'Tutup keranjang',
+      notesToggle: 'Catatan pesanan & pesan hadiah',
+      notesHint: 'Tersimpan otomatis setelah selesai mengetik',
+      notesSaved: 'Tersimpan',
+      saving: 'Menyimpan…',
+      milestoneAllUnlocked: 'Gratis ongkir & bonus kulit didapat',
+      milestoneGiftUnlocked: 'Bonus kulit didapat',
+      milestoneAddForShipping: 'Tambah {amount} lagi untuk gratis ongkir',
+      milestoneAddForGift: 'Tambah {amount} lagi untuk bonus kulit asli',
+      milestoneGift: 'Bonus kulit',
+      milestoneShipping: 'Gratis ongkir',
     },
     footer: {
       heritageHeadline: 'CV REVEN KREATIF INDUSTRI',
@@ -622,7 +764,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       colorLabel: 'اللون',
       sizeLabel: 'المقاس',
       inStock: 'متوفر وجاهز للشحن الفوري',
-      freeShippingBadge: 'شحن سريع مجاني لجميع الطلبات',
+      freeShippingBadge: 'شحن مجاني للطلبات المؤهلة',
       warrantyBadge: 'ضمان الحرفي المعتمد لمدة عام كامل',
       leatherBadge: '100% جلد بقري طبيعي فاخر',
       handcraftedBadge: 'صنع يدوي متقن في مالانج، جاوة الشرقية',
@@ -633,6 +775,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingPlaceholder: 'مثال: AHMED K.',
       laserEngravingNote:
         'حروف كبيرة وأرقام ومسافات. حفر دائم بتقنية CNC ليزر داخل مسام الجلد.',
+      laserEngravingPreview: 'معاينة النقش',
       relatedCreationsTitle: 'إبداعات مختارة وموصى بها',
       relatedCreationsSubtitle:
         'قطع تكميلية مصنوعة يدوياً من نفس الجلود الطبيعية وتشطيبات ورشتنا.',
@@ -674,11 +817,57 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       viewFullBag: 'عرض حقيبة التسوق الكاملة',
       remove: 'إزالة',
       freeGiftUnlock: 'أضف المزيد للحصول على هدية جلدية فاخرة',
-      freeShippingUnlock: 'أضف المزيد للحصول على الشحن السريع المجاني',
-      freeShippingQualified: 'لقد حصلت على الشحن السريع المجاني',
+      freeShippingUnlock: 'أضف المزيد للحصول على الشحن المجاني',
+      freeShippingQualified: 'لقد حصلت على الشحن المجاني',
       orderNotesLabel: 'ملاحظات الطلب أو الإهداء (اختياري)',
       orderNotesPlaceholder:
         'أي تعليمات خاصة للتوصيل أو رسالة هدية مخصصة...',
+      pageKicker: 'حقيبة التسوق',
+      pageTitle: 'حقيبة التسوق',
+      continueShopping: 'متابعة التسوق',
+      returnToCatalog: 'العودة إلى المتجر',
+      emptyPageBody: 'حقيبتك فارغة حالياً. كل قطعة جلد في ورشتنا تنتظر أن ترافقك يومياً.',
+      emptyDrawerBody: 'ابدأ بقطعة يومية أساسية:',
+      quickAddLabel: 'إضافة سريعة',
+      add: 'أضف',
+      recommendationsKicker: 'توصيات الورشة',
+      recommendationsTitle: 'القطع الجلدية الأكثر طلباً',
+      pairingsKicker: 'قطع مكمّلة',
+      pairingsTitle: 'أكمل مجموعتك',
+      drawerPairWith: 'يتناسب مع',
+      orderSummary: 'ملخص الطلب',
+      itemSubtotal: 'المجموع الفرعي',
+      warrantyLine: 'ضمان الحرفي لمدة عام',
+      complimentary: 'مشمول',
+      estimatedShipping: 'الشحن',
+      freeShipping: 'مجاني',
+      calculatedAtCheckout: 'يُحسب عند الدفع',
+      totalDue: 'الإجمالي التقديري',
+      totalNote: 'شامل الضرائب. يتم تأكيد الشحن والرسوم عند الدفع.',
+      secureCheckout: 'الدفع الآمن',
+      sslNote: 'دفع Shopify مشفّر',
+      safeCheckout: 'طرق الدفع المقبولة',
+      trustAuthenticity: 'جلد طبيعي 100% مع شهادة أصالة',
+      trustWarranty: 'ضمان عام على الخياطة والإكسسوارات',
+      trustDispatch: 'شحن مُتتبَّع من ورشتنا في مالانج',
+      trustConcierge: 'دعم العملاء عبر واتساب',
+      variant: 'الخيار',
+      engraving: 'النقش',
+      engravingFeeLine: 'نقش الاسم بالليزر',
+      decreaseQty: 'تقليل الكمية',
+      increaseQty: 'زيادة الكمية',
+      removeItem: 'إزالة',
+      closeBag: 'إغلاق الحقيبة',
+      notesToggle: 'ملاحظات الطلب ورسالة الهدية',
+      notesHint: 'تُحفظ تلقائياً عند مغادرة الحقل',
+      notesSaved: 'تم الحفظ',
+      saving: 'جارٍ الحفظ…',
+      milestoneAllUnlocked: 'حصلت على شحن مجاني وهدية جلدية',
+      milestoneGiftUnlocked: 'حصلت على هدية جلدية',
+      milestoneAddForShipping: 'أضف {amount} للشحن المجاني',
+      milestoneAddForGift: 'أضف {amount} لهدية جلدية مجانية',
+      milestoneGift: 'هدية جلدية',
+      milestoneShipping: 'شحن مجاني',
     },
     footer: {
       heritageHeadline: 'مؤسسة ريفين للصناعات الإبداعية (CV REVEN KREATIF INDUSTRI)',
@@ -801,4 +990,16 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
 
 export function getTranslations(lang: LanguageCode = 'EN'): StorefrontTranslations {
   return TRANSLATIONS[lang] || TRANSLATIONS.EN;
+}
+
+/** Translations for the active storefront language, read from the root loader. */
+export function useStorefrontTranslations(): StorefrontTranslations {
+  const root = useRouteLoaderData('root') as {locale?: {language?: string}} | undefined;
+  const lang = String(root?.locale?.language || 'EN').toUpperCase();
+  return getTranslations(lang === 'ID' || lang === 'AR' ? lang : 'EN');
+}
+
+/** Replaces `{amount}`-style placeholders. */
+export function fill(template: string, values: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
 }

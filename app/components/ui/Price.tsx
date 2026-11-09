@@ -44,7 +44,8 @@ export const Price: React.FC<PriceProps> = ({
         {formatMoney(amount, currencyCode)}
       </span>
 
-      {compareAtAmount && (
+      {/* Strike-through only for a real markdown (Storefront API returns "0.0" for none). */}
+      {discount !== null && compareAtAmount && (
         <span className="font-mono text-[#6B645C] line-through text-xs md:text-sm">
           {formatMoney(compareAtAmount, currencyCode)}
         </span>

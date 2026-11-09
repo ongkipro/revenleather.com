@@ -2,7 +2,7 @@ import React from 'react';
 import {ShieldCheck, Award, Truck, Gift} from 'lucide-react';
 import {useRouteLoaderData} from 'react-router';
 import {formatMoney} from '~/lib/currency';
-import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 
@@ -32,7 +32,7 @@ export function ObjectionBadges({currencyCode, language = 'EN'}: ObjectionBadges
     currencyCode ||
     rootData?.localization?.country?.currency?.isoCode ||
     'USD';
-  const shippingThreshold = getMilestoneThresholds(resolvedCurrency).tier2Shipping;
+  const shippingThreshold = useMilestoneThresholds(resolvedCurrency).tier2Shipping;
   const formattedThreshold = formatMoney(shippingThreshold, resolvedCurrency);
 
   const shippingText =

@@ -204,7 +204,7 @@ export function CartDrawer({
           <DrawerClose asChild>
             <button
               type="button"
-              aria-label="Close shopping bag"
+              aria-label={tCart.closeBag}
               className={`w-9 h-9 rounded-none flex items-center justify-center transition-all duration-200 active:scale-90 active:rotate-90 cursor-pointer outline-none ${theme.closeBtn}`}
             >
               <X className="w-4 h-4" />
@@ -250,7 +250,7 @@ export function CartDrawer({
                 <div className="pt-3 pb-1 border-t border-black/[0.08] dark:border-white/10 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className={`text-[10px] font-mono uppercase tracking-[0.2em] font-semibold ${theme.footerLabel}`}>
-                      Atelier Recommendations // Pair With:
+                      {tCart.drawerPairWith}
                     </span>
                   </div>
                   <div className="space-y-2">
@@ -320,7 +320,7 @@ export function CartDrawer({
                             }`}
                           >
                             <Plus className="w-3 h-3 mr-1" />
-                            <span>Add</span>
+                            <span>{tCart.add}</span>
                           </Button>
                         </div>
                       );

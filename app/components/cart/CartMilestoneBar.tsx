@@ -1,43 +1,37 @@
 import React from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {Check} from 'lucide-react';
 import {formatMoney} from '~/lib/currency';
+import {useStorefrontTranslations, fill} from '~/lib/translations';
 
 export interface MilestoneThresholds {
   tier1Gift: number;
   tier2Shipping: number;
 }
 
-export const MILESTONE_THRESHOLDS: Record<string, MilestoneThresholds> = {
-  USD: {tier1Gift: 50, tier2Shipping: 85},
-  IDR: {tier1Gift: 750000, tier2Shipping: 1300000},
-  GBP: {tier1Gift: 40, tier2Shipping: 65},
-  EUR: {tier1Gift: 45, tier2Shipping: 75},
-  AUD: {tier1Gift: 80, tier2Shipping: 130},
-  CAD: {tier1Gift: 70, tier2Shipping: 115},
-  SGD: {tier1Gift: 70, tier2Shipping: 115},
-  MYR: {tier1Gift: 220, tier2Shipping: 380},
-  JPY: {tier1Gift: 7500, tier2Shipping: 13000},
-  AED: {tier1Gift: 180, tier2Shipping: 310},
-  SAR: {tier1Gift: 190, tier2Shipping: 320},
-  QAR: {tier1Gift: 180, tier2Shipping: 310},
-  CHF: {tier1Gift: 45, tier2Shipping: 75},
-  NZD: {tier1Gift: 85, tier2Shipping: 140},
-};
-// lazy: floating currencies still active in Markets (EGP, PKR, ILS, MAD, LBP, TZS, TJS, YER)
-// fall back to the nominal USD numbers below; add explicit values that mirror the
-// Shopify shipping-rate rules before promoting those markets.
-
-export function getMilestoneThresholds(currencyCode: string = 'USD'): MilestoneThresholds {
-  return (
-    MILESTONE_THRESHOLDS[currencyCode.toUpperCase()] || {
-      tier1Gift: 50,
-      tier2Shipping: 85,
-    }
-  );
+/**
+ * Mirrors the Shopify market shipping rules (`freeDeliveryMinimumValue`, PRICING.md):
+ * Indonesia frees shipping at Rp 1.300.000, every other market at USD 85 in the
+ * market's base currency. Non-USD presentment currencies are converted with the
+ * market's own rate (`usdRate` = local price / USD price of the same variant), so the
+ * bar unlocks at the same cart value as checkout.
+ */
+export function getMilestoneThresholds(
+  currencyCode: string = 'USD',
+  usdRate: number = 1,
+): MilestoneThresholds {
+  if (currencyCode.toUpperCase() === 'IDR') return {tier1Gift: 750000, tier2Shipping: 1300000};
+  const rate = usdRate > 0 ? usdRate : 1;
+  // Round up to a whole unit so the storefront never promises free shipping below the
+  // amount checkout converts to.
+  return {tier1Gift: Math.ceil(50 * rate), tier2Shipping: Math.ceil(85 * rate)};
 }
 
-export const TIER_1_FREE_GIFT = 50;
-export const TIER_2_FREE_SHIPPING = 85;
+/** Thresholds for the active market, using the root loader's `usdRate`. */
+export function useMilestoneThresholds(currencyCode: string = 'USD'): MilestoneThresholds {
+  const root = useRouteLoaderData('root') as {usdRate?: number} | undefined;
+  return getMilestoneThresholds(currencyCode, root?.usdRate ?? 1);
+}
 
 interface CartMilestoneBarProps {
   subtotal: number;
@@ -50,7 +44,8 @@ export function CartMilestoneBar({
   currencyCode = 'USD',
   isDark = false,
 }: CartMilestoneBarProps) {
-  const thresholds = getMilestoneThresholds(currencyCode);
+  const t = useStorefrontTranslations().cart;
+  const thresholds = useMilestoneThresholds(currencyCode);
   const isTier1Unlocked = subtotal >= thresholds.tier1Gift;
   const isTier2Unlocked = subtotal >= thresholds.tier2Shipping;
 
@@ -67,24 +62,20 @@ export function CartMilestoneBar({
         <div className="flex items-center gap-1.5 min-w-0 pr-2">
           {isTier2Unlocked ? (
             <span className={`truncate ${isDark ? 'text-[#E5BA82]' : 'text-neutral-900'} font-medium`}>
-              Free Worldwide Shipping &amp; Complimentary Gift Unlocked
+              {t.milestoneAllUnlocked}
             </span>
           ) : isTier1Unlocked ? (
             <span className="truncate">
               <span className={isDark ? 'text-[#E5BA82] font-medium' : 'text-neutral-900 font-medium'}>
-                Complimentary Gift Unlocked
+                {t.milestoneGiftUnlocked}
               </span>
               <span className={isDark ? 'text-neutral-400' : 'text-neutral-500'}>
-                {' '}• Add {formatMoney(thresholds.tier2Shipping - subtotal, currencyCode)} for Free Shipping
+                {' '}• {fill(t.milestoneAddForShipping, {amount: formatMoney(thresholds.tier2Shipping - subtotal, currencyCode)})}
               </span>
             </span>
           ) : (
             <span className={isDark ? 'text-neutral-400' : 'text-neutral-600'}>
-              Add{' '}
-              <span className={isDark ? 'text-[#E5BA82] font-medium' : 'text-accent-cognac font-medium'}>
-                {formatMoney(thresholds.tier1Gift - subtotal, currencyCode)}
-              </span>{' '}
-              for Complimentary Leather Gift
+              {fill(t.milestoneAddForGift, {amount: formatMoney(thresholds.tier1Gift - subtotal, currencyCode)})}
             </span>
           )}
         </div>
@@ -121,7 +112,7 @@ export function CartMilestoneBar({
           ) : (
             <span className={`w-1.5 h-1.5 rotate-45 ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
           )}
-          <span>Leather Gift (≥ {formatMoney(thresholds.tier1Gift, currencyCode)})</span>
+          <span>{t.milestoneGift} (≥ {formatMoney(thresholds.tier1Gift, currencyCode)})</span>
         </div>
 
         {/* Tier 2 */}
@@ -141,7 +132,7 @@ export function CartMilestoneBar({
           ) : (
             <span className={`w-1.5 h-1.5 rotate-45 ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
           )}
-          <span>Free Shipping (≥ {formatMoney(thresholds.tier2Shipping, currencyCode)})</span>
+          <span>{t.milestoneShipping} (≥ {formatMoney(thresholds.tier2Shipping, currencyCode)})</span>
         </div>
       </div>
     </div>

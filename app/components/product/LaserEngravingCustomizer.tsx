@@ -9,38 +9,18 @@ interface LaserEngravingCustomizerProps {
   onToggle: (enabled: boolean) => void;
   engravedName: string;
   onNameChange: (name: string) => void;
-  currencyCode?: string;
+  /** Live price of the `grafir-nama` Shopify product in the buyer's market. */
+  fee: {amount: string; currencyCode: string};
   language?: LanguageCode;
 }
 
-export const ENGRAVING_FEES: Record<string, number> = {
-  USD: 5,
-  IDR: 75000,
-  SAR: 20,
-  AED: 20,
-  GBP: 4,
-  EUR: 5,
-  AUD: 8,
-  CAD: 7,
-  SGD: 7,
-  MYR: 25,
-  JPY: 750,
-  CHF: 5,
-  NZD: 8,
-};
-
-export function getEngravingFee(currencyCode: string = 'USD'): number {
-  return ENGRAVING_FEES[currencyCode.toUpperCase()] ?? 5;
-}
-
-export const ENGRAVING_FEE = 5;
 
 export function LaserEngravingCustomizer({
   enabled,
   onToggle,
   engravedName,
   onNameChange,
-  currencyCode = 'USD',
+  fee,
   language = 'EN',
 }: LaserEngravingCustomizerProps) {
   const t = getTranslations(language).product;
@@ -82,7 +62,7 @@ export function LaserEngravingCustomizer({
                 {t.laserEngravingTitle}
               </span>
               <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
-                +{formatMoney(getEngravingFee(currencyCode), currencyCode)}
+                +{formatMoney(fee.amount, fee.currencyCode)}
               </span>
             </div>
             <p className="text-xs text-text-tertiary mt-0.5 font-light">
@@ -128,7 +108,7 @@ export function LaserEngravingCustomizer({
           {/* Real-time Debossed Leather Surface Mockup Preview */}
           <div className="rounded-none bg-surface border border-neutral-200/60 p-3.5">
             <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-text-tertiary block mb-2">
-              Real-Time Monogram Preview:
+              {t.laserEngravingPreview}
             </span>
 
             <div className="relative h-16 sm:h-20 rounded-none overflow-hidden flex items-center justify-center bg-gradient-to-r from-[#4A2810] via-[#5C3214] to-[#4A2810]">

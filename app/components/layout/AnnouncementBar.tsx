@@ -1,7 +1,7 @@
 import React from 'react';
 import {useRouteLoaderData} from 'react-router';
 import {formatMoney} from '~/lib/currency';
-import {getMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 
 const COPY = {
   EN: {region: 'Atelier Announcement', leather: '100% FULL-GRAIN COWHIDE', warranty: '1-YEAR CRAFTSMANSHIP WARRANTY', laser: 'BESPOKE LASER MONOGRAMMING', shipping: 'FREE WORLDWIDE SHIPPING OVER'},
@@ -24,7 +24,7 @@ export const AnnouncementBar: React.FC = () => {
   const lang = String(rootData?.locale?.language || 'EN').toUpperCase();
   const c = COPY[lang === 'ID' || lang === 'AR' ? lang : 'EN'];
   const currencyCode = rootData?.localization?.country?.currency?.isoCode || 'USD';
-  const shippingThreshold = getMilestoneThresholds(currencyCode).tier2Shipping;
+  const shippingThreshold = useMilestoneThresholds(currencyCode).tier2Shipping;
   const formattedThreshold = formatMoney(shippingThreshold, currencyCode);
 
   return (

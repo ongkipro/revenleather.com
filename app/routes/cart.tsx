@@ -1,32 +1,24 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
 import {useLoaderData, useFetcher} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
-import {
-  Lock,
-  ArrowRight,
-  ShieldCheck,
-  Award,
-  Truck,
-  MessageCircle,
-  Sparkles,
-} from 'lucide-react';
+import {ArrowRight, ShieldCheck, Award, Truck, MessageCircle} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {CartLineItem} from '~/components/cart/CartLineItem';
 import {
   CartMilestoneBar,
-  getMilestoneThresholds,
+  useMilestoneThresholds,
 } from '~/components/cart/CartMilestoneBar';
 import {OrderNotes} from '~/components/cart/OrderNotes';
 import {CheckoutButton} from '~/components/cart/CheckoutButton';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatMoney} from '~/lib/currency';
-import {formatCheckoutUrl} from '~/lib/domain';
 import {getAttributionAttributes} from '~/lib/analytics';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {CartApiQueryFragment, ProductCardFragment} from 'storefrontapi.generated';
+import {useStorefrontTranslations} from '~/lib/translations';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const isID = data?.locale?.language === 'ID';
@@ -64,7 +56,7 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
-    products(first: 4, sortKey: BEST_SELLING) {
+    products(first: 8, sortKey: BEST_SELLING) {
       nodes {
         ...ProductCard
       }
@@ -137,6 +129,55 @@ export async function action({request, context}: ActionFunctionArgs) {
     }
     default:
       return Response.json({error: 'Invalid action type'}, {status: 400});
+  }
+
+  // Keep paid engraving lines (`_grafir_for` = parent variant id) in step with their item:
+  // same quantity, removed when the item is removed.
+  if (result?.cart?.lines?.nodes && (actionType === 'LinesUpdate' || actionType === 'LinesRemove')) {
+    const nodes = result.cart.lines.nodes;
+    const qtyByVariant = new Map<string, number>();
+    for (const line of nodes) {
+      if (!line.attributes?.some((a) => a.key === '_grafir_for')) {
+        const id = line.merchandise.id.split('/').pop() || '';
+        qtyByVariant.set(id, (qtyByVariant.get(id) || 0) + line.quantity);
+      }
+    }
+    const drift = nodes
+      .map((line) => {
+        const parent = line.attributes?.find((a) => a.key === '_grafir_for')?.value;
+        if (!parent) return null;
+        const want = qtyByVariant.get(parent) || 0;
+        return want === line.quantity ? null : {id: line.id, quantity: want};
+      })
+      .filter((x): x is {id: string; quantity: number} => x !== null);
+    if (drift.length) {
+      const synced = await cart.updateLines(drift);
+      if (synced?.cart?.id) result = synced;
+    }
+
+    // Engraving fee removed: drop the engraving request from its item so it is not done for free.
+    const paidFor = new Set(
+      result.cart.lines.nodes
+        .map((line) => line.attributes?.find((a) => a.key === '_grafir_for')?.value)
+        .filter(Boolean),
+    );
+    const orphaned = result.cart.lines.nodes.filter(
+      (line) =>
+        !line.attributes?.some((a) => a.key === '_grafir_for') &&
+        line.attributes?.some((a) => a.key === '_grafir_nama') &&
+        !paidFor.has(line.merchandise.id.split('/').pop()),
+    );
+    if (orphaned.length) {
+      const cleaned = await cart.updateLines(
+        orphaned.map((line) => ({
+          id: line.id,
+          attributes: line.attributes
+            .filter((a) => a.key !== '_grafir_nama')
+            .map((a) => ({key: a.key, value: a.value ?? ''})),
+        })),
+      );
+      if (cleaned?.cart?.id) result = cleaned;
+    }
   }
 
   if (!result?.cart?.id) {
@@ -242,23 +283,12 @@ export default function CartRoute() {
     );
   };
 
-  // Handle quick add from recommendations
-  const handleQuickAdd = (variantId: string) => {
-    fetcher.submit(
-      {
-        action: 'LinesAdd',
-        lines: JSON.stringify([
-          {
-            merchandiseId: variantId,
-            quantity: 1,
-          },
-        ]),
-      },
-      {action: '/cart', method: 'POST'},
-    );
-  };
-
-  const formattedCheckoutUrl = formatCheckoutUrl(checkoutUrl);
+  const t = useStorefrontTranslations().cart;
+  const inCart = new Set(
+    lines.map((line) => ('product' in line.merchandise ? line.merchandise.product.handle : '')),
+  );
+  const pairings = recommendedProducts.filter((p: any) => !inCart.has(p.handle));
+  const shippingIsFree = subtotalAmount >= useMilestoneThresholds(currencyCode).tier2Shipping;
 
   // Synchronize cart with header and drawer
   React.useEffect(() => {
@@ -269,22 +299,28 @@ export default function CartRoute() {
     }
   }, [fetcher.data?.cart]);
 
+  const recommendationGrid = (items: any[]) => (
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
+      {items.slice(0, 4).map((product: any) => (
+        <ProductCard key={product.id} product={product as ProductCardFragment} />
+      ))}
+    </div>
+  );
+
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-14 select-none">
+    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-14">
       <Analytics.CartView />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb Navigation */}
-        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: 'Shopping Bag'}]} />
+        <Breadcrumb className="mb-6 sm:mb-8" items={[{label: t.pageTitle}]} />
 
-        {/* Editorial Cart Header - Pure Typography, No Frames */}
-        <header className="mb-10 sm:mb-14 border-b border-[#C29B4A]/25 pb-8 sm:pb-12">
+        <header className="mb-8 sm:mb-12 border-b border-[#C29B4A]/25 pb-6 sm:pb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="text-[11px] font-mono font-medium tracking-[0.28em] text-[#C29B4A] uppercase mb-3">
-                ATELIER SHOPPING BAG // RESERVATIONS
-              </div>
-              <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-neutral-900 font-normal tracking-tight leading-tight flex items-center gap-3">
-                <span>Your Shopping Bag</span>
+              <p className="text-[11px] font-mono font-medium tracking-[0.28em] text-[#8F6A2A] uppercase mb-3">
+                {t.pageKicker}
+              </p>
+              <h1 className="font-serif text-3xl sm:text-5xl text-neutral-900 font-normal tracking-tight leading-tight flex items-baseline gap-3">
+                <span>{t.pageTitle}</span>
                 {totalQuantity > 0 && (
                   <span className="text-base sm:text-xl font-mono text-[#8F4820] font-medium">
                     ({totalQuantity})
@@ -296,84 +332,59 @@ export default function CartRoute() {
             {lines.length > 0 && (
               <Link
                 to="/collections/all"
-                className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider uppercase text-neutral-500 hover:text-neutral-900 underline underline-offset-4 transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider uppercase text-neutral-600 hover:text-neutral-900 underline underline-offset-4 transition-colors shrink-0"
               >
-                <span>Continue Exploring Collections</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>{t.continueShopping}</span>
+                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
               </Link>
             )}
           </div>
         </header>
 
-        {/* CONDITION 1: EMPTY CART STATE */}
         {lines.length === 0 ? (
           <div className="space-y-16 sm:space-y-24 py-8">
             <div className="max-w-xl mx-auto text-center space-y-6">
-              <div className="w-16 h-16 rounded-none border border-neutral-300 bg-[#C29B4A]/10 text-[#8F4820] flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 border border-neutral-300 bg-[#C29B4A]/10 text-[#8F4820] flex items-center justify-center mx-auto">
                 <AtelierBagIcon className="w-8 h-8" />
               </div>
-
               <div className="space-y-2">
                 <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
-                  Your Shopping Bag is Empty
+                  {t.emptyBagTitle}
                 </h2>
-                <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                  You have not placed any handcrafted pieces into your shopping bag yet. Every hide in our workshop is waiting to accompany your daily journeys.
-                </p>
+                <p className="text-sm text-neutral-600 leading-relaxed">{t.emptyPageBody}</p>
               </div>
-
-              <div className="pt-2">
-                <Link
-                  to="/collections/all"
-                  className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#1A1614] hover:bg-[#8F4820] text-white text-xs font-mono tracking-[0.2em] uppercase transition-all duration-300 rounded-none shadow-xs active:scale-[0.99]"
-                >
-                  <span>Explore Curated Collections</span>
-                  <ArrowRight className="w-4 h-4 text-[#C29B4A]" />
-                </Link>
-              </div>
+              <Link
+                to="/collections/all"
+                className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#1A1614] hover:bg-[#8F4820] text-white text-xs font-mono tracking-[0.2em] uppercase transition-colors"
+              >
+                <span>{t.exploreArchive}</span>
+                <ArrowRight className="w-4 h-4 text-[#C29B4A] rtl:rotate-180" aria-hidden="true" />
+              </Link>
             </div>
 
-            {/* Recommended Products for Empty State */}
             {recommendedProducts.length > 0 && (
-              <div className="border-t border-[#E8E2D8] pt-12 sm:pt-16 space-y-8">
-                <div className="text-center sm:text-left space-y-1">
-                  <span className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold block">
-                    ATELIER RECOMMENDATIONS // CURATED SELECTIONS
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
-                    Most Coveted Leather Pieces
-                  </h3>
+              <section className="border-t border-[#E8E2D8] pt-12 sm:pt-16 space-y-8">
+                <div className="text-center sm:text-start space-y-1">
+                  <p className="text-[11px] font-mono tracking-[0.25em] text-[#8F6A2A] uppercase font-semibold">
+                    {t.recommendationsKicker}
+                  </p>
+                  <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
+                    {t.recommendationsTitle}
+                  </h2>
                 </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
-                  {recommendedProducts.map((product: any) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product as ProductCardFragment}
-                    />
-                  ))}
-                </div>
-              </div>
+                {recommendationGrid(recommendedProducts)}
+              </section>
             )}
           </div>
         ) : (
-          /* CONDITION 2: ACTIVE CART STATE */
           <div className="space-y-16">
-            {/* 2-Column Responsive Layout */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-              {/* LEFT COLUMN: Line Items & Notes (7 cols on lg) */}
-              <div className="lg:col-span-7 space-y-8">
-                {/* Milestone Bar Free Gift & Shipping */}
-                <CartMilestoneBar
-                  subtotal={subtotalAmount}
-                  currencyCode={currencyCode}
-                  isDark={false}
-                />
+              <div className="lg:col-span-7 space-y-6">
+                <CartMilestoneBar subtotal={subtotalAmount} currencyCode={currencyCode} isDark={false} />
 
-                {/* Line Items List */}
-                <div className="space-y-1 divide-y divide-[#E8E2D8] border-y border-[#E8E2D8]">
+                <ul className="divide-y divide-[#E8E2D8] border-y border-[#E8E2D8]">
                   {lines.map((line) => (
-                    <div key={line.id} className="py-4">
+                    <li key={line.id} className="py-4">
                       <CartLineItem
                         line={line}
                         onUpdateQuantity={handleUpdateQuantity}
@@ -381,11 +392,10 @@ export default function CartRoute() {
                         isUpdating={isMutating}
                         isDark={false}
                       />
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                {/* Order Notes & Gift Packaging Textarea */}
                 <div className="border-b border-[#E8E2D8] pb-4">
                   <OrderNotes
                     initialNote={cart?.note || ''}
@@ -395,160 +405,89 @@ export default function CartRoute() {
                   />
                 </div>
 
-                {/* Return to Catalog Link */}
-                <div className="pt-2">
-                  <Link
-                    to="/collections/all"
-                    className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-neutral-600 hover:text-neutral-900 transition-colors"
-                  >
-                    <span>← Return to Catalog</span>
-                  </Link>
-                </div>
+                <Link
+                  to="/collections/all"
+                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-neutral-600 hover:text-neutral-900 transition-colors"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 rotate-180 rtl:rotate-0" aria-hidden="true" />
+                  <span>{t.returnToCatalog}</span>
+                </Link>
               </div>
 
-              {/* RIGHT COLUMN: Order Summary & Checkout (5 cols on lg - Sticky) */}
-              <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-                <div className="border border-[#E8E2D8] bg-white/60 p-6 sm:p-8 rounded-none space-y-6">
-                  <h2 className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal border-b border-[#E8E2D8] pb-4">
-                    Order Summary
-                  </h2>
+              <aside
+                aria-labelledby="order-summary-title"
+                className="lg:col-span-5 lg:sticky lg:top-24 border border-[#E8E2D8] bg-white/60 p-6 sm:p-8 space-y-6"
+              >
+                <h2
+                  id="order-summary-title"
+                  className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal border-b border-[#E8E2D8] pb-4"
+                >
+                  {t.orderSummary}
+                </h2>
 
-                  {/* Summary Breakdown */}
-                  <div className="space-y-3.5 text-xs sm:text-sm font-light">
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-600">Item Subtotal</span>
-                      <span className="font-mono font-semibold text-neutral-900">
-                        {formatMoney(subtotalAmount, currencyCode)}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-600">1-Year Craftsman Warranty</span>
-                      <span className="font-mono font-medium text-emerald-700">
-                        COMPLIMENTARY
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-600">Estimated Shipping</span>
-                      <span className="font-mono text-neutral-500">
-                        {subtotalAmount >=
-                        getMilestoneThresholds(currencyCode).tier2Shipping ? (
-                          <span className="text-emerald-700 font-medium">
-                            Free Worldwide Shipping
-                          </span>
-                        ) : (
-                          'Calculated at checkout'
-                        )}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <span className="text-neutral-600">Transit Loss Insurance</span>
-                      <span className="font-mono text-neutral-500">
-                        100% Covered
-                      </span>
-                    </div>
-
-                    <div className="border-t border-[#E8E2D8] pt-4 flex items-center justify-between">
-                      <div>
-                        <span className="font-serif text-base text-neutral-900 block font-medium">
-                          Total Due
-                        </span>
-                        <span className="text-[11px] text-neutral-400 font-light block">
-                          Includes all taxes &amp; signature unboxing packaging
-                        </span>
-                      </div>
-                      <span className="font-mono text-xl sm:text-2xl font-bold text-neutral-900">
-                        {formatMoney(subtotalAmount, currencyCode)}
-                      </span>
-                    </div>
+                <dl className="space-y-3.5 text-sm">
+                  <div className="flex items-center justify-between">
+                    <dt className="text-neutral-600">{t.itemSubtotal}</dt>
+                    <dd className="font-mono font-semibold text-neutral-900">
+                      {formatMoney(subtotalAmount, currencyCode)}
+                    </dd>
                   </div>
-
-                  {/* Primary Checkout Button Hand-off */}
-                  <div className="pt-2 space-y-3">
-                    <a
-                      href={formattedCheckoutUrl || '#'}
-                      onClick={(e) => {
-                        if (!formattedCheckoutUrl || isMutating) {
-                          e.preventDefault();
-                        }
-                      }}
-                      className={`w-full h-14 bg-[#8F4820] hover:bg-[#783915] text-white font-mono tracking-[0.2em] uppercase rounded-none shadow-xs text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-all duration-300 cursor-pointer ${
-                        isMutating || !formattedCheckoutUrl
-                          ? 'opacity-40 pointer-events-none'
-                          : 'active:scale-[0.98]'
-                      }`}
-                    >
-                      <Lock className="w-4 h-4 text-[#C29B4A]" />
-                      <span>Proceed to Secure Checkout</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-
-                    <div className="flex items-center justify-center gap-1.5 text-[11px] font-mono text-neutral-500 text-center">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Official 256-Bit SSL Encrypted Shopify Checkout</span>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <dt className="text-neutral-600">{t.estimatedShipping}</dt>
+                    <dd className={shippingIsFree ? 'font-mono font-medium text-emerald-700' : 'text-neutral-500'}>
+                      {shippingIsFree ? t.freeShipping : t.calculatedAtCheckout}
+                    </dd>
                   </div>
-
-                  {/* Trust Guarantees Checklist */}
-                  <div className="border-t border-[#E8E2D8] pt-5 space-y-2.5 text-xs text-neutral-600 font-light">
-                    <div className="flex items-center gap-2">
-                      <Award className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                      <span>100% Full-Grain Natural Leather Authenticity Guarantee</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                      <span>1-Year Comprehensive Stitching &amp; Hardware Warranty</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Truck className="w-4 h-4 text-[#C29B4A] shrink-0" />
-                      <span>Fully Insured Worldwide Priority Dispatch</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>Atelier Concierge &amp; Customer Care Support</span>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <dt className="text-neutral-600">{t.warrantyLine}</dt>
+                    <dd className="font-mono text-emerald-700">{t.complimentary}</dd>
                   </div>
-
-                  {/* Payment Badges Monochromatic */}
-                  <div className="border-t border-[#E8E2D8] pt-4 text-center space-y-2">
-                    <span className="text-[10px] font-mono tracking-wider text-neutral-400 uppercase block">
-                      Guaranteed Safe Checkout
-                    </span>
-                    <div className="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono text-neutral-600">
-                      {['Visa', 'Mastercard', 'AMEX', 'Apple Pay', 'Google Pay', 'Shop Pay', 'PayPal'].map((method) => (
-                        <span key={method} className="px-2 py-0.5 rounded-none font-mono text-[9px] uppercase tracking-wider bg-black/[0.04]">
-                          {method}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="border-t border-[#E8E2D8] pt-4 flex items-start justify-between gap-4">
+                    <dt>
+                      <span className="font-serif text-base text-neutral-900 block font-medium">{t.totalDue}</span>
+                      <span className="text-[11px] text-neutral-500 block">{t.totalNote}</span>
+                    </dt>
+                    <dd className="font-mono text-xl sm:text-2xl font-bold text-neutral-900 whitespace-nowrap">
+                      {formatMoney(subtotalAmount, currencyCode)}
+                    </dd>
                   </div>
-                </div>
-              </div>
+                </dl>
+
+                <CheckoutButton checkoutUrl={checkoutUrl} disabled={isMutating || !checkoutUrl} />
+
+                <ul className="border-t border-[#E8E2D8] pt-5 space-y-2.5 text-xs text-neutral-600">
+                  <li className="flex items-center gap-2">
+                    <Award className="w-4 h-4 text-[#C29B4A] shrink-0" aria-hidden="true" />
+                    <span>{t.trustAuthenticity}</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#C29B4A] shrink-0" aria-hidden="true" />
+                    <span>{t.trustWarranty}</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Truck className="w-4 h-4 text-[#C29B4A] shrink-0" aria-hidden="true" />
+                    <span>{t.trustDispatch}</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                    <span>{t.trustConcierge}</span>
+                  </li>
+                </ul>
+              </aside>
             </div>
 
-            {/* Recommended Pairings at Bottom of Active Cart */}
-            {recommendedProducts.length > 0 && (
-              <div className="border-t border-[#E8E2D8] pt-14 sm:pt-20 space-y-8">
-                <div className="text-center sm:text-left space-y-1">
-                  <span className="text-[11px] font-mono tracking-[0.25em] text-[#C29B4A] uppercase font-semibold block">
-                    COMPLEMENTARY PIECES // ATELIER PAIRINGS
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
-                    Complete Your Carry Collection
-                  </h3>
+            {pairings.length > 0 && (
+              <section className="border-t border-[#E8E2D8] pt-14 sm:pt-20 space-y-8">
+                <div className="text-center sm:text-start space-y-1">
+                  <p className="text-[11px] font-mono tracking-[0.25em] text-[#8F6A2A] uppercase font-semibold">
+                    {t.pairingsKicker}
+                  </p>
+                  <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
+                    {t.pairingsTitle}
+                  </h2>
                 </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
-                  {recommendedProducts.map((product: any) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product as ProductCardFragment}
-                    />
-                  ))}
-                </div>
-              </div>
+                {recommendationGrid(pairings)}
+              </section>
             )}
           </div>
         )}

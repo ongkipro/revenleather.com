@@ -963,9 +963,24 @@
 - **Admin prerequisites (manual)**:
   - Tracking IDs come from the installed apps (checkout `webPixelConfigurations`, 2026-11-09) and are code defaults in `app/root.tsx`: Meta pixel `1568437321304661`; Google tags `GT-MBGGB72P`, `AW-18289394255` with the app's own conversion labels. Oxygen env vars only override them.
   - Settings → Customer privacy → Cookie banner: enable the regions that require consent.
-  - Localize `/cart` and `EmptyCartRecovery` headings (still English on revenleather.id: "Your Shopping Bag", "Order Summary", "Complete Your Carry Collection").
-  - Uninstall the Point of Sale channel manually (Admin → Settings → Apps and sales channels); the Admin API cannot uninstall another app. New products were published to every channel except POS.
+  - Point of Sale channel uninstalled by the owner (2026-11-09).
   - Keep the Shopify Markets list in sync with `SHOPIFY_MARKETS` in `app/lib/i18n.ts` (matches Admin `markets` exactly as of 2026-11-09).
   - Done in Admin 2026-11-09 (see PRICING.md): markets renamed (`indonesia`, `international`, `arabic`) and US split into `united-states`; catalog "Indonesia" with the IDR price list attached; IDR prices synced to reven.id; base USD = IDR × 3; US price list +25%; shipping Rp 20.000 (ID) / USD 1.99 (others).
   - Follow-up: `CartMilestoneBar`, `EmptyCartRecovery`, `HeroBanner`, `MegaMenu` and `LaserEngravingCustomizer` still hold hardcoded per-currency amounts (free-shipping thresholds, fallback prices, engraving fee). Free shipping is now configured in Shopify to match the bar (Rp 1.300.000 / USD 85 via `freeDeliveryMinimumValue`); the bar's per-currency USD-equivalents remain hand-maintained.
 
+---
+
+### TASK-54: Cart localization, engraving billing, and cart UX precision
+- **Status**: `[x] Completed (2026-11-09)`
+- **Primary Requirement**: `REQ-22`, `REQ-23`, `REQ-24`, `REQ-25`, `NFR-03`
+- **Root Cause / Findings**:
+  - `/cart`, order notes, line items, milestone bar, checkout button and empty states were hardcoded English on `revenleather.id` and `/ar`.
+  - Laser engraving showed a hardcoded fee (Rp 75.000 / $5) but only wrote a cart attribute, so checkout never charged it; the Shopify product `grafir-nama` (Rp 15.000 / $3.99) was unused.
+  - Free-shipping and gift thresholds were a hand-made per-currency table that disagreed with checkout (e.g. MYR 380 shown vs ~RM 352 actual), and copy promised "Free Worldwide Express Delivery" for every order.
+  - Compare-at "Rp 0" was struck through on products without a markdown; PayPal badge shown although PayPal is not enabled; quantity/remove targets were 22–28 px.
+- **Implementation Blueprint**:
+  - All cart strings moved to `translations.ts` (`useStorefrontTranslations`, `fill`) for EN/ID/AR; semantic `ul`/`dl`/`aside`, RTL-aware arrows.
+  - Engraving adds a paid `grafir-nama` line (market price list) tied to its item via `_grafir_for`; the cart action keeps its quantity in sync, removes it with the item, and strips the engraving request if the fee line is removed.
+  - Thresholds derive from the Shopify rules (Rp 1.300.000 / USD 85) and the market's own FX (`usdRate` from Storefront prices), rounded up.
+  - `Price` strikes through only on a real markdown; payment badges match enabled methods; 36 px quantity buttons.
+- **Done when**: typecheck/test/build pass; preview verified on 390 and 1440 px for ID, EN and AR (RTL): add with engraving → fee line Rp 15.000, quantity sync ×2, removing the item removes the fee line, no horizontal overflow.
