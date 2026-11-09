@@ -1,5 +1,4 @@
 export interface MilestoneThresholds {
-  tier1Gift: number;
   tier2Shipping: number;
 }
 
@@ -14,9 +13,9 @@ export function getMilestoneThresholds(
   currencyCode: string = 'USD',
   usdRate: number = 1,
 ): MilestoneThresholds {
-  if (currencyCode.toUpperCase() === 'IDR') return {tier1Gift: 750000, tier2Shipping: 1300000};
+  if (currencyCode.toUpperCase() === 'IDR') return {tier2Shipping: 1300000};
   const rate = usdRate > 0 ? usdRate : 1;
   // Round up to a whole unit so the storefront never promises free shipping below the
   // amount checkout converts to.
-  return {tier1Gift: Math.ceil(50 * rate), tier2Shipping: Math.ceil(85 * rate)};
+  return {tier2Shipping: Math.ceil(85 * rate)};
 }

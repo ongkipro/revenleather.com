@@ -1,6 +1,7 @@
 import React from 'react';
 import {Check} from 'lucide-react';
 import type {ProductCardFragment} from 'storefrontapi.generated';
+import {useUi} from '~/lib/ui-strings';
 
 type VariantNode = NonNullable<ProductCardFragment['variants']>['nodes'][number];
 
@@ -31,6 +32,7 @@ export function VariantSelector({
   onSelectVariant,
   labels = {select: 'Select Option', inStock: 'In Stock (Ready to Dispatch from Atelier)', soldOut: 'Currently Out of Stock'},
 }: VariantSelectorProps) {
+  const ui = useUi();
   const hasMultipleVariants =
     variants.length > 1 &&
     !variants.every((v) => v.title.toLowerCase().includes('default'));
@@ -89,7 +91,7 @@ export function VariantSelector({
 
                   {!isAvailable && (
                     <span className="text-[10px] text-red-500 font-normal">
-                      (Sold Out)
+                      ({ui.soldOut})
                     </span>
                   )}
                 </button>

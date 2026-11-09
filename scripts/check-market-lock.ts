@@ -46,8 +46,8 @@ assert.equal(redirect('https://revenleather.com/'), null, 'no geo header -> no r
 assert.equal(redirect('http://localhost:3000/', 'ID'), null);
 
 // Thresholds mirror Shopify freeDeliveryMinimumValue (Rp 1.300.000 / USD 85), rounded up.
-assert.deepEqual(getMilestoneThresholds('IDR', 1), {tier1Gift: 750000, tier2Shipping: 1300000});
-assert.deepEqual(getMilestoneThresholds('USD', 1), {tier1Gift: 50, tier2Shipping: 85});
+assert.deepEqual(getMilestoneThresholds('IDR', 1), {tier2Shipping: 1300000});
+assert.deepEqual(getMilestoneThresholds('USD', 1), {tier2Shipping: 85});
 assert.equal(getMilestoneThresholds('MYR', 4.14).tier2Shipping, 352);
 
 console.log('market lock: all checks passed');

@@ -16,6 +16,7 @@ import appStyles from '~/styles/app.css?inline';
 import {PageLayout} from '~/components/layout/PageLayout';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {AdSignals} from '~/components/AdSignals';
+import {getUiStrings} from '~/lib/ui-strings';
 
 const CartDrawer = React.lazy(() =>
   import('~/components/cart/CartDrawer').then((m) => ({default: m.CartDrawer})),
@@ -439,34 +440,34 @@ export default function App() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
-  let errorMessage = 'An unexpected error occurred.';
-  let errorStatus = 500;
-
-  if (isRouteErrorResponse(error)) {
-    errorMessage = error.data?.message ?? error.statusText;
-    errorStatus = error.status;
-  } else if (error instanceof Error) {
-    errorMessage = error.message;
-  }
+  const errorStatus = isRouteErrorResponse(error) ? error.status : 500;
+  if (errorStatus !== 404) console.error(error);
+  // Root loader data may be missing here, so resolve the language from the URL.
+  const lang =
+    typeof window === 'undefined'
+      ? 'EN'
+      : /(^|\.)revenleather\.id$/.test(window.location.hostname)
+        ? 'ID'
+        : /^\/ar(\/|$)/.test(window.location.pathname)
+          ? 'AR'
+          : 'EN';
+  const ui = getUiStrings(useRouteLoaderData<typeof loader>('root')?.locale?.language || lang);
 
   return (
-    <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-6 text-center select-none">
-      <div className="w-16 h-16 rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center mb-6 text-accent-cognac font-serif text-2xl font-bold">
+    <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-6 text-center">
+      <div className="w-16 h-16 rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center mb-6 text-accent-cognac font-serif text-2xl font-bold" aria-hidden="true">
         RL
       </div>
       <h1 className="font-serif text-4xl text-text-primary mb-3">
-        {errorStatus === 404 ? 'Page Not Found' : 'Temporary Atelier Service Notice'}
+        {errorStatus === 404 ? ui.notFoundTitle : ui.errorTitle}
       </h1>
-      <p className="text-text-secondary max-w-md mb-8 leading-relaxed text-sm font-light">
-        {errorStatus === 404
-          ? 'The piece or archival collection you are seeking may have been relocated or is currently unavailable.'
-          : errorMessage}
-      </p>
+      {/* Never render raw error messages to shoppers; they are logged above. */}
+      <p className="text-text-secondary max-w-md mb-8 leading-relaxed text-sm">{ui.notFoundBody}</p>
       <a
         href="/"
         className="inline-flex items-center justify-center px-6 py-3 rounded-none font-mono uppercase tracking-widest text-xs bg-accent-cognac text-white font-medium hover:bg-[#783915] transition-colors shadow-xs"
       >
-        Return to Homepage
+        {ui.returnHome}
       </a>
     </div>
   );

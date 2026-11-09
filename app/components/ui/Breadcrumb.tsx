@@ -2,6 +2,7 @@ import React from 'react';
 import {Link} from '~/components/ui/LocaleLink';
 import {Home, ChevronRight} from 'lucide-react';
 import {clsx} from 'clsx';
+import {useUi} from '~/lib/ui-strings';
 
 export interface BreadcrumbItem {
   label: string;
@@ -19,9 +20,10 @@ export interface BreadcrumbProps {
  * mobile-friendly touch targets, graceful truncation, and semantic microdata.
  */
 export function Breadcrumb({items, className}: BreadcrumbProps) {
+  const ui = useUi();
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={ui.breadcrumb}
       className={clsx(
         'flex items-center gap-1.5 text-xs text-[#686159] whitespace-nowrap overflow-hidden select-none',
         className,
@@ -31,8 +33,8 @@ export function Breadcrumb({items, className}: BreadcrumbProps) {
       <Link
         to="/"
         className="relative text-[#686159] hover:text-[#8F4820] transition-colors duration-150 shrink-0 inline-flex items-center justify-center rounded-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A] before:absolute before:-inset-2 before:content-['']"
-        aria-label="Beranda"
-        title="Beranda"
+        aria-label={ui.home}
+        title={ui.home}
       >
         <Home className="w-3.5 h-3.5 stroke-[1.75]" />
       </Link>

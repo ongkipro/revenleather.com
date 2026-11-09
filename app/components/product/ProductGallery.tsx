@@ -2,6 +2,8 @@ import React, {useState, useEffect, useRef} from 'react';
 import {ZoomIn, ChevronLeft, ChevronRight, ChevronUp, X} from 'lucide-react';
 import {Dialog, DialogPortal, DialogOverlay, DialogClose} from '~/components/ui/Dialog';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 
 export interface GalleryImage {
   id?: string | null;
@@ -28,6 +30,7 @@ export function ProductGallery({
   isExpanded: controlledExpanded,
   onToggleExpand,
 }: ProductGalleryProps) {
+  const ui = useUi();
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoomIndex, setZoomIndex] = useState(activeImageIndex);
   const [localExpanded, setLocalExpanded] = useState(false);
@@ -163,7 +166,7 @@ export function ProductGallery({
                 type="button"
                 onClick={handlePrev}
                 className="absolute left-2 top-1/2 -translate-y-1/2 p-2 text-white/50 hover:text-white/90 active:scale-90 transition-all cursor-pointer z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] bg-transparent border-0 outline-none"
-                aria-label="Previous photograph"
+                aria-label={ui.prevPhoto}
               >
                 <ChevronLeft className="w-6 h-6 stroke-[1.5]" />
               </button>
@@ -171,7 +174,7 @@ export function ProductGallery({
                 type="button"
                 onClick={handleNext}
                 className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-white/50 hover:text-white/90 active:scale-90 transition-all cursor-pointer z-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] bg-transparent border-0 outline-none"
-                aria-label="Next photograph"
+                aria-label={ui.nextPhoto}
               >
                 <ChevronRight className="w-6 h-6 stroke-[1.5]" />
               </button>
@@ -193,7 +196,7 @@ export function ProductGallery({
                     type="button"
                     onClick={() => handleSelectImage(idx)}
                     className="flex flex-col items-center shrink-0 cursor-pointer select-none bg-transparent border-0 p-0 outline-none group snap-start"
-                    aria-label={`Select photograph ${idx + 1} of ${displayImages.length}`}
+                    aria-label={fill(ui.selectPhoto, {n: String(idx + 1), total: String(displayImages.length)})}
                     aria-current={isActive ? 'true' : undefined}
                   >
                     {/* Frameless Thumbnail Photo */}
@@ -262,8 +265,8 @@ export function ProductGallery({
                 }}
                 aria-label={
                   isFourthWithOverlay
-                    ? `View all ${displayImages.length} product photographs`
-                    : `View product photograph ${idx + 1}`
+                    ? fill(ui.viewAllPhotos, {total: String(displayImages.length)})
+                    : fill(ui.viewPhoto, {n: String(idx + 1)})
                 }
               >
                 {/* Product Photo - 1:1 Crop */}
@@ -294,10 +297,10 @@ export function ProductGallery({
                       +{remainingCount}
                     </span>
                     <span className="text-[10px] sm:text-xs font-mono tracking-[0.22em] uppercase text-white font-semibold mt-2.5">
-                      View All
+                      {ui.viewAll}
                     </span>
                     <span className="text-[9px] text-neutral-300 font-light mt-1 tracking-wider uppercase hidden sm:block">
-                      Atelier Gallery
+                      {ui.gallery}
                     </span>
                   </div>
                 )}
@@ -314,7 +317,7 @@ export function ProductGallery({
                 className="inline-flex items-center gap-2 py-2 text-[11px] font-mono uppercase tracking-[0.25em] text-[#8C867E] hover:text-[#8F4820] transition-all duration-300 cursor-pointer select-none group"
               >
                 <span className="group-hover:tracking-[0.28em] transition-all duration-300">
-                  Collapse Gallery
+                  {ui.collapseGallery}
                 </span>
                 <ChevronUp className="w-3.5 h-3.5 text-[#C29B4A] group-hover:-translate-y-0.5 transition-transform duration-200" />
               </button>
@@ -333,7 +336,7 @@ export function ProductGallery({
                 <button
                   type="button"
                   className="absolute -top-12 right-0 p-2 text-white hover:text-accent-cognac transition-colors cursor-pointer"
-                  aria-label="Close zoom modal"
+                  aria-label={ui.closeZoom}
                 >
                   <X className="w-6 h-6" />
                 </button>
@@ -348,7 +351,7 @@ export function ProductGallery({
                     prevZoom();
                   }}
                   className="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 p-2.5 rounded-none border border-white/20 bg-black/50 text-white hover:bg-white hover:text-black transition-all cursor-pointer z-10"
-                  aria-label="Previous photograph"
+                  aria-label={ui.prevPhoto}
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -363,7 +366,7 @@ export function ProductGallery({
                     nextZoom();
                   }}
                   className="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 p-2.5 rounded-none border border-white/20 bg-black/50 text-white hover:bg-white hover:text-black transition-all cursor-pointer z-10"
-                  aria-label="Next photograph"
+                  aria-label={ui.nextPhoto}
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -382,7 +385,7 @@ export function ProductGallery({
 
               {/* Lightbox Caption & Counter */}
               <div className="mt-3 text-center text-xs text-neutral-300 font-light flex items-center gap-2">
-                <span>100% Full-Grain Natural Cowhide Texture</span>
+                <span>{ui.textureCaption}</span>
                 <span className="text-white/30">•</span>
                 <span className="font-mono text-[#E5BA82]">
                   {zoomIndex + 1} / {displayImages.length}

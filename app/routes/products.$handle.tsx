@@ -6,7 +6,7 @@ import {Link} from '~/components/ui/LocaleLink';
 import {ProductGallery} from '~/components/product/ProductGallery';
 import {VariantSelector} from '~/components/product/VariantSelector';
 import {LaserEngravingCustomizer} from '~/components/product/LaserEngravingCustomizer';
-import {ObjectionBadges} from '~/components/product/ObjectionBadges';
+import {ObjectionBadges, GIFT_KEYS} from '~/components/product/ObjectionBadges';
 import {ProductAccordions} from '~/components/product/ProductAccordions';
 import {Price} from '~/components/ui/Price';
 import {Button} from '~/components/ui/Button';
@@ -30,6 +30,7 @@ import {formatCheckoutUrl, getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
+import {useUi} from '~/lib/ui-strings';
 import type {LanguageCode} from '~/lib/i18n';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
@@ -201,6 +202,9 @@ const PRODUCT_DETAIL_QUERY = `#graphql
       seo {
         title
         description
+      }
+      freeGift: metafield(namespace: "reven", key: "free_gift") {
+        value
       }
     }
     recommendedProducts: products(first: 8, sortKey: BEST_SELLING) {
@@ -447,6 +451,7 @@ export default function ProductDetailRoute() {
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const t = getTranslations(currentLanguage);
+  const ui = useUi();
   const fetcher = useFetcher<{
     success?: boolean;
     cart?: any;
@@ -674,11 +679,11 @@ export default function ProductDetailRoute() {
             {/* Brand Heritage Kicker (Strictly 1 line on mobile & desktop) */}
             <div className="flex items-center gap-1.5 sm:gap-2 mb-2 whitespace-nowrap overflow-hidden">
               <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-accent-cognac font-medium shrink-0">
-                Atelier Leathercraft
+                {ui.pdpKicker}
               </span>
               <span className="text-neutral-300 shrink-0">•</span>
               <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-neutral-600 shrink-0">
-                Handmade in Indonesia
+                {ui.pdpOrigin}
               </span>
             </div>
 
@@ -729,7 +734,7 @@ export default function ProductDetailRoute() {
                     type="button"
                     disabled={quantity <= 1 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    aria-label="Decrease quantity"
+                    aria-label={ui.decreaseQty}
                     className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-[#EFECE6] transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
@@ -741,7 +746,7 @@ export default function ProductDetailRoute() {
                     type="button"
                     disabled={quantity >= 99 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.min(99, q + 1))}
-                    aria-label="Increase quantity"
+                    aria-label={ui.increaseQty}
                     className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-[#EFECE6] transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -835,6 +840,7 @@ export default function ProductDetailRoute() {
             <ObjectionBadges
               currencyCode={selectedVariant.price?.currencyCode || 'USD'}
               language={currentLanguage}
+              freeGift={product.freeGift?.value}
             />
 
             {/* Collapsible Accordions (Specs, Capacity, Free Gift, Warranty) */}
@@ -842,6 +848,11 @@ export default function ProductDetailRoute() {
               productTitle={product.title.replace(/^Reven\s+/i, '')}
               descriptionHtml={product.descriptionHtml}
               language={currentLanguage}
+              giftLabel={
+                product.freeGift?.value && product.freeGift.value in GIFT_KEYS
+                  ? ui[GIFT_KEYS[product.freeGift.value as keyof typeof GIFT_KEYS]]
+                  : undefined
+              }
             />
           </div>
         </div>

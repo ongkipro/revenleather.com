@@ -1,5 +1,7 @@
 import {SearchX, MessageCircle, ArrowRight} from 'lucide-react';
-import {Button} from '~/components/ui/Button';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
+import {whatsappUrl} from '~/lib/domain';
 
 interface ZeroSearchResultProps {
   query: string;
@@ -7,20 +9,12 @@ interface ZeroSearchResultProps {
   isDark?: boolean;
 }
 
-const TRENDING_SEARCHES = [
-  'Clutch Bag',
-  'Leather Laptop Sleeve',
-  'Bifold Wallet',
-  'Full-Grain Belt',
-  'Crazy Horse',
-  'Sling Bag',
-];
-
 export function ZeroSearchResult({
   query,
   onSelectSuggestion,
   isDark = false,
 }: ZeroSearchResultProps) {
+  const ui = useUi();
   return (
     <div className="py-8 px-4 text-center">
       <div
@@ -38,14 +32,14 @@ export function ZeroSearchResult({
           isDark ? 'text-[#F8F5F0]' : 'text-text-primary'
         }`}
       >
-        No Results Found
+        {ui.noResultsTitle}
       </h3>
       <p
         className={`text-xs max-w-sm mx-auto mb-5 font-light ${
           isDark ? 'text-neutral-400' : 'text-text-secondary'
         }`}
       >
-        No leather goods or collections matched &ldquo;{query}&rdquo;. Please check your spelling or explore the curated searches below.
+        {fill(ui.noResultsBody, {query})}
       </p>
 
       {/* Trending Search Chips */}
@@ -55,10 +49,10 @@ export function ZeroSearchResult({
             isDark ? 'text-[#C29B4A]' : 'text-text-tertiary'
           }`}
         >
-          Popular Searches:
+          {ui.popularSearches}
         </span>
         <div className="flex flex-wrap items-center justify-center gap-2">
-          {TRENDING_SEARCHES.map((keyword) => (
+          {ui.trendingTerms.split('|').map((keyword) => (
             <button
               key={keyword}
               type="button"
@@ -86,10 +80,10 @@ export function ZeroSearchResult({
             isDark ? 'text-neutral-400' : 'text-text-tertiary'
           }`}
         >
-          Seeking a bespoke piece or specific dimension?
+          {ui.bespokeQuestion}
         </p>
         <a
-          href="https://wa.me/6281234567890?text=Hello%20Reven%20Leather,%20I%20am%20inquiring%20about%20a%20custom%20order"
+          href={whatsappUrl(ui.waBespoke)}
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-none font-mono text-xs uppercase tracking-wider border transition-colors ${
@@ -99,8 +93,8 @@ export function ZeroSearchResult({
           }`}
         >
           <MessageCircle className="w-4 h-4" />
-          <span>Contact Atelier Concierge</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <span>{ui.contactConcierge}</span>
+          <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
         </a>
       </div>
     </div>

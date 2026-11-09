@@ -8,6 +8,9 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
+import {useFreeShippingLabel} from '~/components/cart/CartMilestoneBar';
 
 const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
   'tentang-kami': 'about-us',
@@ -135,6 +138,8 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
 export default function PageRoute() {
   const {title, body, handle, seo, locale} = useLoaderData<typeof loader>();
+  const ui = useUi();
+  const shippingThreshold = useFreeShippingLabel();
   const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
   const isID = locale?.language === 'ID';
@@ -157,7 +162,7 @@ export default function PageRoute() {
 
         <header className="mb-12 sm:mb-16 text-center sm:text-left border-b border-[#C29B4A]/25 pb-8 sm:pb-12">
           <div className="text-[11px] font-mono font-medium tracking-[0.28em] text-[#8F4820] uppercase mb-3">
-            REVEN LEATHER ATELIER // EST. 2014
+            {ui.pagesKicker}
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-neutral-900 font-normal tracking-tight leading-[1.08]">
             {title}
@@ -171,73 +176,38 @@ export default function PageRoute() {
 
         {/* Editorial Trust Hallmarks */}
         <section className="mt-20 sm:mt-24 pt-10 sm:pt-14 border-t border-[#C29B4A]/25">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center sm:text-left">
-            <div className="space-y-1">
-              <div className="text-[10px] font-mono tracking-[0.2em] text-[#8F4820] uppercase font-semibold">
-                AUTHENTICITY
-              </div>
-              <div className="font-serif text-base text-neutral-900 font-normal">
-                100% Full-Grain Cowhide
-              </div>
-              <div className="text-xs text-neutral-600 font-light">
-                10x money-back guarantee
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <div className="text-[10px] font-mono tracking-[0.2em] text-[#8F4820] uppercase font-semibold">
-                WARRANTY PROMISE
-              </div>
-              <div className="font-serif text-base text-neutral-900 font-normal">
-                1-Year Craftsman Warranty
-              </div>
-              <div className="text-xs text-neutral-600 font-light">
-                Physical guarantee card included
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <div className="text-[10px] font-mono tracking-[0.2em] text-[#8F4820] uppercase font-semibold">
-                GLOBAL LOGISTICS
-              </div>
-              <div className="font-serif text-base text-neutral-900 font-normal">
-                Worldwide Priority Shipping
-              </div>
-              <div className="text-xs text-neutral-600 font-light">
-                Free shipping on orders over $85
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <div className="text-[10px] font-mono tracking-[0.2em] text-[#8F4820] uppercase font-semibold">
-                ATELIER CARE
-              </div>
-              <div className="font-serif text-base text-neutral-900 font-normal">
-                Direct Concierge Desk
-              </div>
-              <div className="text-xs text-neutral-600 font-light">
-                Dedicated WhatsApp &amp; email
-              </div>
-            </div>
-          </div>
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center sm:text-start">
+            {[
+              [ui.pillarAuthKicker, ui.pillarAuthTitle, ui.pillarAuthBody],
+              [ui.pillarWarrantyKicker, ui.pillarWarrantyTitle, ui.pillarWarrantyBody],
+              [ui.pillarShipKicker, ui.pillarShipTitle, fill(ui.pillarShipBody, {amount: shippingThreshold})],
+              [ui.pillarCareKicker, ui.pillarCareTitle, ui.pillarCareBody],
+            ].map(([kicker, heading, body]) => (
+              <li key={kicker} className="space-y-1">
+                <p className="text-[10px] font-mono tracking-[0.2em] text-[#8F4820] uppercase font-semibold">{kicker}</p>
+                <p className="font-serif text-base text-neutral-900 font-normal">{heading}</p>
+                <p className="text-xs text-neutral-600">{body}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Bottom Catalog Invitation */}
         <section className="mt-16 sm:mt-20 pt-10 border-t border-[#E8E2D8] flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="text-center sm:text-left space-y-1">
+          <div className="text-center sm:text-start space-y-1">
             <div className="font-serif italic text-xl sm:text-2xl text-neutral-900 font-normal">
-              Handcrafted with purpose, passed down with pride.
+              {ui.pagesClosingTitle}
             </div>
             <div className="text-xs text-neutral-600 font-light">
-              Explore all artisan leather creations from our Malang workshop.
+              {ui.pagesClosingBody}
             </div>
           </div>
           <Link
             to="/collections/all"
             className="group inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-[#1A1614] hover:text-[#8F4820] font-medium transition-colors shrink-0"
           >
-            <span>View All Collections</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1.5" />
+            <span>{ui.viewAllCollections}</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1.5 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </section>
       </div>

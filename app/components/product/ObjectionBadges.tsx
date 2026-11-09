@@ -3,15 +3,26 @@ import {ShieldCheck, Award, Truck, Gift} from 'lucide-react';
 import {useRouteLoaderData} from 'react-router';
 import {formatMoney} from '~/lib/currency';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
-import {getTranslations} from '~/lib/translations';
+import {getTranslations, fill} from '~/lib/translations';
+import {useUi} from '~/lib/ui-strings';
 import type {LanguageCode} from '~/lib/i18n';
 
 interface ObjectionBadgesProps {
   currencyCode?: string;
   language?: LanguageCode;
+  /** Product metafield `reven.free_gift` (mirrors the gift promised on reven.id). */
+  freeGift?: string | null;
 }
 
-export function ObjectionBadges({currencyCode, language = 'EN'}: ObjectionBadgesProps = {}) {
+export const GIFT_KEYS = {
+  leather_gift: 'giftLeather',
+  stnk_wallet: 'giftStnk',
+  card_holder: 'giftCardHolder',
+  keychain: 'giftKeychain',
+} as const;
+
+export function ObjectionBadges({currencyCode, language = 'EN', freeGift}: ObjectionBadgesProps = {}) {
+  const ui = useUi();
   const rootData = useRouteLoaderData('root') as {
     locale?: {
       language?: LanguageCode;
@@ -35,19 +46,9 @@ export function ObjectionBadges({currencyCode, language = 'EN'}: ObjectionBadges
   const shippingThreshold = useMilestoneThresholds(resolvedCurrency).tier2Shipping;
   const formattedThreshold = formatMoney(shippingThreshold, resolvedCurrency);
 
-  const shippingText =
-    currentLanguage === 'ID'
-      ? `Gratis Ongkir Di Atas ${formattedThreshold}`
-      : currentLanguage === 'AR'
-        ? `شحن مجاني فوق ${formattedThreshold}`
-        : `Free Shipping Over ${formattedThreshold}`;
-
-  const giftText =
-    currentLanguage === 'ID'
-      ? 'Gratis Box Eksklusif'
-      : currentLanguage === 'AR'
-        ? 'صندوق إهداء فاخر مجاناً'
-        : 'Complimentary Hardbox';
+  const shippingText = fill(ui.trustShippingTitle, {amount: formattedThreshold});
+  const giftKey = freeGift ? GIFT_KEYS[freeGift as keyof typeof GIFT_KEYS] : undefined;
+  const giftText = giftKey ? ui[giftKey] : ui.giftBox;
 
   return (
     <div className="py-3 my-3.5 grid grid-cols-2 gap-x-5 gap-y-3.5 text-xs text-text-secondary select-none">

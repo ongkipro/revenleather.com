@@ -2,7 +2,9 @@ import React, {useState, useMemo} from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useRouteLoaderData, useLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
-import {ArrowRight, ShieldCheck, Award, PenTool, Truck} from 'lucide-react';
+import {ArrowRight} from 'lucide-react';
+import {TrustStrip} from '~/components/collection/TrustStrip';
+import {useUi} from '~/lib/ui-strings';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {formatMoney} from '~/lib/currency';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
@@ -122,6 +124,7 @@ export default function CollectionsIndexRoute() {
     } | null;
   } | undefined;
   const currencyCode = rootData?.localization?.country?.currency?.isoCode || 'USD';
+  const ui = useUi();
   const shippingThreshold = useMilestoneThresholds(currencyCode).tier2Shipping;
   const formattedShippingThreshold = formatMoney(shippingThreshold, currencyCode);
 
@@ -181,16 +184,16 @@ export default function CollectionsIndexRoute() {
       <div className="relative bg-[#FAF8F5] border-b border-[#DCD5C8] py-8 md:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs */}
-          <Breadcrumb className="mb-6" items={[{label: 'Collections'}]} />
+          <Breadcrumb className="mb-6" items={[{label: ui.collections}]} />
 
           {/* Centered Classical Minimalist Header */}
           <div className="text-center max-w-2xl mx-auto">
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#1A1614]">
-              Curated Collections
+              {ui.collectionsKicker}
             </h1>
             <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3 mb-4" />
             <p className="text-xs sm:text-sm text-[#57534E] font-light max-w-xl mx-auto leading-relaxed">
-              Explore our complete range of handcrafted 100% full-grain cowhide leather goods. Built for rugged refinement, lasting character, and backed by our official 1-year warranty.
+              {ui.collectionsIntro}
             </p>
           </div>
 
@@ -199,35 +202,38 @@ export default function CollectionsIndexRoute() {
             <button
               type="button"
               onClick={() => setActiveTab('all')}
+              aria-pressed={activeTab === 'all'}
               className={`px-4 py-2 text-xs font-mono uppercase tracking-[0.2em] transition-all cursor-pointer ${
                 activeTab === 'all'
                   ? 'bg-[#1A1614] text-[#F8F5F0]'
                   : 'bg-[#FAF8F5] text-[#57534E] hover:text-[#1A1614]'
               }`}
             >
-              All ({collections.length})
+              {ui.filterAll} ({collections.length})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('bags')}
+              aria-pressed={activeTab === 'bags'}
               className={`px-4 py-2 text-xs font-mono uppercase tracking-[0.2em] transition-all cursor-pointer ${
                 activeTab === 'bags'
                   ? 'bg-[#1A1614] text-[#F8F5F0]'
                   : 'bg-[#FAF8F5] text-[#57534E] hover:text-[#1A1614]'
               }`}
             >
-              Bags & Rucksacks (6)
+              {ui.filterBags}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('accessories')}
+              aria-pressed={activeTab === 'accessories'}
               className={`px-4 py-2 text-xs font-mono uppercase tracking-[0.2em] transition-all cursor-pointer ${
                 activeTab === 'accessories'
                   ? 'bg-[#1A1614] text-[#F8F5F0]'
                   : 'bg-[#FAF8F5] text-[#57534E] hover:text-[#1A1614]'
               }`}
             >
-              Wallets & Essentials (3)
+              {ui.filterWallets}
             </button>
           </div>
         </div>
@@ -295,70 +301,28 @@ export default function CollectionsIndexRoute() {
         <div className="mt-14 sm:mt-18 bg-[#FAF8F5] border border-[#DCD5C8] p-8 sm:p-12 text-center relative overflow-hidden">
           <div className="max-w-xl mx-auto space-y-3 relative z-10">
             <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-[#8F4820] font-semibold block">
-              Complete Atelier Catalog
+              {ui.catalogKicker}
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1A1614] tracking-tight">
-              Explore Every Handcrafted Piece
+              {ui.catalogTitle}
             </h2>
             <p className="text-xs sm:text-sm text-[#57534E] font-light leading-relaxed">
-              Discover our complete catalog of leather bags, wallets, backpacks, and small leather goods with filtered search by leather type, color, and price.
+              {ui.catalogBody}
             </p>
             <div className="pt-3">
               <Link
                 to="/collections/all"
                 className="inline-flex items-center gap-2.5 py-3.5 px-8 text-xs font-mono uppercase tracking-[0.25em] bg-[#1A1614] text-[#FAF8F5] hover:bg-[#8F4820] transition-colors duration-300"
               >
-                <span>View All Pieces</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A]" />
+                <span>{ui.viewAllPieces}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 4. Bottom Assurance Ticker */}
-      <div className="bg-[#FAF8F5] border-t border-[#DCD5C8] py-10 select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="flex flex-col items-center">
-              <ShieldCheck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                1-Year Warranty
-              </h4>
-              <p className="text-xs text-[#57534E] mt-1 font-light">
-                Complimentary repair on seams &amp; hardware
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <Award className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                100% Full-Grain Cowhide
-              </h4>
-              <p className="text-xs text-[#57534E] mt-1 font-light">
-                Authenticity guaranteed on every hide
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <PenTool className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Laser Monogramming
-              </h4>
-              <p className="text-xs text-[#57534E] mt-1 font-light">
-                Precision fiber laser customization
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <Truck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h4 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Free Shipping Over {formattedShippingThreshold}
-              </h4>
-              <p className="text-xs text-[#57534E] mt-1 font-light">
-                Tracked door-to-door delivery
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <TrustStrip shippingThreshold={formattedShippingThreshold} />
     </div>
   );
 }

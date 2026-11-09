@@ -7,6 +7,9 @@ import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {ProductGrid} from '~/components/collection/ProductGrid';
 import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
+import {expandSearchQuery} from '~/lib/search-terms';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 import {getBaseUrl} from '~/lib/domain';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
@@ -80,7 +83,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     try {
       const data = await storefront.query(SEARCH_QUERY, {
         variables: {
-          query: q,
+          query: expandSearchQuery(q),
           country: storefront.i18n.country,
           language: storefront.i18n.language,
         },
@@ -92,7 +95,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
         try {
           const fallbackData = await storefront.query(SEARCH_QUERY, {
             variables: {
-              query: q,
+              query: expandSearchQuery(q),
               country: storefront.i18n.country,
               language: 'EN',
             },
@@ -118,6 +121,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 
 export default function SearchRoute() {
   const {searchTerm, products} = useLoaderData<typeof loader>();
+  const ui = useUi();
 
   const PAGE_SIZE = 12;
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
@@ -145,15 +149,15 @@ export default function SearchRoute() {
           className="mb-6 sm:mb-8"
           items={
             searchTerm
-              ? [{label: 'Search', to: '/search'}, {label: `"${searchTerm}"`}]
-              : [{label: 'Search'}]
+              ? [{label: ui.searchButton, to: '/search'}, {label: `"${searchTerm}"`}]
+              : [{label: ui.searchButton}]
           }
         />
 
         {/* Search Header Form */}
         <div className="max-w-2xl mx-auto text-center mb-10">
           <h1 className="font-serif text-3xl sm:text-4xl text-text-primary font-normal mb-4">
-            Search Atelier Catalog
+            {ui.searchTitle}
           </h1>
 
           <Form method="get" className="relative flex items-center">
@@ -162,14 +166,15 @@ export default function SearchRoute() {
               type="text"
               name="q"
               defaultValue={searchTerm}
-              placeholder="Search backpacks, messenger bags, wallets, full-grain leather..."
+              placeholder={ui.searchPlaceholder}
+              aria-label={ui.searchLabel}
               className="w-full bg-[#FAF8F5] border border-[#DCD5C8] rounded-none pl-12 pr-28 py-3.5 text-xs font-mono text-[#1A1614] focus:outline-none focus:border-[#8F4820] shadow-2xs transition-colors"
             />
             <button
               type="submit"
               className="absolute right-2 px-5 py-2 rounded-none bg-[#1A1614] text-[#FAF8F5] hover:bg-[#8F4820] font-mono uppercase tracking-[0.2em] text-xs transition-colors duration-300 cursor-pointer active:scale-[0.98]"
             >
-              Search
+              {ui.searchButton}
             </button>
           </Form>
         </div>
@@ -179,7 +184,7 @@ export default function SearchRoute() {
           <div>
             <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#DCD5C8] text-xs font-mono uppercase tracking-[0.2em]">
               <span className="text-[#1A1614]">
-                Found {products.length} {products.length === 1 ? 'Piece' : 'Pieces'} for &ldquo;{searchTerm}&rdquo;
+                {fill(ui.foundFor, {count: String(products.length), query: searchTerm})}
               </span>
             </div>
 

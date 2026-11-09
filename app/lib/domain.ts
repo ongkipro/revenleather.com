@@ -118,3 +118,10 @@ export function formatCheckoutUrl(rawCheckoutUrl?: string | null): string {
   }
 }
 
+
+/** Official WhatsApp (same number as reven.id and the Shopify Contact page). */
+export const WHATSAPP_NUMBER = '6285852289466';
+
+export function whatsappUrl(message?: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+}

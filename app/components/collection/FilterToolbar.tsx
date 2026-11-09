@@ -6,6 +6,8 @@ import {
 } from './FilterDrawer';
 import type {FilterValues} from './FilterDrawer';
 import {formatMoney} from '~/lib/currency';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 
 interface FilterToolbarProps {
   totalCount: number;
@@ -30,6 +32,7 @@ export function FilterToolbar({
   minPriceLimit = 0,
   maxPriceLimit = 200,
 }: FilterToolbarProps) {
+  const ui = useUi();
   const [isSortOpen, setIsSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
 
@@ -89,11 +92,13 @@ export function FilterToolbar({
           {/* Product Count Display */}
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#1A1614] font-medium">
-              Showing {visibleCount && visibleCount < filteredCount ? `${visibleCount} of ${filteredCount}` : filteredCount} Pieces
+              {visibleCount && visibleCount < filteredCount
+                ? fill(ui.showingOf, {visible: String(visibleCount), total: String(filteredCount)})
+                : fill(ui.showingCount, {count: String(filteredCount)})}
             </span>
             {hasActiveFilters && (
               <span className="font-mono text-[11px] text-[#A69B89]">
-                (total {totalCount})
+                ({totalCount})
               </span>
             )}
           </div>
@@ -120,9 +125,9 @@ export function FilterToolbar({
                 aria-haspopup="true"
                 className="inline-flex items-center justify-between gap-2.5 px-4 py-2.5 bg-[#FAF8F5] border border-[#DCD5C8] hover:border-[#1A1614] text-[#1A1614] text-xs font-mono uppercase tracking-[0.2em] rounded-none transition-all duration-200 cursor-pointer select-none"
               >
-                <span className="text-[#A69B89] text-[10px] hidden sm:inline">Sort:</span>
+                <span className="text-[#A69B89] text-[10px] hidden sm:inline">{ui.sortLabel}</span>
                 <span className="font-semibold truncate max-w-[140px] sm:max-w-none">
-                  {currentSort.label}
+                  {ui[currentSort.key]}
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 shrink-0 ${
@@ -135,7 +140,7 @@ export function FilterToolbar({
               {isSortOpen && (
                 <div className="absolute top-full right-0 mt-1.5 w-64 sm:w-72 bg-[#FAF8F5] border border-[#DCD5C8] shadow-[0_12px_36px_rgba(0,0,0,0.12)] rounded-none z-30 py-1 animate-in fade-in duration-150 select-none">
                   <div className="px-4 py-2 border-b border-[#DCD5C8]/60 text-[10px] font-mono uppercase tracking-[0.25em] text-[#A69B89]">
-                    Sort By
+                    {ui.sortBy}
                   </div>
                   {SORT_OPTIONS.map((opt) => {
                     const isSelected = filters.sort === opt.id;
@@ -153,7 +158,7 @@ export function FilterToolbar({
                             : 'text-[#1A1614] hover:bg-[#F2EEE6] hover:text-[#8F4820]'
                         }`}
                       >
-                        <span>{opt.label}</span>
+                        <span>{ui[opt.key]}</span>
                         {isSelected && (
                           <div className="w-1.5 h-1.5 rotate-45 bg-[#C29B4A] shrink-0 ml-2" />
                         )}
@@ -169,7 +174,7 @@ export function FilterToolbar({
         {/* Active Filter Badges Pill Bar */}
         {hasActiveFilters && (
           <div className="flex flex-wrap items-center gap-2 pt-3 mt-3 border-t border-[#DCD5C8]/60 text-xs">
-            <span className="text-[#A69B89] font-mono text-[10px] uppercase tracking-[0.2em]">Active Filters:</span>
+            <span className="text-[#A69B89] font-mono text-[10px] uppercase tracking-[0.2em]">{ui.activeFilters}</span>
 
             {/* Leather badges */}
             {filters.leatherTypes.map((type) => (
@@ -218,7 +223,7 @@ export function FilterToolbar({
               className="inline-flex items-center gap-1 text-[#8F4820] hover:underline font-mono text-[10px] uppercase tracking-wider font-semibold ml-2 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>Clear All</span>
+              <span>{ui.clearAll}</span>
             </button>
           </div>
         )}

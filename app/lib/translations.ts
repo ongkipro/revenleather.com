@@ -72,7 +72,6 @@ export interface StorefrontTranslations {
     proceedCheckout: string;
     viewFullBag: string;
     remove: string;
-    freeGiftUnlock: string;
     freeShippingUnlock: string;
     freeShippingQualified: string;
     orderNotesLabel: string;
@@ -117,11 +116,7 @@ export interface StorefrontTranslations {
     notesHint: string;
     notesSaved: string;
     saving: string;
-    milestoneAllUnlocked: string;
-    milestoneGiftUnlocked: string;
     milestoneAddForShipping: string;
-    milestoneAddForGift: string;
-    milestoneGift: string;
     milestoneShipping: string;
   };
   footer: {
@@ -312,7 +307,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       proceedCheckout: 'Proceed to Checkout',
       viewFullBag: 'View Full Bag & Summary',
       remove: 'Remove',
-      freeGiftUnlock: 'Add to receive Complimentary Leather Gift',
       freeShippingUnlock: 'Add more to unlock free shipping',
       freeShippingQualified: 'You have unlocked free shipping',
       orderNotesLabel: 'Order Notes & Gift Inscriptions (Optional)',
@@ -358,11 +352,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       notesHint: 'Saved automatically when you leave the field',
       notesSaved: 'Saved',
       saving: 'Saving…',
-      milestoneAllUnlocked: 'Free shipping & leather gift unlocked',
-      milestoneGiftUnlocked: 'Leather gift unlocked',
       milestoneAddForShipping: 'Add {amount} for free shipping',
-      milestoneAddForGift: 'Add {amount} for a complimentary leather gift',
-      milestoneGift: 'Leather gift',
       milestoneShipping: 'Free shipping',
     },
     footer: {
@@ -564,7 +554,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       proceedCheckout: 'Lanjut ke Pembayaran',
       viewFullBag: 'Lihat Ringkasan Keranjang',
       remove: 'Hapus',
-      freeGiftUnlock: 'Belanja lagi untuk dapatkan Bonus Kulit Asli',
       freeShippingUnlock: 'Belanja lagi untuk Gratis Ongkir',
       freeShippingQualified: 'Anda berhak mendapatkan Gratis Ongkir',
       orderNotesLabel: 'Catatan Pesanan & Permintaan Khusus (Opsional)',
@@ -610,11 +599,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       notesHint: 'Tersimpan otomatis setelah selesai mengetik',
       notesSaved: 'Tersimpan',
       saving: 'Menyimpan…',
-      milestoneAllUnlocked: 'Gratis ongkir & bonus kulit didapat',
-      milestoneGiftUnlocked: 'Bonus kulit didapat',
       milestoneAddForShipping: 'Tambah {amount} lagi untuk gratis ongkir',
-      milestoneAddForGift: 'Tambah {amount} lagi untuk bonus kulit asli',
-      milestoneGift: 'Bonus kulit',
       milestoneShipping: 'Gratis ongkir',
     },
     footer: {
@@ -816,7 +801,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       proceedCheckout: 'المتابعة إلى الدفع الآمن',
       viewFullBag: 'عرض حقيبة التسوق الكاملة',
       remove: 'إزالة',
-      freeGiftUnlock: 'أضف المزيد للحصول على هدية جلدية فاخرة',
       freeShippingUnlock: 'أضف المزيد للحصول على الشحن المجاني',
       freeShippingQualified: 'لقد حصلت على الشحن المجاني',
       orderNotesLabel: 'ملاحظات الطلب أو الإهداء (اختياري)',
@@ -862,11 +846,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       notesHint: 'تُحفظ تلقائياً عند مغادرة الحقل',
       notesSaved: 'تم الحفظ',
       saving: 'جارٍ الحفظ…',
-      milestoneAllUnlocked: 'حصلت على شحن مجاني وهدية جلدية',
-      milestoneGiftUnlocked: 'حصلت على هدية جلدية',
       milestoneAddForShipping: 'أضف {amount} للشحن المجاني',
-      milestoneAddForGift: 'أضف {amount} لهدية جلدية مجانية',
-      milestoneGift: 'هدية جلدية',
       milestoneShipping: 'شحن مجاني',
     },
     footer: {

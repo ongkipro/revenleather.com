@@ -10,6 +10,8 @@ import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
 import logoDarkUrl from '~/assets/logo-header.webp?url';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 
 export interface HeaderProps {
   cartQuantity?: number;
@@ -38,6 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const tNav = getTranslations(currentLanguage).nav;
+  const ui = useUi();
 
   const adminLinks = ((rootData?.headerMenu || []) as {title: string; url?: string | null}[])
     .map((item) => {
@@ -45,7 +48,9 @@ export const Header: React.FC<HeaderProps> = ({
       try {
         path = new URL(item.url || '/', 'https://revenleather.com').pathname.replace(/^\/(id|ar|en)(?=\/|$)/, '') || '/';
       } catch {}
-      return {to: path, label: item.title};
+      // The Shopify menu is not translated (Translate & Adapt); localize the page links we know.
+      const known = path === '/pages/contact-us' ? ui.contactShort : path === '/pages/our-heritage' ? tNav.heritage : path === '/pages/materials-craftsmanship' ? tNav.craftsmanship : null;
+      return {to: path, label: known || item.title};
     })
     .filter((l) => !l.to.startsWith('/collections') && l.to !== '/');
   const navLinks = adminLinks.length
@@ -113,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-4 lg:gap-6">
             <button
               onClick={onOpenMobileNav}
-              aria-label="Open navigation menu"
+              aria-label={ui.openMenu}
               className={`lg:hidden p-2 -ml-2 ${iconColor} transition-transform active:scale-90 duration-150 cursor-pointer`}
             >
               <Menu className="w-5 h-5" />
@@ -153,7 +158,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Link
               to="/"
               className="group flex flex-col items-center justify-center select-none"
-              aria-label="Reven Leather - Home"
+              aria-label={ui.brandHome}
             >
               <img
                 src={isHome ? logoWhiteUrl : logoDarkUrl}
@@ -184,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={onOpenSearch}
-              aria-label="Search handcrafted leather goods"
+              aria-label={ui.searchLabel}
               className={`p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer inline-flex items-center`}
             >
               <Search className="w-5 h-5" />
@@ -193,7 +198,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Customer Account Icon */}
             <a
               href={ACCOUNT_URL}
-              aria-label="Customer Account"
+              aria-label={ui.account}
               className={`hidden md:inline-flex p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer items-center group`}
             >
               <User className="w-5 h-5 group-hover:scale-105 transition-transform" />
@@ -201,7 +206,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={onOpenCart}
-              aria-label={`Shopping bag (${cartQuantity} items)`}
+              aria-label={fill(ui.bagWithCount, {count: String(cartQuantity)})}
               className={`p-2 ${iconColor} ${iconHoverBg} rounded-none transition-all active:scale-90 duration-150 cursor-pointer relative`}
             >
               <AtelierBagIcon className="w-5 h-5" />

@@ -13,9 +13,11 @@ import {
 
 
 import {CountrySelector} from './CountrySelector';
+import {whatsappUrl} from '~/lib/domain';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
+import {useUi} from '~/lib/ui-strings';
 
 const FOOTER_EXTRA: Record<
   LanguageCode,
@@ -57,6 +59,7 @@ export const Footer: React.FC<FooterProps> = ({
     services: false,
   });
 
+  const ui = useUi();
   const rawLang = rootData?.locale?.language
     ? String(rootData.locale.language).toUpperCase()
     : 'EN';
@@ -182,7 +185,7 @@ export const Footer: React.FC<FooterProps> = ({
             <Link
               to="/"
               className="group inline-block active:scale-98 transition-transform"
-              aria-label="Reven Leather - Home"
+              aria-label={ui.brandHome}
             >
               <img
                 src={logoWhiteUrl}
@@ -221,7 +224,7 @@ export const Footer: React.FC<FooterProps> = ({
               </a>
 
               <a
-                href="https://wa.me/6281233445636"
+                href={whatsappUrl()}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
@@ -377,7 +380,7 @@ export const Footer: React.FC<FooterProps> = ({
           </p>
 
           <nav
-            aria-label="Legal policies"
+            aria-label={ui.legalPolicies}
             className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-neutral-400"
           >
             <Link

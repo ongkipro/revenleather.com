@@ -21,14 +21,18 @@ interface ProductAccordionsProps {
   productTitle?: string;
   descriptionHtml?: string;
   language?: LanguageCode;
+  /** Localized label of the complimentary gift packed with this product, if any. */
+  giftLabel?: string;
 }
 
 export function ProductAccordions({
   productTitle,
   descriptionHtml,
   language = 'EN',
+  giftLabel,
 }: ProductAccordionsProps) {
   const parsed = parseProductDescription(descriptionHtml);
+  const packageItems = giftLabel ? [...parsed.packageItems, giftLabel] : parsed.packageItems;
   const t = getTranslations(language).accordions;
 
   return (
@@ -114,13 +118,13 @@ export function ProductAccordions({
               </span>
             </AccordionTrigger>
             <AccordionContent className="pt-1 pb-4 space-y-4 text-xs sm:text-sm text-text-secondary leading-relaxed">
-              {parsed.packageItems.length > 0 && (
+              {packageItems.length > 0 && (
                 <div>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 block mb-2">
                     {t.unboxingLabel}
                   </span>
                   <ul className="space-y-1.5 pl-0 list-none">
-                    {parsed.packageItems.map((pkg, idx) => (
+                    {packageItems.map((pkg, idx) => (
                       <li key={idx} className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rotate-45 bg-accent-cognac shrink-0" />
                         <span>{pkg}</span>

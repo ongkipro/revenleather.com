@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {useNavigate, useLocation, useRouteLoaderData} from 'react-router';
 import {Link, localizePath} from '~/components/ui/LocaleLink';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 import {Search, X, ArrowRight, Loader2, ShieldCheck, ArrowUpRight} from 'lucide-react';
 import {
   Dialog,
@@ -38,16 +40,9 @@ interface SearchCollection {
   handle: string;
 }
 
-const TRENDING_KEYWORDS = [
-  'Crazy Horse',
-  'Osiris Backpack',
-  'Laptop Bag',
-  'Bifold Wallet',
-  'Clutch Bag',
-  'Laser Monogramming',
-];
-
 export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
+  const ui = useUi();
+  const TRENDING_KEYWORDS = ui.trendingTerms.split('|');
   const [query, setQuery] = useState('');
   const [products, setProducts] = useState<SearchProduct[]>([]);
   const [collections, setCollections] = useState<SearchCollection[]>([]);
@@ -198,7 +193,8 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search leather bags, wallets, accessories, or craftmanship..."
+                  placeholder={ui.searchPlaceholder}
+                  aria-label={ui.searchLabel}
                   className={`w-full bg-transparent text-base sm:text-xl md:text-2xl font-serif sm:font-normal focus:outline-none ${theme.inputColor}`}
                 />
 
@@ -213,10 +209,10 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                   type="button"
                   onClick={() => onOpenChange(false)}
                   className={`flex items-center gap-1.5 py-1 px-1 sm:px-1.5 text-xs font-mono uppercase tracking-[0.2em] transition-colors cursor-pointer group outline-none select-none ${theme.closeText}`}
-                  aria-label="Close search"
+                  aria-label={ui.close}
                 >
                   <span className="hidden sm:inline-block text-[11px] font-mono tracking-wider">
-                    Close
+                    {ui.close}
                   </span>
                   <span className="text-[10px] opacity-60 group-hover:opacity-100 font-mono tracking-normal hidden sm:inline-block">
                     [ESC]
@@ -236,7 +232,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
               {/* 2. Trending Keyphrase Bar */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3 pb-2 text-xs">
                 <span className={`text-[10px] font-mono uppercase tracking-[0.2em] font-medium ${theme.trendingLabel}`}>
-                  Trending:
+                  {ui.trending}
                 </span>
                 {TRENDING_KEYWORDS.map((kw, i) => (
                   <React.Fragment key={kw}>
@@ -263,15 +259,15 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                       <span
                         className={`text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] font-semibold block ${theme.kickerColor}`}
                       >
-                         Atelier Featured Collections
+                        {ui.featuredCollections}
                       </span>
                       <Link
                         to="/collections"
                         onClick={() => onOpenChange(false)}
                         className={`text-xs font-mono tracking-wider uppercase font-medium transition-colors ${theme.trendingLink} flex items-center gap-1 group`}
                       >
-                        <span>All Collections</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                        <span>{ui.allCollections}</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform rtl:rotate-180" aria-hidden="true" />
                       </Link>
                     </div>
 
@@ -312,7 +308,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                 {col.title}
                               </h4>
                               <p className="text-[10px] text-neutral-300/80 font-light line-clamp-1">
-                                100% Genuine Cowhide
+                                {ui.genuineCowhide}
                               </p>
                             </div>
                           </div>
@@ -332,7 +328,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                           <span
                             className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block mb-2.5 ${theme.kickerColor}`}
                           >
-                            Related Collections:
+                            {ui.relatedCollections}
                           </span>
                           <div className="flex flex-wrap gap-2">
                             {collections.map((col) => (
@@ -360,7 +356,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                           <span
                             className={`text-[10px] font-mono uppercase tracking-[0.22em] font-semibold block mb-3 ${theme.kickerColor}`}
                           >
-                            Curated Pieces ({products.length}):
+                            {fill(ui.curatedPieces, {count: String(products.length)})}
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             {products.map((prod) => {
@@ -444,11 +440,11 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                 <div className="flex items-center gap-2">
                   <ShieldCheck className={`w-3.5 h-3.5 ${theme.accentColor}`} />
                   <span className="text-[11px] sm:text-xs">
-                    Official Atelier 100% Full-Grain Cowhide Guaranteed
+                    {ui.searchFooter}
                   </span>
                 </div>
                 <span className="hidden sm:inline">
-                  Press <kbd className="px-1.5 py-0.5 text-[10px] font-mono rounded-none bg-white/5 border border-white/10">ESC</kbd> to close
+                  {ui.pressEsc}
                 </span>
               </div>
             </div>

@@ -9,7 +9,7 @@ import {EmptyFilterState} from '~/components/collection/EmptyFilterState';
 import type {FilterValues} from '~/components/collection/FilterDrawer';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {ProductCardFragment} from 'storefrontapi.generated';
-import {ShieldCheck, Truck, PenTool, Award} from 'lucide-react';
+import {TrustStrip} from '~/components/collection/TrustStrip';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {formatMoney} from '~/lib/currency';
@@ -495,49 +495,7 @@ export default function CollectionRoute() {
         )}
       </div>
 
-      {/* 4. Bottom Assurance Ticker */}
-      <div className="bg-[#FAF8F5] border-t border-[#DCD5C8] py-10 select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="flex flex-col items-center">
-              <ShieldCheck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h2 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                1-Year Warranty
-              </h2>
-              <p className="text-xs text-[#57534E] mt-1 font-light">
-                Complimentary repair on seams &amp; hardware
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <Award className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h2 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                100% Full-Grain Cowhide
-              </h2>
-              <p className="text-xs text-[#57534E] mt-1 font-light">
-                Authenticity guaranteed on every hide
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <PenTool className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h2 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Laser Monogramming
-              </h2>
-              <p className="text-xs text-[#57534E] mt-1 font-light">
-                Precision fiber laser customization
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <Truck className="w-5 h-5 text-[#C29B4A] mb-2.5" />
-              <h2 className="text-[11px] uppercase font-mono tracking-[0.2em] font-semibold text-[#1A1614]">
-                Free Shipping Over {formattedShippingThreshold}
-              </h2>
-              <p className="text-xs text-[#57534E] mt-1 font-light">
-                Tracked door-to-door delivery
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <TrustStrip shippingThreshold={formattedShippingThreshold} />
     </div>
   );
 }

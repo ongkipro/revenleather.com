@@ -1,5 +1,6 @@
 import React from 'react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
+import {useUi} from '~/lib/ui-strings';
 
 interface CollectionHeaderProps {
   title: string;
@@ -12,6 +13,7 @@ export function CollectionHeader({
   description,
   productCount,
 }: CollectionHeaderProps) {
+  const ui = useUi();
   return (
     <div className="relative bg-[#FAF8F5] border-b border-[#DCD5C8] py-8 md:py-14 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -19,7 +21,7 @@ export function CollectionHeader({
         <Breadcrumb
           className="mb-6"
           items={[
-            {label: 'Collections', to: '/collections'},
+            {label: ui.collections, to: '/collections'},
             {label: title.replace(/^Reven\s+/i, '')},
           ]}
         />

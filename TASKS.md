@@ -984,3 +984,25 @@
   - Thresholds derive from the Shopify rules (Rp 1.300.000 / USD 85) and the market's own FX (`usdRate` from Storefront prices), rounded up.
   - `Price` strikes through only on a real markdown; payment badges match enabled methods; 36 px quantity buttons.
 - **Done when**: typecheck/test/build pass; preview verified on 390 and 1440 px for ID, EN and AR (RTL): add with engraving → fee line Rp 15.000, quantity sync ×2, removing the item removes the fee line, no horizontal overflow.
+
+---
+
+### TASK-55: Storefront-wide localization, gift parity with reven.id, and copy audit
+- **Status**: `[x] Completed (2026-11-10)`
+- **Primary Requirement**: `REQ-09`, `REQ-26`, `REQ-33`, `NFR-03`, `NFR-08`
+- **Findings**:
+  - Collections, filters, search, gallery, PDP kicker, static pages, mobile drawer, header/footer ARIA labels and the error page were hardcoded English on revenleather.id and /ar.
+  - reven.id packs a free leather gift with 80 of 83 products (STNK wallet, card holder, pouch or keychain; none for leather balm, engraving, Alden). The Hydrogen cart instead promised a "leather gift" above Rp 750.000 / $50 that Shopify never fulfilled.
+  - Indonesian searches ("dompet", "tas ransel") returned 0 results because the catalog is in English.
+  - The search empty state linked a placeholder WhatsApp number (wa.me/6281234567890); the footer used a different number than reven.id / the Shopify Contact page.
+  - Unverifiable claims: "10x money-back guarantee", "Worldwide Priority Shipping", "Free shipping on orders over $85" for every market.
+  - The root error boundary rendered raw error messages to shoppers.
+- **Implementation Blueprint**:
+  - `app/lib/ui-strings.ts` (EN/ID/AR) + `useUi()`; every listed surface reads from it. Shared `TrustStrip` replaces two duplicated collection tickers.
+  - Shopify metafield `reven.free_gift` (definition + values for 80 products, mirrored from reven.id) drives the PDP gift badge and the packaging list; the cart bar is now free-shipping only.
+  - `expandSearchQuery()` maps common Indonesian terms to catalog English (`dompet` → 26 results).
+  - `WHATSAPP_NUMBER` = 6285852289466 in `~/lib/domain`, used by footer and search.
+  - Claims replaced with verifiable ones; shipping thresholds come from the market rules.
+  - Error boundary shows localized copy only and logs the error.
+- **Done when**: typecheck/test/build pass; automated visible-text audit of 9 routes in ID and AR finds no untranslated UI chrome (remaining: Shopify collection names, "Shop Pay", search keywords); no horizontal overflow; PDP 390 px and AR collections 1440 px screenshots reviewed.
+

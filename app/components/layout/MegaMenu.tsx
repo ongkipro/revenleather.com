@@ -75,28 +75,29 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
     ['dompet-wallet', 'ikat-pinggang-belt', 'aksesoris-kulit'].includes(c.handle),
   );
 
-  const leatherSeries = [
-    {
-      title: 'Crazy Horse Series',
-      subtitle: 'Vintage Waxed Pull-Up Patina',
-      handle: 'sling-bag',
-    },
-    {
-      title: 'Full Grain Classic',
-      subtitle: 'Tough & Structured Cowhide',
-      handle: 'backpack-tas-ransel',
-    },
-    {
-      title: 'Nappa Executive',
-      subtitle: 'Supple & Ultra-Soft Finish',
-      handle: 'handbag-clutch',
-    },
-    {
-      title: 'Curated Bestsellers',
-      subtitle: 'Most Revered Collector Pieces',
-      handle: 'handbag-clutch',
-    },
-  ];
+  const series = {
+    EN: [
+      ['Crazy Horse Series', 'Vintage waxed pull-up patina'],
+      ['Full Grain Classic', 'Tough, structured cowhide'],
+      ['Nappa Executive', 'Supple, ultra-soft finish'],
+      ['Bestsellers', 'Our most-loved pieces'],
+    ],
+    ID: [
+      ['Seri Crazy Horse', 'Patina vintage berlapis lilin'],
+      ['Full Grain Klasik', 'Kulit sapi tebal dan kokoh'],
+      ['Nappa Eksekutif', 'Lembut dan halus'],
+      ['Terlaris', 'Produk paling diminati'],
+    ],
+    AR: [
+      ['سلسلة كريزي هورس', 'لمعة عتيقة مشمّعة'],
+      ['فول غرين كلاسيك', 'جلد بقري متين'],
+      ['نابا التنفيذية', 'ملمس ناعم وفاخر'],
+      ['الأكثر مبيعاً', 'القطع الأكثر طلباً'],
+    ],
+  }[currentLanguage];
+  const leatherSeries = ['sling-bag', 'backpack-tas-ransel', 'handbag-clutch', 'handbag-clutch'].map(
+    (handle, i) => ({title: series[i][0], subtitle: series[i][1], handle}),
+  );
 
   // Smoked Obsidian Glass Theme on Home vs Pure Atelier White Theme on Subpages
   const theme = isHome

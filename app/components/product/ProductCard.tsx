@@ -6,6 +6,8 @@ import {Badge} from '~/components/ui/Badge';
 import {Button} from '~/components/ui/Button';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import type {ProductCardFragment} from 'storefrontapi.generated';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 
 export interface ProductCardProps {
   product: ProductCardFragment;
@@ -46,6 +48,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   fetchPriority = 'auto',
   shouldLoadImage = true,
 }) => {
+  const ui = useUi();
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const variants = product.variants?.nodes || [];
@@ -135,7 +138,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               size="sm"
               className="bg-black/85 text-white border-0 text-[10px] rounded-none"
             >
-              Sold Out
+              {ui.soldOut}
             </Badge>
           </div>
         )}
@@ -152,7 +155,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 e.stopPropagation();
                 onQuickAdd(activeVariant?.id || product.id);
               }}
-              aria-label={`Add ${displayTitle} to bag`}
+              aria-label={fill(ui.addToBagNamed, {name: displayTitle})}
               className="h-9 w-9 rounded-none bg-text-primary text-text-inverse hover:bg-accent-cognac transition-colors border-0 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
@@ -202,7 +205,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     }}
                     onMouseEnter={() => setSelectedVariantIndex(idx)}
                     title={v.title}
-                    aria-label={`Select color ${v.title}`}
+                    aria-label={fill(ui.selectColor, {color: v.title})}
                     className="w-6 h-6 flex items-center justify-center cursor-pointer outline-none group/swatch"
                   >
                     <span

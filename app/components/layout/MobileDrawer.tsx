@@ -14,6 +14,7 @@ import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
 import logoDarkUrl from '~/assets/logo-header.webp?url';
+import {useUi} from '~/lib/ui-strings';
 
 export interface MobileDrawerProps {
   isOpen: boolean;
@@ -36,6 +37,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const t = getTranslations(currentLanguage);
+  const ui = useUi();
   const localizedCollections = (rootData?.collections || []) as Array<{
     handle: string;
     title: string;
@@ -122,7 +124,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             to="/"
             onClick={onClose}
             className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
-            aria-label="Reven Leather - Home"
+            aria-label={ui.brandHome}
           >
             <img
               src={theme.logoSrc}
@@ -137,7 +139,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close navigation menu"
+            aria-label={ui.closeMenu}
             className={`w-9 h-9 rounded-none flex items-center justify-center transition-all active:scale-90 active:rotate-90 duration-200 cursor-pointer outline-none ${theme.closeBtn}`}
           >
             <X className="w-5 h-5" />
@@ -178,7 +180,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.pillBadge}`}
               >
-                Archive
+                {ui.archive}
               </span>
             </Link>
 
@@ -191,7 +193,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               <span
                 className={`text-[9px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-none font-semibold ${theme.goldBadge}`}
               >
-                Bespoke
+                {ui.bespoke}
               </span>
             </Link>
 
@@ -279,7 +281,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
 
           {/* Shipping Destination & Currency Selector */}
           <div className="pt-4 pb-6 border-t border-black/[0.08] dark:border-white/10 animate-mobile-reveal delay-250 flex items-center justify-between">
-            <span className={`text-xs font-mono ${theme.guaranteeDesc}`}>Localization:</span>
+            <span className={`text-xs font-mono ${theme.guaranteeDesc}`}>{ui.market}</span>
             <CountrySelector
               currentCountry={country}
               currentLanguage={currentLanguage}
@@ -303,19 +305,14 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               >
                 <User className="w-4 h-4" />
               </div>
-              <div className="min-w-0 text-left">
+              <div className="min-w-0 text-start">
                 <div className="flex items-center gap-2">
                   <span className={`text-xs font-medium tracking-wide ${theme.accountTitle}`}>
-                    Customer Account
-                  </span>
-                  <span
-                    className={`text-[9px] font-mono font-medium px-2 py-0.5 rounded-none uppercase tracking-wider ${theme.accountBadge}`}
-                  >
-                    Member
+                    {ui.account}
                   </span>
                 </div>
                 <p className={`text-[11px] truncate mt-0.5 font-light ${theme.accountSub}`}>
-                  Sign In • Track Orders &amp; Warranty
+                  {ui.accountCta}
                 </p>
               </div>
             </div>

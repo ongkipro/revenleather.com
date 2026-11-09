@@ -1,3 +1,4 @@
+import {useUi} from '~/lib/ui-strings';
 import React from 'react';
 import {ProductCard} from '~/components/product/ProductCard';
 import {ArrowDown, Loader2} from 'lucide-react';
@@ -18,6 +19,7 @@ export function ProductGrid({
   onLoadMore,
   isLoadingMore = false,
 }: ProductGridProps) {
+  const ui = useUi();
   const displayTotal = totalCount ?? products.length;
 
   return (
@@ -64,7 +66,7 @@ export function ProductGrid({
             disabled={isLoadingMore}
             className="group inline-flex items-center gap-2.5 py-3 px-6 text-xs font-mono uppercase tracking-[0.25em] text-[#1A1614] hover:text-[#8F4820] bg-transparent border-0 border-none transition-all duration-300 cursor-pointer select-none active:scale-[0.98] disabled:opacity-60"
           >
-            <span>{isLoadingMore ? 'Loading Creations...' : 'Load More'}</span>
+            <span>{isLoadingMore ? ui.loadingMore : ui.loadMore}</span>
             {isLoadingMore ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C29B4A]" />
             ) : (

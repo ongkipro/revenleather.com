@@ -14,107 +14,56 @@ export function useMilestoneThresholds(currencyCode: string = 'USD'): MilestoneT
   return getMilestoneThresholds(currencyCode, root?.usdRate ?? 1);
 }
 
+/** Formatted free-shipping minimum for the active market (e.g. "Rp 1.300.000", "$85"). */
+export function useFreeShippingLabel(): string {
+  const root = useRouteLoaderData('root') as
+    | {localization?: {country?: {currency?: {isoCode?: string}}} | null}
+    | undefined;
+  const currency = root?.localization?.country?.currency?.isoCode || 'USD';
+  return formatMoney(useMilestoneThresholds(currency).tier2Shipping, currency);
+}
+
 interface CartMilestoneBarProps {
   subtotal: number;
   currencyCode?: string;
   isDark?: boolean;
 }
 
+/**
+ * Free-shipping progress. The leather gift is not a cart tier: like reven.id, it is
+ * packed with each eligible product (metafield `reven.free_gift`, shown on the PDP).
+ */
 export function CartMilestoneBar({
   subtotal,
   currencyCode = 'USD',
   isDark = false,
 }: CartMilestoneBarProps) {
   const t = useStorefrontTranslations().cart;
-  const thresholds = useMilestoneThresholds(currencyCode);
-  const isTier1Unlocked = subtotal >= thresholds.tier1Gift;
-  const isTier2Unlocked = subtotal >= thresholds.tier2Shipping;
-
-  // Percentage toward Tier 2 (Free Worldwide Shipping)
-  const progressPercent = Math.min(
-    100,
-    Math.max(0, (subtotal / thresholds.tier2Shipping) * 100),
-  );
+  const {tier2Shipping} = useMilestoneThresholds(currencyCode);
+  const unlocked = subtotal >= tier2Shipping;
+  const progressPercent = Math.min(100, Math.max(0, (subtotal / tier2Shipping) * 100));
 
   return (
-    <div className="py-2.5 mb-4 select-none">
-      {/* Dynamic Headline Row */}
-      <div className="flex items-center justify-between text-xs font-mono mb-2">
-        <div className="flex items-center gap-1.5 min-w-0 pr-2">
-          {isTier2Unlocked ? (
-            <span className={`truncate ${isDark ? 'text-[#E5BA82]' : 'text-neutral-900'} font-medium`}>
-              {t.milestoneAllUnlocked}
-            </span>
-          ) : isTier1Unlocked ? (
-            <span className="truncate">
-              <span className={isDark ? 'text-[#E5BA82] font-medium' : 'text-neutral-900 font-medium'}>
-                {t.milestoneGiftUnlocked}
-              </span>
-              <span className={isDark ? 'text-neutral-400' : 'text-neutral-500'}>
-                {' '}• {fill(t.milestoneAddForShipping, {amount: formatMoney(thresholds.tier2Shipping - subtotal, currencyCode)})}
-              </span>
-            </span>
-          ) : (
-            <span className={isDark ? 'text-neutral-400' : 'text-neutral-600'}>
-              {fill(t.milestoneAddForGift, {amount: formatMoney(thresholds.tier1Gift - subtotal, currencyCode)})}
-            </span>
-          )}
-        </div>
-
-        <span className={`text-[11px] font-mono shrink-0 ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
-          {Math.round(progressPercent)}%
-        </span>
-      </div>
-
-      {/* Slender Hairline Progress Track */}
-      <div className={`relative h-1 w-full rounded-none overflow-hidden ${isDark ? 'bg-white/10' : 'bg-neutral-200/80'}`}>
-        <div
-          className="h-full bg-[#C29B4A] transition-all duration-500 rounded-none"
-          style={{width: `${progressPercent}%`}}
-        />
-      </div>
-
-      {/* Understated Milestone Indicators */}
-      <div className="flex items-center justify-between text-[11px] font-mono mt-2">
-        {/* Tier 1 */}
-        <div
-          className={`flex items-center gap-1.5 ${
-            isTier1Unlocked
-              ? isDark
-                ? 'text-[#E5BA82]'
-                : 'text-neutral-900 font-medium'
-              : isDark
-                ? 'text-neutral-500'
-                : 'text-neutral-400'
-          }`}
-        >
-          {isTier1Unlocked ? (
-            <Check className="w-3 h-3 text-[#C29B4A] stroke-[2.5]" />
-          ) : (
-            <span className={`w-1.5 h-1.5 rotate-45 ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
-          )}
-          <span>{t.milestoneGift} (≥ {formatMoney(thresholds.tier1Gift, currencyCode)})</span>
-        </div>
-
-        {/* Tier 2 */}
-        <div
-          className={`flex items-center gap-1.5 ${
-            isTier2Unlocked
-              ? isDark
-                ? 'text-[#E5BA82]'
-                : 'text-neutral-900 font-medium'
-              : isDark
-                ? 'text-neutral-500'
-                : 'text-neutral-400'
-          }`}
-        >
-          {isTier2Unlocked ? (
-            <Check className="w-3 h-3 text-[#C29B4A] stroke-[2.5]" />
-          ) : (
-            <span className={`w-1.5 h-1.5 rotate-45 ${isDark ? 'bg-white/20' : 'bg-neutral-300'}`} />
-          )}
-          <span>{t.milestoneShipping} (≥ {formatMoney(thresholds.tier2Shipping, currencyCode)})</span>
-        </div>
+    <div className="py-2.5 mb-2" role="status">
+      <p className={`text-xs font-mono mb-2 ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+        {unlocked ? (
+          <span className={`inline-flex items-center gap-1.5 font-medium ${isDark ? 'text-[#E5BA82]' : 'text-neutral-900'}`}>
+            <Check className="w-3.5 h-3.5 text-[#C29B4A] stroke-[2.5]" aria-hidden="true" />
+            {t.freeShippingQualified}
+          </span>
+        ) : (
+          fill(t.milestoneAddForShipping, {amount: formatMoney(tier2Shipping - subtotal, currencyCode)})
+        )}
+      </p>
+      <div
+        className={`relative h-1 w-full overflow-hidden ${isDark ? 'bg-white/10' : 'bg-neutral-200/80'}`}
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(progressPercent)}
+        aria-label={t.milestoneShipping}
+      >
+        <div className="h-full bg-[#C29B4A] transition-all duration-500" style={{width: `${progressPercent}%`}} />
       </div>
     </div>
   );
