@@ -53,8 +53,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {name: 'twitter:card', content: 'summary'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
-    {name: 'author', content: 'Reven Leather'},
-    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 

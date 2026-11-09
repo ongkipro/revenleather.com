@@ -21,3 +21,15 @@ export function getMilestoneThresholds(
   // amount checkout converts to.
   return {tier2Shipping: Math.ceil(85 * rate)};
 }
+
+/**
+ * Flat shipping rate per market (PRICING.md): Rp 20.000 for Indonesia, USD 1.99
+ * elsewhere, free from the same minimums as the cart bar. Other presentment
+ * currencies return undefined so structured data never states an unconverted rate.
+ */
+export function getShippingRule(currencyCode: string = 'USD') {
+  const code = currencyCode.toUpperCase();
+  if (code === 'IDR') return {rate: 20000, freeFrom: 1300000};
+  if (code === 'USD') return {rate: 1.99, freeFrom: 85};
+  return undefined;
+}

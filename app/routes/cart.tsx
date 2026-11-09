@@ -47,8 +47,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     },
     {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
     {name: 'robots', content: 'noindex, nofollow'},
-    {name: 'author', content: 'Reven Leather'},
-    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 

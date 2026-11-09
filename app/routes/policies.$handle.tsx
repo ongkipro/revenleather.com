@@ -125,8 +125,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {name: 'twitter:description', content: description},
     {name: 'twitter:image', content: ogImage},
     {name: 'twitter:image:alt', content: title},
-    {name: 'author', content: 'Reven Leather'},
-    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 

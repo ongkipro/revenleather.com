@@ -8,12 +8,20 @@ const SITEMAP_QUERY = `#graphql
       nodes {
         handle
         updatedAt
+        featuredImage {
+          url
+        }
       }
     }
     collections(first: 50) {
       nodes {
         handle
         updatedAt
+        products(first: 1) {
+          nodes {
+            id
+          }
+        }
       }
     }
     pages(first: 50) {
@@ -28,7 +36,11 @@ const SITEMAP_QUERY = `#graphql
 interface SitemapEntry {
   path: string;
   lastmod?: string;
+  image?: string;
 }
+
+const xmlEscape = (v: string) =>
+  v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export async function loader({request, context}: LoaderFunctionArgs) {
   const {storefront} = context;
@@ -62,7 +74,8 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 
     if (data?.collections?.nodes) {
       collectionUrls = data.collections.nodes
-        .filter((c: any) => c.handle && c.handle !== 'frontpage')
+        // Empty collections are thin pages; keep them out of the index.
+        .filter((c: any) => c.handle && c.handle !== 'frontpage' && c.products?.nodes?.length)
         .map((c: any) => ({
           path: `/collections/${c.handle}`,
           lastmod: c.updatedAt ? c.updatedAt.split('T')[0] : undefined,
@@ -82,6 +95,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
       productUrls = data.products.nodes.map((p: any) => ({
         path: `/products/${p.handle}`,
         lastmod: p.updatedAt ? p.updatedAt.split('T')[0] : undefined,
+        image: p.featuredImage?.url,
       }));
     }
   } catch (e) {
@@ -109,13 +123,16 @@ export async function loader({request, context}: LoaderFunctionArgs) {
         `    <loc>${fullLoc}</loc>`,
         ...alternates,
         entry.lastmod ? `    <lastmod>${entry.lastmod}</lastmod>` : null,
+        entry.image
+          ? `    <image:image><image:loc>${xmlEscape(entry.image)}</image:loc></image:image>`
+          : null,
       ].filter(Boolean);
       return `  <url>\n${lines.join('\n')}\n  </url>`;
     }),
   );
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join('\n')}
 </urlset>`;
 

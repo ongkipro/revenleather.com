@@ -1055,4 +1055,21 @@
   - Code: `WHATSAPP_NUMBER`, `PHONE_*`, `RETURN_ADDRESS` in `~/lib/domain`; footer address + phone line + maps link; Organization JSON-LD address and telephone; cart trust line no longer advertises WhatsApp; search empty state links to the Contact page.
   - Shopify: Refund policy rewritten (EN + ID; replaces the `[MASUKKAN ALAMAT PENGEMBALIAN]` template, adds engraving/custom exclusion and EU cooling-off); Contact information policy (EN + ID); pages contact-us, faq, shipping, bespoke-corporate (EN; ID for the first three): old numbers, undeliverable `support@`/`b2b@revenleather.com` (no MX record), "10x money-back", DHL/FedEx express and $9.99/$24.99 rates replaced with the real Shopify rules.
   - Backup of previous page/policy content: `~/Documents/work/notes/reven-shopify-backup-2026-11-09/`.
+- **Open (owner)**: business email not decided yet. Shopify Contact information policy and store contact email still use `ongkiardiansyah@gmail.com` (personal). When decided, update: Shopify store contact email, Contact information policy (EN + ID), Refund policy, Privacy policy, and Organization JSON-LD `contactPoint.email` if added.
 
+
+### TASK-59: SEO audit, merchant-listing markup and listing accuracy
+- **Status**: `[x] Completed (2026-11-10)`
+- **Source**: owner, 2026-11-10 — full SEO review (sitemap, robots, Google catalog, PDP meta block) against the `seo-website-builder` skill.
+- **Code**:
+  - Product JSON-LD → `ProductGroup` + one `Product` per variant (sku, color, per-variant Offer with `hasMerchantReturnPolicy` 30 days = refund policy, `shippingDetails` from `getShippingRule` in `~/lib/shipping`), Shopify taxonomy `category`.
+  - PDP meta list under the details accordion: SKU, category link, brand, availability, free engraving (33 approved models).
+  - Duplicate `author`/`publisher` meta removed from routes (root already renders them).
+  - robots.txt no longer disallows `/blogs` (crawlers must see the 301s). Sitemap drops empty collections and adds `image:image` for products.
+  - `/collections/layanan-kustom` (empty after `grafir-nama` was unpublished) → 301 `/collections/gratis-grafir`; collection unpublished.
+  - Description parser normalises `&amp;` in section headings.
+- **Shopify**:
+  - Terms of Service: template placeholders filled, merchant note removed; main body now English, Indonesian registered as translation.
+  - 80 product descriptions: EN/AR were a generic bag template (YKK zippers, compartments on belts and balm). Rebuilt from the Indonesian source (facts only, colours from variant options) — EN main body, AR translation, ID re-registered. Sources and outputs: `~/Documents/work/notes/reven-seo-2026-11-10/`.
+  - Meta: EN/AR product meta descriptions rewritten from the verified bodies (120–155 chars, YKK only when the product has it); ID product, collection and page meta fixed to 55–70 / 120–155.
+- **Open (owner)**: source facts to confirm — Gio colours (description vs variants), Athena lining, Khalid leather type, ALW dimensions. GTIN: none (own brand); fine for Merchant Center with brand + MPN/SKU.

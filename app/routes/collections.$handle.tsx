@@ -1,6 +1,6 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
-import {useLoaderData, useSearchParams} from 'react-router';
+import {redirect, useLoaderData, useSearchParams} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {CollectionHeader} from '~/components/collection/CollectionHeader';
 import {FilterToolbar} from '~/components/collection/FilterToolbar';
@@ -82,8 +82,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {name: 'twitter:description', content: seoDesc},
     {name: 'twitter:image', content: ogImage},
     {name: 'twitter:image:alt', content: seoTitle},
-    {name: 'author', content: 'Reven Leather'},
-    {name: 'publisher', content: 'Reven Leather'},
   ];
 };
 
@@ -133,9 +131,20 @@ const ALL_PRODUCTS_QUERY = `#graphql
   ${PRODUCT_CARD_FRAGMENT}
 ` as const;
 
-export async function loader({params, context}: LoaderFunctionArgs) {
+/** Retired collections and their replacements (old URLs keep their link equity). */
+const RETIRED_COLLECTIONS: Record<string, string> = {
+  // Paid engraving service was replaced by free engraving on approved models.
+  'layanan-kustom': 'gratis-grafir',
+};
+
+export async function loader({params, context, request}: LoaderFunctionArgs) {
   const {handle} = params;
   const {storefront} = context;
+
+  if (handle && RETIRED_COLLECTIONS[handle]) {
+    const {pathname} = new URL(request.url);
+    return redirect(pathname.replace(/[^/]+$/, RETIRED_COLLECTIONS[handle]), 301);
+  }
 
   if (!handle) {
     throw new Response('Collection handle required', {status: 400});

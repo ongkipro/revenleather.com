@@ -24,6 +24,7 @@ import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
+import {getShippingRule} from '~/lib/shipping';
 import {getAttributionAttributes} from '~/lib/analytics';
 import {giftPackingNote} from '~/lib/packing';
 import {ProductCard} from '~/components/product/ProductCard';
@@ -105,8 +106,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {name: 'twitter:title', content: seoTitle},
     {name: 'twitter:description', content: seoDesc},
     {name: 'twitter:image', content: ogImage},
-    {name: 'author', content: 'Reven Leather'},
-    {name: 'publisher', content: 'Reven Leather'},
     ...(ogImage && ogImage.includes('cdn.shopify.com')
       ? [
           {
@@ -136,6 +135,9 @@ const PRODUCT_DETAIL_QUERY = `#graphql
       handle
       vendor
       productType
+      category {
+        name
+      }
       descriptionHtml
       availableForSale
       collections(first: 5) {
@@ -603,15 +605,26 @@ export default function ProductDetailRoute() {
 
   const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
+  const productUrl = `${baseUrl}/products/${product.handle}`;
   const productSchema = generateProductSchema({
     title: product.title.replace(/^Reven\s+/i, ''),
     description: product.seo?.description || undefined,
-    url: `${baseUrl}/products/${product.handle}`,
+    url: productUrl,
     images: images.map((img: any) => img?.url || '').filter(Boolean),
-    sku: selectedVariant.sku || undefined,
-    price: priceAmount,
-    currency: selectedVariant.price.currencyCode || 'USD',
-    availableForSale: selectedVariant.availableForSale,
+    productGroupId: product.id.split('/').pop(),
+    category: product.category?.name || undefined,
+    country: locale?.country || 'US',
+    shipping: getShippingRule(selectedVariant.price.currencyCode),
+    variants: (product.variants?.nodes || []).map((v: any) => ({
+      sku: v.sku,
+      title: v.title,
+      price: parseFloat(v.price.amount),
+      currency: v.price.currencyCode,
+      availableForSale: v.availableForSale,
+      url: `${productUrl}?variant=${v.id.split('/').pop()}`,
+      image: v.image?.url,
+      color: v.selectedOptions?.find((o: any) => /^(colou?r|warna)$/i.test(o.name))?.value,
+    })),
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -856,6 +869,44 @@ export default function ProductDetailRoute() {
                   : undefined
               }
             />
+
+            {/* Product meta: facts already in Shopify, same values as the Product JSON-LD */}
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-neutral-200/60 pt-4 text-xs text-text-secondary">
+              {selectedVariant.sku ? (
+                <>
+                  <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaSku}</dt>
+                  <dd className="text-text-primary" translate="no">{selectedVariant.sku}</dd>
+                </>
+              ) : null}
+              <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaCategory}</dt>
+              <dd>
+                <Link
+                  to={`/collections/${relatedCollection.handle}`}
+                  className="text-text-primary underline underline-offset-4 hover:text-accent-cognac"
+                >
+                  {relatedCollection.title}
+                </Link>
+              </dd>
+              <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaBrand}</dt>
+              <dd className="text-text-primary" translate="no">Reven Leather</dd>
+              <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaAvailability}</dt>
+              <dd className="text-text-primary">
+                {selectedVariant.availableForSale ? ui.metaInStock : ui.metaOutOfStock}
+              </dd>
+              {engravingAllowed ? (
+                <>
+                  <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaEngraving}</dt>
+                  <dd>
+                    <Link
+                      to="/collections/gratis-grafir"
+                      className="text-text-primary underline underline-offset-4 hover:text-accent-cognac"
+                    >
+                      {ui.metaEngravingFree}
+                    </Link>
+                  </dd>
+                </>
+              ) : null}
+            </dl>
           </div>
         </div>
       </div>

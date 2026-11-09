@@ -99,54 +99,122 @@ export function generateBreadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
+export interface ProductSchemaVariant {
+  sku?: string | null;
+  title: string;
+  price: number;
+  currency: string;
+  availableForSale: boolean;
+  url: string;
+  image?: string;
+  color?: string;
+}
+
 export interface ProductSchemaProps {
   title: string;
   description?: string;
   url: string;
   images?: string[];
-  sku?: string;
-  price: number;
-  currency?: string;
-  availableForSale?: boolean;
+  productGroupId: string;
+  category?: string;
+  material?: string;
+  variants: ProductSchemaVariant[];
+  /** ISO 3166 country of the market this page renders (offer shipping/returns). */
+  country: string;
+  /** Market shipping rule: flat rate and the free-shipping minimum, in the offer currency. */
+  shipping?: {rate: number; freeFrom: number};
 }
 
+const BRAND = {'@type': 'Brand', name: 'Reven Leather'} as const;
+
+/**
+ * Merchant-listing Product markup (Google: name, image, offers required; brand, sku,
+ * shipping and return policy recommended). One Product per variant inside a
+ * ProductGroup when the product has several variants. Prices and availability come
+ * from Shopify, the return policy mirrors /policies/refund-policy (30 days).
+ */
 export function generateProductSchema({
   title,
   description,
   url,
   images = [],
-  sku,
-  price,
-  currency = 'USD',
-  availableForSale = true,
+  productGroupId,
+  category,
+  material,
+  variants,
+  country,
+  shipping,
 }: ProductSchemaProps) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
+  const returnPolicy = {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: country,
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 30,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+  };
+  const offerFor = (v: ProductSchemaVariant) => ({
+    '@type': 'Offer',
+    url: v.url,
+    priceCurrency: v.currency,
+    price: v.price.toFixed(2),
+    availability: v.availableForSale ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: {'@type': 'Organization', name: 'Reven Leather'},
+    hasMerchantReturnPolicy: returnPolicy,
+    ...(shipping
+      ? {
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingDestination: {'@type': 'DefinedRegion', addressCountry: country},
+            shippingRate: {
+              '@type': 'MonetaryAmount',
+              value: v.price >= shipping.freeFrom ? 0 : shipping.rate,
+              currency: v.currency,
+            },
+          },
+        }
+      : {}),
+  });
+  const base = {
     name: title,
     description:
       description ||
-      `Handcrafted ${title} fashioned from 100% full-grain cowhide leather with a 1-year master craftsman warranty by Reven Leather.`,
-    image: images.length > 0 ? images : undefined,
-    sku: sku || title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    brand: {
-      '@type': 'Brand',
-      name: 'Reven Leather',
-    },
-    offers: {
-      '@type': 'Offer',
-      url,
-      priceCurrency: currency,
-      price: price.toString(),
-      availability: availableForSale
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/OutOfStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: {
-        '@type': 'Organization',
-        name: 'Reven Leather',
-      },
-    },
+      `Handcrafted ${title} fashioned from 100% full-grain cowhide leather with a 1-year warranty by Reven Leather.`,
+    brand: BRAND,
+    ...(category ? {category} : {}),
+    ...(material ? {material} : {}),
+  };
+
+  if (variants.length <= 1) {
+    const v = variants[0];
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      ...base,
+      image: images.length ? images : undefined,
+      sku: v?.sku || undefined,
+      ...(v?.color ? {color: v.color} : {}),
+      offers: v ? offerFor(v) : undefined,
+    };
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProductGroup',
+    ...base,
+    url,
+    image: images.length ? images : undefined,
+    productGroupID: productGroupId,
+    ...(variants.some((v) => v.color) ? {variesBy: ['https://schema.org/color']} : {}),
+    hasVariant: variants.map((v) => ({
+      '@type': 'Product',
+      name: `${title} - ${v.title}`,
+      sku: v.sku || undefined,
+      image: v.image || images[0],
+      ...(v.color ? {color: v.color} : {}),
+      offers: offerFor(v),
+    })),
   };
 }
 
