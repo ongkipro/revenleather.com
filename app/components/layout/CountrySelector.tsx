@@ -1,6 +1,8 @@
 import React from 'react';
 import {useLocation, useRouteLoaderData} from 'react-router';
 import {getCountryFlag, type LanguageCode} from '~/lib/i18n';
+import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 
 export interface CountrySelectorProps {
   currentCountry?: string;
@@ -19,6 +21,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
   isDark = true,
 }) => {
   const {pathname, search} = useLocation();
+  const ui = useUi();
   const rootData = useRouteLoaderData('root') as
     | {localization?: {country?: {name?: string; currency?: {isoCode?: string}}}}
     | undefined;
@@ -28,7 +31,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
   const tone = isDark ? 'text-neutral-300' : 'text-neutral-700';
   const linkTone = isDark ? 'hover:text-white' : 'hover:text-black';
 
-  const basePath = pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
+  const basePath = (pathname.replace(/^\/ar(?=\/|$)/, '') || '/').replace(/^\/+/, '/');
   const altLanguage =
     currentLanguage === 'ID'
       ? null
@@ -43,7 +46,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
           {getCountryFlag(currentCountry)}
         </span>
         <span className="font-medium tracking-wide">{currency}</span>
-        <span className="sr-only">{`Shopping from ${countryName}, prices in ${currency}`}</span>
+        <span className="sr-only">{fill(ui.marketSr, {country: countryName, currency: currency || ''})}</span>
       </span>
       {altLanguage && (
         <>

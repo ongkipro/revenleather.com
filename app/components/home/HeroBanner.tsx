@@ -72,31 +72,14 @@ export const HeroBanner: React.FC = () => {
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const t = getTranslations(currentLanguage).home.hero;
 
-  const FALLBACK_SPOTLIGHT_PRICES: Record<string, number> = {
-    USD: 170,
-    IDR: 1380000,
-    GBP: 135,
-    EUR: 158,
-    AUD: 260,
-    CAD: 235,
-    SGD: 230,
-    MYR: 750,
-    JPY: 25500,
-    AED: 625,
-    SAR: 638,
-  };
-
   const spotlight = rootData?.spotlightProduct;
   const spotlightPrice = spotlight?.priceRange?.minVariantPrice?.amount;
   const spotlightCurrency =
     spotlight?.priceRange?.minVariantPrice?.currencyCode ||
     rootData?.localization?.country?.currency?.isoCode ||
     'USD';
-  const fallbackPrice =
-    FALLBACK_SPOTLIGHT_PRICES[spotlightCurrency.toUpperCase()] ?? 170;
-  const formattedSpotlightPrice = spotlightPrice
-    ? formatMoney(spotlightPrice, spotlightCurrency)
-    : formatMoney(fallbackPrice, spotlightCurrency);
+  // Price only from Shopify; hide it rather than show a stale hardcoded number.
+  const formattedSpotlightPrice = spotlightPrice ? formatMoney(spotlightPrice, spotlightCurrency) : '';
 
   const togglePlayback = () => {
     if (!shouldLoadVideo) {
@@ -195,7 +178,7 @@ export const HeroBanner: React.FC = () => {
           >
             <Link to="/collections" className="inline-flex items-center justify-center gap-3">
               <span>{t.exploreCta}</span>
-              <ArrowRight className="w-4 h-4 text-[#C29B4A]" />
+              <ArrowRight className="w-4 h-4 text-[#C29B4A] rtl:-scale-x-100" />
             </Link>
           </Button>
         </div>
@@ -234,7 +217,7 @@ export const HeroBanner: React.FC = () => {
               {t.spotlightMaterial}
             </p>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#E5BA82] transform group-hover:translate-x-1 transition-all duration-300 ml-1.5 shrink-0" />
+          <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#E5BA82] transform group-hover:translate-x-1 transition-all duration-300 ml-1.5 shrink-0 rtl:-scale-x-100" />
         </Link>
       </div>
 

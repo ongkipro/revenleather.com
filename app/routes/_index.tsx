@@ -45,7 +45,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       : 'Handcrafted 100% full-grain cowhide leather bags, wallets, backpacks, and accessories by Reven Leather. Backed by an official 1-year craftsman warranty.';
 
   const canonicalUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
-  const ogImage = `${canonicalUrl}/logo.webp`;
+  const ogImage = `${canonicalUrl.replace(/\/ar\/?$/, "")}/logo.webp`;
 
   return [
     {title},

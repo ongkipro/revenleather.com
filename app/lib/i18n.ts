@@ -118,7 +118,7 @@ export function getMarketRedirect(request: Request): Response | null {
   target.port = '';
   if (geo === 'ID') {
     target.hostname = 'revenleather.id';
-    target.pathname = target.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
+    target.pathname = (target.pathname.replace(/^\/ar(?=\/|$)/, '') || '/').replace(/^\/+/, '/');
   } else {
     target.hostname = 'revenleather.com';
   }

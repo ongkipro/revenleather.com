@@ -1024,3 +1024,24 @@
 - **Done when**: preview shows the option on gio-handbag and not on abimana-mini-pouch; forged engraving request on abimana returns 400; a gio-handbag cart line carries `_bonus`, `_grafir_nama=ONGKI`, `_grafir=Gratis` at Rp 490.100 with no extra line; `/collections/gratis-grafir` lists 33 products.
 - **Open (owner)**: Shopify refund policy still contains the template placeholder `[MASUKKAN ALAMAT PENGEMBALIAN]` and contact number `0812830-98098` differs from the WhatsApp CS on page.revenleather.com (`+6285188577674`) and reven.id (`6285852289466`); confirm the canonical numbers and return address.
 
+---
+
+### TASK-57: Independent review fixes (Gemini 4 Argon reviewer, 2026-11-10)
+- **Status**: `[x] Completed (2026-11-10)`
+- **Fixed**:
+  - Cart action trusted client line attributes (forgeable `_grafir`/`_bonus`) and unguarded `JSON.parse`: now id/quantity/variant-GID validated, attributes stripped, 400 on bad payloads; PDP action validates variant GID and quantity; Buy Now only redirects when the add succeeded.
+  - `/en//host` and `/ar//host` could yield protocol-relative paths: leading slashes collapsed in server.ts, i18n redirect, and the language link.
+  - `revenleather.id/ar/*` served duplicate Indonesian pages: now 301 to the path without `/ar`.
+  - Responses vary by `oxygen-buyer-country` (`Vary` header).
+  - Arabic `og:image` / Organization logo pointed at `/ar/logo.webp` (404).
+  - `Button` replaced every loading label with Indonesian "Memproses...".
+  - USD free-shipping threshold could be scaled by another market's rate.
+  - CSP: `*.on.aws` / `*.cloud.run` narrowed to the two Meta gateway hosts from the pixel config.
+  - Search modal: Enter opens full results (and the search signal); predictive search falls back to expanded Indonesian terms; zero-result chips keep `/ar`.
+  - AdSignals: market read through a ref; banner consent replays landing attribution and PageView; attribution cookie keys whitelisted.
+  - A11y/RTL: search modal and gallery lightbox use Radix Content + Title (focus trap), mobile drawer has a title, breadcrumb chevrons and arrows mirror in RTL, search input uses logical spacing, dialog close label localized, error page links to `/ar` for Arabic.
+  - Remaining hardcoded strings, dead `modal` translations, `.debossed-text`, stale fallback price tables, unused imports.
+  - Engraving placeholder no longer shows a period the input strips; Add with engraving enabled and an empty name focuses the field.
+- **Not taken**: extracting a shared post-mutation cart helper (working, tested code; refactor without behavioural gain).
+- **Verified**: typecheck, market-lock test, build; preview: Vary header present, `/en//evil.com` → `/evil.com`, AR og:image root logo, forged `_grafir` attributes dropped, bad JSON / quantity 1000 / non-variant GID → 400.
+

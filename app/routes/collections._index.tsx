@@ -5,6 +5,7 @@ import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight} from 'lucide-react';
 import {TrustStrip} from '~/components/collection/TrustStrip';
 import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {formatMoney} from '~/lib/currency';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
@@ -32,7 +33,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections`;
-  const ogImage = `${baseUrl}/logo.webp`;
+  const ogImage = `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
 
   return [
     {title},
@@ -271,7 +272,7 @@ export default function CollectionsIndexRoute() {
                       N° {archiveNumber}
                     </span>
                     <span className="text-[10px] font-mono tracking-wider text-white/90 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-none uppercase">
-                      {col.count} Items
+                      {fill(ui.itemsCount, {count: String(col.count)})}
                     </span>
                   </div>
 
@@ -288,7 +289,7 @@ export default function CollectionsIndexRoute() {
 
                     {/* Clean Frameless Arrow with Subtle Hover Animation */}
                     <div className="flex items-center text-white/70 group-hover:text-[#E5BA82] transition-colors duration-300 shrink-0 ml-2 mb-1">
-                      <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform duration-300 ease-out" />
+                      <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform duration-300 ease-out rtl:-scale-x-100" />
                     </div>
                   </div>
                 </div>

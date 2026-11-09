@@ -322,7 +322,7 @@ export const Footer: React.FC<FooterProps> = ({
                         }`}
                       >
                         <span className="tracking-wide">{item.label}</span>
-                        <ArrowRight className="w-3 h-3 text-[#C29B4A] opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200 shrink-0" />
+                        <ArrowRight className="w-3 h-3 text-[#C29B4A] opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200 shrink-0 rtl:-scale-x-100" />
                       </Link>
                     </li>
                   ))}
@@ -363,7 +363,7 @@ export const Footer: React.FC<FooterProps> = ({
                         }`}
                       >
                         <span className="tracking-wide">{item.label}</span>
-                        <ArrowRight className="w-3 h-3 text-[#C29B4A] opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200 shrink-0" />
+                        <ArrowRight className="w-3 h-3 text-[#C29B4A] opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200 shrink-0 rtl:-scale-x-100" />
                       </Link>
                     </li>
                   ))}

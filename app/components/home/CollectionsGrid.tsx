@@ -68,7 +68,7 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
 
           {/* Clean Frameless Arrow with Subtle Hover Animation */}
           <div className="flex items-center text-white/70 group-hover:text-[#E5BA82] transition-colors duration-300 shrink-0 ml-2 mb-1">
-            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300 ease-out" />
+            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1.5 transition-transform duration-300 ease-out rtl:-scale-x-100" />
           </div>
         </div>
       </div>

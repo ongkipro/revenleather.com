@@ -15,9 +15,6 @@ export interface StorefrontTranslations {
     laserService: string;
     search: string;
     bag: string;
-    marketSelector: string;
-    currency: string;
-    language: string;
   };
   product: {
     addToBag: string;
@@ -135,16 +132,6 @@ export interface StorefrontTranslations {
     shippingPolicy: string;
     tagline: string;
   };
-  modal: {
-    title: string;
-    subtitle: string;
-    tabMarket: string;
-    tabLanguage: string;
-    searchPlaceholder: string;
-    noResults: string;
-    active: string;
-    poweredBy: string;
-  };
   home: {
     hero: {
       kicker: string;
@@ -242,9 +229,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserService: 'Free Name Engraving',
       search: 'Search artisanal pieces...',
       bag: 'Shopping Bag',
-      marketSelector: 'Market & Currency',
-      currency: 'Currency',
-      language: 'Language',
     },
     product: {
       addToBag: 'Add to Bag',
@@ -265,7 +249,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingSubtitle:
         'Add a name or initials, laser-engraved permanently in our Malang workshop at no extra cost.',
       laserEngravingInputLabel: 'Enter Initials / Name (Max 15 Characters):',
-      laserEngravingPlaceholder: 'E.G. ALEXANDER W.',
+      laserEngravingPlaceholder: 'E.G. ALEXANDER W',
       laserEngravingNote:
         'Uppercase letters, numbers, and spaces. Permanently debossed by CNC laser into the hide.',
       laserEngravingPreview: 'Live monogram preview',
@@ -375,16 +359,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       shippingPolicy: 'Shipping Policy',
       tagline: 'Handcrafted Genuine Leather Goods',
     },
-    modal: {
-      title: 'Localization & Currency',
-      subtitle: 'Select your market, checkout currency, and storefront language.',
-      tabMarket: 'Market & Currency',
-      tabLanguage: 'Storefront Language',
-      searchPlaceholder: 'Search country, code, or currency (e.g. ID, AED, Euro)...',
-      noResults: 'No matching country found.',
-      active: 'Active',
-      poweredBy: 'Powered by Shopify Markets',
-    },
     home: {
       hero: {
         kicker: 'Handcrafted Leathercraft • Est. 2014',
@@ -491,9 +465,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserService: 'Gratis Grafir Nama',
       search: 'Cari karya kulit sapi asli...',
       bag: 'Keranjang Belanja',
-      marketSelector: 'Wilayah & Mata Uang',
-      currency: 'Mata Uang',
-      language: 'Bahasa',
     },
     product: {
       addToBag: 'Tambah ke Keranjang',
@@ -624,16 +595,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       shippingPolicy: 'Kebijakan Pengiriman',
       tagline: 'Karya Kulit Sapi Asli Berkualitas Indonesia',
     },
-    modal: {
-      title: 'Wilayah & Mata Uang Toko',
-      subtitle: 'Sesuaikan pasar belanja, mata uang checkout, dan bahasa antarmuka.',
-      tabMarket: 'Pasar & Mata Uang',
-      tabLanguage: 'Pilihan Bahasa',
-      searchPlaceholder: 'Cari negara, kode, atau mata uang (cth. ID, Rupiah, USD)...',
-      noResults: 'Negara tidak ditemukan.',
-      active: 'Aktif',
-      poweredBy: 'Didukung oleh Shopify Markets',
-    },
     home: {
       hero: {
         kicker: 'Karya Kulit Sapi Asli • Est. 2014',
@@ -740,9 +701,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserService: 'نقش الاسم مجاناً',
       search: 'ابحث عن القطع الجلدية المصنوعة يدوياً...',
       bag: 'حقيبة التسوق',
-      marketSelector: 'السوق والعملة',
-      currency: 'العملة',
-      language: 'اللغة',
     },
     product: {
       addToBag: 'أضف إلى الحقيبة',
@@ -763,7 +721,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingSubtitle:
         'أضف اسمك أو حروفك الأولى، تُنقش بالليزر في ورشتنا في مالانج دون أي تكلفة إضافية.',
       laserEngravingInputLabel: 'أدخل الاسم أو الحروف الأولى (بحد أقصى 15 حرفاً):',
-      laserEngravingPlaceholder: 'مثال: AHMED K.',
+      laserEngravingPlaceholder: 'مثال: AHMED K',
       laserEngravingNote:
         'حروف كبيرة وأرقام ومسافات. حفر دائم بتقنية CNC ليزر داخل مسام الجلد.',
       laserEngravingPreview: 'معاينة النقش',
@@ -872,16 +830,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warrantyPolicy: 'سياسة الضمان والاسترجاع',
       shippingPolicy: 'سياسة الشحن الدولي',
       tagline: 'مصنوعات جلدية أصلية وفاخرة صنعت لتدوم',
-    },
-    modal: {
-      title: 'السوق والعملة',
-      subtitle: 'اختر بلدك، وعملة الدفع، ولغة عرض المتجر المفضلة.',
-      tabMarket: 'السوق والعملة',
-      tabLanguage: 'لغة المتجر',
-      searchPlaceholder: 'ابحث عن الدولة أو الرمز أو العملة (مثال: درهم، ريال، USD)...',
-      noResults: 'لم يتم العثور على الدولة المطلوبة.',
-      active: 'نشط',
-      poweredBy: 'بدعم من Shopify Markets',
     },
     home: {
       hero: {

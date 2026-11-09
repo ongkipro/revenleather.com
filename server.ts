@@ -1,7 +1,7 @@
 import * as serverBuild from 'virtual:react-router/server-build';
 import {createRequestHandler, storefrontRedirect} from '@shopify/hydrogen';
 import {createHydrogenRouterContext} from '~/lib/context';
-import {getMarketRedirect, isDevHost} from '~/lib/i18n';
+import {getMarketRedirect, isDevHost, isIndonesiaHost} from '~/lib/i18n';
 
 /**
  * Export a fetch handler in module format for Oxygen edge runtime.
@@ -16,9 +16,13 @@ export default {
       // Shopify Markets emits /id/... and /en/... subfolders; on this storefront the
       // domain carries those languages, so normalize them. /ar is a real route segment.
       const url = new URL(request.url);
-      const prefix = url.pathname.match(/^\/(id|en)(?=\/|$)/i);
+      // /ar is the Arabic subfolder of revenleather.com only; revenleather.id has no /ar.
+      const prefix =
+        url.pathname.match(/^\/(id|en)(?=\/|$)/i) ||
+        (isIndonesiaHost(url.hostname) ? url.pathname.match(/^\/(ar)(?=\/|$)/i) : null);
       if (prefix) {
-        url.pathname = url.pathname.slice(prefix[0].length) || '/';
+        // Collapse leading slashes so "/en//evil.com" can never become "//evil.com".
+        url.pathname = (url.pathname.slice(prefix[0].length) || '/').replace(/^\/+/, '/');
         if (prefix[1].toLowerCase() === 'id' && !isDevHost(url.hostname)) {
           url.hostname = 'revenleather.id';
         }
@@ -45,6 +49,8 @@ export default {
       });
 
       const response = await handleRequest(request);
+      // HTML and loader data depend on the buyer's country (market, currency, redirect).
+      response.headers.append('Vary', 'oxygen-buyer-country');
 
       if (hydrogenContext.session.isPending) {
         response.headers.set(

@@ -104,7 +104,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     'Official atelier policies, 1-year master craftsman warranty standards, and global terms of service for handcrafted leather goods from Reven Leather.';
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/policies/${handle}`;
-  const ogImage = `${baseUrl}/logo.webp`;
+  const ogImage = `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
 
   return [
     {title},

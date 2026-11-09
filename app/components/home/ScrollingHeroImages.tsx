@@ -379,7 +379,7 @@ export const ScrollingHeroImages: React.FC = () => {
                     className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-mono tracking-[0.2em] uppercase text-white/90 hover:text-[#E5BA82] transition-colors duration-300 group select-none"
                   >
                     <span>{scene.linkText}</span>
-                    <ArrowRight className="w-4 h-4 text-[#C29B4A] group-hover:text-[#E5BA82] transform group-hover:translate-x-1.5 transition-all duration-300 ease-out" />
+                    <ArrowRight className="w-4 h-4 text-[#C29B4A] group-hover:text-[#E5BA82] transform group-hover:translate-x-1.5 transition-all duration-300 ease-out rtl:-scale-x-100" />
                   </Link>
                 </div>
               </div>

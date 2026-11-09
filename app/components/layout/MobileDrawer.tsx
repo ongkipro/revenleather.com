@@ -8,6 +8,7 @@ import {
   User,
 } from 'lucide-react';
 import {ACCOUNT_URL} from '~/lib/domain';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {Drawer, DrawerContent} from '~/components/ui/Drawer';
 import {CountrySelector} from './CountrySelector';
 import {getTranslations} from '~/lib/translations';
@@ -115,6 +116,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
         side="full"
         className={`w-full h-[100dvh] flex flex-col select-none border-none outline-none ${theme.bg}`}
       >
+        <DialogPrimitive.Title className="sr-only">{ui.openMenu}</DialogPrimitive.Title>
         {/* 1. Header */}
         <div className="relative flex items-center justify-between px-6 pt-5 pb-3 sticky top-0 z-20 shrink-0 select-none">
           <div className="w-9 h-9" aria-hidden="true" />
@@ -258,7 +260,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
                   <span className="text-2xl sm:text-3xl font-serif font-normal tracking-tight group-hover:translate-x-1.5 transition-transform">
                     {col.title}
                   </span>
-                  <ArrowRight className="w-5 h-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-[#C29B4A]" />
+                  <ArrowRight className="w-5 h-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-[#C29B4A] rtl:-scale-x-100" />
                 </Link>
               ))}
             </div>

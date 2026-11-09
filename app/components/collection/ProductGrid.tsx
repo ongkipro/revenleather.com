@@ -1,4 +1,5 @@
 import {useUi} from '~/lib/ui-strings';
+import {fill} from '~/lib/translations';
 import React from 'react';
 import {ProductCard} from '~/components/product/ProductCard';
 import {ArrowDown, Loader2} from 'lucide-react';
@@ -42,7 +43,7 @@ export function ProductGrid({
           {displayTotal > products.length && (
             <div className="mb-3.5 flex flex-col items-center">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#686159]">
-                Showing {products.length} of {displayTotal} creations
+                {fill(ui.showingOf, {visible: String(products.length), total: String(displayTotal)})}
               </span>
               {/* Minimalist parchment progress bar without border */}
               <div className="w-36 h-0.5 bg-[#E8E2D8] mt-2 overflow-hidden">
@@ -81,7 +82,7 @@ export function ProductGrid({
         <div className="mt-14 sm:mt-18 flex flex-col items-center justify-center text-center select-none">
           <div className="w-1.5 h-1.5 rotate-45 bg-[#C29B4A]/60 mb-2.5" />
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#686159]">
-            All {displayTotal} creations presented
+            {fill(ui.allShown, {count: String(displayTotal)})}
           </p>
         </div>
       )}

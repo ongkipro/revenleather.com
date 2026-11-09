@@ -55,7 +55,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
         : 'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.');
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/pages/${handle}`;
-  const ogImage = `${baseUrl}/logo.webp`;
+  const ogImage = `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
 
   return [
     {title},

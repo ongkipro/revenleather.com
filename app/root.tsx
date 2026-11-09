@@ -464,7 +464,7 @@ export function ErrorBoundary() {
       {/* Never render raw error messages to shoppers; they are logged above. */}
       <p className="text-text-secondary max-w-md mb-8 leading-relaxed text-sm">{ui.notFoundBody}</p>
       <a
-        href="/"
+        href={lang === 'AR' ? '/ar' : '/'}
         className="inline-flex items-center justify-center px-6 py-3 rounded-none font-mono uppercase tracking-widest text-xs bg-accent-cognac text-white font-medium hover:bg-[#783915] transition-colors shadow-xs"
       >
         {ui.returnHome}

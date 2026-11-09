@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {FileText, Check, ChevronDown} from 'lucide-react';
-import {useStorefrontTranslations, fill} from '~/lib/translations';
+import {useStorefrontTranslations} from '~/lib/translations';
 
 interface OrderNotesProps {
   initialNote?: string;

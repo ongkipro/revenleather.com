@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {ZoomIn, ChevronLeft, ChevronRight, ChevronUp, X} from 'lucide-react';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {Dialog, DialogPortal, DialogOverlay, DialogClose} from '~/components/ui/Dialog';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {useUi} from '~/lib/ui-strings';
@@ -330,7 +331,11 @@ export function ProductGallery({
       <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
         <DialogPortal>
           <DialogOverlay className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
-            <div className="relative max-w-4xl w-full max-h-[92vh] flex flex-col items-center justify-center">
+            <DialogPrimitive.Content
+              aria-describedby={undefined}
+              className="relative max-w-4xl w-full max-h-[92vh] flex flex-col items-center justify-center outline-none"
+            >
+              <DialogPrimitive.Title className="sr-only">{ui.gallery}</DialogPrimitive.Title>
               {/* Close Button */}
               <DialogClose asChild>
                 <button
@@ -391,7 +396,7 @@ export function ProductGallery({
                   {zoomIndex + 1} / {displayImages.length}
                 </span>
               </div>
-            </div>
+            </DialogPrimitive.Content>
           </DialogOverlay>
         </DialogPortal>
       </Dialog>

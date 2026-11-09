@@ -9,6 +9,7 @@ import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {expandSearchQuery} from '~/lib/search-terms';
 import {useUi} from '~/lib/ui-strings';
+import {localizePath} from '~/components/ui/LocaleLink';
 import {fill} from '~/lib/translations';
 import {getBaseUrl} from '~/lib/domain';
 import type {ProductCardFragment} from 'storefrontapi.generated';
@@ -161,18 +162,18 @@ export default function SearchRoute() {
           </h1>
 
           <Form method="get" className="relative flex items-center">
-            <Search className="w-5 h-5 text-accent-cognac absolute left-4 pointer-events-none" />
+            <Search className="w-5 h-5 text-accent-cognac absolute start-4 pointer-events-none" />
             <input
               type="text"
               name="q"
               defaultValue={searchTerm}
               placeholder={ui.searchPlaceholder}
               aria-label={ui.searchLabel}
-              className="w-full bg-[#FAF8F5] border border-[#DCD5C8] rounded-none pl-12 pr-28 py-3.5 text-xs font-mono text-[#1A1614] focus:outline-none focus:border-[#8F4820] shadow-2xs transition-colors"
+              className="w-full bg-[#FAF8F5] border border-[#DCD5C8] rounded-none ps-12 pe-28 py-3.5 text-xs font-mono text-[#1A1614] focus:outline-none focus:border-[#8F4820] shadow-2xs transition-colors"
             />
             <button
               type="submit"
-              className="absolute right-2 px-5 py-2 rounded-none bg-[#1A1614] text-[#FAF8F5] hover:bg-[#8F4820] font-mono uppercase tracking-[0.2em] text-xs transition-colors duration-300 cursor-pointer active:scale-[0.98]"
+              className="absolute end-2 px-5 py-2 rounded-none bg-[#1A1614] text-[#FAF8F5] hover:bg-[#8F4820] font-mono uppercase tracking-[0.2em] text-xs transition-colors duration-300 cursor-pointer active:scale-[0.98]"
             >
               {ui.searchButton}
             </button>
@@ -201,7 +202,7 @@ export default function SearchRoute() {
           <ZeroSearchResult
             query={searchTerm}
             onSelectSuggestion={(kw) => {
-              window.location.href = `/search?q=${encodeURIComponent(kw)}`;
+              window.location.href = localizePath(`/search?q=${encodeURIComponent(kw)}`, window.location.pathname);
             }}
           />
         )}

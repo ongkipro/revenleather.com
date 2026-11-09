@@ -61,7 +61,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections/${data.handle}`;
-  const ogImage = data.collection?.image?.url || `${baseUrl}/logo.webp`;
+  const ogImage = data.collection?.image?.url || `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
 
   return [
     {title: seoTitle},

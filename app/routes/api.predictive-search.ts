@@ -1,3 +1,4 @@
+import {expandSearchQuery} from '~/lib/search-terms';
 import type {LoaderFunctionArgs} from 'react-router';
 
 const PREDICTIVE_SEARCH_QUERY = `#graphql
@@ -66,11 +67,12 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     let collections = data?.predictiveSearch?.collections || [];
 
     // Fallback to EN catalog index if non-EN language returned 0 products (e.g. Arabic market)
-    if (rawProducts.length === 0 && language !== 'EN') {
+    if (rawProducts.length === 0 && (language !== 'EN' || expandSearchQuery(q) !== q)) {
       try {
         const fallbackData = await storefront.query(PREDICTIVE_SEARCH_QUERY, {
           variables: {
-            query: q,
+            // Indonesian terms ("dompet") also try the catalog's English vocabulary.
+            query: expandSearchQuery(q),
             limit,
             country,
             language: 'EN',

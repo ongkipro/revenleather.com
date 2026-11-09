@@ -46,7 +46,7 @@ export function Breadcrumb({items, className}: BreadcrumbProps) {
           <React.Fragment key={`${item.label}-${index}`}>
             {/* Elegant Champagne Gold Chevron Separator */}
             <ChevronRight
-              className="w-3 h-3 text-[#C29B4A]/80 shrink-0 pointer-events-none select-none"
+              className="w-3 h-3 text-[#C29B4A]/80 shrink-0 pointer-events-none select-none rtl:rotate-180"
               strokeWidth={1.75}
               aria-hidden="true"
             />

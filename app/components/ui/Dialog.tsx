@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {X} from 'lucide-react';
 import {clsx} from 'clsx';
 import {twMerge} from 'tailwind-merge';
+import {useUi} from '~/lib/ui-strings';
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
@@ -29,7 +30,9 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 export const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({className, children, ...props}, ref) => (
+>(({className, children, ...props}, ref) => {
+  const closeLabel = useUi().close;
+  return (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -43,13 +46,14 @@ export const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-none p-1.5 text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-colors outline-none cursor-pointer">
+      <DialogPrimitive.Close className="absolute end-4 top-4 rounded-none p-1.5 text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-colors outline-none cursor-pointer">
         <X className="h-5 w-5" />
-        <span className="sr-only">Tutup</span>
+        <span className="sr-only">{closeLabel}</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>
-));
+);
+});
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 export const DialogHeader = ({

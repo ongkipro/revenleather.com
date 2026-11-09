@@ -27,6 +27,7 @@ const CLICK_PARAMS = [
 ] as const;
 
 const ATTRIBUTION_COOKIE = '_rl_attr';
+const ATTRIBUTION_KEYS = new Set<string>([...CLICK_PARAMS, 'landing_page', 'landed_at']);
 const ATTRIBUTION_DAYS = 90;
 const MAX_VALUE_LENGTH = 255;
 
@@ -98,7 +99,7 @@ export function getAttributionAttributes(request: Request): Array<{key: string; 
     try {
       const parsed = JSON.parse(raw) as Record<string, unknown>;
       for (const [key, value] of Object.entries(parsed)) {
-        if (typeof value === 'string' && /^[a-z_]{2,20}$/.test(key) && value) {
+        if (typeof value === 'string' && ATTRIBUTION_KEYS.has(key) && value) {
           attrs.push({key: `_${key}`, value: value.slice(0, MAX_VALUE_LENGTH)});
         }
       }

@@ -71,7 +71,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const ogImage =
     product.featuredImage?.url ||
     product.images?.nodes?.[0]?.url ||
-    `${baseUrl}/logo.webp`;
+    `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
   const minPrice = product.priceRange?.minVariantPrice?.amount;
   const currencyCode =
     product.priceRange?.minVariantPrice?.currencyCode || 'USD';
@@ -282,6 +282,9 @@ export async function action({request, context}: ActionFunctionArgs) {
   const merchandiseId = formData.get('merchandiseId') as string;
   const quantity = parseInt((formData.get('quantity') as string) || '1', 10);
   const engravingName = formData.get('engravingName') as string;
+  if (!/^gid:\/\/shopify\/ProductVariant\/\d+$/.test(merchandiseId || '') || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+    return Response.json({cart: null, success: false, userErrors: [{message: 'Invalid item'}]}, {status: 400});
+  }
 
   const engraving = engravingName?.trim().toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 15) || '';
 
@@ -358,7 +361,7 @@ export async function action({request, context}: ActionFunctionArgs) {
     ? result.cart
     : await cart.get({cartId: result.cart.id});
 
-  if (intent === 'buy_now') {
+  if (intent === 'buy_now' && !result.userErrors?.length) {
     const checkoutUrl = formatCheckoutUrl(result.cart.checkoutUrl);
     return Response.json(
       {
@@ -559,6 +562,10 @@ export default function ProductDetailRoute() {
 
   const handleAddToCart = () => {
     if (!isAvailable || !selectedVariant.id) return;
+    if (engravingEnabled && !engravedName.trim()) {
+      document.getElementById('engraving-name')?.focus();
+      return;
+    }
 
     fetcher.submit(
       {
@@ -573,6 +580,10 @@ export default function ProductDetailRoute() {
 
   const handleBuyNow = () => {
     if (!isAvailable || !selectedVariant.id) return;
+    if (engravingEnabled && !engravedName.trim()) {
+      document.getElementById('engraving-name')?.focus();
+      return;
+    }
 
     fetcher.submit(
       {
@@ -787,7 +798,7 @@ export default function ProductDetailRoute() {
                           : 'Buy Now'
                       : t.product.soldOut}
                 </span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 rtl:-scale-x-100" />
               </Button>
 
               {showAddedFeedback && (
@@ -821,7 +832,7 @@ export default function ProductDetailRoute() {
                     }}
                     className="text-[11px] font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac underline underline-offset-4 cursor-pointer font-medium"
                   >
-                    {t.cart.bagTitle} ({fetcher.data?.cart?.totalQuantity || quantity}) →
+                    {t.cart.bagTitle} ({fetcher.data?.cart?.totalQuantity || quantity}) <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
                   </button>
                 </div>
               )}

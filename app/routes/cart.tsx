@@ -91,6 +91,18 @@ export async function loader({context}: LoaderFunctionArgs) {
   };
 }
 
+const VARIANT_GID = /^gid:\/\/shopify\/ProductVariant\/\d+$/;
+
+function parseJsonArray<T>(raw: FormDataEntryValue | null): T[] | null {
+  if (typeof raw !== 'string' || !raw) return null;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function action({request, context}: ActionFunctionArgs) {
   const {cart, storefront} = context;
   const formData = await request.formData();
@@ -100,10 +112,20 @@ export async function action({request, context}: ActionFunctionArgs) {
 
   switch (actionType) {
     case 'LinesAdd': {
-      const linesJson = formData.get('lines') as string;
-      const lines: Array<{merchandiseId: string; quantity: number; attributes?: Array<{key: string; value: string}>}> =
-        linesJson ? JSON.parse(linesJson) : [];
-      // Quick-add paths (drawer, recommendations) get the same packing note as the PDP.
+      // Never trust client line attributes: engraving is only added on the PDP action
+      // (metafield-checked), and the gift note is derived server-side here.
+      const rawLines = parseJsonArray<{merchandiseId?: unknown; quantity?: unknown}>(formData.get('lines'));
+      const lines = (rawLines || []).filter(
+        (l): l is {merchandiseId: string; quantity: number} =>
+          typeof l.merchandiseId === 'string' &&
+          VARIANT_GID.test(l.merchandiseId) &&
+          Number.isInteger(l.quantity) &&
+          (l.quantity as number) >= 1 &&
+          (l.quantity as number) <= 99,
+      );
+      if (!rawLines || !lines.length || lines.length !== rawLines.length) {
+        return Response.json({error: 'Invalid lines payload'}, {status: 400});
+      }
       const {nodes} = await storefront.query(GIFT_LOOKUP_QUERY, {
         variables: {ids: lines.map((l) => l.merchandiseId)},
         cache: storefront.CacheShort(),
@@ -116,32 +138,41 @@ export async function action({request, context}: ActionFunctionArgs) {
       result = await cart.addLines(
         lines.map((l) => {
           const note = giftById.get(l.merchandiseId);
-          const attributes = [...(l.attributes || []), ...(note ? [{key: '_bonus', value: note}] : [])];
-          return {merchandiseId: l.merchandiseId, quantity: l.quantity, attributes};
+          return {merchandiseId: l.merchandiseId, quantity: l.quantity, attributes: note ? [{key: '_bonus', value: note}] : []};
         }),
       );
       break;
     }
     case 'LinesUpdate': {
-      const linesJson = formData.get('lines') as string;
-      const lines = linesJson ? JSON.parse(linesJson) : [];
-      result = await cart.updateLines(lines);
+      // Only id + quantity: line attributes (engraving, gift) stay as the server set them.
+      const rawLines = parseJsonArray<{id?: unknown; quantity?: unknown}>(formData.get('lines'));
+      const lines = (rawLines || []).filter(
+        (l): l is {id: string; quantity: number} =>
+          typeof l.id === 'string' && Number.isInteger(l.quantity) && (l.quantity as number) >= 0 && (l.quantity as number) <= 99,
+      );
+      if (!rawLines || !lines.length || lines.length !== rawLines.length) {
+        return Response.json({error: 'Invalid lines payload'}, {status: 400});
+      }
+      result = await cart.updateLines(lines.map((l) => ({id: l.id, quantity: l.quantity})));
       break;
     }
     case 'LinesRemove': {
-      const lineIdsJson = formData.get('lineIds') as string;
-      const lineIds = lineIdsJson ? JSON.parse(lineIdsJson) : [];
+      const lineIds = (parseJsonArray<unknown>(formData.get('lineIds')) || []).filter(
+        (id): id is string => typeof id === 'string',
+      );
+      if (!lineIds.length) return Response.json({error: 'Invalid lineIds payload'}, {status: 400});
       result = await cart.removeLines(lineIds);
       break;
     }
     case 'UpdateNote': {
-      const note = (formData.get('note') as string) || '';
+      const note = String(formData.get('note') || '').slice(0, 500);
       result = await cart.updateNote(note);
       break;
     }
     case 'UpdateDiscount': {
-      const discountCodesJson = formData.get('discountCodes') as string;
-      const discountCodes = discountCodesJson ? JSON.parse(discountCodesJson) : [];
+      const discountCodes = (parseJsonArray<unknown>(formData.get('discountCodes')) || []).filter(
+        (c): c is string => typeof c === 'string' && c.length <= 64,
+      );
       result = await cart.updateDiscountCodes(discountCodes);
       break;
     }

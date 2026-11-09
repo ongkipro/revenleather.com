@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {useNavigate, useLocation, useRouteLoaderData} from 'react-router';
 import {Link, localizePath} from '~/components/ui/LocaleLink';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 import {Search, X, ArrowRight, Loader2, ShieldCheck, ArrowUpRight} from 'lucide-react';
@@ -178,10 +179,12 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogPortal>
         <DialogOverlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex flex-col justify-start items-center">
-          <div
+          <DialogPrimitive.Content
+            aria-describedby={undefined}
             onClick={(e) => e.stopPropagation()}
-            className={`w-full h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col transition-all duration-300 animate-in slide-in-from-top-3 fade-in select-none ${theme.sheetBg}`}
+            className={`w-full h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col transition-all duration-300 animate-in slide-in-from-top-3 fade-in select-none outline-none ${theme.sheetBg}`}
           >
+            <DialogPrimitive.Title className="sr-only">{ui.searchLabel}</DialogPrimitive.Title>
             <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-4 sm:pb-8 flex flex-col h-full sm:max-h-[92vh]">
               {/* 1. Header Search Input Bar */}
               <div className="relative flex items-center pb-3.5 sm:pb-5 border-b border-white/[0.08]">
@@ -193,6 +196,13 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    // Enter opens the full results page (and its search_viewed signal).
+                    if (e.key === 'Enter' && query.trim()) {
+                      handleSelectLink(`/search?q=${encodeURIComponent(query.trim())}`);
+                    }
+                  }}
+                  enterKeyHint="search"
                   placeholder={ui.searchPlaceholder}
                   aria-label={ui.searchLabel}
                   className={`w-full bg-transparent text-base sm:text-xl md:text-2xl font-serif sm:font-normal focus:outline-none ${theme.inputColor}`}
@@ -343,7 +353,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none text-xs font-mono uppercase tracking-wider bg-white/[0.04] border border-white/[0.08] hover:border-[#C29B4A]/50 text-neutral-300 hover:text-white transition-all active:scale-95 duration-150 cursor-pointer"
                               >
                                 <span>{col.title}</span>
-                                <ArrowRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5" />
+                                <ArrowRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 rtl:-scale-x-100" />
                               </button>
                             ))}
                           </div>
@@ -410,7 +420,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                                     </span>
                                   </div>
 
-                                  <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" />
+                                  <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0 rtl:-scale-x-100" />
                                 </button>
                               );
                             })}
@@ -448,7 +458,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                 </span>
               </div>
             </div>
-          </div>
+          </DialogPrimitive.Content>
         </DialogOverlay>
       </DialogPortal>
     </Dialog>

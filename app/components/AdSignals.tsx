@@ -30,6 +30,9 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
   const {subscribe, register} = useAnalytics();
   const {ready} = register('Reven_Ad_Signals');
   const subscribed = useRef(false);
+  // Subscriptions are registered once; read the current market through a ref.
+  const countryRef = useRef(country);
+  countryRef.current = country;
 
   useEffect(() => {
     if (subscribed.current) return;
@@ -74,8 +77,8 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
           value,
           items: [
             {
-              id: googleItemId(country, product.id, product.variantId),
-              item_id: googleItemId(country, product.id, product.variantId),
+              id: googleItemId(countryRef.current, product.id, product.variantId),
+              item_id: googleItemId(countryRef.current, product.id, product.variantId),
               item_name: product.title,
               item_variant: product.variantTitle,
               price: value,
@@ -122,8 +125,8 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
       if (google()) {
         const items = [
           {
-            id: googleItemId(country, merchandise.product?.id, merchandise.id),
-            item_id: googleItemId(country, merchandise.product?.id, merchandise.id),
+            id: googleItemId(countryRef.current, merchandise.product?.id, merchandise.id),
+            item_id: googleItemId(countryRef.current, merchandise.product?.id, merchandise.id),
             item_name: merchandise.product?.title,
             item_variant: merchandise.title,
             price,
@@ -135,8 +138,18 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
       }
     });
 
+    // Banner consent arrives after the first page_viewed; capture the landing click IDs
+    // and send the PageView the bus could not deliver.
+    const onConsent = () => {
+      if (!marketingAllowed()) return;
+      captureAttribution();
+      if (meta()) fbq('track', 'PageView');
+    };
+    // Page-lifetime listener, registered once like the subscriptions above.
+    document.addEventListener('visitorConsentCollected', onConsent);
+
     ready();
-  }, [subscribe, ready, metaPixelId, googleTagIds, googleAdsLabels, country]);
+  }, [subscribe, ready, metaPixelId, googleTagIds, googleAdsLabels]);
 
   return null;
 }

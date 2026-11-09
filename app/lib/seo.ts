@@ -37,7 +37,7 @@ export function generateOrganizationSchema(
     '@type': 'Organization',
     name: 'Reven Leather',
     url: baseUrl,
-    logo: `${baseUrl}/logo.webp`,
+    logo: `${baseUrl.replace(/\/ar$/, "")}/logo.webp`,
     description,
     address: {
       '@type': 'PostalAddress',

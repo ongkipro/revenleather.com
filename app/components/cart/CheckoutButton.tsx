@@ -2,7 +2,7 @@ import React from 'react';
 import {ArrowRight, ShieldCheck, Lock} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 import {formatCheckoutUrl} from '~/lib/domain';
-import {useStorefrontTranslations, fill} from '~/lib/translations';
+import {useStorefrontTranslations} from '~/lib/translations';
 
 interface CheckoutButtonProps {
   checkoutUrl?: string;

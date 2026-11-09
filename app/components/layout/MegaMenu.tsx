@@ -6,6 +6,7 @@ import {formatMoney} from '~/lib/currency';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
+import {useUi} from '~/lib/ui-strings';
 
 export interface MegaMenuProps {
   isOpen: boolean;
@@ -24,24 +25,11 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
   const t = getTranslations(currentLanguage);
+  const ui = useUi();
   const localizedCollections = (rootData?.collections || []) as Array<{
     handle: string;
     title: string;
   }>;
-
-  const FALLBACK_SPOTLIGHT_PRICES: Record<string, number> = {
-    USD: 170,
-    IDR: 1380000,
-    GBP: 135,
-    EUR: 158,
-    AUD: 260,
-    CAD: 235,
-    SGD: 230,
-    MYR: 750,
-    JPY: 25500,
-    AED: 625,
-    SAR: 638,
-  };
 
   const spotlight = rootData?.spotlightProduct;
   const spotlightPrice = spotlight?.priceRange?.minVariantPrice?.amount;
@@ -49,11 +37,8 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
     spotlight?.priceRange?.minVariantPrice?.currencyCode ||
     rootData?.localization?.country?.currency?.isoCode ||
     'USD';
-  const fallbackPrice =
-    FALLBACK_SPOTLIGHT_PRICES[spotlightCurrency.toUpperCase()] ?? 170;
-  const formattedSpotlightPrice = spotlightPrice
-    ? formatMoney(spotlightPrice, spotlightCurrency)
-    : formatMoney(fallbackPrice, spotlightCurrency);
+  // Price only from Shopify; hide it rather than show a stale hardcoded number.
+  const formattedSpotlightPrice = spotlightPrice ? formatMoney(spotlightPrice, spotlightCurrency) : '';
   const shippingThreshold = useMilestoneThresholds(spotlightCurrency).tier2Shipping;
   const formattedShippingThreshold = formatMoney(shippingThreshold, spotlightCurrency);
 
@@ -150,12 +135,12 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             <span
               className={`text-[11px] font-mono uppercase tracking-[0.28em] font-medium block mb-1 ${theme.headerText}`}
             >
-              Catalogue Archive Series
+              {ui.megaKicker}
             </span>
             <h3
               className={`font-serif text-2xl sm:text-3xl font-normal tracking-tight ${theme.titleText}`}
             >
-              Handcrafted Full-Grain Leather Goods
+              {ui.megaTitle}
             </h3>
           </div>
           <Link
@@ -164,7 +149,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
             className={`inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase font-semibold transition-all group ${theme.allLink}`}
           >
             <span>{currentLanguage === 'ID' ? 'Lihat Semua Produk' : currentLanguage === 'AR' ? 'عرض جميع المنتجات' : 'View All Products'}</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform rtl:-scale-x-100" />
           </Link>
         </div>
 

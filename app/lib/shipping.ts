@@ -13,7 +13,9 @@ export function getMilestoneThresholds(
   currencyCode: string = 'USD',
   usdRate: number = 1,
 ): MilestoneThresholds {
-  if (currencyCode.toUpperCase() === 'IDR') return {tier2Shipping: 1300000};
+  const code = currencyCode.toUpperCase();
+  if (code === 'IDR') return {tier2Shipping: 1300000};
+  if (code === 'USD') return {tier2Shipping: 85};
   const rate = usdRate > 0 ? usdRate : 1;
   // Round up to a whole unit so the storefront never promises free shipping below the
   // amount checkout converts to.

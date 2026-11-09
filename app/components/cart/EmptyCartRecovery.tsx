@@ -3,7 +3,7 @@ import {Plus} from 'lucide-react';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {Button} from '~/components/ui/Button';
 import {formatMoney} from '~/lib/currency';
-import {useStorefrontTranslations, fill} from '~/lib/translations';
+import {useStorefrontTranslations} from '~/lib/translations';
 
 interface QuickAddItem {
   title: string;
@@ -20,72 +20,6 @@ interface EmptyCartRecoveryProps {
   currencyCode?: string;
   recommendedProducts?: any[];
 }
-
-const CURATED_ACCESSORIES: QuickAddItem[] = [
-  {
-    title: 'Saka Card Holder',
-    category: 'Leather Card Wallet',
-    price: 36,
-    handle: 'saka-card-holder',
-    variantId: 'gid://shopify/ProductVariant/47810912616502',
-  },
-  {
-    title: 'Batara ID Card Holder',
-    category: 'Full-Grain ID Holder',
-    price: 38,
-    handle: 'batara-id-card',
-    variantId: 'gid://shopify/ProductVariant/47810898722870',
-  },
-  {
-    title: 'Premium Leather Balm Care',
-    category: 'Beeswax Conditioning Care',
-    price: 32,
-    handle: 'leather-balm',
-    variantId: 'gid://shopify/ProductVariant/47810914648118',
-  },
-];
-
-const FALLBACK_CURATED_PRICES: Record<string, Record<string, number>> = {
-  'saka-card-holder': {
-    USD: 36,
-    IDR: 170100,
-    GBP: 29,
-    EUR: 33,
-    AUD: 55,
-    CAD: 50,
-    SGD: 49,
-    MYR: 160,
-    JPY: 5400,
-    AED: 132,
-    SAR: 135,
-  },
-  'batara-id-card': {
-    USD: 38,
-    IDR: 190100,
-    GBP: 30,
-    EUR: 35,
-    AUD: 58,
-    CAD: 52,
-    SGD: 51,
-    MYR: 168,
-    JPY: 5700,
-    AED: 140,
-    SAR: 143,
-  },
-  'leather-balm': {
-    USD: 32,
-    IDR: 140100,
-    GBP: 26,
-    EUR: 30,
-    AUD: 49,
-    CAD: 44,
-    SGD: 43,
-    MYR: 142,
-    JPY: 4800,
-    AED: 118,
-    SAR: 120,
-  },
-};
 
 export function EmptyCartRecovery({
   onQuickAdd,
@@ -105,14 +39,8 @@ export function EmptyCartRecovery({
         variantId: p.variants?.nodes?.[0]?.id || '',
       }));
     }
-    return CURATED_ACCESSORIES.map((item) => ({
-      ...item,
-      price:
-        FALLBACK_CURATED_PRICES[item.handle]?.[currencyCode.toUpperCase()] ??
-        FALLBACK_CURATED_PRICES[item.handle]?.USD ??
-        item.price,
-    }));
-  }, [recommendedProducts, currencyCode]);
+    return [];
+  }, [recommendedProducts]);
 
   return (
     <div className="py-6 px-2 text-center">

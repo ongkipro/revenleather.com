@@ -72,10 +72,6 @@
 }
 
 /* Debossed text effect for Laser Engraving simulation */
-.debossed-text {
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4), 0 -1px 1px rgba(0, 0, 0, 0.6);
-  color: rgba(35, 22, 16, 0.85);
-}
 
 /* Smooth spring transition utility */
 .transition-spring {

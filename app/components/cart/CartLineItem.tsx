@@ -3,7 +3,7 @@ import {Minus, Plus, Trash2} from 'lucide-react';
 import {formatMoney} from '~/lib/currency';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
-import {useStorefrontTranslations, fill} from '~/lib/translations';
+import {useStorefrontTranslations} from '~/lib/translations';
 
 type CartLine = NonNullable<CartApiQueryFragment['lines']>['nodes'][number];
 
