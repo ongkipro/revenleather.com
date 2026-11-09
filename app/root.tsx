@@ -169,8 +169,12 @@ export async function loader({request, context}: {request: Request; context: any
 
   const baseUsd = baseUsdData?.product?.priceRange?.minVariantPrice;
   const localRef = localizationData?.spotlightProduct?.priceRange?.minVariantPrice;
+  // USD markets need no conversion (the US price list markup must not scale the threshold).
   const usdRate =
-    baseUsd?.currencyCode === 'USD' && localRef && Number(baseUsd.amount) > 0
+    localRef?.currencyCode !== 'USD' &&
+    baseUsd?.currencyCode === 'USD' &&
+    localRef &&
+    Number(baseUsd.amount) > 0
       ? Number(localRef.amount) / Number(baseUsd.amount)
       : 1;
 

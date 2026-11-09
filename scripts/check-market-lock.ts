@@ -2,6 +2,7 @@
 // Locks the market-routing contract in app/lib/i18n.ts against Shopify Markets.
 import assert from 'node:assert/strict';
 import {getLocaleFromRequest, getMarketRedirect} from '../app/lib/i18n.ts';
+import {getMilestoneThresholds} from '../app/lib/shipping.ts';
 
 const BROWSER = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/130 Safari/537.36';
 const GOOGLEBOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
@@ -43,5 +44,10 @@ assert.equal(redirect('https://revenleather.com/', 'ID', GOOGLEBOT), null);
 assert.equal(redirect('https://revenleather.com/', 'ID', BROWSER, 'application/json'), null);
 assert.equal(redirect('https://revenleather.com/'), null, 'no geo header -> no redirect');
 assert.equal(redirect('http://localhost:3000/', 'ID'), null);
+
+// Thresholds mirror Shopify freeDeliveryMinimumValue (Rp 1.300.000 / USD 85), rounded up.
+assert.deepEqual(getMilestoneThresholds('IDR', 1), {tier1Gift: 750000, tier2Shipping: 1300000});
+assert.deepEqual(getMilestoneThresholds('USD', 1), {tier1Gift: 50, tier2Shipping: 85});
+assert.equal(getMilestoneThresholds('MYR', 4.14).tier2Shipping, 352);
 
 console.log('market lock: all checks passed');
