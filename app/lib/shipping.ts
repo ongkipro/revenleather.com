@@ -6,8 +6,10 @@ export interface MilestoneThresholds {
  * Mirrors the Shopify market shipping rules (`freeDeliveryMinimumValue`, PRICING.md):
  * Indonesia frees shipping at Rp 1.300.000, every other market at USD 85 in the
  * market's base currency. Non-USD presentment currencies are converted with the
- * market's own rate (`usdRate` = local price / USD price of the same variant), so the
- * bar unlocks at the same cart value as checkout.
+ * market's rate (`usdRate` = local price of a reference product / its USD price in the same
+ * market's price list). The rate carries Shopify's price rounding, so it is an estimate;
+ * the threshold is rounded up and checkout (verified 2026-11-10) already frees shipping at
+ * or slightly below the converted USD 85, so the banner never promises more than checkout.
  */
 export function getMilestoneThresholds(
   currencyCode: string = 'USD',
@@ -32,4 +34,17 @@ export function getShippingRule(currencyCode: string = 'USD') {
   if (code === 'IDR') return {rate: 20000, freeFrom: 1300000};
   if (code === 'USD') return {rate: 1.99, freeFrom: 85};
   return undefined;
+}
+
+/** Markets priced at reven.id IDR x 2 instead of x 3 (PRICING.md, owner 2026-11-10). */
+export const HALF_MARKUP_COUNTRIES = new Set(['MY', 'SG']);
+
+/**
+ * USD fixed price of a variant in the Southeast Asia price list, from its Indonesian IDR
+ * price: floor(IDR x 2 / 18.000) + 0.99. Same formula as the Admin price list (PRICING.md),
+ * so `local price / seaUsdPrice(idr)` estimates Shopify's MYR/SGD conversion. Keep the
+ * reference product's variants at one price, and re-sync the price list after IDR changes.
+ */
+export function seaUsdPrice(idr: number): number {
+  return Math.floor((idr * 2) / 18000) + 0.99;
 }

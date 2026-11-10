@@ -94,13 +94,69 @@ store today (see recommendation 2).
 - Variants that exist on reven.id are added to Shopify at the same price (barry-slingbag Light
   Brown, mattew-handbag Dark Tan, bilfold-wallet Black).
 
+### Owner revision (2026-11-10, later): Malaysia and Singapore at IDR × 2 — APPLIED
+
+Owner: Malaysia and Singapore pay reven.id IDR × 2 (not × 3). US stays × 3 × 1.25 and ships
+with **DHL Express DDP** (duties and taxes paid by Reven through DHL).
+
+| Market | Countries | Formula (USD before Shopify FX) | Currency shown |
+|---|---|---|---|
+| Indonesia | ID | reven.id IDR (fixed IDR list) | IDR |
+| Southeast Asia | MY, SG | floor(IDR × 2 ÷ 18.000) + 0.99 (fixed USD list) | MYR / SGD |
+| International | AT, AU, CA, GB, NZ | floor(IDR × 3 ÷ 18.000) + 0.99 (variant base price) | local |
+| Arabic | AE, SA, … (19) | same as International | local |
+| United States | US | International × 1.25, ending .99 (fixed USD list) | USD |
+
+Shopify objects (created 2026-11-10, backup of the previous state in
+`~/Documents/work/notes/reven-shopify-backup-2026-11-10/markets-before-sea.json`):
+- Price list `gid://shopify/PriceList/18792972342` "Southeast Asia (IDR x2)", USD, 216/216
+  variants with fixed prices (read back and verified), compare-at by the same formula only when
+  above the price.
+- Market `gid://shopify/Market/43272241206` "Southeast Asia" (`southeast-asia`), MY + SG, base USD,
+  local currencies + rounding, revenleather.com web presence, catalog
+  `gid://shopify/MarketCatalog/113674190902`, shipping "International Standard" USD 1.99, free from
+  USD 85, origin CV Reven Kreatif Industri. MY/SG removed from International.
+
+Verified live (Storefront API + carts with delivery addresses, 2026-11-10):
+
+| Product | IDR | ×3 (GB etc.) | MY | SG |
+|---|--:|--:|--:|--:|
+| Gio Handbag | 490.100 | USD 81.99 → GBP 63 | MYR 228 (was 339) | SGD 72 (was 107) |
+| Osiris Backpack | 1.410.100 | USD 235.99 | MYR 650 | SGD 205 |
+| Leather Balm | 140.100 | USD 23.99 | MYR 67 | SGD 21 |
+| Xavier Wallet + shipping | 170.100 | GBP 23 + 2 | MYR 79 + 9 | SGD 25 + 3 |
+
+Indonesia, United States and Arabic prices unchanged. Shipping MY/SG: USD 1.99 (MYR 9 / SGD 3)
+below the free threshold, free above it.
+
+Note: Shopify already frees shipping on carts slightly below USD 85 (e.g. USD 83.99 in every
+market including the US, which has no FX), so checkout is at least as generous as the
+storefront banner. Not changed.
+
+Boundary check (live carts): MY shipping free from MYR 348 (USD 83.99 item), charged at MYR 344;
+SG free from SGD 109, charged at SGD 106. Storefront banner shows MYR 352 / SGD 111, so it never
+promises free shipping below what checkout gives. GB, US, KW, AE shipping unchanged (USD 1.99 /
+local equivalent, free above the threshold).
+
+Rollback: set market `southeast-asia` to DRAFT (or delete it), add MY and SG back to
+`international` (`marketUpdate` regionsCondition), revert the `southeast-asia` entry in
+`SHOPIFY_MARKETS`. The ×3 base prices were never changed.
+
+Maintenance: after any reven.id IDR change, re-sync three lists together — IDR price list,
+base USD (×3), Southeast Asia list (×2) — and keep all variants of the FX reference product
+(`osiris-backpack`) at one price.
+
+Storefront free-shipping bar: `usdRate` for MY/SG = local price of osiris-backpack ÷
+`seaUsdPrice(IDR price)` (same formula as the price list, `app/lib/shipping.ts`), so the bar uses
+Shopify's own MYR/SGD conversion; other markets keep the KW (×3) reference.
+
 ### Recommendation
 
-1. **Keep the pricing concept as is.** IDR = reven.id, Global = ×3, US = ×3 × 1.25. It is
-   simple, verified on all 200 variants, and the 25% matches the real duty stack (~19%) plus
+1. **Keep the pricing concept as is.** IDR = reven.id, MY/SG = ×2, other global = ×3,
+   US = ×3 × 1.25. It is simple, verified on every variant, and the 25% matches the real duty stack (~19%) plus
    handling. Do **not** add US sales tax: we have no US nexus and Shopify Basic does not file it.
-2. **Make the US promise true: ship US orders DDP.** Use the courier's duties-paid service
-   (DHL/FedEx/aggregator DDP) for US parcels, so the duty already inside the price is paid by
+2. **Make the US promise true: ship US orders DDP.** Owner chose **DHL Express DDP**
+   (duties and taxes billed to Reven's DHL account) for US parcels, so the duty already inside the price is paid by
    Reven and the buyer pays nothing on delivery. Then change the Shipping page line to
    “US prices include import duties; nothing more to pay on delivery.” This is an operations
    decision (courier contract), not a Shopify setting.

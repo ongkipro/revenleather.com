@@ -17,6 +17,7 @@ import {PageLayout} from '~/components/layout/PageLayout';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {AdSignals} from '~/components/AdSignals';
 import {getUiStrings} from '~/lib/ui-strings';
+import {HALF_MARKUP_COUNTRIES, seaUsdPrice} from '~/lib/shipping';
 
 const CartDrawer = React.lazy(() =>
   import('~/components/cart/CartDrawer').then((m) => ({default: m.CartDrawer})),
@@ -146,6 +147,21 @@ const BASE_USD_REFERENCE_QUERY = `#graphql
   }
 ` as const;
 
+// Malaysia/Singapore use a USD price list at IDR x 2 (PRICING.md). Their FX is the local
+// price divided by that list's USD price, derived from the same variant's IDR price.
+const IDR_REFERENCE_QUERY = `#graphql
+  query IdrReference @inContext(country: ID) {
+    product(handle: "osiris-backpack") {
+      priceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+    }
+  }
+` as const;
+
 export async function loader({request, context}: {request: Request; context: any}) {
   const {storefront, env, cart} = context;
 
@@ -164,11 +180,18 @@ export async function loader({request, context}: {request: Request; context: any
         return null;
       }),
     storefront
-      .query(BASE_USD_REFERENCE_QUERY, {cache: storefront.CacheLong()})
+      .query(
+        HALF_MARKUP_COUNTRIES.has(storefront.i18n.country) ? IDR_REFERENCE_QUERY : BASE_USD_REFERENCE_QUERY,
+        {cache: storefront.CacheLong()},
+      )
       .catch(() => null),
   ]);
 
-  const baseUsd = baseUsdData?.product?.priceRange?.minVariantPrice;
+  const refPrice = baseUsdData?.product?.priceRange?.minVariantPrice;
+  const baseUsd =
+    refPrice?.currencyCode === 'IDR'
+      ? {amount: String(seaUsdPrice(Number(refPrice.amount))), currencyCode: 'USD'}
+      : refPrice;
   const localRef = localizationData?.spotlightProduct?.priceRange?.minVariantPrice;
   // USD markets need no conversion (the US price list markup must not scale the threshold).
   const usdRate =

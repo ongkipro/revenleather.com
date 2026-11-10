@@ -32,7 +32,9 @@ export const SUPPORTED_LANGUAGES: SupportedLanguage[] = [
 export const SHOPIFY_MARKETS = {
   indonesia: ['ID'],
   'united-states': ['US'],
-  international: ['AT', 'AU', 'CA', 'GB', 'MY', 'NZ', 'SG'],
+  // Malaysia and Singapore pay reven.id IDR x 2 (PRICING.md); every other non-US market x 3.
+  'southeast-asia': ['MY', 'SG'],
+  international: ['AT', 'AU', 'CA', 'GB', 'NZ'],
   arabic: ['AE', 'BH', 'EG', 'IQ', 'KW', 'LB', 'MA', 'OM', 'PK', 'PS', 'QA', 'SA', 'SD', 'SR', 'SS', 'TJ', 'TN', 'TZ', 'YE'],
 } as const;
 

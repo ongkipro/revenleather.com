@@ -2,7 +2,7 @@
 // Locks the market-routing contract in app/lib/i18n.ts against Shopify Markets.
 import assert from 'node:assert/strict';
 import {getLocaleFromRequest, getMarketRedirect} from '../app/lib/i18n.ts';
-import {getMilestoneThresholds} from '../app/lib/shipping.ts';
+import {getMilestoneThresholds, HALF_MARKUP_COUNTRIES, seaUsdPrice} from '../app/lib/shipping.ts';
 
 const BROWSER = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/130 Safari/537.36';
 const GOOGLEBOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
@@ -49,5 +49,13 @@ assert.equal(redirect('http://localhost:3000/', 'ID'), null);
 assert.deepEqual(getMilestoneThresholds('IDR', 1), {tier2Shipping: 1300000});
 assert.deepEqual(getMilestoneThresholds('USD', 1), {tier2Shipping: 85});
 assert.equal(getMilestoneThresholds('MYR', 4.14).tier2Shipping, 352);
+// MY/SG: USD fixed price = floor(IDR x 2 / 18000) + 0.99, same as the Admin price list.
+assert.equal(seaUsdPrice(1410100), 156.99); // osiris-backpack, the FX reference product
+assert.equal(seaUsdPrice(490100), 54.99);
+assert.equal(seaUsdPrice(140100), 15.99);
+assert.ok(HALF_MARKUP_COUNTRIES.has('MY') && HALF_MARKUP_COUNTRIES.has('SG') && !HALF_MARKUP_COUNTRIES.has('GB'));
+// Real presentment: MYR 650 for USD 156.99 -> rate 4.1404 -> USD 85 = MYR 352.
+assert.equal(getMilestoneThresholds('MYR', 650 / seaUsdPrice(1410100)).tier2Shipping, 352);
+assert.equal(locale('https://revenleather.com/', 'SG'), 'SG/EN');
 
 console.log('market lock: all checks passed');
