@@ -152,6 +152,9 @@ export function ensureMetaPixel(pixelId: string): boolean {
     script.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.appendChild(script);
   }
+  // Events are sent explicitly from the Hydrogen analytics bus; skip Meta's automatic
+  // button/microdata scanning, which only adds main-thread work.
+  w.fbq('set', 'autoConfig', false, pixelId);
   w.fbq('init', pixelId);
   metaLoaded = true;
   return true;
