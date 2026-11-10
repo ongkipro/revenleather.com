@@ -68,6 +68,9 @@ export default async function handleRequest(
       'https://*.revenleather.id',
       'https://checkout.revenleather.com',
       'https://account.revenleather.com',
+      // Shopify's own storefront performance metrics (perf-kit, loaded by Hydrogen
+      // analytics). Blocked before 2026-11-10, which only produced CSP console errors.
+      'https://otlp-http-production.shopifysvc.com',
       'https://www.facebook.com',
       'https://connect.facebook.net',
       'https://www.googletagmanager.com',

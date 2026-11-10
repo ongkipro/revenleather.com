@@ -1089,3 +1089,12 @@
 - **Shopify**: new variants barry-slingbag Light Brown, mattew-handbag Dark Tan, bilfold-wallet Black (both price lists). 82 product descriptions rebuilt from reven.id in EN/ID/AR (no template gift box, invented warranty scope, linings or engraving eligibility); 9 pages rewritten from verified brand facts and translated; AR for Refund, Terms, Contact; 215 colour values, option names, menus and links translated; Arabic brand "ريفين ليذر" (was "ريفين ليزر" = laser) store-wide.
 - **Code**: Arabic brand fix; warranty/footer/cart/collection fallbacks and policy meta aligned with facts; parser reads "Isi Paket".
 - **Review**: executor Claude Opus; independent review GPT 6.1 Sol (two rounds, findings applied). Notes: `~/Documents/work/notes/reven-i18n-2026-11-10/`.
+
+### TASK-62: Southeast Asia pricing, tracking check, CSP
+- **Status**: `[x] Completed (2026-11-10)`
+- **Pricing**: Malaysia + Singapore moved to a new `southeast-asia` market priced at reven.id IDR × 2 (fixed USD list, 216 variants, verified); International keeps AT/AU/CA/GB/NZ at × 3. Storefront free-shipping banner per market verified on preview: MY RM 352, SG SGD 112, GB £66, US/KW USD 85. Details and rollback in PRICING.md.
+- **US**: DHL Express DDP noted on Shipping and FAQ pages (EN/ID/AR).
+- **Alden strap**: one strap, 113 cm total, adjustable up to 107 cm (EN/ID/AR).
+- **Tracking check (live)**: Meta pixel 1568437321304661 fires PageView, ViewContent, AddToCart from Hydrogen with variant-ID content_ids and IDR value, browser + CAPI gateway (OpenBridge), all 200; Google Ads/GA/Merchant Center events fire. Meta stats last 30 h include InitiateCheckout and Purchase from the Shopify checkout.
+- **Meta catalog**: the Facebook & Instagram app catalog was disconnected for a re-setup; owner paused the re-setup ("abaikan"). Catalog 1792835165261461 keeps 212 items (EUR, Austria) but no longer syncs. Re-connect from the app with business portfolio **Numa Skin** and dataset **Pixel Reven** when needed; primary market is now United States so it will sync USD.
+- **CSP**: allowed `otlp-http-production.shopifysvc.com` (Shopify perf metrics) in connect-src.
