@@ -268,9 +268,9 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warrantyTitle: '1-Year Official Warranty Coverage',
       careTitle: 'Leather Care & Preservation Guide',
       unboxingLabel: 'Unboxing Inclusions:',
-      warrantyCoverageLabel: 'Official Warranty Coverage:',
+      warrantyCoverageLabel: 'Warranty:',
       defaultWarrantyText:
-        'Every piece from Reven Leather is protected by an official 1-Year Global Warranty covering leather grain integrity, seam stitching, and zipper mechanisms. Crafted to endure a lifetime of daily carry.',
+        'Most Reven Leather products come with a 1-year usage warranty; a few small items carry a genuine-leather guarantee instead. For warranty claims, contact us on WhatsApp.',
       careIntro:
         'Natural full-grain cowhide develops a rich, personal patina over time. Follow these recommendations to maintain its suppleness and luster:',
       careTip1: 'Dust regularly with a dry microfiber cloth or soft horsehair brush.',
@@ -286,7 +286,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       bagTitle: 'Atelier Shopping Bag',
       emptyBagTitle: 'Your Shopping Bag is Empty',
       emptyBagSubtitle:
-        'Discover our timeless handcrafted leather goods meticulously made by master artisans.',
+        'Discover handmade genuine leather goods from our artisans in Malang, East Java.',
       exploreArchive: 'Explore Collections',
       subtotal: 'Subtotal:',
       checkoutDisclaimer:
@@ -504,9 +504,9 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warrantyTitle: 'Cakupan Garansi Resmi 1 Tahun',
       careTitle: 'Panduan Perawatan Kulit Sapi Asli',
       unboxingLabel: 'Isi Paket Pembelian:',
-      warrantyCoverageLabel: 'Jaminan Garansi Resmi 1 Tahun:',
+      warrantyCoverageLabel: 'Garansi:',
       defaultWarrantyText:
-        'Setiap produk Reven Leather dilindungi garansi resmi 1 tahun mencakup keaslian 100% kulit sapi alami, ketahanan jahitan nilon presisi, dan kelancaran ritsleting YKK. Dirancang tangguh untuk pemakaian seumur hidup.',
+        'Sebagian besar produk Reven Leather dilengkapi garansi pemakaian 1 tahun; beberapa produk kecil memiliki garansi 100% kulit asli. Untuk klaim garansi, hubungi kami melalui WhatsApp.',
       careIntro:
         'Kulit sapi asli jenis Crazy Horse, Pull-Up, dan Napa akan semakin bernilai estetika tinggi seiring pemakaian (patina). Ikuti anjuran perawatan berikut:',
       careTip1: 'Bersihkan debu harian dengan kain microfiber kering atau sikat bulu kuda yang halus.',
@@ -740,9 +740,9 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warrantyTitle: 'تفاصيل الضمان الرسمي لمدة عام',
       careTitle: 'دليل العناية بالجلد والحفاظ عليه',
       unboxingLabel: 'محتويات الصندوق الفاخر:',
-      warrantyCoverageLabel: 'تغطية الضمان المعتمد:',
+      warrantyCoverageLabel: 'الضمان:',
       defaultWarrantyText:
-        'كل قطعة من ريفين ليزر محمية بضمان رسمي عالمي لمدة عام كامل يغطي سلامة حبيبات الجلد الطبيعي، ومتانة الخياطة، وسلاسة السحابات. صُممت لتدوم مدى الحياة.',
+        'تأتي معظم منتجات ريفين ليذر مع ضمان استخدام لمدة عام واحد، بينما تحمل بعض القطع الصغيرة ضمان أصالة الجلد بدلًا منه. لتقديم مطالبة بالضمان، تواصل معنا عبر واتساب.',
       careIntro:
         'يطور الجلد البقري الطبيعي طبقة عتيقة مميزة (باتينا) مع مرور الوقت. اتبع هذه النصائح للحفاظ على ليونته ورونقه:',
       careTip1: 'امسح الغبار بانتظام باستخدام قطعة قماش ناعمة أو فرشاة شعر الخيل.',
@@ -824,7 +824,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       atelierHours: 'الاثنين – السبت: 08:00 – 17:00 (توقيت غرب إندونيسيا)',
       curatedCollections: 'التشكيلات المميزة',
       atelierServices: 'خدمات الورشة والدعم',
-      rightsReserved: '© 2026 ريفين ليزر. جميع الحقوق محفوظة.',
+      rightsReserved: '© 2026 ريفين ليذر. جميع الحقوق محفوظة.',
       privacyPolicy: 'سياسة الخصوصية',
       termsOfService: 'شروط الخدمة',
       warrantyPolicy: 'سياسة الضمان والاسترجاع',

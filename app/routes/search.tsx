@@ -23,18 +23,18 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     ? isID
       ? `Pencarian: "${searchTerm}" - Reven Leather`
       : isAR
-        ? `البحث: "${searchTerm}" - ريفين ليزر`
+        ? `البحث: "${searchTerm}" - ريفين ليذر`
         : `Search: "${searchTerm}" - Reven Leather`
     : isID
       ? 'Cari Produk Kulit Asli - Reven Leather'
       : isAR
-        ? 'البحث في المنتجات الجلدية الفاخرة - ريفين ليزر'
+        ? 'البحث في المنتجات الجلدية الفاخرة - ريفين ليذر'
         : 'Search Handcrafted Leather Goods - Reven Leather';
 
   const description = isID
     ? 'Cari dan temukan koleksi pilihan tas, dompet, dan aksesoris kulit sapi asli 100% full-grain dari Reven Leather.'
     : isAR
-      ? 'ابحث واستكشف تشكيلتنا المختارة من الحقائب والمحافظ والإكسسوارات المصنوعة يدوياً من الجلد الطبيعي الأصلي 100% لدى ريفين ليزر.'
+      ? 'ابحث واستكشف تشكيلتنا المختارة من الحقائب والمحافظ والإكسسوارات المصنوعة يدوياً من الجلد الطبيعي الأصلي 100% لدى ريفين ليذر.'
       : 'Search and discover our curated collection of handcrafted full-grain leather bags, wallets, and accessories from Reven Leather.';
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);

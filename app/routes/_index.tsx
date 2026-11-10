@@ -35,7 +35,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const title = isID
     ? 'Reven Leather - Karya Kulit Sapi Asli Berkualitas Indonesia'
     : isAR
-      ? 'ريفين ليزر - منتجات جلدية طبيعية فاخرة يدوية الصنع من الجلد'
+      ? 'ريفين ليذر - منتجات جلدية طبيعية فاخرة يدوية الصنع من الجلد'
       : 'Reven Leather - Handcrafted 100% Full-Grain Leather Goods';
 
   const description = isID

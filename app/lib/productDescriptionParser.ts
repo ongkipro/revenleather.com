@@ -85,7 +85,7 @@ export function parseProductDescription(rawHtml?: string | null): ParsedProductD
     /<h3[^>]*>(?:Material & Specifications|Specifications|Dimensions|Specs|Spesifikasi & Dimensi|Material & Spesifikasi|Spesifikasi|Dimensi|المواصفات والمواد|المواصفات الفنية والمواد|المواصفات الفنية|المواصفات|الأبعاد)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
   );
   const packageSectionMatch = rawHtml.match(
-    /<h3[^>]*>(?:Packaging & Complimentary Unboxing|Packaging & 1-Year Warranty|Packaging|In the Box|Package Inclusions|Package|Paket Pembelian & Kelengkapan|Kelengkapan Paket|Kelengkapan|Paket|التغليف الفاخر وتجربة فتح الصندوق|التغليف الفاخر|محتويات الصندوق|التغليف)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
+    /<h3[^>]*>(?:Packaging & Complimentary Unboxing|Packaging & 1-Year Warranty|Packaging|In the Box|Package Inclusions|Package|Paket Pembelian & Kelengkapan|Kelengkapan Paket|Isi Paket|Kelengkapan|Paket|التغليف الفاخر وتجربة فتح الصندوق|التغليف الفاخر|محتويات الصندوق|التغليف)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,
   );
   const warrantySectionMatch = rawHtml.match(
     /<h3[^>]*>(?:The 1-Year Master Craftsman Warranty|1-Year Master Craftsman Warranty|1-Year Warranty|Master Craftsman Warranty|Warranty|Craftsmanship Guarantee|Guarantee|Jaminan Garansi Resmi 1 Tahun|Jaminan Garansi|Jaminan|Garansi|ضمان الحرفي المعتمد لمدة عام كامل|ضمان الحرفي المعتمد|ضمان لمدة عام كامل|ضمان لمدة عام|الضمان)[\s\S]*?<\/h3>([\s\S]*?)(?=<h3|$)/i,

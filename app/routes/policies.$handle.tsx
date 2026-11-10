@@ -29,14 +29,14 @@ const POLICY_META: Record<'ID' | 'AR' | 'EN', Record<string, {title: string; des
         'Official terms of service, natural 100% full-grain cowhide leather characteristics, bespoke monogramming rules, and ordering policies at Reven Leather.',
     },
     'refund-policy': {
-      title: 'Refund, Return & 1-Year Craftsman Warranty Policy - Reven Leather',
+      title: 'Refund, Return & 1-Year Usage Warranty Policy - Reven Leather',
       description:
-        'Our 30-day structural defect exchange policy, 10x full-grain leather authenticity guarantee, and official 1-year master craftsman warranty coverage.',
+        'Returns within 30 days of delivery, how to request one on WhatsApp, non-returnable engraved items, refunds and the 1-year usage warranty at Reven Leather.',
     },
     'shipping-policy': {
-      title: 'Worldwide Shipping, Dispatch & Delivery Policy - Reven Leather',
+      title: 'International Shipping, Duties & Delivery Policy - Reven Leather',
       description:
-        'Worldwide shipping information, complimentary priority delivery over $85 USD, rigid hardbox packaging standards, and 100% transit loss insurance.',
+        'Shipping rates, free delivery from USD 85 or Rp 1.300.000, US orders shipped duties-paid, and import duties for other countries at Reven Leather.',
     },
   },
   ID: {
@@ -53,34 +53,34 @@ const POLICY_META: Record<'ID' | 'AR' | 'EN', Record<string, {title: string; des
     'refund-policy': {
       title: 'Kebijakan Pengembalian & Garansi Resmi 1 Tahun - Reven Leather',
       description:
-        'Ketentuan pengembalian, penukaran produk cacat produksi, dan klaim garansi resmi pengrajin 1 tahun untuk setiap karya Reven Leather.',
+        'Ketentuan pengembalian 30 hari, cara mengajukan lewat WhatsApp, produk grafir yang tidak bisa dikembalikan, dan garansi pemakaian 1 tahun Reven Leather.',
     },
     'shipping-policy': {
-      title: 'Kebijakan Pengiriman & Standar Pengemasan Resmi - Reven Leather',
+      title: 'Kebijakan Pengiriman, Ongkir & Bea Masuk - Reven Leather',
       description:
-        'Informasi ekspedisi pengiriman, standar kemasan kotak eksklusif, estimasi waktu tiba, dan pelacakan nomor resi pesanan Reven Leather.',
+        'Ongkos kirim Rp 20.000 ke seluruh Indonesia, gratis mulai Rp 1.300.000, pengiriman internasional, serta bea masuk dan pajak pesanan Reven Leather.',
     },
   },
   AR: {
     'privacy-policy': {
-      title: 'سياسة الخصوصية ومعايير حماية بيانات العملاء - ريفين ليزر',
+      title: 'سياسة الخصوصية ومعايير حماية بيانات العملاء - ريفين ليذر',
       description:
-        'تعرّف على كيفية حماية ريفين ليزر لبياناتك الشخصية ومعاملاتك المشفرة ومعلومات شحن طلباتك الدولية بأعلى معايير الأمان والخصوصية.',
+        'تعرّف على كيفية حماية ريفين ليذر لبياناتك الشخصية ومعاملاتك المشفرة ومعلومات شحن طلباتك الدولية بأعلى معايير الأمان والخصوصية.',
     },
     'terms-of-service': {
-      title: 'الشروط والأحكام الرسمية للشراء والطلبات - ريفين ليزر',
+      title: 'الشروط والأحكام الرسمية للشراء والطلبات عبر المتجر - ريفين ليذر',
       description:
-        'الشروط والأحكام الرسمية للشراء من ريفين ليزر، بما في ذلك خصائص الجلد الطبيعي الأصلي 100% وخدمات النقش بالليزر المخصصة والمدفوعات.',
+        'الشروط والأحكام الرسمية للشراء من ريفين ليذر، بما في ذلك خصائص الجلد الطبيعي الأصلي 100% وخدمات النقش بالليزر المخصصة والمدفوعات.',
     },
     'refund-policy': {
-      title: 'سياسة الاسترجاع والاستبدال والضمان الرسمي - ريفين ليزر',
+      title: 'سياسة الإرجاع والاستبدال وضمان الاستخدام لمدة عام - ريفين ليذر',
       description:
-        'شروط الإرجاع والاستبدال ومطالبات الضمان الرسمي للحرفيين لمدة عام كامل على جميع منتجات الجلد الطبيعي لدى ريفين ليزر.',
+        'شروط الإرجاع خلال 30 يومًا، وطريقة طلبه عبر واتساب، والمنتجات المنقوشة غير القابلة للإرجاع، والمبالغ المستردة وضمان الاستخدام لمدة عام لدى ريفين ليذر.',
     },
     'shipping-policy': {
-      title: 'سياسة الشحن الدولي السريع والتوصيل المؤمّن - ريفين ليزر',
+      title: 'سياسة الشحن الدولي والرسوم الجمركية والتوصيل - ريفين ليذر',
       description:
-        'معلومات الشحن الدولي السريع ومدة التوصيل المتوقعة ومعايير التغليف الفاخر وتتبع شحنتك المؤمّنة بالكامل لدى ريفين ليزر.',
+        'تكلفة الشحن الدولي والشحن المجاني من 85 دولارًا، وشحن طلبات الولايات المتحدة مع دفع الرسوم مسبقًا، والرسوم الجمركية لبقية الدول لدى ريفين ليذر.',
     },
   },
 };

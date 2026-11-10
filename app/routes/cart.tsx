@@ -27,7 +27,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const title = isID
     ? 'Tas Belanja - Reven Leather'
     : isAR
-      ? 'حقيبة التسوق - ريفين ليزر'
+      ? 'حقيبة التسوق - ريفين ليذر'
       : 'Shopping Bag - Reven Leather';
   const description = isID
     ? 'Tinjau pilihan kerajinan kulit sapi asli full-grain Anda, grafir nama laser kustom, dan lanjutkan ke pembayaran aman dengan garansi resmi 1 tahun.'

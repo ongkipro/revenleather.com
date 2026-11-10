@@ -1073,3 +1073,19 @@
   - 80 product descriptions: EN/AR were a generic bag template (YKK zippers, compartments on belts and balm). Rebuilt from the Indonesian source (facts only, colours from variant options) — EN main body, AR translation, ID re-registered. Sources and outputs: `~/Documents/work/notes/reven-seo-2026-11-10/`.
   - Meta: EN/AR product meta descriptions rewritten from the verified bodies (120–155 chars, YKK only when the product has it); ID product, collection and page meta fixed to 55–70 / 120–155.
 - **Open (owner)**: source facts to confirm — Gio colours (description vs variants), Athena lining, Khalid leather type, ALW dimensions. GTIN: none (own brand); fine for Merchant Center with brand + MPN/SKU.
+
+### TASK-60: Performance review (Lighthouse mobile)
+- **Status**: `[x] Completed (2026-11-10)`
+- **Measured** (Lighthouse 13.6 mobile, live, from Indonesia): .id home 90, collection 93, PDP 88; LCP 2.1–3.4 s, TBT 210–370 ms, CLS 0; Accessibility and SEO 100; Best Practices 77 (third-party cookies from the ad pixels). PageSpeed Insights API/UI unavailable that day (quota).
+- **Done**: collection card accessible name matches visible text; Meta pixel `autoConfig` off (PDP TBT 280 → 210 ms; PageView/ViewContent verified 200).
+- **Tried and dropped**: loading ad tags on idle — no measurable effect in A/B.
+- **Decision (owner, 2026-11-10)**: stop chasing lab TBT. The remainder is the Meta and Google ad tags (~600 ms main thread vs ~95 ms own code); Purchase/checkout are already server-side through the Shopify apps. No custom server-side tracking.
+- **Deferred**: merge `AW-18289394255` into the `GT-MBGGB72P` Google tag (one gtag library instead of two) — only together with a Google Ads conversion re-check. Revisit if Search Console field INP turns poor.
+
+### TASK-61: reven.id fact sync, US DDP pricing note, EN/ID/AR completion
+- **Status**: `[x] Completed (2026-11-10)`
+- **Owner decisions**: US stays ×3 ×1.25 and ships DDP (duties inside the price); stock stays CONTINUE for all variants; add reven.id variants missing on Shopify; remove "fire-resistant" claims everywhere; MOQ 30, CV Reven Kreatif Industri, founder story and Mon–Sat 08:00–17:00 confirmed.
+- **Pricing**: all 200 comparable variants match reven.id IDR, global ×3 and US ×3 ×1.25 (PRICING.md "Audit 2026-11-10").
+- **Shopify**: new variants barry-slingbag Light Brown, mattew-handbag Dark Tan, bilfold-wallet Black (both price lists). 82 product descriptions rebuilt from reven.id in EN/ID/AR (no template gift box, invented warranty scope, linings or engraving eligibility); 9 pages rewritten from verified brand facts and translated; AR for Refund, Terms, Contact; 215 colour values, option names, menus and links translated; Arabic brand "ريفين ليذر" (was "ريفين ليزر" = laser) store-wide.
+- **Code**: Arabic brand fix; warranty/footer/cart/collection fallbacks and policy meta aligned with facts; parser reads "Isi Paket".
+- **Review**: executor Claude Opus; independent review GPT 6.1 Sol (two rounds, findings applied). Notes: `~/Documents/work/notes/reven-i18n-2026-11-10/`.

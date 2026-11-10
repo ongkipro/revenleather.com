@@ -48,14 +48,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     (isID
       ? `${cleanTitle} - Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather`
       : isAR
-        ? `${cleanTitle} - منتجات جلدية طبيعية فاخرة - ريفين ليزر`
+        ? `${cleanTitle} - منتجات جلدية طبيعية فاخرة - ريفين ليذر`
         : `${cleanTitle} - Handcrafted Full-Grain Leather - Reven Leather`);
   const seoDesc =
     adminSeoDesc ||
     (isID
       ? `Jelajahi koleksi ${cleanTitle} buatan tangan dari 100% kulit sapi asli full-grain dengan garansi pengrajin 1 tahun di Reven Leather.`
       : isAR
-        ? `استكشف مجموعة ${cleanTitle} المصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية لمدة عام لدى ريفين ليزر.`
+        ? `استكشف مجموعة ${cleanTitle} المصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% مع ضمان الحرفية لمدة عام لدى ريفين ليذر.`
         : data.collection?.description ||
           `Explore the ${cleanTitle} collection handcrafted from 100% full-grain cowhide leather with a 1-year master craftsman warranty. Free shipping over $85.`);
 
@@ -426,10 +426,10 @@ export default function CollectionRoute() {
   const displayDescription =
     collection?.description ||
     (isID
-      ? 'Karya kerajinan tangan dari 100% kulit sapi asli full-grain dengan garansi resmi pengrajin 1 tahun.'
+      ? 'Produk kulit sapi asli full-grain buatan tangan pengrajin lokal di Malang.'
       : isAR
-        ? 'مصنوعة يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% على يد أمهر الحرفيين مع ضمان لمدة عام.'
-        : 'Handcrafted from 100% genuine full-grain cowhide leather by master artisans.');
+        ? 'منتجات من جلد البقر الطبيعي كامل الحبيبات، مصنوعة يدويًا على أيدي حرفيين محليين في مالانج.'
+        : 'Handmade from genuine full-grain cowhide by local artisans in Malang.');
 
   const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 

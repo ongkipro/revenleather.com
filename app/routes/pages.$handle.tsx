@@ -43,7 +43,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     (isID
       ? `${rawTitle} - Kerajinan Kulit Sapi Asli - Reven Leather`
       : isAR
-        ? `${rawTitle} - مشغولات جلدية طبيعية فاخرة - ريفين ليزر`
+        ? `${rawTitle} - مشغولات جلدية طبيعية فاخرة - ريفين ليذر`
         : `${rawTitle} - Handcrafted Leather Atelier - Reven Leather`);
   const adminSeoDesc = data?.seo?.description?.trim();
   const description =
@@ -51,7 +51,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     (isID
       ? `${rawTitle} Reven Leather. Karya kerajinan tangan dari 100% kulit sapi asli full-grain Malang dengan garansi resmi pengrajin 1 tahun.`
       : isAR
-        ? `${rawTitle} لدى ريفين ليزر. مشغولات جلدية فاخرة مصنوعة يدوياً من الجلد البقري الطبيعي الأصلي 100% مع ضمان الحرفية لمدة عام.`
+        ? `${rawTitle} لدى ريفين ليذر. مشغولات جلدية فاخرة مصنوعة يدوياً من الجلد البقري الطبيعي الأصلي 100% مع ضمان الحرفية لمدة عام.`
         : 'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.');
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/pages/${handle}`;

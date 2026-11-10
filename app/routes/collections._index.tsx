@@ -22,13 +22,13 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const title = isID
     ? 'Koleksi Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather'
     : isAR
-      ? 'تشكيلات المنتجات الجلدية الفاخرة المصنوعة يدوياً - ريفين ليزر'
+      ? 'تشكيلات المنتجات الجلدية الفاخرة المصنوعة يدوياً - ريفين ليذر'
       : 'Curated Handcrafted Leather Collections - Reven Leather';
 
   const description = isID
     ? 'Jelajahi koleksi lengkap tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain karya pengrajin Reven Leather. Garansi resmi 1 tahun.'
     : isAR
-      ? 'استكشف التشكيلة الكاملة من الحقائب والمحافظ والإكسسوارات المصنوعة يدوياً من الجلد الطبيعي الأصلي 100% لدى ريفين ليزر مع ضمان رسمي لمدة عام كامل.'
+      ? 'استكشف التشكيلة الكاملة من الحقائب والمحافظ والإكسسوارات المصنوعة يدوياً من الجلد الطبيعي الأصلي 100% لدى ريفين ليذر مع ضمان رسمي لمدة عام كامل.'
       : 'Explore the complete curation of handcrafted 100% full-grain cowhide leather bags, clutches, wallets, backpacks, and accessories with a 1-year warranty.';
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
@@ -161,7 +161,7 @@ export default function CollectionsIndexRoute() {
     name: isID
       ? 'Koleksi Kerajinan Kulit Sapi Asli Full-Grain - Reven Leather'
       : isAR
-        ? 'تشكيلات المنتجات الجلدية الفاخرة المصنوعة يدوياً - ريفين ليزر'
+        ? 'تشكيلات المنتجات الجلدية الفاخرة المصنوعة يدوياً - ريفين ليذر'
         : 'Curated Handcrafted Leather Collections - Reven Leather',
     description: isID
       ? 'Jelajahi koleksi lengkap tas, dompet, ransel, dan aksesoris kulit sapi asli 100% full-grain buatan tangan dengan garansi resmi 1 tahun.'

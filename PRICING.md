@@ -3,6 +3,123 @@
 Source of truth for prices across Shopify Markets. Applied to Shopify on 2026-11-09.
 Raw backups of the previous state: `~/Documents/work/notes/reven-shopify-backup-2026-11-09/`.
 
+## Audit 2026-11-10 — concept, breakdown, recommendation
+
+### Concept (owner)
+
+| Layer | Formula | Who sees it |
+|---|---|---|
+| Indonesia | Same IDR price as reven.id (fixed price list) | ID buyers on revenleather.id |
+| Global base | reven.id IDR × 3 ÷ Rp 18.000 → USD, ending .99 | Malaysia and every non-US market (International, Arabic), shown in local currency |
+| United States | Global base USD × 1.25, ending .99 — the 25% is an allowance for US import duty and handling, folded into the price | US buyers, USD only |
+
+Shop base currency is **USD** (`shop.currencyCode = USD`). That is correct: USD is the base the
+International and Arabic markets convert from, and the US price list is in USD. Indonesia does not
+convert — it uses its own fixed IDR price list, so the USD base never reaches an Indonesian buyer.
+
+### Verified on 2026-11-10 (live Storefront API vs fresh reven.id scrape)
+
+- **IDR**: 200 of 200 comparable variants equal reven.id. 0 differences.
+- **Global USD (×3)**: 200 of 200 variants equal the formula. 0 differences.
+- **US (×3 ×1.25)**: 200 of 200 variants equal the formula. 0 differences.
+- `asgard-tas-laptop` (13" Rp 1.040.100 / 15" Rp 1.190.100) checked by hand: correct.
+- `grafir-nama` is not compared (unpublished service product).
+
+Buyer view of the same product (Gio Handbag, reven.id Rp 490.100):
+
+| Country | Price shown | How |
+|---|---|---|
+| Indonesia | Rp 490.100 | IDR price list |
+| Malaysia | MYR 339 | USD 81.99 → MYR, Shopify rounding |
+| Singapore | SGD 107 | USD 81.99 → SGD |
+| United Kingdom | GBP 63 | USD 81.99 → GBP |
+| Australia | AUD 121 | USD 81.99 → AUD |
+| UAE / Saudi | AED 308 / SAR 314 | USD 81.99 → local |
+| United States | USD 102.99 | US price list (+25%) |
+
+### US duty breakdown (why +25% and not “×3 + tax” on top)
+
+US duty on an Indonesian leather bag (rates as of 2026-11, see sources):
+
+| Component | Rate | Basis |
+|---|---|---|
+| MFN duty, HTS 4202 leather | 8% (wallets, luggage) – 9% (handbags over USD 20) | HTS Column 1 |
+| Section 301 (Indonesia) | +10% | In force since 2026-07-24 |
+| IEEPA reciprocal 19% | **0%** — struck down 2026-02-20, CBP stopped collecting 2026-02-24 | Supreme Court ruling |
+| De minimis (under USD 800 duty-free) | **Suspended** — every parcel pays duty | E.O. 14388; CBP rule 2026-06-24 |
+| US sales tax | Not charged by us (Shopify Basic, no US nexus) | — |
+
+Total duty ≈ **18–19% of the declared value**. Customs handling/brokerage on postal or courier
+entries adds a few dollars per parcel. The 25% uplift covers ~19% duty plus ~6% handling.
+
+Example (duty on the US price, worst case):
+
+| Product | IDR | Global USD | US USD | Est. duty 19% | US price minus duty |
+|---|--:|--:|--:|--:|--:|
+| Xavier Wallet | 170.100 | 28.99 | 36.99 | 7.03 | 29.96 |
+| Leather Balm | 140.100 | 23.99 | 29.99 | 5.70 | 24.29 |
+| Maximus Belt | 370.100 | 61.99 | 77.99 | 14.82 | 63.17 |
+| Gio Handbag | 490.100 | 81.99 | 102.99 | 19.57 | 83.42 |
+| Harier Backpack | 2.370.100 | 395.99 | 494.99 | 94.05 | 400.94 |
+
+US price minus duty ≈ the global price, so the US buyer pays the same product value as everyone
+else and the duty is pre-funded. “×3 + tax” as a separate checkout line is not possible on this
+store today (see recommendation 2).
+
+### Gaps found
+
+1. **The duty is in the price, but the store does not pay it.** The Shipping page says international
+   orders are shipped **DDU** (recipient pays duty). For the US this means the buyer pays the 25%
+   allowance in the price **and** may pay duty again to the carrier on delivery. Either the US
+   parcel ships **DDP** (duties prepaid by Reven through the courier), or the US uplift must be
+   removed. Today it is inconsistent.
+2. `taxesIncluded = true` on the shop. Fine for Indonesia (PPN-inclusive display) and for markets
+   where we collect no tax. No market has duties-at-checkout enabled (`priceInclusions` empty).
+3. Shopify plan is **Basic**. Duties-at-checkout is available on all plans since 2025-02-02
+   (0.5% fee per order with duties calculated), but needs HS codes and country of origin on every
+   product — **none are set today** (`harmonizedSystemCode = null`, `countryCodeOfOrigin = null`).
+4. Arabic market includes **IQ and SD**, where Shopify cannot collect duties at checkout (listed
+   as unsupported). Not a problem while those markets stay DDU.
+5. Stock: Shopify sells every variant with `CONTINUE` (oversell allowed, qty 1000). reven.id shows
+   34 variants out of stock, and 5 products fully sold out (benjamin-handbag, broto-waistbag,
+   khalid-clucth, khalid-pouch, padel-bag). Not a price issue; listed for the owner.
+
+### Owner decisions (2026-11-10)
+
+- **US = DDP, keep the +25%.** US parcels ship duties-paid through the courier; the Shipping
+  page says US prices include import duties with nothing more to pay on delivery. Every other
+  international market stays DDU.
+- Stock: all variants stay available with inventory policy CONTINUE (made to order); reven.id
+  stock levels are not mirrored.
+- Variants that exist on reven.id are added to Shopify at the same price (barry-slingbag Light
+  Brown, mattew-handbag Dark Tan, bilfold-wallet Black).
+
+### Recommendation
+
+1. **Keep the pricing concept as is.** IDR = reven.id, Global = ×3, US = ×3 × 1.25. It is
+   simple, verified on all 200 variants, and the 25% matches the real duty stack (~19%) plus
+   handling. Do **not** add US sales tax: we have no US nexus and Shopify Basic does not file it.
+2. **Make the US promise true: ship US orders DDP.** Use the courier's duties-paid service
+   (DHL/FedEx/aggregator DDP) for US parcels, so the duty already inside the price is paid by
+   Reven and the buyer pays nothing on delivery. Then change the Shipping page line to
+   “US prices include import duties; nothing more to pay on delivery.” This is an operations
+   decision (courier contract), not a Shopify setting.
+   - If DDP is not possible yet: remove the +25% (US = global price) and say “duties paid on
+     delivery” like every other market. Charging the allowance and DDU together is the one
+     option to avoid.
+3. **Later, optional:** add HS codes (4202.21 handbags, 4202.31 wallets/card holders,
+   4202.91 leather backpacks/travel bags, 4203.30 leather belts; confirm each line with the
+   courier/broker) and origin `ID` to every product, then turn on Shopify duties for the US market with “Duties included in price”.
+   Shopify then computes the exact duty per order instead of a flat 25%. Costs 0.5% per order.
+4. Re-check the duty stack when the US–Indonesia Agreement on Reciprocal Trade enters into force
+   (signed 2026-02-19, not in force as of 2026-09-25) or Section 301 changes.
+5. Re-run the reven.id comparison after any reven.id price change (script below).
+
+Sources: airliftusa.com/tariff-updates/indonesia (2026-09-25); Federal Register 2026-12669 and
+2026-21600 (de minimis suspension, postal entry); bagsourcesea.com HTS 4202 rates (2026-08-13);
+help.shopify.com duties-and-import-taxes (charging-duties, considerations); Shopify changelog
+“duties now available for all plans” (2025-02-02).
+
 ## Rules
 
 | Market (handle) | Countries | Price source | Currency at checkout | Shipping |

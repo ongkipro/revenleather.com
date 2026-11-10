@@ -27,14 +27,14 @@ const FOOTER_EXTRA: Record<
   EN: {
     motto: 'More Than Leather, It’s Character.',
     intro:
-      'Handcrafted 100% full-grain Indonesian cowhide leather goods, meticulously made by master artisans in Malang, East Java.',
+      'Handmade genuine full-grain Indonesian leather goods, made by local artisans in Malang, East Java.',
     directions: 'Google Maps',
     studioLabel: 'Atelier & Workshop',
   },
   ID: {
     motto: 'Lebih dari Sekadar Kulit, Ini Karakter.',
     intro:
-      'Karya kulit sapi asli 100% full-grain buatan tangan pengrajin ahli di Malang, Jawa Timur.',
+      'Produk kulit asli full-grain Indonesia buatan tangan pengrajin lokal di Malang, Jawa Timur.',
     directions: 'Google Maps',
     studioLabel: 'Atelier & Rumah Produksi',
   },

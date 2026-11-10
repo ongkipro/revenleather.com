@@ -64,7 +64,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     (isID
       ? `Miliki ${rawTitle} buatan tangan dari 100% kulit sapi asli full-grain oleh pengrajin Malang. Dilengkapi garansi resmi 1 tahun dan kotak eksklusif.`
       : isAR
-        ? `اكتشف ${rawTitle} المصنوع يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% لدى ريفين ليزر مع ضمان الحرفية الرسمي لمدة عام وصندوق هدايا فاخر.`
+        ? `اكتشف ${rawTitle} المصنوع يدوياً من جلد البقر الطبيعي كامل الحبيبات 100% لدى ريفين ليذر مع ضمان الحرفية الرسمي لمدة عام وصندوق هدايا فاخر.`
         : `Discover the ${rawTitle} handcrafted from 100% full-grain cowhide leather by Reven Leather. Includes a 1-year warranty and complimentary gift box.`);
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
