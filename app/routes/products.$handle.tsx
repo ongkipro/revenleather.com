@@ -611,7 +611,7 @@ export default function ProductDetailRoute() {
     description: product.seo?.description || undefined,
     url: productUrl,
     images: images.map((img: any) => img?.url || '').filter(Boolean),
-    productGroupId: product.id.split('/').pop(),
+    productGroupId: product.id.split('/').pop() || product.handle,
     category: product.category?.name || undefined,
     country: locale?.country || 'US',
     shipping: getShippingRule(selectedVariant.price.currencyCode),
