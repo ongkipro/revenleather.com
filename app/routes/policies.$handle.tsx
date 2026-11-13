@@ -6,7 +6,7 @@ import {ShieldCheck} from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
-import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {normalizeCmsHtml} from '~/lib/cms-html';
 
 const LEGACY_POLICY_REDIRECTS: Record<string, string> = {
@@ -105,7 +105,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     'Official atelier policies, 1-year master craftsman warranty standards, and global terms of service for handcrafted leather goods from Reven Leather.';
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/policies/${handle}`;
-  const ogImage = `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
+  const ogImage = getBrandLogoUrl(baseUrl);
 
   return [
     {title},

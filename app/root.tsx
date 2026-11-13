@@ -13,6 +13,14 @@ import {
 } from 'react-router';
 import {useNonce, getShopAnalytics, Analytics} from '@shopify/hydrogen';
 import appStyles from '~/styles/app.css?inline';
+import interLatinFontUrl from '~/assets/fonts/inter-v20-400-700-latin.woff2?url';
+import cormorantLatinFontUrl from '~/assets/fonts/cormorant-garamond-v21-400-600-latin.woff2?url';
+import cairoArabicFontUrl from '~/assets/fonts/cairo-v31-400-700-arabic.woff2?url';
+import cairoLatinFontUrl from '~/assets/fonts/cairo-v31-400-700-latin.woff2?url';
+import amiriArabicFontUrl from '~/assets/fonts/amiri-v30-400-arabic.woff2?url';
+import faviconIcoUrl from '~/assets/favicon.ico?url';
+import faviconPngUrl from '~/assets/favicon.png?url';
+import appleTouchIconUrl from '~/assets/apple-touch-icon.png?url';
 import {PageLayout} from '~/components/layout/PageLayout';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {AdSignals} from '~/components/AdSignals';
@@ -42,9 +50,9 @@ export function links() {
   return [
     {rel: 'preconnect', href: 'https://cdn.shopify.com'},
     {rel: 'dns-prefetch', href: 'https://cdn.shopify.com'},
-    {rel: 'icon', type: 'image/x-icon', href: '/favicon.ico'},
-    {rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon.png'},
-    {rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png'},
+    {rel: 'icon', type: 'image/x-icon', href: faviconIcoUrl},
+    {rel: 'icon', type: 'image/png', sizes: '32x32', href: faviconPngUrl},
+    {rel: 'apple-touch-icon', sizes: '180x180', href: appleTouchIconUrl},
   ];
 }
 
@@ -314,21 +322,21 @@ export function Layout({children}: {children?: React.ReactNode}) {
               rel="preload"
               as="font"
               type="font/woff2"
-              href="/fonts/cairo-v31-400-700-arabic.woff2"
+              href={cairoArabicFontUrl}
               crossOrigin="anonymous"
             />
             <link
               rel="preload"
               as="font"
               type="font/woff2"
-              href="/fonts/cairo-v31-400-700-latin.woff2"
+              href={cairoLatinFontUrl}
               crossOrigin="anonymous"
             />
             <link
               rel="preload"
               as="font"
               type="font/woff2"
-              href="/fonts/amiri-v30-400-arabic.woff2"
+              href={amiriArabicFontUrl}
               crossOrigin="anonymous"
             />
           </>
@@ -338,14 +346,14 @@ export function Layout({children}: {children?: React.ReactNode}) {
               rel="preload"
               as="font"
               type="font/woff2"
-              href="/fonts/inter-v20-400-700-latin.woff2"
+              href={interLatinFontUrl}
               crossOrigin="anonymous"
             />
             <link
               rel="preload"
               as="font"
               type="font/woff2"
-              href="/fonts/cormorant-garamond-v21-400-600-latin.woff2"
+              href={cormorantLatinFontUrl}
               crossOrigin="anonymous"
             />
           </>

@@ -13,7 +13,7 @@ import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
-import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const isID = data?.locale?.language === 'ID';
@@ -33,7 +33,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections`;
-  const ogImage = `${baseUrl.replace(/\/ar$/, '')}/logo.webp`;
+  const ogImage = getBrandLogoUrl(baseUrl);
 
   return [
     {title},

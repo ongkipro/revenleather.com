@@ -26,7 +26,7 @@ import {getShippingRule} from '~/lib/shipping';
 import {getAttributionAttributes} from '~/lib/analytics';
 import {giftPackingNote} from '~/lib/packing';
 import {ProductCard} from '~/components/product/ProductCard';
-import {formatCheckoutUrl, getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {formatCheckoutUrl, getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
@@ -70,7 +70,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const ogImage =
     product.featuredImage?.url ||
     product.images?.nodes?.[0]?.url ||
-    `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
+    getBrandLogoUrl(baseUrl);
   const minPrice = product.priceRange?.minVariantPrice?.amount;
   const currencyCode =
     product.priceRange?.minVariantPrice?.currencyCode || 'USD';

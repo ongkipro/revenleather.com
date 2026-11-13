@@ -1,3 +1,5 @@
+import {getBrandLogoUrl} from '~/lib/domain';
+
 export interface OrganizationSchema {
   '@context': string;
   '@type': string;
@@ -39,7 +41,7 @@ export function generateOrganizationSchema(
     '@type': 'Organization',
     name: 'Reven Leather',
     url: baseUrl,
-    logo: `${baseUrl.replace(/\/ar$/, "")}/logo.webp`,
+    logo: getBrandLogoUrl(baseUrl),
     description,
     address: {
       '@type': 'PostalAddress',

@@ -9,7 +9,7 @@ import {PatinaShowcase} from '~/components/home/PatinaShowcase';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateOrganizationSchema, generateWebSiteSchema} from '~/lib/seo';
-import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import heroPosterUrl from '~/assets/videos/reven-hero-bg-poster.webp?url';
 import heroPosterMobileUrl from '~/assets/videos/reven-hero-bg-poster-mobile.webp?url';
@@ -45,7 +45,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       : 'Handcrafted 100% full-grain cowhide leather bags, wallets, backpacks, and accessories by Reven Leather. Backed by an official 1-year craftsman warranty.';
 
   const canonicalUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
-  const ogImage = `${canonicalUrl.replace(/\/ar\/?$/, "")}/logo.webp`;
+  const ogImage = getBrandLogoUrl(canonicalUrl);
 
   return [
     {title},

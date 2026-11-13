@@ -4,6 +4,7 @@ import {Pause, Play} from 'lucide-react';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import patinaPosterUrl from '~/assets/videos/patina-aging-poster.webp?url';
+import patinaVideoUrl from '~/assets/videos/patina-aging-bg.mp4?url';
 
 export const PatinaShowcase: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -112,7 +113,7 @@ export const PatinaShowcase: React.FC = () => {
           aria-label="Reven Leather natural full-grain leather patina aging showcase"
         >
           {shouldLoadVideo && (
-            <source src="/videos/patina-aging-bg.mp4" type="video/mp4" />
+            <source src={patinaVideoUrl} type="video/mp4" />
           )}
         </video>
 

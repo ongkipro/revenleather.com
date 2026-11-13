@@ -38,6 +38,11 @@ export default async function handleRequest(
       'https://cdn.shopify.com',
       'data:',
     ],
+    mediaSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'blob:',
+    ],
     imgSrc: [
       "'self'",
       'https://cdn.shopify.com',

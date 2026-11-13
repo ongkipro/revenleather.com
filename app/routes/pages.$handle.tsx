@@ -7,7 +7,7 @@ import {ArrowRight} from 'lucide-react';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
-import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 import {useFreeShippingLabel} from '~/components/cart/CartMilestoneBar';
@@ -63,7 +63,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     data?.locale?.language,
   );
   const canonicalUrl = `${baseUrl}/pages/${handle}`;
-  const ogImage = `${baseUrl.replace(/\/ar$/, '')}/logo.webp`;
+  const ogImage = getBrandLogoUrl(baseUrl);
 
   return [
     {title},

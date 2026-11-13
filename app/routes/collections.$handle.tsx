@@ -15,7 +15,7 @@ import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo'
 import {formatMoney} from '~/lib/currency';
 import {matchesCanonicalColor} from '~/lib/colors';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
-import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.collection && !data?.isAllProducts) {
@@ -62,7 +62,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections/${data.handle}`;
-  const ogImage = data.collection?.image?.url || `${baseUrl.replace(/\/ar$/, '')}/logo.webp`;
+  const ogImage = data.collection?.image?.url || getBrandLogoUrl(baseUrl);
 
   const robotsContent = data?.isFiltered
     ? 'noindex, follow'

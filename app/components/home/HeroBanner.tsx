@@ -9,6 +9,7 @@ import type {LanguageCode} from '~/lib/i18n';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import heroPosterUrl from '~/assets/videos/reven-hero-bg-poster.webp?url';
 import heroPosterMobileUrl from '~/assets/videos/reven-hero-bg-poster-mobile.webp?url';
+import heroVideoUrl from '~/assets/videos/reven-hero-bg.mp4?url';
 
 const DEFAULT_SPOTLIGHT_IMG =
   'https://cdn.shopify.com/s/files/1/0779/4281/6822/files/CcpurweM3sJIneCcpxlLLzFFiUn52QiuP800AFWXsA.jpg?v=1789990837';
@@ -150,7 +151,7 @@ export const HeroBanner: React.FC = () => {
             className="relative w-full h-full object-cover object-center"
             aria-label="Reven Leather workshop and expedition showcase video"
           >
-            <source src="/videos/reven-hero-bg.mp4" type="video/mp4" />
+            <source src={heroVideoUrl} type="video/mp4" />
           </video>
         )}
 

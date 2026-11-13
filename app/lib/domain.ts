@@ -6,6 +6,8 @@
  * Account: account.revenleather.com
  */
 
+import brandLogoUrl from '~/assets/logo.webp?url';
+
 export const PRIMARY_DOMAIN = 'revenleather.com';
 export const PRIMARY_URL = 'https://revenleather.com';
 
@@ -136,4 +138,16 @@ export const RETURN_ADDRESS = {
 
 export function whatsappUrl(message?: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+}
+
+/**
+ * Resolves the bundled brand logo URL to an absolute HTTPS URL in both local dev
+ * (where Vite ?url returns a root-relative path) and Shopify Oxygen CDN
+ * (where Vite ?url already returns https://cdn.shopify.com/oxygen-v2/...).
+ */
+export function getBrandLogoUrl(baseUrl = PRIMARY_URL): string {
+  if (/^https?:\/\//i.test(brandLogoUrl)) return brandLogoUrl;
+  if (brandLogoUrl.startsWith('//')) return `https:${brandLogoUrl}`;
+  const origin = baseUrl.replace(/\/ar\/?$/, '').replace(/\/$/, '');
+  return `${origin}${brandLogoUrl.startsWith('/') ? '' : '/'}${brandLogoUrl}`;
 }
