@@ -1,30 +1,45 @@
 import React from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {ArrowRight, ShieldCheck, Lock} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 import {formatCheckoutUrl} from '~/lib/domain';
 import {useStorefrontTranslations} from '~/lib/translations';
+import type {LanguageCode} from '~/lib/i18n';
 
 interface CheckoutButtonProps {
   checkoutUrl?: string;
   disabled?: boolean;
-  isDark?: boolean;
+  currencyCode?: string;
+  language?: LanguageCode;
 }
-
-const PAYMENT_BADGES = [
-  'Visa',
-  'Mastercard',
-  'AMEX',
-  'Apple Pay',
-  'Google Pay',
-  'Shop Pay',
-];
 
 export function CheckoutButton({
   checkoutUrl,
   disabled = false,
-  isDark = false,
+  currencyCode,
+  language,
 }: CheckoutButtonProps) {
   const t = useStorefrontTranslations().cart;
+  const rootData = useRouteLoaderData('root') as
+    | {
+        locale?: {language?: LanguageCode};
+        localization?: {country?: {currency?: {isoCode?: string}}} | null;
+      }
+    | undefined;
+
+  const resolvedLanguage = language || rootData?.locale?.language || 'EN';
+  const resolvedCurrency =
+    currencyCode ||
+    rootData?.localization?.country?.currency?.isoCode ||
+    'USD';
+
+  const paymentMethods =
+    resolvedCurrency === 'IDR' || resolvedLanguage === 'ID'
+      ? ['QRIS', 'Virtual Account', 'Visa', 'Mastercard']
+      : resolvedLanguage === 'AR'
+        ? ['Visa', 'Mastercard', 'Apple Pay', 'Mada']
+        : ['Visa', 'Mastercard', 'Apple Pay', 'Shop Pay'];
+
   const handleCheckout = () => {
     const targetUrl = formatCheckoutUrl(checkoutUrl);
     if (targetUrl) {
@@ -33,51 +48,36 @@ export function CheckoutButton({
   };
 
   return (
-    <div className="space-y-3 pt-3">
-      {/* Primary Checkout Button */}
+    <div className="space-y-3 pt-2">
       <Button
         type="button"
         disabled={disabled || !checkoutUrl}
         onClick={handleCheckout}
         variant="primary"
         size="lg"
-        className={`w-full font-mono tracking-[0.2em] text-xs sm:text-sm uppercase rounded-none shadow-xs h-13 flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-300 active:scale-[0.98] ${
-          isDark
-            ? 'bg-[#C29B4A] hover:bg-[#D4AC5B] text-[#0E0C0A]'
-            : 'bg-[#8F4820] hover:bg-[#783915] text-white'
-        }`}
+        className="w-full font-sans font-medium tracking-[0.12em] text-xs sm:text-sm uppercase rounded-none h-12 sm:h-13 flex items-center justify-center gap-2.5 cursor-pointer transition-colors duration-200 bg-accent-cognac hover:bg-accent-cognac-hover text-white"
       >
-        <Lock className="w-4 h-4 text-[#C29B4A]" />
+        <Lock className="w-4 h-4 text-[#E5BA82]" aria-hidden="true" />
         <span>{t.secureCheckout}</span>
         <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
       </Button>
 
-      {/* Security & Payment Methods */}
-      <div className="text-center">
-        <div
-          className={`flex items-center justify-center gap-1.5 text-[11px] font-mono mb-2 ${
-            isDark ? 'text-neutral-400' : 'text-text-tertiary'
-          }`}
-        >
+      <div className="text-center space-y-2">
+        <div className="flex items-center justify-center gap-1.5 text-xs font-sans text-text-muted">
           <ShieldCheck
-            className={`w-3.5 h-3.5 ${
-              isDark ? 'text-emerald-400' : 'text-[#C29B4A]'
-            }`}
+            className="w-3.5 h-3.5 text-accent-cognac shrink-0"
+            aria-hidden="true"
           />
           <span>{t.sslNote}</span>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-1.5">
-          {PAYMENT_BADGES.map((badge) => (
+          {paymentMethods.map((method) => (
             <span
-              key={badge}
-              className={`px-2 py-0.5 rounded-none font-mono text-[9px] uppercase tracking-wider ${
-                isDark
-                  ? 'bg-white/5 text-neutral-300'
-                  : 'bg-black/[0.04] text-text-secondary'
-              }`}
+              key={method}
+              className="px-2 py-0.5 rounded-none font-sans text-xs font-medium bg-surface text-text-secondary border border-border-subtle"
             >
-              {badge}
+              {method}
             </span>
           ))}
         </div>

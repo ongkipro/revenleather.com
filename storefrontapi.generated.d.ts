@@ -282,6 +282,9 @@ export type RootLocalizationQuery = {
   };
   spotlightProduct?: StorefrontAPI.Maybe<
     Pick<StorefrontAPI.Product, 'id' | 'title' | 'handle'> & {
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'url' | 'altText'>
+      >;
       priceRange: {
         minVariantPrice: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
       };
@@ -668,6 +671,13 @@ export type CollectionsIndexQuery = {
         image?: StorefrontAPI.Maybe<
           Pick<StorefrontAPI.Image, 'url' | 'altText'>
         >;
+        coverProduct: {
+          nodes: Array<{
+            featuredImage?: StorefrontAPI.Maybe<
+              Pick<StorefrontAPI.Image, 'url'>
+            >;
+          }>;
+        };
         products: {nodes: Array<Pick<StorefrontAPI.Product, 'id'>>};
       }
     >;
@@ -975,7 +985,7 @@ interface GeneratedQueryTypes {
     return: GiftLookupQuery;
     variables: GiftLookupQueryVariables;
   };
-  '#graphql\n  query RootLocalization(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    localization {\n      country {\n        isoCode\n        name\n        currency {\n          isoCode\n          name\n          symbol\n        }\n      }\n    }\n    headerMenu: menu(handle: "main-menu") {\n      items {\n        id\n        title\n        url\n      }\n    }\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n      }\n    }\n    recommendedProducts: products(first: 6, sortKey: BEST_SELLING) {\n      nodes {\n        id\n        title\n        handle\n        vendor\n        productType\n        availableForSale\n        priceRange {\n          minVariantPrice {\n            amount\n            currencyCode\n          }\n        }\n        featuredImage {\n          id\n          url\n          altText\n          width\n          height\n        }\n        variants(first: 1) {\n          nodes {\n            id\n            title\n            availableForSale\n            price {\n              amount\n              currencyCode\n            }\n          }\n        }\n      }\n    }\n    spotlightProduct: product(handle: "osiris-backpack") {\n      id\n      title\n      handle\n      priceRange {\n        minVariantPrice {\n          amount\n          currencyCode\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query RootLocalization(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    localization {\n      country {\n        isoCode\n        name\n        currency {\n          isoCode\n          name\n          symbol\n        }\n      }\n    }\n    headerMenu: menu(handle: "main-menu") {\n      items {\n        id\n        title\n        url\n      }\n    }\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n      }\n    }\n    recommendedProducts: products(first: 6, sortKey: BEST_SELLING) {\n      nodes {\n        id\n        title\n        handle\n        vendor\n        productType\n        availableForSale\n        priceRange {\n          minVariantPrice {\n            amount\n            currencyCode\n          }\n        }\n        featuredImage {\n          id\n          url\n          altText\n          width\n          height\n        }\n        variants(first: 1) {\n          nodes {\n            id\n            title\n            availableForSale\n            price {\n              amount\n              currencyCode\n            }\n          }\n        }\n      }\n    }\n    spotlightProduct: product(handle: "osiris-backpack") {\n      id\n      title\n      handle\n      featuredImage {\n        url\n        altText\n      }\n      priceRange {\n        minVariantPrice {\n          amount\n          currencyCode\n        }\n      }\n    }\n  }\n': {
     return: RootLocalizationQuery;
     variables: RootLocalizationQueryVariables;
   };
@@ -1007,7 +1017,7 @@ interface GeneratedQueryTypes {
     return: AllProductsQuery;
     variables: AllProductsQueryVariables;
   };
-  '#graphql\n  query CollectionsIndex(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n        products(first: 100) {\n          nodes {\n            id\n          }\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query CollectionsIndex(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n        coverProduct: products(first: 1) {\n          nodes {\n            featuredImage {\n              url\n            }\n          }\n        }\n        products(first: 100) {\n          nodes {\n            id\n          }\n        }\n      }\n    }\n  }\n': {
     return: CollectionsIndexQuery;
     variables: CollectionsIndexQueryVariables;
   };

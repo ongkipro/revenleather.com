@@ -37,20 +37,25 @@ export function ProductGrid({
         ))}
       </div>
 
-      {/* Pagination / Load More button - No border line */}
+      {/* Pagination / Load More button */}
       {hasMore && onLoadMore && (
         <div className="mt-14 sm:mt-18 flex flex-col items-center justify-center text-center select-none">
           {displayTotal > products.length && (
-            <div className="mb-3.5 flex flex-col items-center">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#686159]">
-                {fill(ui.showingOf, {visible: String(products.length), total: String(displayTotal)})}
+            <div className="mb-4 flex flex-col items-center">
+              <span className="font-sans text-xs uppercase tracking-[0.16em] text-text-muted font-medium">
+                {fill(ui.showingOf, {
+                  visible: String(products.length),
+                  total: String(displayTotal),
+                })}
               </span>
-              {/* Minimalist parchment progress bar without border */}
-              <div className="w-36 h-0.5 bg-[#E8E2D8] mt-2 overflow-hidden">
+              <div className="w-36 h-0.5 bg-border-subtle mt-2.5 overflow-hidden">
                 <div
-                  className="h-full bg-[#C29B4A] transition-all duration-300"
+                  className="h-full bg-accent-cognac transition-transform duration-300 origin-left"
                   style={{
-                    width: `${Math.min(100, Math.round((products.length / displayTotal) * 100))}%`,
+                    width: `${Math.min(
+                      100,
+                      Math.round((products.length / displayTotal) * 100),
+                    )}%`,
                   }}
                 />
               </div>
@@ -65,13 +70,13 @@ export function ProductGrid({
               onLoadMore?.();
             }}
             disabled={isLoadingMore}
-            className="group inline-flex items-center gap-2.5 py-3 px-6 text-xs font-mono uppercase tracking-[0.25em] text-[#1A1614] hover:text-[#8F4820] bg-transparent border-0 border-none transition-all duration-300 cursor-pointer select-none active:scale-[0.98] disabled:opacity-60"
+            className="group inline-flex items-center gap-2.5 min-h-11 py-3 px-7 text-xs font-sans font-semibold uppercase tracking-[0.16em] text-text-primary hover:text-white bg-surface hover:bg-accent-cognac border border-border-strong hover:border-accent-cognac transition-colors duration-200 cursor-pointer select-none disabled:opacity-60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac"
           >
             <span>{isLoadingMore ? ui.loadingMore : ui.loadMore}</span>
             {isLoadingMore ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C29B4A]" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-current" />
             ) : (
-              <ArrowDown className="w-3.5 h-3.5 text-[#C29B4A] group-hover:translate-y-1 transition-transform duration-300 shrink-0" />
+              <ArrowDown className="w-3.5 h-3.5 text-accent-cognac group-hover:text-white group-hover:translate-y-0.5 transition-transform duration-200 shrink-0" />
             )}
           </button>
         </div>
@@ -80,10 +85,10 @@ export function ProductGrid({
       {/* Reached End of Catalog */}
       {!hasMore && displayTotal > 12 && (
         <div className="mt-14 sm:mt-18 flex flex-col items-center justify-center text-center select-none">
-          <div className="w-1.5 h-1.5 rotate-45 bg-[#C29B4A]/60 mb-2.5" />
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#686159]">
+          <div className="w-1.5 h-1.5 rotate-45 bg-accent-cognac/60 mb-2.5" />
+          <span className="font-sans text-xs uppercase tracking-[0.16em] text-text-muted font-medium">
             {fill(ui.allShown, {count: String(displayTotal)})}
-          </p>
+          </span>
         </div>
       )}
     </div>

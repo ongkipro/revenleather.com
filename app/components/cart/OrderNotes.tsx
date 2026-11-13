@@ -6,14 +6,12 @@ interface OrderNotesProps {
   initialNote?: string;
   onSaveNote: (note: string) => void;
   isSaving?: boolean;
-  isDark?: boolean;
 }
 
 export function OrderNotes({
   initialNote = '',
   onSaveNote,
   isSaving = false,
-  isDark = false,
 }: OrderNotesProps) {
   const t = useStorefrontTranslations().cart;
   const [isOpen, setIsOpen] = useState(Boolean(initialNote));
@@ -33,35 +31,31 @@ export function OrderNotes({
   };
 
   return (
-    <div className="pt-3 pb-2">
+    <div className="pt-2 pb-1">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls="order-notes"
-        className={`w-full flex items-center justify-between text-xs font-medium py-1 cursor-pointer transition-colors ${
-          isDark
-            ? 'text-neutral-300 hover:text-white'
-            : 'text-text-secondary hover:text-text-primary'
-        }`}
+        className="w-full min-h-9 flex items-center justify-between text-xs font-sans font-medium py-1.5 cursor-pointer transition-colors text-text-secondary hover:text-text-primary"
       >
         <span className="flex items-center gap-1.5">
           <FileText
-            className={`w-3.5 h-3.5 ${
-              isDark ? 'text-[#C29B4A]' : 'text-accent-cognac'
-            }`}
+            className="w-3.5 h-3.5 text-accent-cognac"
+            aria-hidden="true"
           />
           <span>{t.notesToggle}</span>
         </span>
         <ChevronDown
-          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+          className={`w-4 h-4 transition-transform duration-200 text-text-muted ${
             isOpen ? 'rotate-180' : ''
-          } ${isDark ? 'text-neutral-400' : 'text-text-tertiary'}`}
+          }`}
+          aria-hidden="true"
         />
       </button>
 
       {isOpen && (
-        <div className="mt-2.5 animate-in fade-in duration-150">
+        <div className="mt-2">
           <textarea
             id="order-notes"
             aria-label={t.notesToggle}
@@ -71,22 +65,14 @@ export function OrderNotes({
             onBlur={handleBlur}
             rows={3}
             placeholder={t.orderNotesPlaceholder}
-            className={`w-full text-xs p-3 rounded-none resize-none transition-colors border focus:outline-none ${
-              isDark
-                ? 'bg-white/5 border-white/10 text-white placeholder:text-neutral-500 focus:border-[#C29B4A]'
-                : 'bg-black/[0.02] border-neutral-300 text-text-primary placeholder:text-text-tertiary focus:border-accent-cognac'
-            }`}
+            className="w-full text-base sm:text-sm font-sans p-3 rounded-none resize-none transition-colors border bg-white border-border-strong text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cognac"
           />
 
-          <div
-            className={`flex items-center justify-between text-[11px] mt-1 ${
-              isDark ? 'text-neutral-400' : 'text-text-tertiary'
-            }`}
-          >
+          <div className="flex items-center justify-between text-xs font-sans text-text-muted mt-1.5">
             <span>{t.notesHint}</span>
             {isSaved && (
-              <span className="text-emerald-400 flex items-center gap-1 font-medium">
-                <Check className="w-3 h-3" />
+              <span className="text-status-success flex items-center gap-1 font-medium">
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
                 {t.notesSaved}
               </span>
             )}

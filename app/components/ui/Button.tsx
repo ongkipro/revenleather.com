@@ -10,28 +10,28 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 export const baseButtonStyles =
-  'inline-flex items-center justify-center font-mono uppercase tracking-[0.2em] text-xs rounded-none transition-all duration-300 select-none outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer';
+  'inline-flex items-center justify-center font-sans font-medium uppercase tracking-[0.16em] text-xs rounded-none transition-colors duration-200 select-none outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
 
 export const buttonVariants = {
   primary:
     'bg-[#1C1917] text-white hover:bg-accent-cognac transition-colors',
   secondary:
-    'bg-[#FAF8F5] text-text-primary border border-[#DCD5C8] hover:border-[#1C1917] transition-colors',
+    'bg-canvas text-text-primary border border-border-strong hover:border-[#1C1917] transition-colors',
   outline:
-    'border border-[#1C1917] bg-transparent text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF8F5] transition-all duration-300',
+    'border border-[#1C1917] bg-transparent text-[#1C1917] hover:bg-[#1C1917] hover:text-canvas transition-colors duration-200',
   ghost:
     'bg-transparent text-text-secondary hover:text-text-primary hover:bg-black/5 transition-colors',
   dark:
-    'bg-[#0E0C0A] text-white hover:bg-accent-cognac border border-white/15 transition-colors',
+    'bg-[#120F0D] text-white hover:bg-accent-cognac border border-white/15 transition-colors',
   brass:
     'bg-[#C29B4A] text-[#1C1917] hover:bg-[#D4AC5B] font-medium transition-colors',
 };
 
 export const buttonSizes = {
-  sm: 'text-[11px] px-3.5 py-2 h-9 gap-1.5',
+  sm: 'text-xs px-3.5 py-2 h-9 gap-1.5',
   md: 'text-xs px-6 py-3 h-11 gap-2',
   lg: 'text-xs sm:text-sm px-8 py-3.5 h-12 gap-2.5',
-  icon: 'h-10 w-10 p-0',
+  icon: 'h-11 w-11 p-0',
 };
 
 export function getButtonClassName({

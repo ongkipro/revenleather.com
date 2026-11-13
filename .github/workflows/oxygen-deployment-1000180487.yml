@@ -1,30 +1,132 @@
 name: Storefront 1000180487
-on: [push]
 
-permissions:
-  contents: read
-  deployments: write
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: oxygen-${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded PR runs; never cancel an in-flight production deploy on main
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  deploy:
-    name: Deploy to Oxygen
-    timeout-minutes: 30
+  verify:
+    name: Static, Security & Build Gates
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          node-version: '24'
 
-      - name: Install pnpm
-        run: npm install -g pnpm
+      - name: Install pinned pnpm
+        run: npm install -g pnpm@12.18.0
+
+      - name: Install dependencies (frozen lockfile & supply-chain policies)
+        run: pnpm install --frozen-lockfile
+
+      - name: Check peer dependencies & production security advisories
+        run: |
+          pnpm peers check
+          pnpm audit --prod --audit-level=high
+
+      - name: Run market-lock & standard Shopify route checks
+        run: |
+          pnpm test
+          pnpm exec shopify hydrogen check routes
+
+      - name: Run GraphQL, React Router & TypeScript checks
+        run: pnpm typecheck
+
+      - name: Build Oxygen client & SSR worker bundles
+        run: pnpm build
+
+      - name: Guard against private secrets in client bundle
+        run: |
+          if grep -rnE "shpat_[0-9a-fA-F]{16,}|shpss_[0-9a-fA-F]{16,}|shpca_[0-9a-fA-F]{16,}" dist/client/; then
+            echo "ERROR: Private secret token detected in dist/client!" >&2
+            exit 1
+          fi
+
+  deploy-preview:
+    name: Deploy Oxygen Preview
+    needs: verify
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      deployments: write
+    env:
+      SHOPIFY_HYDROGEN_DEPLOYMENT_TOKEN: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000180487 }}
+      PR_BRANCH: ${{ github.head_ref }}
+      DEPLOY_ACTOR: ${{ github.actor }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Install pinned pnpm
+        run: npm install -g pnpm@12.18.0
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build and Publish to Oxygen
-        run: pnpm exec shopify hydrogen deploy
-        env:
-          SHOPIFY_HYDROGEN_DEPLOYMENT_TOKEN: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000180487 }}
+      - name: Deploy to Oxygen Preview
+        run: |
+          pnpm exec shopify hydrogen deploy \
+            --preview \
+            --env-branch "$PR_BRANCH" \
+            --metadata-user "$DEPLOY_ACTOR" \
+            --json-output
+
+  deploy-production:
+    name: Deploy Oxygen Production
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      deployments: write
+    env:
+      SHOPIFY_HYDROGEN_DEPLOYMENT_TOKEN: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000180487 }}
+      DEPLOY_ACTOR: ${{ github.actor }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Install pinned pnpm
+        run: npm install -g pnpm@12.18.0
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Deploy to Oxygen Production
+        run: |
+          pnpm exec shopify hydrogen deploy \
+            --env-branch main \
+            --metadata-user "$DEPLOY_ACTOR" \
+            --json-output

@@ -1,6 +1,5 @@
 import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import {X} from 'lucide-react';
 import {clsx} from 'clsx';
 import {twMerge} from 'tailwind-merge';
 
@@ -17,7 +16,7 @@ export const DrawerOverlay = React.forwardRef<
     ref={ref}
     className={twMerge(
       clsx(
-        'fixed inset-0 z-50 bg-black/50 backdrop-blur-xs transition-opacity duration-300 data-[state=open]:opacity-100 data-[state=closed]:opacity-0',
+        'fixed inset-0 z-50 bg-black/60 transition-opacity duration-200 data-[state=open]:opacity-100 data-[state=closed]:opacity-0',
         className,
       ),
     )}
@@ -53,7 +52,7 @@ export const DrawerContent = React.forwardRef<
         ref={ref}
         className={twMerge(
           clsx(
-            'fixed z-50 bg-surface shadow-2xl transition-transform duration-300 ease-out flex flex-col',
+            'fixed z-50 bg-canvas shadow-2xl transition-transform duration-250 ease-out flex flex-col',
             sideClasses[side],
             className,
           ),
@@ -74,7 +73,7 @@ export const DrawerHeader = ({
   <div
     className={twMerge(
       clsx(
-        'flex items-center justify-between p-5 border-b border-border-subtle bg-surface/80 backdrop-blur-md sticky top-0 z-10',
+        'flex items-center justify-between p-5 border-b border-border-subtle bg-canvas sticky top-0 z-10',
         className,
       ),
     )}
@@ -90,7 +89,7 @@ export const DrawerTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={twMerge(
-      clsx('font-serif text-xl font-medium tracking-tight text-text-primary', className),
+      clsx('font-serif text-xl font-medium tracking-[-0.015em] text-text-primary', className),
     )}
     {...props}
   />

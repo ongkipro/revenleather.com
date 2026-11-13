@@ -1,5 +1,6 @@
 import React from 'react';
 import {Minus, Plus, Trash2} from 'lucide-react';
+import {Link} from '~/components/ui/LocaleLink';
 import {formatMoney} from '~/lib/currency';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
@@ -11,16 +12,16 @@ interface CartLineItemProps {
   line: CartLine;
   onUpdateQuantity: (lineId: string, quantity: number) => void;
   onRemove: (lineId: string) => void;
+  onClose?: () => void;
   isUpdating?: boolean;
-  isDark?: boolean;
 }
 
 export function CartLineItem({
   line,
   onUpdateQuantity,
   onRemove,
+  onClose,
   isUpdating = false,
-  isDark = false,
 }: CartLineItemProps) {
   const t = useStorefrontTranslations().cart;
   const merchandise = line.merchandise;
@@ -31,152 +32,113 @@ export function CartLineItem({
   const priceAmount = parseFloat(line.cost.totalAmount.amount);
   const currencyCode = line.cost.totalAmount.currencyCode || 'USD';
 
-  // Check for laser engraving attribute
   const engravingAttr = line.attributes?.find(
     (attr) => attr.key === '_grafir_nama' || attr.key === 'engraving',
   );
   const hasGift = line.attributes?.some((attr) => attr.key === '_bonus');
   const sanitizedTitle = (product.title || '').replace(/^Reven\s+/i, '');
+  const variantShortId = merchandise.id?.split('/').pop();
+  const productPath = `/products/${product.handle}${
+    variantShortId ? `?variant=${variantShortId}` : ''
+  }`;
 
   return (
-    <div className="flex gap-3 sm:gap-4 py-3 group transition-colors">
-      {/* 3:4 Aspect Ratio Thumbnail */}
-      <div
-        className={`w-20 h-24 rounded-none overflow-hidden shrink-0 ${
-          isDark ? 'bg-white/5' : 'bg-black/[0.03]'
-        }`}
+    <div className="flex gap-3.5 sm:gap-4 py-3.5 group">
+      {/* 1:1 Studio Thumbnail Linked to Product */}
+      <Link
+        to={productPath}
+        onClick={onClose}
+        className="w-20 h-20 rounded-none overflow-hidden shrink-0 bg-surface border border-border-subtle hover:border-border-strong transition-colors"
       >
         {image ? (
           <img
             src={getOptimizedShopifyImage(image.url, 160)}
             alt={image.altText || sanitizedTitle}
             width={80}
-            height={96}
+            height={80}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover"
           />
         ) : (
-          <div
-            className={`w-full h-full flex items-center justify-center text-xs ${
-              isDark ? 'text-neutral-500' : 'text-text-tertiary'
-            }`}
-          >
+          <div className="w-full h-full flex items-center justify-center text-xs font-serif text-text-muted">
             RL
           </div>
         )}
-      </div>
+      </Link>
 
       {/* Details & Controls */}
       <div className="flex-1 flex flex-col justify-between min-w-0">
         <div>
-          {/* Title & Remove Button */}
           <div className="flex items-start justify-between gap-2">
-            <h4
-              className={`text-xs sm:text-sm font-semibold line-clamp-1 ${
-                isDark ? 'text-white' : 'text-text-primary'
-              }`}
+            <Link
+              to={productPath}
+              onClick={onClose}
+              className="text-sm font-serif font-medium text-text-primary hover:text-accent-cognac transition-colors line-clamp-1"
             >
               {sanitizedTitle}
-            </h4>
+            </Link>
             <button
               type="button"
               disabled={isUpdating}
               onClick={() => onRemove(line.id)}
-              className={`-m-1.5 p-2.5 transition-colors cursor-pointer disabled:opacity-40 ${
-                isDark
-                  ? 'text-neutral-400 hover:text-red-400'
-                  : 'text-text-tertiary hover:text-red-500'
-              }`}
+              className="-me-1.5 -mt-1.5 w-9 h-9 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40 text-text-muted hover:text-status-error shrink-0"
               aria-label={`${t.removeItem} ${sanitizedTitle}`}
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Variant title */}
           {merchandise.title && merchandise.title !== 'Default Title' && (
-            <p
-              className={`text-[11px] mt-0.5 ${
-                isDark ? 'text-neutral-400' : 'text-text-tertiary'
-              }`}
-            >
+            <span className="block text-xs font-sans text-text-muted mt-0.5">
               {t.variant}: {merchandise.title}
-            </p>
+            </span>
           )}
 
-          {/* Laser Engraving Attribute Pill */}
           {engravingAttr?.value && (
-            <div
-              className={`mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-mono ${
-                isDark
-                  ? 'bg-[#C29B4A]/15 text-[#E5BA82]'
-                  : 'bg-accent-cognac/10 text-accent-cognac'
-              }`}
-            >
+            <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-xs font-sans font-medium bg-accent-cognac/10 text-accent-cognac">
               <span>
-                {t.engraving}: {engravingAttr.value}
+                {t.engraving}:{' '}
+                <strong className="font-mono">{engravingAttr.value}</strong>
                 {` · ${t.engravingFree}`}
               </span>
             </div>
           )}
+
           {hasGift && (
-            <p className={`mt-1 text-[10px] font-mono ${isDark ? 'text-[#E5BA82]' : 'text-accent-cognac'}`}>
+            <span className="block mt-1 text-xs font-sans font-medium text-accent-cognac">
               + {t.giftIncluded}
-            </p>
+            </span>
           )}
         </div>
 
         {/* Stepper & Line Price */}
         <div className="flex items-center justify-between mt-3">
-          <div
-            className={`flex items-center rounded-none border ${
-              isDark
-                ? 'bg-white/10 border-white/10'
-                : 'bg-black/[0.04] border-black/10'
-            }`}
-          >
+          <div className="flex items-center rounded-none border border-border-strong bg-white">
             <button
               type="button"
               disabled={isUpdating || line.quantity <= 1}
               onClick={() => onUpdateQuantity(line.id, line.quantity - 1)}
-              className={`w-9 h-9 flex items-center justify-center disabled:opacity-30 cursor-pointer ${
-                isDark
-                  ? 'text-neutral-400 hover:text-white'
-                  : 'text-text-secondary hover:text-text-primary'
-              }`}
+              className="w-9 h-9 flex items-center justify-center disabled:opacity-30 cursor-pointer text-text-secondary hover:text-text-primary hover:bg-surface transition-colors"
               aria-label={t.decreaseQty}
             >
-              <Minus className="w-3 h-3" />
+              <Minus className="w-3.5 h-3.5" />
             </button>
-            <span
-              className={`w-8 text-center text-xs font-semibold font-mono ${
-                isDark ? 'text-white' : 'text-text-primary'
-              }`}
-            >
+            <span className="w-8 text-center text-xs font-semibold font-mono tabular-nums text-text-primary">
               <span aria-live="polite">{line.quantity}</span>
             </span>
             <button
               type="button"
               disabled={isUpdating}
               onClick={() => onUpdateQuantity(line.id, line.quantity + 1)}
-              className={`w-9 h-9 flex items-center justify-center disabled:opacity-30 cursor-pointer ${
-                isDark
-                  ? 'text-neutral-400 hover:text-white'
-                  : 'text-text-secondary hover:text-text-primary'
-              }`}
+              className="w-9 h-9 flex items-center justify-center disabled:opacity-30 cursor-pointer text-text-secondary hover:text-text-primary hover:bg-surface transition-colors"
               aria-label={t.increaseQty}
             >
-              <Plus className="w-3 h-3" />
+              <Plus className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Line Total Price */}
-          <span
-            className={`text-xs sm:text-sm font-bold font-mono ${
-              isDark ? 'text-white' : 'text-text-primary'
-            }`}
-          >
+          <span className="text-sm font-bold font-sans tabular-nums text-text-primary">
             {formatMoney(priceAmount, currencyCode)}
           </span>
         </div>

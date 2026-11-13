@@ -37,7 +37,7 @@ export const Price: React.FC<PriceProps> = ({
     >
       <span
         className={clsx(
-          'font-mono font-semibold tracking-tight text-text-primary',
+          'font-sans tabular-nums font-semibold tracking-[-0.015em] text-text-primary',
           sizeStyles[size],
         )}
       >
@@ -46,7 +46,7 @@ export const Price: React.FC<PriceProps> = ({
 
       {/* Strike-through only for a real markdown (Storefront API returns "0.0" for none). */}
       {discount !== null && compareAtAmount && (
-        <span className="font-mono text-[#6B645C] line-through text-xs md:text-sm">
+        <span className="font-sans tabular-nums text-text-muted line-through text-xs md:text-sm">
           {formatMoney(compareAtAmount, currencyCode)}
         </span>
       )}

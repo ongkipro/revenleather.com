@@ -13,6 +13,7 @@ import {TrustStrip} from '~/components/collection/TrustStrip';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {formatMoney} from '~/lib/currency';
+import {matchesCanonicalColor} from '~/lib/colors';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 
@@ -61,14 +62,18 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 
   const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
   const canonicalUrl = `${baseUrl}/collections/${data.handle}`;
-  const ogImage = data.collection?.image?.url || `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
+  const ogImage = data.collection?.image?.url || `${baseUrl.replace(/\/ar$/, '')}/logo.webp`;
+
+  const robotsContent = data?.isFiltered
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large';
 
   return [
     {title: seoTitle},
     {name: 'description', content: seoDesc},
     {tagName: 'link', rel: 'canonical', href: canonicalUrl},
     ...getHreflangLinks(`/collections/${data.handle}`),
-    {name: 'robots', content: 'index, follow, max-image-preview:large'},
+    {name: 'robots', content: robotsContent},
     {property: 'og:title', content: seoTitle},
     {property: 'og:description', content: seoDesc},
     {property: 'og:type', content: 'website'},
@@ -133,8 +138,14 @@ const ALL_PRODUCTS_QUERY = `#graphql
 
 /** Retired collections and their replacements (old URLs keep their link equity). */
 const RETIRED_COLLECTIONS: Record<string, string> = {
-  // Paid engraving service was replaced by free engraving on approved models.
   'layanan-kustom': 'gratis-grafir',
+};
+
+const LEATHER_SYNONYMS: Record<string, string[]> = {
+  'Crazy Horse': ['crazy horse', 'crazy-horse', 'كريزي هورس'],
+  'Full Grain': ['full grain', 'full-grain', 'فول غرين', 'كامل الحبيبات'],
+  Nappa: ['nappa', 'نابا'],
+  'Pull-Up': ['pull-up', 'pull up', 'بول-أب', 'بول أب'],
 };
 
 export async function loader({params, context, request}: LoaderFunctionArgs) {
@@ -182,23 +193,28 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
     }
   }
 
+  const reqUrl = new URL(request.url);
+  const FACET_KEYS = ['color', 'leather', 'minPrice', 'maxPrice', 'sort'] as const;
+  const isFiltered = FACET_KEYS.some((k) => {
+    const val = reqUrl.searchParams.get(k);
+    return Boolean(
+      val && !(k === 'sort' && (val === 'featured' || val === 'terlaris')),
+    );
+  });
+
   return {
     handle,
     collection,
     isAllProducts,
-    products: products,
+    isFiltered,
+    products,
     locale: storefront.i18n,
   };
 }
 
 export default function CollectionRoute() {
-  const {
-    handle,
-    collection,
-    isAllProducts,
-    products,
-    locale,
-  } = useLoaderData<typeof loader>();
+  const {handle, collection, isAllProducts, products, locale} =
+    useLoaderData<typeof loader>();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -206,14 +222,17 @@ export default function CollectionRoute() {
   const shippingThreshold = useMilestoneThresholds(currencyCode).tier2Shipping;
   const formattedShippingThreshold = formatMoney(shippingThreshold, currencyCode);
 
-  // Compute dynamic price range bounds from loaded products
   const {minPriceBound, maxPriceBound} = React.useMemo(() => {
     if (!products || products.length === 0) return {minPriceBound: 0, maxPriceBound: 200};
     let min = Infinity;
     let max = -Infinity;
     for (const p of products) {
       const pMin = parseFloat(p.priceRange?.minVariantPrice?.amount || '0');
-      const pMax = parseFloat(p.priceRange?.maxVariantPrice?.amount || p.priceRange?.minVariantPrice?.amount || '0');
+      const pMax = parseFloat(
+        p.priceRange?.maxVariantPrice?.amount ||
+          p.priceRange?.minVariantPrice?.amount ||
+          '0',
+      );
       if (!isNaN(pMin) && pMin < min) min = pMin;
       if (!isNaN(pMax) && pMax > max) max = pMax;
     }
@@ -225,13 +244,11 @@ export default function CollectionRoute() {
     };
   }, [products]);
 
-  // Read active filter states from URL search params
   const activeSort = searchParams.get('sort') || 'featured';
   const leatherParam = searchParams.get('leather') || '';
   const colorParam = searchParams.get('color') || '';
   const hasUserMinPrice = searchParams.has('minPrice');
   const hasUserMaxPrice = searchParams.has('maxPrice');
-  const hasPriceFilter = hasUserMinPrice || hasUserMaxPrice;
 
   const minPrice = hasUserMinPrice
     ? parseInt(searchParams.get('minPrice')!, 10)
@@ -259,11 +276,14 @@ export default function CollectionRoute() {
     [activeLeather, activeColors, minPrice, maxPrice, activeSort],
   );
 
-  // Sync state changes with URL query string
   const handleFilterChange = (newFilters: FilterValues) => {
     const params = new URLSearchParams();
 
-    if (newFilters.sort && newFilters.sort !== 'featured' && newFilters.sort !== 'terlaris') {
+    if (
+      newFilters.sort &&
+      newFilters.sort !== 'featured' &&
+      newFilters.sort !== 'terlaris'
+    ) {
       params.set('sort', newFilters.sort);
     }
     if (newFilters.leatherTypes.length > 0) {
@@ -286,68 +306,61 @@ export default function CollectionRoute() {
     setSearchParams(new URLSearchParams(), {preventScrollReset: true});
   };
 
-  // Filter products client-side for ultra-fast, snappy UX
+  const filterProductsByDraft = React.useCallback(
+    (draft: FilterValues) => {
+      let result = [...products];
+
+      if (draft.leatherTypes.length > 0) {
+        result = result.filter((p) => {
+          const titleLower = p.title.toLowerCase();
+          const descLower = (p.description || '').toLowerCase();
+          const tagsLower = (p.tags || []).map((t) => t.toLowerCase());
+          return draft.leatherTypes.some((type) => {
+            const synonyms = LEATHER_SYNONYMS[type] || [type.toLowerCase()];
+            return synonyms.some(
+              (term) =>
+                titleLower.includes(term) ||
+                descLower.includes(term) ||
+                tagsLower.some((tag) => tag.includes(term)),
+            );
+          });
+        });
+      }
+
+      if (draft.colors.length > 0) {
+        result = result.filter((p) => {
+          const hasVariantColor = p.variants?.nodes?.some((v) => {
+            const optMatch = v.selectedOptions?.some((opt) =>
+              draft.colors.some((c) => matchesCanonicalColor(opt.value, c)),
+            );
+            return optMatch || draft.colors.some((c) => matchesCanonicalColor(v.title, c));
+          });
+          const hasColorInTitle = draft.colors.some((c) =>
+            matchesCanonicalColor(p.title, c),
+          );
+          const hasColorInTags = (p.tags || []).some((tag) =>
+            draft.colors.some((c) => matchesCanonicalColor(tag, c)),
+          );
+          return hasVariantColor || hasColorInTitle || hasColorInTags;
+        });
+      }
+
+      if (draft.priceRange[0] > minPriceBound || draft.priceRange[1] < maxPriceBound) {
+        result = result.filter((p) => {
+          const price = parseFloat(p.priceRange.minVariantPrice.amount);
+          return price >= draft.priceRange[0] && price <= draft.priceRange[1];
+        });
+      }
+
+      return result;
+    },
+    [products, minPriceBound, maxPriceBound],
+  );
+
+  // Trilingual client-side filtering (EN / ID / AR)
   const filteredProducts = React.useMemo(() => {
-    let result = [...products];
+    const result = [...filterProductsByDraft(filters)];
 
-    // Filter by Leather Type
-    if (filters.leatherTypes.length > 0) {
-      result = result.filter((p) => {
-        const titleLower = p.title.toLowerCase();
-        const descLower = (p.description || '').toLowerCase();
-        const tagsLower = (p.tags || []).map((t) => t.toLowerCase());
-        return filters.leatherTypes.some((type) => {
-          const t = type.toLowerCase();
-          return (
-            titleLower.includes(t) ||
-            descLower.includes(t) ||
-            tagsLower.some((tag) => tag.includes(t)) ||
-            (type === 'Full Grain' && (descLower.includes('full-grain') || tagsLower.some((tag) => tag.includes('full-grain')))) ||
-            (type === 'Crazy Horse' && (descLower.includes('crazy horse') || tagsLower.some((tag) => tag.includes('crazy-horse')))) ||
-            (type === 'Pull-Up' && (descLower.includes('pull up') || descLower.includes('pull-up') || tagsLower.some((tag) => tag.includes('pull-up'))))
-          );
-        });
-      });
-    }
-
-    // Filter by Color
-    if (filters.colors.length > 0) {
-      result = result.filter((p) => {
-        const titleLower = p.title.toLowerCase();
-        const tagsLower = (p.tags || []).map((t) => t.toLowerCase());
-        const hasVariantColor = p.variants?.nodes?.some((v) => {
-          const optColor = v.selectedOptions?.some((opt) =>
-            filters.colors.some((c) =>
-              opt.value.toLowerCase().includes(c.toLowerCase()),
-            ),
-          );
-          const vTitle = v.title.toLowerCase();
-          return (
-            optColor ||
-            filters.colors.some((c) => vTitle.includes(c.toLowerCase()))
-          );
-        });
-        const hasColorInTitle = filters.colors.some((c) =>
-          titleLower.includes(c.toLowerCase()),
-        );
-        const hasColorInTags = filters.colors.some((c) =>
-          tagsLower.some((tag) => tag.includes(c.toLowerCase())),
-        );
-        return hasVariantColor || hasColorInTitle || hasColorInTags;
-      });
-    }
-
-    // Filter by Price Range (only if active)
-    if (hasPriceFilter) {
-      result = result.filter((p) => {
-        const price = parseFloat(p.priceRange.minVariantPrice.amount);
-        return (
-          price >= filters.priceRange[0] && price <= filters.priceRange[1]
-        );
-      });
-    }
-
-    // Apply Sorting
     switch (filters.sort) {
       case 'price-low-high':
       case 'harga-terendah':
@@ -372,18 +385,16 @@ export default function CollectionRoute() {
       case 'featured':
       case 'terlaris':
       default:
-        // Default order
         break;
     }
 
     return result;
-  }, [products, filters]);
+  }, [filterProductsByDraft, filters]);
 
   const PAGE_SIZE = 12;
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
   const [isLoadingMore, setIsLoadingMore] = React.useState(false);
 
-  // Reset pagination ONLY when filter parameters actually change, not on internal re-renders
   const filterKey = `${leatherParam}|${colorParam}|${minPrice}|${maxPrice}|${activeSort}`;
   const prevFilterKeyRef = React.useRef(filterKey);
 
@@ -405,7 +416,7 @@ export default function CollectionRoute() {
     setTimeout(() => {
       setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filteredProducts.length));
       setIsLoadingMore(false);
-    }, 150);
+    }, 120);
   };
 
   const isID = locale?.language === 'ID';
@@ -469,14 +480,12 @@ export default function CollectionRoute() {
         />
       )}
       <StructuredData schema={[collectionSchema as any, breadcrumbSchema as any]} />
-      {/* 1. Collection Hero Header */}
+
       <CollectionHeader
         title={displayTitle}
         description={displayDescription}
-        productCount={filteredProducts.length}
       />
 
-      {/* 2. Filter & Sort Toolbar */}
       <FilterToolbar
         totalCount={products.length}
         filteredCount={filteredProducts.length}
@@ -484,12 +493,12 @@ export default function CollectionRoute() {
         filters={filters}
         onFilterChange={handleFilterChange}
         onReset={handleResetFilters}
+        getFilteredCount={(draft) => filterProductsByDraft(draft).length}
         currencyCode={currencyCode}
         minPriceLimit={minPriceBound}
         maxPriceLimit={maxPriceBound}
       />
 
-      {/* 3. Product Grid or Zero State */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex-1 w-full">
         {filteredProducts.length === 0 ? (
           <EmptyFilterState onReset={handleResetFilters} />

@@ -3,3 +3,29 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: true
+  sharp: false
+  unrs-resolver: false
+peerDependencyRules:
+  allowedVersions:
+    react-router: '7'
+    '@react-router/dev': '7'
+    react: '19'
+    react-dom: '19'
+overrides:
+  'cookie@<0.7.0': '0.7.2'
+  'body-parser@<1.20.9': '1.20.9'
+  'undici@>=6.0.0 <6.29.1': '6.29.1'
+  'undici@>=7.0.0 <7.30.1': '7.30.2'
+  'ws@<8.22.2': '8.22.2'
+  'qs@<6.16.1': '6.17.1'
+  'lodash@<=4.17.23': '4.18.1'
+  'esbuild@>=0.27.3 <0.28.1': '0.28.2'
+  'zod@>=4.0.0 <4.6.6': '4.6.7'
+  'shell-quote@>=1.8.4 <1.11.0': '1.12.0'
+  'source-map-js@>=1.0.0 <1.2.2': '1.2.2'
+  'sharp@<0.35.5': '0.35.5'
+  '@graphql-tools/utils@>=10.10.1 <=12.0.1': '12.1.0'
+  '@graphql-tools/executor-legacy-ws@<=1.1.35': '1.1.39'
+  'vite@>=7.0.0 <8.3.8': '8.3.8'
+  'react-router@>=7.0.0 <7.18.5': '7.18.5'
+  '@react-router/dev@>=7.0.0 <7.18.5': '7.18.5'

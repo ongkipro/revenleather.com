@@ -11,6 +11,7 @@ import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 import {useFreeShippingLabel} from '~/components/cart/CartMilestoneBar';
+import {normalizeCmsHtml} from '~/lib/cms-html';
 
 const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
   'tentang-kami': 'about-us',
@@ -21,7 +22,7 @@ const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
   'perawatan-kulit': 'leather-care',
   'layanan-kustom': 'bespoke-corporate',
   'pesanan-custom-b2b': 'bespoke-corporate',
-  'pengiriman': 'shipping',
+  pengiriman: 'shipping',
   'informasi-pengiriman': 'shipping',
 };
 
@@ -29,7 +30,10 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.handle) {
     return [
       {title: 'Page Not Found - Reven Leather'},
-      {name: 'description', content: 'The page you are looking for could not be found.'},
+      {
+        name: 'description',
+        content: 'The page you are looking for could not be found.',
+      },
       {name: 'robots', content: 'noindex, nofollow'},
     ];
   }
@@ -53,9 +57,13 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       : isAR
         ? `${rawTitle} لدى ريفين ليذر. مشغولات جلدية فاخرة مصنوعة يدوياً من الجلد البقري الطبيعي الأصلي 100% مع ضمان الحرفية لمدة عام.`
         : 'Handcrafted 100% full-grain Indonesian cowhide leather goods backed by an official 1-year craftsman warranty from Reven Leather.');
-  const baseUrl = getBaseUrl(undefined, data?.locale?.country, data?.locale?.language);
+  const baseUrl = getBaseUrl(
+    undefined,
+    data?.locale?.country,
+    data?.locale?.language,
+  );
   const canonicalUrl = `${baseUrl}/pages/${handle}`;
-  const ogImage = `${baseUrl.replace(/\/ar$/, "")}/logo.webp`;
+  const ogImage = `${baseUrl.replace(/\/ar$/, '')}/logo.webp`;
 
   return [
     {title},
@@ -70,7 +78,10 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:image', content: ogImage},
     {property: 'og:image:alt', content: title},
     {property: 'og:site_name', content: 'Reven Leather'},
-    {property: 'og:locale', content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US'},
+    {
+      property: 'og:locale',
+      content: isID ? 'id_ID' : isAR ? 'ar_AR' : 'en_US',
+    },
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},
@@ -105,10 +116,10 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
     throw new Response('Page handle required', {status: 400});
   }
 
-  // 301 Permanent Redirect for legacy Indonesian handles
   if (LEGACY_PAGE_REDIRECTS[handle]) {
     const pathname = new URL(request.url).pathname;
-    const prefix = pathname === '/ar' || pathname.startsWith('/ar/') ? '/ar' : '';
+    const prefix =
+      pathname === '/ar' || pathname.startsWith('/ar/') ? '/ar' : '';
     return redirect(`${prefix}/pages/${LEGACY_PAGE_REDIRECTS[handle]}`, 301);
   }
 
@@ -127,7 +138,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
   return {
     title: data.page.title,
-    body: data.page.body,
+    body: normalizeCmsHtml(data.page.body),
     handle,
     seo: data.page.seo,
     locale: storefront.i18n,
@@ -153,59 +164,76 @@ export default function PageRoute() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-14 select-none">
+    <div className="min-h-screen bg-canvas text-text-primary py-8 sm:py-14">
       <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />
 
-        <header className="mb-12 sm:mb-16 text-center sm:text-left border-b border-[#C29B4A]/25 pb-8 sm:pb-12">
-          <div className="text-[11px] font-mono font-medium tracking-[0.28em] text-[#8F4820] uppercase mb-3">
+        <header className="mb-10 sm:mb-14 text-center sm:text-start border-b border-border-subtle pb-8 sm:pb-10">
+          <div className="text-xs font-sans font-semibold tracking-[0.16em] text-accent-cognac uppercase mb-3">
             {ui.pagesKicker}
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-neutral-900 font-normal tracking-tight leading-[1.08]">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-text-primary font-normal tracking-[-0.015em] leading-[1.08]">
             {title}
           </h1>
         </header>
 
         <article
-          className="prose prose-neutral max-w-none leading-relaxed prose-headings:font-serif prose-headings:font-normal prose-h2:text-2xl prose-h3:text-xl prose-p:text-neutral-700 prose-p:font-light"
+          className="prose prose-neutral max-w-none leading-relaxed prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-[-0.015em] prose-h2:text-2xl prose-h3:text-xl prose-p:text-base prose-p:text-text-secondary"
           dangerouslySetInnerHTML={{__html: body}}
         />
 
         {/* Editorial Trust Hallmarks */}
-        <section className="mt-20 sm:mt-24 pt-10 sm:pt-14 border-t border-[#C29B4A]/25">
+        <section className="mt-16 sm:mt-20 pt-10 sm:pt-12 border-t border-border-subtle">
           <ul className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center sm:text-start">
             {[
               [ui.pillarAuthKicker, ui.pillarAuthTitle, ui.pillarAuthBody],
-              [ui.pillarWarrantyKicker, ui.pillarWarrantyTitle, ui.pillarWarrantyBody],
-              [ui.pillarShipKicker, ui.pillarShipTitle, fill(ui.pillarShipBody, {amount: shippingThreshold})],
+              [
+                ui.pillarWarrantyKicker,
+                ui.pillarWarrantyTitle,
+                ui.pillarWarrantyBody,
+              ],
+              [
+                ui.pillarShipKicker,
+                ui.pillarShipTitle,
+                fill(ui.pillarShipBody, {amount: shippingThreshold}),
+              ],
               [ui.pillarCareKicker, ui.pillarCareTitle, ui.pillarCareBody],
-            ].map(([kicker, heading, body]) => (
-              <li key={kicker} className="space-y-1">
-                <p className="text-[10px] font-mono tracking-[0.2em] text-[#8F4820] uppercase font-semibold">{kicker}</p>
-                <p className="font-serif text-base text-neutral-900 font-normal">{heading}</p>
-                <p className="text-xs text-neutral-600">{body}</p>
+            ].map(([kicker, heading, desc]) => (
+              <li key={kicker} className="space-y-1.5">
+                <span className="block text-xs font-sans tracking-[0.14em] text-accent-cognac uppercase font-semibold">
+                  {kicker}
+                </span>
+                <span className="block font-serif text-lg text-text-primary font-normal">
+                  {heading}
+                </span>
+                <span className="block text-xs font-sans text-text-secondary leading-relaxed">
+                  {desc}
+                </span>
               </li>
             ))}
           </ul>
         </section>
 
         {/* Bottom Catalog Invitation */}
-        <section className="mt-16 sm:mt-20 pt-10 border-t border-[#E8E2D8] flex flex-col sm:flex-row items-center justify-between gap-6">
+        <section className="mt-14 sm:mt-16 pt-8 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-center sm:text-start space-y-1">
-            <div className="font-serif italic text-xl sm:text-2xl text-neutral-900 font-normal">
+            <div className="font-serif italic text-xl sm:text-2xl text-text-primary font-normal">
               {ui.pagesClosingTitle}
             </div>
-            <div className="text-xs text-neutral-600 font-light">
+            <div className="text-sm font-sans text-text-secondary">
               {ui.pagesClosingBody}
             </div>
           </div>
           <Link
             to="/collections/all"
-            className="group inline-flex items-center gap-2 text-xs font-mono tracking-[0.2em] uppercase text-[#1A1614] hover:text-[#8F4820] font-medium transition-colors shrink-0"
+            className="group inline-flex items-center gap-2 min-h-11 text-xs font-sans tracking-[0.14em] uppercase text-text-primary hover:text-accent-cognac font-semibold transition-colors shrink-0"
           >
             <span>{ui.viewAllCollections}</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#C29B4A] transition-transform duration-300 group-hover:translate-x-1.5 rtl:rotate-180" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 text-accent-cognac transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180"
+              aria-hidden="true"
+            />
           </Link>
         </section>
       </div>

@@ -20,6 +20,11 @@ export default defineConfig({
   ssr: {
     optimizeDeps: {
       include: [
+        'react',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'react-dom',
+        'react-dom/server',
         'react-router > set-cookie-parser',
         'react-router > cookie',
         'react-router',

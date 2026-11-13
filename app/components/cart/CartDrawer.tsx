@@ -1,5 +1,5 @@
 import React from 'react';
-import {useFetcher, useRouteLoaderData, useLocation} from 'react-router';
+import {useFetcher, useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {
   Drawer,
@@ -36,39 +36,40 @@ export function CartDrawer({
   onCartChange,
   recommendedProducts: propRecommended,
 }: CartDrawerProps) {
-  const location = useLocation();
-  const isHome = /^\/(ar\/?)?$/.test(location.pathname);
-
-  const rootData = useRouteLoaderData('root') as {
-    cart?: CartApiQueryFragment | null;
-    country?: string;
-    locale?: {
-      language?: LanguageCode;
-    };
-    localization?: {
-      country?: {
-        isoCode?: string;
-        currency?: {
-          isoCode?: string;
-          symbol?: string;
+  const rootData = useRouteLoaderData('root') as
+    | {
+        cart?: CartApiQueryFragment | null;
+        country?: string;
+        locale?: {
+          language?: LanguageCode;
         };
-      };
-    } | null;
-    recommendedProducts?: any[];
-    spotlightProduct?: any;
-  } | undefined;
+        localization?: {
+          country?: {
+            isoCode?: string;
+            currency?: {
+              isoCode?: string;
+              symbol?: string;
+            };
+          };
+        } | null;
+        recommendedProducts?: any[];
+        spotlightProduct?: any;
+      }
+    | undefined;
 
-  const rawLang = rootData?.locale?.language ? String(rootData.locale.language).toUpperCase() : 'EN';
-  const currentLanguage: LanguageCode = rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const rawLang = rootData?.locale?.language
+    ? String(rootData.locale.language).toUpperCase()
+    : 'EN';
+  const currentLanguage: LanguageCode =
+    rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const isRTL = currentLanguage === 'AR';
   const tCart = getTranslations(currentLanguage).cart;
 
   const fetcher = useFetcher<{cart?: CartApiQueryFragment}>();
 
-  // Optimistic cart state: prefer fetcher response if available, else propCart, else root loader cart
   const cart: CartApiQueryFragment | null =
     fetcher.data?.cart || propCart || rootData?.cart || null;
 
-  // Broadcast cart mutations to global listeners
   React.useEffect(() => {
     if (fetcher.data?.cart) {
       onCartChange?.(fetcher.data.cart);
@@ -91,10 +92,13 @@ export function CartDrawer({
     'USD';
   const checkoutUrl = cart?.checkoutUrl;
 
-  const allRecommendations = propRecommended || rootData?.recommendedProducts || [];
+  const allRecommendations =
+    propRecommended || rootData?.recommendedProducts || [];
   const cartProductHandles = new Set(
     lines
-      .map((line) => ('product' in line.merchandise ? line.merchandise.product.handle : null))
+      .map((line) =>
+        'product' in line.merchandise ? line.merchandise.product.handle : null,
+      )
       .filter(Boolean),
   );
   const activeRecommendations = allRecommendations.filter(
@@ -102,42 +106,44 @@ export function CartDrawer({
   );
 
   const isMutating = fetcher.state === 'submitting';
+  const cartAction = isRTL ? '/ar/cart' : '/cart';
 
-  // Handle quantity update
   const handleUpdateQuantity = (lineId: string, quantity: number) => {
     fetcher.submit(
       {
         action: 'LinesUpdate',
         lines: JSON.stringify([{id: lineId, quantity}]),
       },
-      {action: '/cart', method: 'POST'},
+      {action: cartAction, method: 'POST'},
     );
   };
 
-  // Handle remove line
   const handleRemoveLine = (lineId: string) => {
     fetcher.submit(
       {
         action: 'LinesRemove',
         lineIds: JSON.stringify([lineId]),
       },
-      {action: '/cart', method: 'POST'},
+      {action: cartAction, method: 'POST'},
     );
   };
 
-  // Handle save order note
   const handleSaveNote = (note: string) => {
     fetcher.submit(
       {
         action: 'UpdateNote',
         note,
       },
-      {action: '/cart', method: 'POST'},
+      {action: cartAction, method: 'POST'},
     );
   };
 
-  // Handle quick add from empty state
-  const handleQuickAdd = (item: {title: string; price: number; handle: string; variantId: string}) => {
+  const handleQuickAdd = (item: {
+    title: string;
+    price: number;
+    handle: string;
+    variantId: string;
+  }) => {
     fetcher.submit(
       {
         action: 'LinesAdd',
@@ -148,54 +154,27 @@ export function CartDrawer({
           },
         ]),
       },
-      {action: '/cart', method: 'POST'},
+      {action: cartAction, method: 'POST'},
     );
   };
 
-  // Dynamic Theme
-  const theme = isHome
-    ? {
-        bg: 'bg-[#0E0C0A]/96 backdrop-blur-2xl text-white',
-        headerBg: 'bg-[#0E0C0A]/90 shadow-[0_4px_20px_rgba(0,0,0,0.4)]',
-        closeBtn:
-          'text-neutral-300 hover:text-white bg-white/10 hover:bg-white/15',
-        iconWrap: 'bg-[#C29B4A]/15 text-[#C29B4A]',
-        title: 'text-white',
-        badge: 'bg-white/10 text-[#E5BA82]',
-        footerBg: 'bg-[#0E0C0A]/95 shadow-[0_-15px_35px_rgba(0,0,0,0.6)]',
-        footerLabel: 'text-neutral-400',
-        footerPrice: 'text-white',
-        footerNote: 'text-neutral-400',
-      }
-    : {
-        bg: 'bg-[#FAF8F5]/98 backdrop-blur-2xl text-neutral-900',
-        headerBg: 'bg-[#FAF8F5]/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)]',
-        closeBtn:
-          'text-neutral-600 hover:text-neutral-900 bg-black/[0.05] hover:bg-black/[0.08]',
-        iconWrap: 'bg-accent-cognac/10 text-accent-cognac',
-        title: 'text-neutral-900',
-        badge: 'bg-neutral-200/70 text-neutral-700',
-        footerBg: 'bg-[#FAF8F5]/95 shadow-[0_-15px_35px_rgba(0,0,0,0.04)]',
-        footerLabel: 'text-neutral-600',
-        footerPrice: 'text-neutral-900',
-        footerNote: 'text-neutral-500',
-      };
+  const closeDrawer = () => onOpenChange(false);
 
   return (
     <Drawer open={isOpen} onOpenChange={onOpenChange}>
       <DrawerContent
-        side="right"
-        className={`w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col shadow-2xl select-none border-none outline-none ${theme.bg}`}
+        side={isRTL ? 'left' : 'right'}
+        className="w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col shadow-2xl select-none border-s border-border-subtle outline-none bg-canvas text-text-primary"
       >
         {/* 1. Header */}
-        <div className={`flex items-center justify-between px-5 sm:px-6 py-4 backdrop-blur-md sticky top-0 z-20 shrink-0 ${theme.headerBg}`}>
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-canvas border-b border-border-subtle sticky top-0 z-20 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className={`w-8 h-8 rounded-none flex items-center justify-center shrink-0 ${theme.iconWrap}`}>
+            <div className="w-8 h-8 rounded-none flex items-center justify-center shrink-0 bg-accent-cognac/10 text-accent-cognac">
               <AtelierBagIcon className="w-4 h-4" />
             </div>
-            <DrawerTitle className={`font-serif text-base sm:text-lg font-normal flex items-center gap-2 ${theme.title}`}>
+            <DrawerTitle className="font-serif text-lg sm:text-xl font-normal flex items-center gap-2 text-text-primary">
               <span>{tCart.bagTitle}</span>
-              <span className={`text-[9px] font-mono font-medium px-1.5 py-0.5 rounded-none ${theme.badge}`}>
+              <span className="text-xs font-mono tabular-nums font-medium px-2 py-0.5 rounded-none bg-surface text-text-primary border border-border-subtle">
                 {totalQuantity}
               </span>
             </DrawerTitle>
@@ -205,9 +184,9 @@ export function CartDrawer({
             <button
               type="button"
               aria-label={tCart.closeBag}
-              className={`w-9 h-9 rounded-none flex items-center justify-center transition-all duration-200 active:scale-90 active:rotate-90 cursor-pointer outline-none ${theme.closeBtn}`}
+              className="w-11 h-11 rounded-none flex items-center justify-center transition-colors duration-200 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac text-text-secondary hover:text-text-primary hover:bg-surface"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5" />
             </button>
           </DrawerClose>
         </div>
@@ -217,39 +196,35 @@ export function CartDrawer({
           {lines.length === 0 ? (
             <EmptyCartRecovery
               onQuickAdd={handleQuickAdd}
+              onClose={closeDrawer}
               isAdding={isMutating}
-              isDark={isHome}
               currencyCode={currencyCode}
               recommendedProducts={allRecommendations}
             />
           ) : (
             <div className="space-y-4">
-              {/* Dynamic Free Gift & Free Shipping Milestone Bar */}
               <CartMilestoneBar
                 subtotal={subtotalAmount}
                 currencyCode={currencyCode}
-                isDark={isHome}
               />
 
-              {/* Line Items List */}
-              <div className="space-y-3">
+              <div className="divide-y divide-border-subtle border-y border-border-subtle">
                 {lines.map((line) => (
                   <CartLineItem
                     key={line.id}
                     line={line}
                     onUpdateQuantity={handleUpdateQuantity}
                     onRemove={handleRemoveLine}
+                    onClose={closeDrawer}
                     isUpdating={isMutating}
-                    isDark={isHome}
                   />
                 ))}
               </div>
 
-              {/* Related Curated Pairings in Cart Drawer */}
               {activeRecommendations.length > 0 && (
-                <div className="pt-3 pb-1 border-t border-black/[0.08] dark:border-white/10 space-y-2.5">
+                <div className="pt-2 pb-1 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className={`text-[10px] font-mono uppercase tracking-[0.2em] font-semibold ${theme.footerLabel}`}>
+                    <span className="text-xs font-sans uppercase tracking-[0.14em] font-semibold text-text-muted">
                       {tCart.drawerPairWith}
                     </span>
                   </div>
@@ -259,44 +234,47 @@ export function CartDrawer({
                         item.priceRange?.minVariantPrice?.amount || '0',
                       );
                       const itemCurrency =
-                        item.priceRange?.minVariantPrice?.currencyCode || currencyCode;
+                        item.priceRange?.minVariantPrice?.currencyCode ||
+                        currencyCode;
                       const variantId = item.variants?.nodes?.[0]?.id || '';
-                      const displayTitle = (item.title || '').replace(/^Reven\s+/i, '');
+                      const displayTitle = (item.title || '').replace(
+                        /^Reven\s+/i,
+                        '',
+                      );
 
                       return (
                         <div
                           key={item.id}
-                          className={`flex items-center justify-between p-2.5 rounded-none border transition-colors ${
-                            isHome
-                              ? 'bg-white/[0.04] border-white/10 hover:bg-white/[0.08]'
-                              : 'bg-black/[0.02] border-neutral-200 hover:bg-black/[0.04]'
-                          }`}
+                          className="flex items-center justify-between gap-2.5 p-2.5 rounded-none border border-border-subtle bg-white hover:border-border-strong transition-colors"
                         >
                           {item.featuredImage?.url && (
-                            <div className="w-10 h-10 rounded-none overflow-hidden shrink-0 mr-2.5 bg-neutral-800/10">
+                            <Link
+                              to={`/products/${item.handle}`}
+                              onClick={closeDrawer}
+                              className="w-11 h-11 rounded-none overflow-hidden shrink-0 bg-surface"
+                            >
                               <img
-                                src={getOptimizedShopifyImage(item.featuredImage.url, 80)}
+                                src={getOptimizedShopifyImage(
+                                  item.featuredImage.url,
+                                  96,
+                                )}
                                 alt={displayTitle}
-                                width={40}
-                                height={40}
+                                width={44}
+                                height={44}
                                 className="w-full h-full object-cover"
                                 loading="lazy"
                               />
-                            </div>
+                            </Link>
                           )}
-                          <div className="min-w-0 flex-1 pr-2">
-                            <h5
-                              className={`text-xs font-serif truncate ${
-                                isHome ? 'text-white' : 'text-neutral-900'
-                              }`}
+                          <div className="min-w-0 flex-1">
+                            <Link
+                              to={`/products/${item.handle}`}
+                              onClick={closeDrawer}
+                              className="block text-sm font-serif text-text-primary hover:text-accent-cognac transition-colors truncate"
                             >
                               {displayTitle}
-                            </h5>
-                            <span
-                              className={`text-xs font-mono font-semibold ${
-                                isHome ? 'text-[#E5BA82]' : 'text-neutral-900'
-                              }`}
-                            >
+                            </Link>
+                            <span className="text-xs font-sans tabular-nums font-semibold text-accent-cognac">
                               {formatMoney(itemPrice, itemCurrency)}
                             </span>
                           </div>
@@ -313,13 +291,9 @@ export function CartDrawer({
                                 variantId,
                               })
                             }
-                            className={`rounded-none px-2.5 py-1 h-7 text-[10px] font-mono uppercase tracking-wider shrink-0 cursor-pointer border shadow-xs ${
-                              isHome
-                                ? 'bg-white/10 border-white/20 text-neutral-200 hover:text-[#0E0C0A] hover:bg-[#C29B4A]'
-                                : 'bg-black/[0.06] border-neutral-300 text-neutral-800 hover:bg-accent-cognac hover:text-white'
-                            }`}
+                            className="rounded-none px-3 min-h-9 text-xs font-sans font-medium uppercase tracking-[0.08em] shrink-0 cursor-pointer border border-border-strong bg-canvas text-text-primary hover:bg-accent-cognac hover:border-accent-cognac hover:text-white transition-colors"
                           >
-                            <Plus className="w-3 h-3 mr-1" />
+                            <Plus className="w-3.5 h-3.5 me-1" />
                             <span>{tCart.add}</span>
                           </Button>
                         </div>
@@ -329,48 +303,43 @@ export function CartDrawer({
                 </div>
               )}
 
-              {/* Order Notes & Gift Packaging Textarea */}
               <OrderNotes
                 initialNote={cart?.note || ''}
                 onSaveNote={handleSaveNote}
                 isSaving={isMutating}
-                isDark={isHome}
               />
             </div>
           )}
         </div>
 
-        {/* 3. Drawer Footer with Subtotal & Direct Official Checkout Hand-off */}
+        {/* 3. Drawer Footer */}
         {lines.length > 0 && (
-          <div className={`sticky bottom-0 left-0 right-0 backdrop-blur-xl p-5 space-y-3 shrink-0 ${theme.footerBg}`}>
+          <div className="sticky bottom-0 inset-x-0 bg-canvas border-t border-border-subtle p-5 space-y-2.5 shrink-0">
             <div className="flex items-center justify-between text-sm">
-              <span className={`text-xs uppercase font-mono tracking-wider ${theme.footerLabel}`}>
+              <span className="text-xs uppercase font-sans font-medium tracking-[0.12em] text-text-secondary">
                 {tCart.subtotal}
               </span>
-              <span className={`font-bold font-mono text-lg ${theme.footerPrice}`}>
+              <span className="font-bold font-sans tabular-nums text-lg text-text-primary">
                 {formatMoney(subtotalAmount, currencyCode)}
               </span>
             </div>
 
-            <p className={`text-[11px] font-light ${theme.footerNote}`}>
+            <span className="block text-xs font-sans text-text-muted">
               {tCart.checkoutDisclaimer}
-            </p>
+            </span>
 
             <CheckoutButton
               checkoutUrl={checkoutUrl}
               disabled={isMutating || !checkoutUrl}
-              isDark={isHome}
+              currencyCode={currencyCode}
+              language={currentLanguage}
             />
 
-            <div className="text-center pt-1">
+            <div className="text-center pt-0.5">
               <Link
                 to="/cart"
-                onClick={() => onOpenChange(false)}
-                className={`inline-flex items-center justify-center text-xs font-mono tracking-wider uppercase underline underline-offset-4 py-1 transition-colors ${
-                  isHome
-                    ? 'text-neutral-400 hover:text-white'
-                    : 'text-neutral-600 hover:text-neutral-900'
-                }`}
+                onClick={closeDrawer}
+                className="inline-flex items-center justify-center min-h-9 text-xs font-sans font-medium tracking-[0.1em] uppercase underline underline-offset-4 text-text-secondary hover:text-accent-cognac transition-colors"
               >
                 {tCart.viewFullBag}
               </Link>

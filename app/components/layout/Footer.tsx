@@ -6,15 +6,12 @@ import {
   Clock,
   Phone,
   ExternalLink,
-  MessageCircle,
   Plus,
   Minus,
   ArrowRight,
 } from 'lucide-react';
-
-
 import {CountrySelector} from './CountrySelector';
-import {whatsappUrl, PHONE_DISPLAY, PHONE_TEL} from '~/lib/domain';
+import {PHONE_DISPLAY} from '~/lib/domain';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
@@ -27,7 +24,7 @@ const FOOTER_EXTRA: Record<
   EN: {
     motto: 'More Than Leather, It’s Character.',
     intro:
-      'Handmade genuine full-grain Indonesian leather goods, made by local artisans in Malang, East Java.',
+      'Handmade genuine full-grain Indonesian leather goods, crafted by local artisans in Malang, East Java.',
     directions: 'Google Maps',
     studioLabel: 'Atelier & Workshop',
   },
@@ -51,9 +48,7 @@ export interface FooterProps {
   country?: string;
 }
 
-export const Footer: React.FC<FooterProps> = ({
-  country = 'US',
-}) => {
+export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
   const rootData = useRouteLoaderData('root') as any;
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     collections: false,
@@ -69,16 +64,17 @@ export const Footer: React.FC<FooterProps> = ({
   const t = getTranslations(currentLanguage);
   const fx = FOOTER_EXTRA[currentLanguage];
 
-  const liveCollections = ((rootData?.collections || []) as Array<{handle: string; title: string}>).filter(
-    (c) =>
-      [
-        'handbag-clutch',
-        'sling-bag',
-        'dompet-wallet',
-        'ikat-pinggang-belt',
-        'backpack-tas-ransel',
-        'laptop-sleeve',
-      ].includes(c.handle),
+  const liveCollections = (
+    (rootData?.collections || []) as Array<{handle: string; title: string}>
+  ).filter((c) =>
+    [
+      'handbag-clutch',
+      'sling-bag',
+      'dompet-wallet',
+      'ikat-pinggang-belt',
+      'backpack-tas-ransel',
+      'laptop-sleeve',
+    ].includes(c.handle),
   );
 
   const collectionLinks = [
@@ -102,7 +98,12 @@ export const Footer: React.FC<FooterProps> = ({
   const serviceLinks = [
     {
       to: '/pages/about-us',
-      label: currentLanguage === 'ID' ? 'Tentang Atelier' : currentLanguage === 'AR' ? 'عن الورشة الحرفية' : 'About the Atelier',
+      label:
+        currentLanguage === 'ID'
+          ? 'Tentang Atelier'
+          : currentLanguage === 'AR'
+            ? 'عن الورشة الحرفية'
+            : 'About the Atelier',
     },
     {
       to: '/pages/our-heritage',
@@ -126,7 +127,12 @@ export const Footer: React.FC<FooterProps> = ({
     },
     {
       to: '/pages/bespoke-corporate',
-      label: currentLanguage === 'ID' ? 'Layanan Korporat & Kustom' : currentLanguage === 'AR' ? 'طلبات الشركات والطلبات الخاصة' : 'Bespoke & Corporate Inquiries',
+      label:
+        currentLanguage === 'ID'
+          ? 'Layanan Korporat & Kustom'
+          : currentLanguage === 'AR'
+            ? 'طلبات الشركات والطلبات الخاصة'
+            : 'Bespoke & Corporate Inquiries',
     },
     {
       to: '/collections/gratis-grafir',
@@ -143,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="relative bg-[#0A0908] text-neutral-300 pt-16 sm:pt-20 pb-12 mt-auto select-none overflow-hidden">
+    <footer className="relative bg-[#0E0C0A] text-neutral-300 pt-16 sm:pt-20 pb-12 mt-auto select-none overflow-hidden border-t border-white/10">
       {/* Ambient Luxury Background Watermark */}
       <div
         aria-hidden="true"
@@ -160,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({
             y="150"
             textAnchor="middle"
             fill="rgba(255,255,255,0.025)"
-            className="font-display font-black uppercase tracking-[0.2em]"
+            className="font-serif font-semibold uppercase tracking-[0.2em]"
             fontSize="165"
           >
             REVEN
@@ -179,13 +185,12 @@ export const Footer: React.FC<FooterProps> = ({
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-14">
           {/* 1. Brand Identity & Social Channels */}
           <div className="md:col-span-4 lg:col-span-4 flex flex-col items-start space-y-4">
             <Link
               to="/"
-              className="group inline-block active:scale-98 transition-transform"
+              className="group inline-block transition-opacity hover:opacity-90"
               aria-label={ui.brandHome}
             >
               <img
@@ -195,23 +200,23 @@ export const Footer: React.FC<FooterProps> = ({
                 height={166}
                 loading="lazy"
                 decoding="async"
-                className="h-24 sm:h-28 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
+                className="h-24 sm:h-28 w-auto object-contain opacity-95"
               />
             </Link>
-            <p className="text-xs text-[#C29B4A] font-serif italic tracking-wide pt-1">
+            <span className="text-sm text-[#E5BA82] font-serif italic tracking-wide pt-1 block">
               {fx.motto}
-            </p>
-            <p className="text-xs text-neutral-400 font-light leading-relaxed max-w-xs">
+            </span>
+            <p className="text-base text-neutral-300 font-light leading-relaxed max-w-xs">
               {fx.intro}
             </p>
 
-            {/* Minimalist Social Links */}
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-neutral-400 font-light">
+            {/* Social Channels (Zero wa.me/tel: links in Footer per single-contact-CTA policy) */}
+            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-neutral-300">
               <a
                 href="https://instagram.com/revenleather"
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-8 py-1.5 hover:text-white transition-colors"
               >
                 <svg
                   className="w-3.5 h-3.5 text-[#C29B4A]"
@@ -225,20 +230,10 @@ export const Footer: React.FC<FooterProps> = ({
               </a>
 
               <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-[#C29B4A]" />
-                <span>WhatsApp</span>
-              </a>
-
-              <a
                 href="https://tiktok.com/@revenleather"
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-8 py-1.5 hover:text-white transition-colors"
               >
                 <svg
                   className="w-3.5 h-3.5 text-[#C29B4A]"
@@ -254,61 +249,61 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* 2. Atelier Location & Operating Hours */}
-          <div className="md:col-span-4 lg:col-span-3 space-y-4 text-xs font-light">
-            <h2 className="font-serif text-base text-white font-medium tracking-wide">
+          <div className="md:col-span-4 lg:col-span-3 space-y-4 text-xs">
+            <h2 className="font-serif text-lg text-white font-medium tracking-wide">
               {fx.studioLabel}
             </h2>
-            <p className="text-neutral-300 font-normal tracking-wide">
+            <span className="text-neutral-200 font-medium tracking-wide block">
               CV Reven Kreatif Industri
-            </p>
+            </span>
 
-            <div className="space-y-3 text-neutral-400">
+            <div className="space-y-3 text-neutral-300">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-3.5 h-3.5 text-[#C29B4A] shrink-0 mt-0.5" />
-                <div className="space-y-1.5">
-                  <p className="leading-relaxed">
+                <MapPin className="w-3.5 h-3.5 text-[#C29B4A] shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="space-y-1">
+                  <span className="leading-relaxed block">
                     {t.footer.addressLabel}
-                  </p>
+                  </span>
                   <a
                     href="https://maps.google.com/?q=Jl.+Pahlawan+I+Kav+9+Karang+Rejo+Bululawang+Malang+65171"
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-[#C29B4A] hover:text-[#E5BA82] transition-colors underline underline-offset-4"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 min-h-7 py-1 text-xs text-[#E5BA82] hover:text-white transition-colors underline underline-offset-4"
                   >
                     <span>{fx.directions}</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 text-neutral-400">
+              <div className="flex items-center gap-2.5 text-neutral-300">
                 <Phone className="w-3.5 h-3.5 text-[#C29B4A] shrink-0" aria-hidden="true" />
-                <a href={PHONE_TEL} className="hover:text-white transition-colors" dir="ltr">
+                <span className="font-mono tabular-nums" dir="ltr">
                   {PHONE_DISPLAY}
-                </a>
+                </span>
               </div>
 
-              <div className="flex items-center gap-2.5 text-neutral-400">
-                <Clock className="w-3.5 h-3.5 text-[#C29B4A] shrink-0" />
+              <div className="flex items-center gap-2.5 text-neutral-300">
+                <Clock className="w-3.5 h-3.5 text-[#C29B4A] shrink-0" aria-hidden="true" />
                 <span>{t.footer.atelierHours}</span>
               </div>
             </div>
           </div>
 
           {/* 3. Navigation Menus */}
-          <div className="md:col-span-4 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:pl-4">
+          <div className="md:col-span-4 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:ps-4">
             {/* Menu 1: Curated Collections */}
-            <div className="border-b border-white/[0.08] md:border-none pb-3 md:pb-0">
+            <div className="border-b border-white/10 md:border-none pb-3 md:pb-0">
               <button
                 type="button"
                 onClick={() => toggleSection('collections')}
-                className="w-full flex items-center justify-between text-left group cursor-pointer md:cursor-default py-2 md:py-0 focus:outline-none md:pointer-events-none md:mb-4"
+                className="md:hidden w-full min-h-11 flex items-center justify-between text-start cursor-pointer py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
                 aria-expanded={openSections.collections}
               >
-                <span className="font-serif text-base text-white font-medium tracking-wide">
+                <span className="font-serif text-lg text-white font-medium tracking-wide">
                   {t.footer.curatedCollections}
                 </span>
-                <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
+                <span className="text-[#C29B4A]">
                   {openSections.collections ? (
                     <Minus className="w-4 h-4 stroke-[1.5]" />
                   ) : (
@@ -317,20 +312,24 @@ export const Footer: React.FC<FooterProps> = ({
                 </span>
               </button>
 
-              <div className={`${openSections.collections ? 'block' : 'hidden'} md:block pt-2 md:pt-0`}>
-                <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
+              <h3 className="hidden md:block font-serif text-lg text-white font-medium tracking-wide mb-3">
+                {t.footer.curatedCollections}
+              </h3>
+
+              <div className={`${openSections.collections ? 'block' : 'hidden'} md:block pt-1 md:pt-0`}>
+                <ul className="space-y-1 text-xs text-neutral-300">
                   {collectionLinks.map((item) => (
                     <li key={item.to} className="md:whitespace-nowrap leading-snug">
                       <Link
                         to={item.to}
-                        className={`group/link inline-flex items-center gap-1.5 py-0.5 md:py-0 transition-colors duration-200 ${
+                        className={`group/link inline-flex items-center gap-1.5 min-h-7 py-1 transition-colors duration-200 ${
                           item.isHighlight
-                            ? 'text-[#C29B4A] hover:text-[#E5BA82] font-normal'
+                            ? 'text-[#E5BA82] hover:text-white font-medium'
                             : 'hover:text-white'
                         }`}
                       >
                         <span className="tracking-wide">{item.label}</span>
-                        <ArrowRight className="w-3 h-3 text-[#C29B4A] opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200 shrink-0 rtl:-scale-x-100" />
+                        <ArrowRight className="w-3 h-3 text-[#C29B4A] opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-opacity duration-200 shrink-0 rtl:-scale-x-100" />
                       </Link>
                     </li>
                   ))}
@@ -339,17 +338,17 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             {/* Menu 2: Atelier & Services */}
-            <div className="border-b border-white/[0.08] md:border-none pb-3 md:pb-0">
+            <div className="border-b border-white/10 md:border-none pb-3 md:pb-0">
               <button
                 type="button"
                 onClick={() => toggleSection('services')}
-                className="w-full flex items-center justify-between text-left group cursor-pointer md:cursor-default py-2 md:py-0 focus:outline-none md:pointer-events-none md:mb-4"
+                className="md:hidden w-full min-h-11 flex items-center justify-between text-start cursor-pointer py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
                 aria-expanded={openSections.services}
               >
-                <span className="font-serif text-base text-white font-medium tracking-wide">
+                <span className="font-serif text-lg text-white font-medium tracking-wide">
                   {t.footer.atelierServices}
                 </span>
-                <span className="md:hidden text-[#C29B4A] transition-transform duration-200">
+                <span className="text-[#C29B4A]">
                   {openSections.services ? (
                     <Minus className="w-4 h-4 stroke-[1.5]" />
                   ) : (
@@ -358,20 +357,24 @@ export const Footer: React.FC<FooterProps> = ({
                 </span>
               </button>
 
-              <div className={`${openSections.services ? 'block' : 'hidden'} md:block pt-2 md:pt-0`}>
-                <ul className="space-y-2.5 text-xs text-neutral-400 font-light">
+              <h3 className="hidden md:block font-serif text-lg text-white font-medium tracking-wide mb-3">
+                {t.footer.atelierServices}
+              </h3>
+
+              <div className={`${openSections.services ? 'block' : 'hidden'} md:block pt-1 md:pt-0`}>
+                <ul className="space-y-1 text-xs text-neutral-300">
                   {serviceLinks.map((item) => (
                     <li key={item.to} className="md:whitespace-nowrap leading-snug">
                       <Link
                         to={item.to}
-                        className={`group/link inline-flex items-center gap-1.5 py-0.5 md:py-0 transition-colors duration-200 ${
+                        className={`group/link inline-flex items-center gap-1.5 min-h-7 py-1 transition-colors duration-200 ${
                           item.isHighlight
-                            ? 'text-[#E5BA82] hover:text-[#C29B4A] font-normal'
+                            ? 'text-[#E5BA82] hover:text-white font-medium'
                             : 'hover:text-white'
                         }`}
                       >
                         <span className="tracking-wide">{item.label}</span>
-                        <ArrowRight className="w-3 h-3 text-[#C29B4A] opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200 shrink-0 rtl:-scale-x-100" />
+                        <ArrowRight className="w-3 h-3 text-[#C29B4A] opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-opacity duration-200 shrink-0 rtl:-scale-x-100" />
                       </Link>
                     </li>
                   ))}
@@ -381,37 +384,37 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Minimalist Bottom Ledger: Copyright • Legal Policies • Market Selector */}
-        <div className="pt-8 border-t border-white/10 flex flex-col-reverse lg:flex-row items-center justify-between gap-y-5 gap-x-8 text-[11px] text-neutral-400 font-light">
-          <p className="tracking-wide text-center lg:text-left">
+        {/* Bottom Ledger: Copyright • Legal Policies • Market Selector */}
+        <div className="pt-8 border-t border-white/10 flex flex-col-reverse lg:flex-row items-center justify-between gap-y-5 gap-x-8 text-xs text-neutral-400">
+          <span className="tracking-wide text-center lg:text-start">
             {t.footer.rightsReserved}
-          </p>
+          </span>
 
           <nav
             aria-label={ui.legalPolicies}
-            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-neutral-400"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-neutral-300"
           >
             <Link
               to="/policies/privacy-policy"
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-7 py-1 hover:text-white transition-colors"
             >
               {t.footer.privacyPolicy}
             </Link>
             <Link
               to="/policies/terms-of-service"
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-7 py-1 hover:text-white transition-colors"
             >
               {t.footer.termsOfService}
             </Link>
             <Link
               to="/policies/refund-policy"
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-7 py-1 hover:text-white transition-colors"
             >
               {t.footer.warrantyPolicy}
             </Link>
             <Link
               to="/policies/shipping-policy"
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-7 py-1 hover:text-white transition-colors"
             >
               {t.footer.shippingPolicy}
             </Link>

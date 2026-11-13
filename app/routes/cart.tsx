@@ -3,7 +3,7 @@ import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-r
 import {useLoaderData, useFetcher} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
-import {ArrowRight, ShieldCheck, Award, Truck, Lock} from 'lucide-react';
+import {ArrowRight} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {CartLineItem} from '~/components/cart/CartLineItem';
@@ -230,9 +230,13 @@ export async function action({request, context}: ActionFunctionArgs) {
 }
 
 export default function CartRoute() {
-  const {cart: initialCart, recommendedProducts = []} =
-    useLoaderData<typeof loader>();
+  const {
+    cart: initialCart,
+    recommendedProducts = [],
+    locale,
+  } = useLoaderData<typeof loader>();
   const fetcher = useFetcher<{cart?: CartApiQueryFragment}>();
+  const cartAction = locale?.language === 'AR' ? '/ar/cart' : '/cart';
 
   // Optimistic cart state: prefer fetcher response if available, else loader cart
   const cart: CartApiQueryFragment | null =
@@ -255,7 +259,7 @@ export default function CartRoute() {
         action: 'LinesUpdate',
         lines: JSON.stringify([{id: lineId, quantity}]),
       },
-      {action: '/cart', method: 'POST'},
+      {action: cartAction, method: 'POST'},
     );
   };
 
@@ -266,7 +270,7 @@ export default function CartRoute() {
         action: 'LinesRemove',
         lineIds: JSON.stringify([lineId]),
       },
-      {action: '/cart', method: 'POST'},
+      {action: cartAction, method: 'POST'},
     );
   };
 
@@ -277,7 +281,7 @@ export default function CartRoute() {
         action: 'UpdateNote',
         note,
       },
-      {action: '/cart', method: 'POST'},
+      {action: cartAction, method: 'POST'},
     );
   };
 
@@ -306,21 +310,21 @@ export default function CartRoute() {
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-neutral-900 py-8 sm:py-14">
+    <div className="min-h-screen bg-canvas text-text-primary py-8 sm:py-14">
       <Analytics.CartView />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: t.pageTitle}]} />
 
-        <header className="mb-8 sm:mb-12 border-b border-[#C29B4A]/25 pb-6 sm:pb-10">
+        <header className="mb-8 sm:mb-12 border-b border-border-subtle pb-6 sm:pb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-mono font-medium tracking-[0.28em] text-[#8F6A2A] uppercase mb-3">
+              <span className="block text-xs font-sans font-semibold tracking-[0.16em] text-accent-cognac uppercase mb-3">
                 {t.pageKicker}
-              </p>
-              <h1 className="font-serif text-3xl sm:text-5xl text-neutral-900 font-normal tracking-tight leading-tight flex items-baseline gap-3">
+              </span>
+              <h1 className="font-serif text-3xl sm:text-5xl text-text-primary font-normal tracking-[-0.015em] leading-tight flex items-baseline gap-3">
                 <span>{t.pageTitle}</span>
                 {totalQuantity > 0 && (
-                  <span className="text-base sm:text-xl font-mono text-[#8F4820] font-medium">
+                  <span className="text-base sm:text-xl font-mono tabular-nums text-accent-cognac font-medium">
                     ({totalQuantity})
                   </span>
                 )}
@@ -330,7 +334,7 @@ export default function CartRoute() {
             {lines.length > 0 && (
               <Link
                 to="/collections/all"
-                className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider uppercase text-neutral-600 hover:text-neutral-900 underline underline-offset-4 transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 min-h-9 text-xs font-sans font-medium tracking-[0.1em] uppercase text-text-secondary hover:text-accent-cognac underline underline-offset-4 transition-colors shrink-0"
               >
                 <span>{t.continueShopping}</span>
                 <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -342,31 +346,33 @@ export default function CartRoute() {
         {lines.length === 0 ? (
           <div className="space-y-16 sm:space-y-24 py-8">
             <div className="max-w-xl mx-auto text-center space-y-6">
-              <div className="w-16 h-16 border border-neutral-300 bg-[#C29B4A]/10 text-[#8F4820] flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 border border-border-subtle bg-surface text-accent-cognac flex items-center justify-center mx-auto">
                 <AtelierBagIcon className="w-8 h-8" />
               </div>
               <div className="space-y-2">
-                <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
+                <h2 className="font-serif text-2xl sm:text-3xl text-text-primary font-normal tracking-[-0.015em]">
                   {t.emptyBagTitle}
                 </h2>
-                <p className="text-sm text-neutral-600 leading-relaxed">{t.emptyPageBody}</p>
+                <p className="text-base text-text-secondary leading-relaxed">
+                  {t.emptyPageBody}
+                </p>
               </div>
               <Link
                 to="/collections/all"
-                className="inline-flex items-center gap-2.5 px-8 py-4 bg-[#1A1614] hover:bg-[#8F4820] text-white text-xs font-mono tracking-[0.2em] uppercase transition-colors"
+                className="inline-flex items-center gap-2.5 min-h-12 px-8 py-3.5 bg-[#1A1614] hover:bg-accent-cognac text-white text-xs font-sans font-medium tracking-[0.14em] uppercase transition-colors"
               >
                 <span>{t.exploreArchive}</span>
-                <ArrowRight className="w-4 h-4 text-[#C29B4A] rtl:rotate-180" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#E5BA82] rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
 
             {recommendedProducts.length > 0 && (
-              <section className="border-t border-[#E8E2D8] pt-12 sm:pt-16 space-y-8">
+              <section className="border-t border-border-subtle pt-12 sm:pt-16 space-y-8">
                 <div className="text-center sm:text-start space-y-1">
-                  <p className="text-[11px] font-mono tracking-[0.25em] text-[#8F6A2A] uppercase font-semibold">
+                  <span className="block text-xs font-sans tracking-[0.16em] text-accent-cognac uppercase font-semibold">
                     {t.recommendationsKicker}
-                  </p>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
+                  </span>
+                  <h2 className="font-serif text-2xl sm:text-3xl text-text-primary font-normal tracking-[-0.015em]">
                     {t.recommendationsTitle}
                   </h2>
                 </div>
@@ -378,34 +384,32 @@ export default function CartRoute() {
           <div className="space-y-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <div className="lg:col-span-7 space-y-6">
-                <CartMilestoneBar subtotal={subtotalAmount} currencyCode={currencyCode} isDark={false} />
+                <CartMilestoneBar subtotal={subtotalAmount} currencyCode={currencyCode} />
 
-                <ul className="divide-y divide-[#E8E2D8] border-y border-[#E8E2D8]">
+                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
                   {lines.map((line) => (
-                    <li key={line.id} className="py-4">
+                    <li key={line.id} className="py-2">
                       <CartLineItem
                         line={line}
                         onUpdateQuantity={handleUpdateQuantity}
                         onRemove={handleRemoveLine}
                         isUpdating={isMutating}
-                        isDark={false}
                       />
                     </li>
                   ))}
                 </ul>
 
-                <div className="border-b border-[#E8E2D8] pb-4">
+                <div className="border-b border-border-subtle pb-4">
                   <OrderNotes
                     initialNote={cart?.note || ''}
                     onSaveNote={handleSaveNote}
                     isSaving={isMutating}
-                    isDark={false}
                   />
                 </div>
 
                 <Link
                   to="/collections/all"
-                  className="inline-flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-neutral-600 hover:text-neutral-900 transition-colors"
+                  className="inline-flex items-center gap-2 min-h-9 text-xs font-sans font-medium tracking-[0.1em] uppercase text-text-secondary hover:text-text-primary transition-colors"
                 >
                   <ArrowRight className="w-3.5 h-3.5 rotate-180 rtl:rotate-0" aria-hidden="true" />
                   <span>{t.returnToCatalog}</span>
@@ -414,73 +418,75 @@ export default function CartRoute() {
 
               <aside
                 aria-labelledby="order-summary-title"
-                className="lg:col-span-5 lg:sticky lg:top-24 border border-[#E8E2D8] bg-white/60 p-6 sm:p-8 space-y-6"
+                className="lg:col-span-5 lg:sticky lg:top-24 border border-border-subtle bg-white p-6 sm:p-8 space-y-6"
               >
                 <h2
                   id="order-summary-title"
-                  className="font-serif text-xl sm:text-2xl text-neutral-900 font-normal border-b border-[#E8E2D8] pb-4"
+                  className="font-serif text-xl sm:text-2xl text-text-primary font-normal border-b border-border-subtle pb-4"
                 >
                   {t.orderSummary}
                 </h2>
 
                 <dl className="space-y-3.5 text-sm">
                   <div className="flex items-center justify-between">
-                    <dt className="text-neutral-600">{t.itemSubtotal}</dt>
-                    <dd className="font-mono font-semibold text-neutral-900">
+                    <dt className="text-text-secondary">{t.itemSubtotal}</dt>
+                    <dd className="font-sans tabular-nums font-semibold text-text-primary">
                       {formatMoney(subtotalAmount, currencyCode)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-neutral-600">{t.estimatedShipping}</dt>
-                    <dd className={shippingIsFree ? 'font-mono font-medium text-emerald-700' : 'text-neutral-500'}>
+                    <dt className="text-text-secondary">{t.estimatedShipping}</dt>
+                    <dd className={shippingIsFree ? 'font-sans font-medium text-status-success' : 'text-text-muted'}>
                       {shippingIsFree ? t.freeShipping : t.calculatedAtCheckout}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-neutral-600">{t.warrantyLine}</dt>
-                    <dd className="font-mono text-emerald-700">{t.complimentary}</dd>
+                    <dt className="text-text-secondary">{t.warrantyLine}</dt>
+                    <dd className="font-sans font-medium text-status-success">{t.complimentary}</dd>
                   </div>
-                  <div className="border-t border-[#E8E2D8] pt-4 flex items-start justify-between gap-4">
+                  <div className="border-t border-border-subtle pt-4 flex items-start justify-between gap-4">
                     <dt>
-                      <span className="font-serif text-base text-neutral-900 block font-medium">{t.totalDue}</span>
-                      <span className="text-[11px] text-neutral-500 block">{t.totalNote}</span>
+                      <span className="font-serif text-base text-text-primary block font-medium">{t.totalDue}</span>
+                      <span className="text-xs text-text-muted block">{t.totalNote}</span>
                     </dt>
-                    <dd className="font-mono text-xl sm:text-2xl font-bold text-neutral-900 whitespace-nowrap">
+                    <dd className="font-sans tabular-nums text-xl sm:text-2xl font-bold text-text-primary whitespace-nowrap">
                       {formatMoney(subtotalAmount, currencyCode)}
                     </dd>
                   </div>
                 </dl>
 
-                <CheckoutButton checkoutUrl={checkoutUrl} disabled={isMutating || !checkoutUrl} />
+                <CheckoutButton
+                  checkoutUrl={checkoutUrl}
+                  disabled={isMutating || !checkoutUrl}
+                  currencyCode={currencyCode}
+                />
 
-                <ul className="border-t border-[#E8E2D8] pt-5 space-y-2.5 text-xs text-neutral-600">
-                  <li className="flex items-center gap-2">
-                    <Award className="w-4 h-4 text-[#C29B4A] shrink-0" aria-hidden="true" />
-                    <span>{t.trustAuthenticity}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#C29B4A] shrink-0" aria-hidden="true" />
-                    <span>{t.trustWarranty}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Truck className="w-4 h-4 text-[#C29B4A] shrink-0" aria-hidden="true" />
-                    <span>{t.trustDispatch}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-[#C29B4A] shrink-0" aria-hidden="true" />
-                    <span>{t.trustConcierge}</span>
-                  </li>
+                <ul className="border-t border-border-subtle pt-5 space-y-2.5 text-xs font-sans text-text-secondary">
+                  {[
+                    t.trustAuthenticity,
+                    t.trustWarranty,
+                    t.trustDispatch,
+                    t.trustConcierge,
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rotate-45 bg-accent-cognac shrink-0"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </aside>
             </div>
 
             {pairings.length > 0 && (
-              <section className="border-t border-[#E8E2D8] pt-14 sm:pt-20 space-y-8">
+              <section className="border-t border-border-subtle pt-14 sm:pt-20 space-y-8">
                 <div className="text-center sm:text-start space-y-1">
-                  <p className="text-[11px] font-mono tracking-[0.25em] text-[#8F6A2A] uppercase font-semibold">
+                  <span className="block text-xs font-sans tracking-[0.16em] text-accent-cognac uppercase font-semibold">
                     {t.pairingsKicker}
-                  </p>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-neutral-900 font-normal">
+                  </span>
+                  <h2 className="font-serif text-2xl sm:text-3xl text-text-primary font-normal tracking-[-0.015em]">
                     {t.pairingsTitle}
                   </h2>
                 </div>

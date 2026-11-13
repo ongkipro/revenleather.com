@@ -7,19 +7,29 @@ export function loader({request, context}: LoaderFunctionArgs) {
     new URL(request.url).hostname.endsWith('.id');
   const baseUrl = isID ? ID_URL : PRIMARY_URL;
 
-  const robots = `
-User-agent: *
-Disallow: /admin
-Disallow: /cart
-Disallow: /orders
-Disallow: /account
-Disallow: /checkout
-Disallow: /*?*filter=*
-Disallow: /search?*
-Allow: /
+  const arRules = isID
+    ? []
+    : [
+        'Disallow: /ar/cart',
+        'Disallow: /ar/orders',
+        'Disallow: /ar/account',
+        'Disallow: /ar/checkout',
+        'Disallow: /ar/search?*',
+      ];
 
-Sitemap: ${baseUrl}/sitemap.xml
-`.trim();
+  const robots = [
+    'User-agent: *',
+    'Disallow: /admin',
+    'Disallow: /cart',
+    'Disallow: /orders',
+    'Disallow: /account',
+    'Disallow: /checkout',
+    'Disallow: /search?*',
+    ...arRules,
+    'Allow: /',
+    '',
+    `Sitemap: ${baseUrl}/sitemap.xml`,
+  ].join('\n');
 
   return new Response(robots, {
     headers: {

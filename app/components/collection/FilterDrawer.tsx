@@ -1,4 +1,5 @@
 import React from 'react';
+import {useRouteLoaderData} from 'react-router';
 import {X, RotateCcw, SlidersHorizontal} from 'lucide-react';
 import {
   Drawer,
@@ -11,6 +12,7 @@ import {
 import {Button} from '~/components/ui/Button';
 import {Slider} from '~/components/ui/Slider';
 import {formatMoney} from '~/lib/currency';
+import {getCanonicalColorLabel} from '~/lib/colors';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 
@@ -21,11 +23,43 @@ export const LEATHER_TYPES = [
   'Pull-Up',
 ] as const;
 
+const LEATHER_LABELS: Record<string, {EN: string; ID: string; AR: string}> = {
+  'Crazy Horse': {
+    EN: 'Crazy Horse Hide',
+    ID: 'Kulit Crazy Horse',
+    AR: 'جلد كريزي هورس',
+  },
+  Nappa: {
+    EN: 'Nappa Hide',
+    ID: 'Kulit Nappa',
+    AR: 'جلد نابا',
+  },
+  'Full Grain': {
+    EN: 'Full Grain Hide',
+    ID: 'Kulit Full Grain',
+    AR: 'جلد فول غرين',
+  },
+  'Pull-Up': {
+    EN: 'Pull-Up Hide',
+    ID: 'Kulit Pull-Up',
+    AR: 'جلد بول-أب',
+  },
+};
+
+export function getLocalizedLeatherLabel(type: string, language?: string): string {
+  const lang = (language?.toUpperCase() === 'ID'
+    ? 'ID'
+    : language?.toUpperCase() === 'AR'
+      ? 'AR'
+      : 'EN') as 'EN' | 'ID' | 'AR';
+  return LEATHER_LABELS[type]?.[lang] || type;
+}
+
 export const COLOR_OPTIONS = [
-  {label: 'Black', hex: '#1C1917', border: '#44403C'},
-  {label: 'Brown', hex: '#582F0E', border: '#7F4F24'},
-  {label: 'Tan', hex: '#A35D2E', border: '#C08552'},
-  {label: 'Walnut Brown', hex: '#3B2314', border: '#5C3821'},
+  {key: 'Black', hex: '#1C1917', border: '#44403C'},
+  {key: 'Brown', hex: '#5C3317', border: '#7F4F24'},
+  {key: 'Tan', hex: '#A35D2E', border: '#C08552'},
+  {key: 'Dark Brown', hex: '#3B2314', border: '#5C3821'},
 ] as const;
 
 export const SORT_OPTIONS = [
@@ -47,6 +81,7 @@ interface FilterDrawerProps {
   onFilterChange: (filters: FilterValues) => void;
   onReset: () => void;
   totalFilteredCount: number;
+  getFilteredCount?: (draft: FilterValues) => number;
   currencyCode?: string;
   minPriceLimit?: number;
   maxPriceLimit?: number;
@@ -57,15 +92,19 @@ export function FilterDrawer({
   onFilterChange,
   onReset,
   totalFilteredCount,
+  getFilteredCount,
   currencyCode = 'USD',
   minPriceLimit = 0,
   maxPriceLimit = 200,
 }: FilterDrawerProps) {
   const ui = useUi();
+  const rootData = useRouteLoaderData('root') as {locale?: {language?: string}} | undefined;
+  const lang = rootData?.locale?.language || 'EN';
+  const isRTL = lang.toUpperCase() === 'AR';
+
   const [isOpen, setIsOpen] = React.useState(false);
   const [localFilters, setLocalFilters] = React.useState<FilterValues>(filters);
 
-  // Sync local filters when props change
   React.useEffect(() => {
     setLocalFilters(filters);
   }, [filters]);
@@ -130,23 +169,26 @@ export function FilterDrawer({
       <DrawerTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none border border-[#DCD5C8] hover:border-[#1A1614] bg-[#FAF8F5] text-[#1A1614] text-xs font-mono uppercase tracking-[0.2em] transition-all duration-200 relative cursor-pointer select-none"
+          className="inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded-none border border-border-strong hover:border-text-primary bg-surface text-text-primary text-xs font-sans font-medium uppercase tracking-[0.14em] transition-colors duration-150 relative cursor-pointer select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac"
         >
-          <SlidersHorizontal className="w-3.5 h-3.5 text-[#C29B4A]" />
+          <SlidersHorizontal className="w-3.5 h-3.5 text-accent-cognac" />
           <span>{ui.filterSort}</span>
           {activeCount > 0 && (
-            <span className="min-w-4 h-4 px-1.5 rounded-none bg-[#8F4820] text-white text-[9px] font-mono font-bold flex items-center justify-center">
+            <span className="min-w-5 h-5 px-1.5 rounded-none bg-accent-cognac text-white text-xs font-mono tabular-nums font-semibold flex items-center justify-center">
               {activeCount}
             </span>
           )}
         </button>
       </DrawerTrigger>
 
-      <DrawerContent side="right" className="w-full sm:max-w-md bg-[#FAF8F5] border-l border-[#DCD5C8]">
-        <DrawerHeader className="flex items-center justify-between border-b border-[#DCD5C8] py-4 px-6 bg-[#FAF8F5]">
+      <DrawerContent
+        side={isRTL ? 'left' : 'right'}
+        className="w-full sm:max-w-md bg-canvas border-s border-border-strong"
+      >
+        <DrawerHeader className="flex items-center justify-between border-b border-border-subtle py-4 px-6 bg-canvas">
           <div className="flex items-center gap-2.5">
-            <SlidersHorizontal className="w-4 h-4 text-[#C29B4A]" />
-            <DrawerTitle className="font-serif text-lg font-normal text-[#1A1614]">
+            <SlidersHorizontal className="w-4 h-4 text-accent-cognac" />
+            <DrawerTitle className="font-serif text-xl font-normal text-text-primary">
               {ui.collectionFilters}
             </DrawerTitle>
           </div>
@@ -154,7 +196,7 @@ export function FilterDrawer({
             <button
               type="button"
               aria-label={ui.closeFilters}
-              className="p-1.5 rounded-none text-[#A69B89] hover:text-[#1A1614] hover:bg-[#EFECE6] transition-colors cursor-pointer"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-none text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac"
             >
               <X className="w-5 h-5" />
             </button>
@@ -162,10 +204,10 @@ export function FilterDrawer({
         </DrawerHeader>
 
         {/* Scrollable Filter Options */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 bg-[#FAF8F5]">
+        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 bg-canvas">
           {/* 1. Sort By */}
           <div>
-            <h4 className="text-[10px] uppercase font-mono tracking-[0.25em] font-semibold text-[#A69B89] mb-3">
+            <h4 className="text-xs uppercase font-sans tracking-[0.16em] font-semibold text-text-muted mb-3">
               {ui.sortBy}
             </h4>
             <div className="grid grid-cols-1 gap-2">
@@ -178,15 +220,15 @@ export function FilterDrawer({
                     onClick={() =>
                       setLocalFilters((prev) => ({...prev, sort: opt.id}))
                     }
-                    className={`flex items-center justify-between px-4 py-3 rounded-none border text-xs font-mono uppercase tracking-wider text-left transition-all duration-150 cursor-pointer ${
+                    className={`flex items-center justify-between min-h-11 px-4 py-2.5 rounded-none border text-xs font-sans uppercase tracking-[0.12em] text-start transition-colors duration-150 cursor-pointer ${
                       isSelected
-                        ? 'border-[#8F4820] bg-[#EFECE6] font-semibold text-[#8F4820]'
-                        : 'border-[#DCD5C8] bg-[#FAF8F5] hover:bg-[#F2EEE6] text-[#1A1614]'
+                        ? 'border-accent-cognac bg-surface-elevated font-semibold text-accent-cognac'
+                        : 'border-border-strong bg-surface hover:bg-surface-elevated text-text-primary'
                     }`}
                   >
                     <span>{ui[opt.key]}</span>
                     {isSelected && (
-                      <div className="w-1.5 h-1.5 rotate-45 bg-[#C29B4A] shrink-0 ml-2" />
+                      <div className="w-1.5 h-1.5 rotate-45 bg-accent-cognac shrink-0 ms-2" />
                     )}
                   </button>
                 );
@@ -195,8 +237,8 @@ export function FilterDrawer({
           </div>
 
           {/* 2. Leather Type */}
-          <div className="pt-5 border-t border-[#DCD5C8]/70">
-            <h4 className="text-[10px] uppercase font-mono tracking-[0.25em] font-semibold text-[#A69B89] mb-3">
+          <div className="pt-5 border-t border-border-subtle">
+            <h4 className="text-xs uppercase font-sans tracking-[0.16em] font-semibold text-text-muted mb-3">
               {ui.leatherType}
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -207,13 +249,13 @@ export function FilterDrawer({
                     key={type}
                     type="button"
                     onClick={() => toggleLeather(type)}
-                    className={`px-3.5 py-2.5 rounded-none text-xs font-mono uppercase tracking-wider border transition-all duration-150 cursor-pointer ${
+                    className={`min-h-10 px-3.5 py-2 rounded-none text-xs font-sans font-medium uppercase tracking-[0.12em] border transition-colors duration-150 cursor-pointer ${
                       isSelected
-                        ? 'border-[#8F4820] bg-[#8F4820] text-white shadow-xs'
-                        : 'border-[#DCD5C8] bg-[#FAF8F5] text-[#1A1614] hover:border-[#1A1614]'
+                        ? 'border-accent-cognac bg-accent-cognac text-white'
+                        : 'border-border-strong bg-surface text-text-primary hover:border-text-primary'
                     }`}
                   >
-                    {type} Leather
+                    {getLocalizedLeatherLabel(type, lang)}
                   </button>
                 );
               })}
@@ -221,22 +263,22 @@ export function FilterDrawer({
           </div>
 
           {/* 3. Color Palette */}
-          <div className="pt-5 border-t border-[#DCD5C8]/70">
-            <h4 className="text-[10px] uppercase font-mono tracking-[0.25em] font-semibold text-[#A69B89] mb-3">
+          <div className="pt-5 border-t border-border-subtle">
+            <h4 className="text-xs uppercase font-sans tracking-[0.16em] font-semibold text-text-muted mb-3">
               {ui.colorPalette}
             </h4>
             <div className="grid grid-cols-2 gap-2.5">
               {COLOR_OPTIONS.map((col) => {
-                const isSelected = localFilters.colors.includes(col.label);
+                const isSelected = localFilters.colors.includes(col.key);
                 return (
                   <button
-                    key={col.label}
+                    key={col.key}
                     type="button"
-                    onClick={() => toggleColor(col.label)}
-                    className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-none border text-xs font-mono uppercase tracking-wider text-left transition-all duration-150 cursor-pointer ${
+                    onClick={() => toggleColor(col.key)}
+                    className={`flex items-center gap-2.5 min-h-11 px-3.5 py-2.5 rounded-none border text-xs font-sans uppercase tracking-[0.12em] text-start transition-colors duration-150 cursor-pointer ${
                       isSelected
-                        ? 'border-[#8F4820] bg-[#EFECE6] font-semibold text-[#8F4820]'
-                        : 'border-[#DCD5C8] bg-[#FAF8F5] hover:bg-[#F2EEE6] text-[#1A1614]'
+                        ? 'border-accent-cognac bg-surface-elevated font-semibold text-accent-cognac'
+                        : 'border-border-strong bg-surface hover:bg-surface-elevated text-text-primary'
                     }`}
                   >
                     <span
@@ -246,7 +288,7 @@ export function FilterDrawer({
                         borderColor: col.border,
                       }}
                     />
-                    <span className="truncate">{col.label}</span>
+                    <span className="truncate">{getCanonicalColorLabel(col.key, lang)}</span>
                   </button>
                 );
               })}
@@ -254,15 +296,15 @@ export function FilterDrawer({
           </div>
 
           {/* 4. Price Range Dual Slider */}
-          <div className="pt-5 border-t border-[#DCD5C8]/70">
+          <div className="pt-5 border-t border-border-subtle">
             <div className="flex items-center justify-between mb-2">
-              <h4 className="text-[10px] uppercase font-mono tracking-[0.25em] font-semibold text-[#A69B89]">
+              <h4 className="text-xs uppercase font-sans tracking-[0.16em] font-semibold text-text-muted">
                 {ui.priceRange}
               </h4>
             </div>
-            <div className="flex items-center justify-between text-xs text-[#1A1614] font-mono tracking-wider mb-3">
+            <div className="flex items-center justify-between text-xs text-text-primary font-sans tabular-nums tracking-wide mb-3">
               <span>{formatMoney(localFilters.priceRange[0], currencyCode)}</span>
-              <span className="text-[#A69B89]">—</span>
+              <span className="text-text-muted">—</span>
               <span>{formatMoney(localFilters.priceRange[1], currencyCode)}</span>
             </div>
             <Slider
@@ -277,15 +319,15 @@ export function FilterDrawer({
         </div>
 
         {/* Sticky Action Footer */}
-        <div className="border-t border-[#DCD5C8] bg-[#FAF8F5] p-4 sm:px-6 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] flex items-center gap-3 select-none">
+        <div className="border-t border-border-subtle bg-canvas p-4 sm:px-6 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] flex items-center gap-3 select-none">
           <Button
             type="button"
             variant="outline"
             size="md"
             onClick={handleLocalReset}
-            className="flex-1 rounded-none border border-[#1A1614] bg-transparent text-[#1A1614] hover:bg-[#1A1614] hover:text-[#FAF8F5] font-mono tracking-[0.2em] uppercase text-xs transition-all duration-300"
+            className="flex-1"
           >
-            <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
+            <RotateCcw className="w-3.5 h-3.5 me-1.5" />
             {ui.reset}
           </Button>
 
@@ -294,9 +336,13 @@ export function FilterDrawer({
             variant="primary"
             size="md"
             onClick={handleApply}
-            className="flex-[2] rounded-none bg-[#1A1614] hover:bg-[#8F4820] text-white font-mono tracking-[0.2em] uppercase text-xs transition-all duration-300 shadow-xs active:scale-[0.99]"
+            className="flex-[2]"
           >
-            {fill(ui.applyFilters, {count: String(totalFilteredCount)})}
+            {fill(ui.applyFilters, {
+              count: String(
+                getFilteredCount ? getFilteredCount(localFilters) : totalFilteredCount,
+              ),
+            })}
           </Button>
         </div>
       </DrawerContent>

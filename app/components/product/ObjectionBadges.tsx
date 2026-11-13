@@ -1,5 +1,4 @@
 import React from 'react';
-import {ShieldCheck, Award, Truck, Gift} from 'lucide-react';
 import {useRouteLoaderData} from 'react-router';
 import {formatMoney} from '~/lib/currency';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
@@ -21,20 +20,26 @@ export const GIFT_KEYS = {
   keychain: 'giftKeychain',
 } as const;
 
-export function ObjectionBadges({currencyCode, language = 'EN', freeGift}: ObjectionBadgesProps = {}) {
+export function ObjectionBadges({
+  currencyCode,
+  language = 'EN',
+  freeGift,
+}: ObjectionBadgesProps = {}) {
   const ui = useUi();
-  const rootData = useRouteLoaderData('root') as {
-    locale?: {
-      language?: LanguageCode;
-    };
-    localization?: {
-      country?: {
-        currency?: {
-          isoCode?: string;
+  const rootData = useRouteLoaderData('root') as
+    | {
+        locale?: {
+          language?: LanguageCode;
         };
-      };
-    } | null;
-  } | undefined;
+        localization?: {
+          country?: {
+            currency?: {
+              isoCode?: string;
+            };
+          };
+        } | null;
+      }
+    | undefined;
 
   const currentLanguage = language || rootData?.locale?.language || 'EN';
   const t = getTranslations(currentLanguage);
@@ -47,42 +52,31 @@ export function ObjectionBadges({currencyCode, language = 'EN', freeGift}: Objec
   const formattedThreshold = formatMoney(shippingThreshold, resolvedCurrency);
 
   const shippingText = fill(ui.trustShippingTitle, {amount: formattedThreshold});
-  const giftKey = freeGift ? GIFT_KEYS[freeGift as keyof typeof GIFT_KEYS] : undefined;
+  const giftKey = freeGift
+    ? GIFT_KEYS[freeGift as keyof typeof GIFT_KEYS]
+    : undefined;
   const giftText = giftKey ? ui[giftKey] : ui.giftBox;
 
+  const items = [
+    t.product.leatherBadge,
+    t.product.warrantyBadge,
+    giftText,
+    shippingText,
+  ];
+
   return (
-    <div className="py-3 my-3.5 grid grid-cols-2 gap-x-5 gap-y-3.5 text-xs text-text-secondary select-none">
-      {/* 1. Genuine Leather */}
-      <div className="flex items-center gap-2">
-        <Award className="w-4 h-4 text-accent-cognac shrink-0" />
-        <span className="font-medium text-text-primary text-[11px] font-mono uppercase tracking-wider">
-          {t.product.leatherBadge}
-        </span>
-      </div>
-
-      {/* 2. Warranty */}
-      <div className="flex items-center gap-2">
-        <ShieldCheck className="w-4 h-4 text-accent-cognac shrink-0" />
-        <span className="font-medium text-text-primary text-[11px] font-mono uppercase tracking-wider">
-          {t.product.warrantyBadge}
-        </span>
-      </div>
-
-      {/* 3. Free Exclusive Gift */}
-      <div className="flex items-center gap-2">
-        <Gift className="w-4 h-4 text-accent-cognac shrink-0" />
-        <span className="font-medium text-text-primary text-[11px] font-mono uppercase tracking-wider">
-          {giftText}
-        </span>
-      </div>
-
-      {/* 4. Shipping */}
-      <div className="flex items-center gap-2">
-        <Truck className="w-4 h-4 text-accent-cognac shrink-0" />
-        <span className="font-medium text-text-primary text-[11px] font-mono uppercase tracking-wider">
-          {shippingText}
-        </span>
-      </div>
+    <div className="py-3.5 my-3 border-y border-border-subtle grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 text-xs text-text-secondary select-none">
+      {items.map((label) => (
+        <div key={label} className="flex items-start gap-2.5">
+          <span
+            aria-hidden="true"
+            className="w-1.5 h-1.5 rotate-45 bg-accent-cognac shrink-0 mt-1.5"
+          />
+          <span className="font-sans font-medium text-text-primary text-xs leading-snug">
+            {label}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

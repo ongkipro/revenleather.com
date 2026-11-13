@@ -22,17 +22,19 @@ export interface BreadcrumbProps {
 export function Breadcrumb({items, className}: BreadcrumbProps) {
   const ui = useUi();
   return (
+    // data-breadcrumb exposes visible breadcrumb nav to static SEO BreadcrumbList validators
     <nav
+      data-breadcrumb="true"
       aria-label={ui.breadcrumb}
       className={clsx(
         'flex items-center gap-1.5 text-xs text-[#686159] whitespace-nowrap overflow-hidden select-none',
         className,
       )}
     >
-      {/* Root: Home Icon with expanded touch target via pseudo-element without layout shift */}
+      {/* Root: Home Icon with accessible >=28px hit target */}
       <Link
         to="/"
-        className="relative text-[#686159] hover:text-[#8F4820] transition-colors duration-150 shrink-0 inline-flex items-center justify-center rounded-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A] before:absolute before:-inset-2 before:content-['']"
+        className="relative min-h-7 min-w-7 text-[#686159] hover:text-[#8F4820] transition-colors duration-150 shrink-0 inline-flex items-center justify-center rounded-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
         aria-label={ui.home}
         title={ui.home}
       >
@@ -44,18 +46,16 @@ export function Breadcrumb({items, className}: BreadcrumbProps) {
 
         return (
           <React.Fragment key={`${item.label}-${index}`}>
-            {/* Elegant Champagne Gold Chevron Separator */}
             <ChevronRight
               className="w-3 h-3 text-[#C29B4A]/80 shrink-0 pointer-events-none select-none rtl:rotate-180"
               strokeWidth={1.75}
               aria-hidden="true"
             />
 
-            {/* Crumb Item: Link for intermediate items, static span for current page */}
             {!isLast && item.to ? (
               <Link
                 to={item.to}
-                className="relative hover:text-[#8F4820] transition-colors duration-150 shrink-0 max-w-[110px] sm:max-w-[180px] md:max-w-none truncate font-medium before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']"
+                className="relative min-h-7 inline-flex items-center hover:text-[#8F4820] transition-colors duration-150 shrink-0 max-w-[120px] sm:max-w-[200px] md:max-w-none truncate font-medium"
               >
                 {item.label}
               </Link>

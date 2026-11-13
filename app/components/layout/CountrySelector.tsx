@@ -28,8 +28,8 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
   const currency = rootData?.localization?.country?.currency?.isoCode;
   const countryName = rootData?.localization?.country?.name || currentCountry;
 
-  const tone = isDark ? 'text-neutral-300' : 'text-neutral-700';
-  const linkTone = isDark ? 'hover:text-white' : 'hover:text-black';
+  const tone = isDark ? 'text-neutral-300' : 'text-text-secondary';
+  const linkTone = isDark ? 'hover:text-white' : 'hover:text-text-primary';
 
   const basePath = (pathname.replace(/^\/ar(?=\/|$)/, '') || '/').replace(/^\/+/, '/');
   const altLanguage =
@@ -37,16 +37,22 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
       ? null
       : currentLanguage === 'AR'
         ? {href: `${basePath}${search}`, label: 'English', lang: 'en'}
-        : {href: `${basePath === '/' ? '/ar' : `/ar${basePath}`}${search}`, label: 'العربية', lang: 'ar'};
+        : {
+            href: `${basePath === '/' ? '/ar' : `/ar${basePath}`}${search}`,
+            label: 'العربية',
+            lang: 'ar',
+          };
 
   return (
-    <div className={`inline-flex items-center gap-2 py-1 px-1 text-xs font-mono tracking-wider ${tone}`}>
-      <span className="inline-flex items-center gap-1.5" title={countryName}>
+    <div className={`inline-flex items-center gap-2 px-1 text-xs font-sans tracking-wide ${tone}`}>
+      <span className="inline-flex items-center gap-1.5 min-h-7" title={countryName}>
         <span className="text-sm leading-none" aria-hidden="true">
           {getCountryFlag(currentCountry)}
         </span>
-        <span className="font-medium tracking-wide">{currency}</span>
-        <span className="sr-only">{fill(ui.marketSr, {country: countryName, currency: currency || ''})}</span>
+        <span className="font-mono font-medium tracking-wide">{currency}</span>
+        <span className="sr-only">
+          {fill(ui.marketSr, {country: countryName, currency: currency || ''})}
+        </span>
       </span>
       {altLanguage && (
         <>
@@ -54,7 +60,12 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({
             |
           </span>
           {/* Full document navigation: language changes re-render the market context. */}
-          <a href={altLanguage.href} hrefLang={altLanguage.lang} lang={altLanguage.lang} className={`transition-colors ${linkTone}`}>
+          <a
+            href={altLanguage.href}
+            hrefLang={altLanguage.lang}
+            lang={altLanguage.lang}
+            className={`inline-flex items-center min-h-7 px-1 font-medium transition-colors ${linkTone}`}
+          >
             {altLanguage.label}
           </a>
         </>

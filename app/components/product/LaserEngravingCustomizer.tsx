@@ -8,18 +8,20 @@ interface LaserEngravingCustomizerProps {
   onToggle: (enabled: boolean) => void;
   engravedName: string;
   onNameChange: (name: string) => void;
+  error?: string | null;
   language?: LanguageCode;
 }
-
 
 export function LaserEngravingCustomizer({
   enabled,
   onToggle,
   engravedName,
   onNameChange,
+  error,
   language = 'EN',
 }: LaserEngravingCustomizerProps) {
   const t = getTranslations(language).product;
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     // Alphanumeric + spaces only, uppercase, max 15 characters
     const cleanValue = e.target.value
@@ -30,56 +32,54 @@ export function LaserEngravingCustomizer({
   };
 
   return (
-    <div className="rounded-none bg-canvas border border-neutral-200 p-4 sm:p-5 transition-all duration-200">
-      {/* Toggle Checkbox Row */}
+    <div className="rounded-none bg-canvas border border-border-subtle p-4 sm:p-5 transition-colors duration-200">
       <div className="flex items-start justify-between gap-3">
-        <label className="flex items-start gap-3 cursor-pointer select-none flex-1">
+        <label className="flex items-start gap-3 cursor-pointer select-none flex-1 min-h-7">
           <div className="relative flex items-center justify-center mt-0.5">
             <input
               type="checkbox"
               checked={enabled}
               onChange={(e) => onToggle(e.target.checked)}
-              className="sr-only"
+              className="sr-only peer"
             />
             <div
-              className={`w-4 h-4 rounded-none border transition-all duration-150 flex items-center justify-center ${
+              className={`w-5 h-5 rounded-none border transition-colors duration-150 flex items-center justify-center peer-focus-visible:ring-1 peer-focus-visible:ring-accent-cognac peer-focus-visible:ring-offset-2 ${
                 enabled
-                  ? 'bg-accent-cognac border-accent-cognac text-white shadow-xs'
-                  : 'bg-white border-neutral-300 hover:border-neutral-500'
+                  ? 'bg-accent-cognac border-accent-cognac text-white'
+                  : 'bg-white border-border-strong hover:border-text-primary'
               }`}
             >
-              {enabled && <Check className="w-3 h-3 stroke-[3]" />}
+              {enabled && <Check className="w-3.5 h-3.5 stroke-[3]" />}
             </div>
           </div>
 
           <div>
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-sm font-semibold text-text-primary">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-sm font-sans font-semibold text-text-primary">
                 {t.laserEngravingTitle}
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
+              <span className="text-xs font-sans uppercase tracking-[0.12em] font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
                 {t.laserEngravingFree}
               </span>
             </div>
-            <p className="text-xs text-text-tertiary mt-0.5 font-light">
+            <span className="block text-xs font-sans text-text-secondary mt-0.5">
               {t.laserEngravingSubtitle}
-            </p>
+            </span>
           </div>
         </label>
       </div>
 
-      {/* Expanded Customizer Area */}
       {enabled && (
-        <div className="mt-4 pt-4 border-t border-neutral-200/60 space-y-4 animate-in fade-in duration-200">
+        <div className="mt-4 pt-4 border-t border-border-subtle space-y-4">
           <div>
             <div className="flex items-center justify-between text-xs mb-1.5">
               <label
                 htmlFor="engraving-name"
-                className="font-mono text-[11px] uppercase tracking-wider text-text-secondary"
+                className="font-sans text-xs font-medium uppercase tracking-[0.12em] text-text-secondary"
               >
                 {t.laserEngravingInputLabel}
               </label>
-              <span className="text-text-tertiary font-mono text-[11px]">
+              <span className="text-text-muted font-mono tabular-nums text-xs">
                 {engravedName.length}/15
               </span>
             </div>
@@ -88,36 +88,50 @@ export function LaserEngravingCustomizer({
               <input
                 id="engraving-name"
                 type="text"
+                dir="ltr"
                 value={engravedName}
                 onChange={handleInputChange}
                 placeholder={t.laserEngravingPlaceholder}
                 maxLength={15}
-                className="w-full uppercase font-mono tracking-widest px-4 py-2.5 rounded-none bg-white border border-neutral-300 text-text-primary text-xs focus:outline-none focus:border-accent-cognac transition-all placeholder:text-text-tertiary"
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? 'engraving-error' : undefined}
+                className={`w-full uppercase font-sans tracking-[0.16em] px-4 py-2.5 min-h-11 rounded-none bg-white border text-text-primary text-base sm:text-sm focus:outline-none transition-colors placeholder:text-text-muted ${
+                  error
+                    ? 'border-status-error focus:border-status-error'
+                    : 'border-border-strong focus:border-accent-cognac'
+                }`}
               />
             </div>
-            <p className="text-[11px] text-text-tertiary mt-1.5 flex items-start gap-1.5 leading-relaxed">
+
+            {error ? (
+              <p
+                id="engraving-error"
+                role="alert"
+                className="text-xs font-sans font-medium text-status-error mt-1.5 leading-relaxed"
+              >
+                {error}
+              </p>
+            ) : null}
+
+            <span className="text-xs font-sans text-text-muted mt-1.5 flex items-start gap-1.5 leading-relaxed">
               <Info className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
               <span>{t.laserEngravingNote}</span>
-            </p>
+            </span>
           </div>
 
-          {/* Real-time Debossed Leather Surface Mockup Preview */}
-          <div className="rounded-none bg-surface border border-neutral-200/60 p-3.5">
-            <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-text-tertiary block mb-2">
+          {/* Real-time Embossed Leather Surface Preview (8.42:1 AAA foil contrast on saddle hide) */}
+          <div className="pt-2">
+            <span className="text-xs uppercase font-sans font-medium tracking-[0.12em] text-text-muted block mb-2">
               {t.laserEngravingPreview}
             </span>
 
-            <div className="relative h-16 sm:h-20 rounded-none overflow-hidden flex items-center justify-center bg-gradient-to-r from-[#4A2810] via-[#5C3214] to-[#4A2810]">
+            <div className="relative h-16 sm:h-20 rounded-none overflow-hidden flex items-center justify-center bg-gradient-to-r from-[#3A1F0D] via-[#4A2810] to-[#3A1F0D] border border-[#2A1508]">
               <div className="relative z-10 px-4 text-center">
                 <span
-                  className="font-serif tracking-[0.25em] text-sm sm:text-base md:text-lg font-bold select-none"
-                  style={{
-                    color: '#241208',
-                    textShadow:
-                      '0 1px 1px rgba(255, 255, 255, 0.15), 0 -1px 2px rgba(0, 0, 0, 0.8)',
-                  }}
+                  dir="ltr"
+                  className="font-serif tracking-[0.22em] text-base sm:text-lg font-semibold select-none text-[#E6C78B]"
                 >
-                  {engravedName.trim() ? engravedName : 'MONOGRAM PREVIEW'}
+                  {engravedName.trim() ? engravedName : 'REVEN ATELIER'}
                 </span>
               </div>
             </div>

@@ -121,6 +121,10 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
       id
       title
       handle
+      featuredImage {
+        url
+        altText
+      }
       priceRange {
         minVariantPrice {
           amount
@@ -294,7 +298,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
           name="viewport"
           content="width=device-width, initial-scale=1.0, viewport-fit=cover"
         />
-        <meta name="theme-color" content="#FAF8F5" />
+        <meta name="theme-color" content="#F8F5F0" />
         <meta
           name="google-site-verification"
           content="goxiTorTMqkyDYNupzpBKq-3x5kLOV4m4DCHO9rTH2A"
@@ -304,16 +308,52 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <meta name="publisher" content="Reven Leather" />
         <Meta />
         <Links />
+        {lang === 'ar' ? (
+          <>
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/cairo-v31-400-700-arabic.woff2"
+              crossOrigin="anonymous"
+            />
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/cairo-v31-400-700-latin.woff2"
+              crossOrigin="anonymous"
+            />
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/amiri-v30-400-arabic.woff2"
+              crossOrigin="anonymous"
+            />
+          </>
+        ) : (
+          <>
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/inter-v20-400-700-latin.woff2"
+              crossOrigin="anonymous"
+            />
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/cormorant-garamond-v21-400-600-latin.woff2"
+              crossOrigin="anonymous"
+            />
+          </>
+        )}
         <style
           nonce={nonce}
           dangerouslySetInnerHTML={{__html: appStyles}}
         />
-        <noscript>
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap"
-          />
-        </noscript>
       </head>
       <body className="bg-canvas text-text-primary antialiased selection:bg-accent-cognac selection:text-white min-h-screen flex flex-col font-sans">
         {children}
@@ -342,35 +382,6 @@ export default function App() {
     setHasOpenedSearch(true);
     setIsSearchOpen(true);
   };
-
-  // Load Google Fonts on first interaction or after initial LCP settle to avoid render-blocking & font-swap CLS
-  useEffect(() => {
-    const isAR = data?.locale?.language === 'AR';
-    const fontHref = isAR
-      ? 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&display=swap'
-      : 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap';
-
-    let loaded = false;
-    const injectFonts = () => {
-      if (loaded) return;
-      loaded = true;
-      if (!document.querySelector(`link[href="${fontHref}"]`)) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = fontHref;
-        document.head.appendChild(link);
-      }
-    };
-
-    const events = ['scroll', 'pointermove', 'touchstart', 'keydown'] as const;
-    events.forEach((evt) =>
-      window.addEventListener(evt, injectFonts, {once: true, passive: true}),
-    );
-
-    return () => {
-      events.forEach((evt) => window.removeEventListener(evt, injectFonts));
-    };
-  }, [data?.locale?.language]);
 
   // Sync state whenever root loader updates
   useEffect(() => {
@@ -478,17 +489,17 @@ export function ErrorBoundary() {
 
   return (
     <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-6 text-center">
-      <div className="w-16 h-16 rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center mb-6 text-accent-cognac font-serif text-2xl font-bold" aria-hidden="true">
+      <div className="w-16 h-16 rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center mb-6 text-accent-cognac font-serif text-2xl font-semibold" aria-hidden="true">
         RL
       </div>
       <h1 className="font-serif text-4xl text-text-primary mb-3">
         {errorStatus === 404 ? ui.notFoundTitle : ui.errorTitle}
       </h1>
       {/* Never render raw error messages to shoppers; they are logged above. */}
-      <p className="text-text-secondary max-w-md mb-8 leading-relaxed text-sm">{ui.notFoundBody}</p>
+      <p className="text-text-secondary max-w-md mb-8 leading-relaxed text-base">{ui.notFoundBody}</p>
       <a
         href={lang === 'AR' ? '/ar' : '/'}
-        className="inline-flex items-center justify-center px-6 py-3 rounded-none font-mono uppercase tracking-widest text-xs bg-accent-cognac text-white font-medium hover:bg-[#783915] transition-colors shadow-xs"
+        className="inline-flex items-center justify-center px-6 py-3 rounded-none font-sans font-medium uppercase tracking-[0.16em] text-xs bg-accent-cognac text-white hover:bg-[#783915] transition-colors shadow-xs"
       >
         {ui.returnHome}
       </a>

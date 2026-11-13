@@ -192,6 +192,7 @@ export function generateProductSchema({
       '@context': 'https://schema.org',
       '@type': 'Product',
       ...base,
+      url,
       image: images.length ? images : undefined,
       sku: v?.sku || undefined,
       ...(v?.color ? {color: v.color} : {}),

@@ -18,7 +18,7 @@ export const DialogOverlay = React.forwardRef<
     ref={ref}
     className={twMerge(
       clsx(
-        'fixed inset-0 z-50 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+        'fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
         className,
       ),
     )}
@@ -46,7 +46,7 @@ export const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute end-4 top-4 rounded-none p-1.5 text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-colors outline-none cursor-pointer">
+      <DialogPrimitive.Close className="absolute end-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-none text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-colors outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac cursor-pointer">
         <X className="h-5 w-5" />
         <span className="sr-only">{closeLabel}</span>
       </DialogPrimitive.Close>
@@ -62,7 +62,7 @@ export const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={twMerge(
-      clsx('flex flex-col space-y-1.5 text-center sm:text-left', className),
+      clsx('flex flex-col space-y-1.5 text-center sm:text-start', className),
     )}
     {...props}
   />
@@ -76,7 +76,7 @@ export const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={twMerge(
-      clsx('font-serif text-2xl font-medium tracking-tight text-text-primary', className),
+      clsx('font-serif text-2xl font-medium tracking-[-0.015em] text-text-primary', className),
     )}
     {...props}
   />

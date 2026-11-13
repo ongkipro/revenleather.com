@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useRef} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
-import {useLoaderData, useFetcher} from 'react-router';
+import {useLoaderData, useFetcher, useSearchParams} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
 import {ProductGallery} from '~/components/product/ProductGallery';
@@ -10,10 +10,8 @@ import {ObjectionBadges, GIFT_KEYS} from '~/components/product/ObjectionBadges';
 import {ProductAccordions} from '~/components/product/ProductAccordions';
 import {Price} from '~/components/ui/Price';
 import {Button} from '~/components/ui/Button';
-import {Badge} from '~/components/ui/Badge';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {
-  ShieldCheck,
   Check,
   Minus,
   Plus,
@@ -457,69 +455,102 @@ export default function ProductDetailRoute() {
 
   const relatedCollection = resolveProductCollection(product as any);
 
+  const [searchParams] = useSearchParams();
+  const variantParam = searchParams.get('variant');
+
   const [quantity, setQuantity] = useState(1);
 
   const variants = product.variants?.nodes || [];
-  const [selectedVariant, setSelectedVariant] = useState(
-    variants[0] || {
-      id: '',
-      title: 'Default',
-      availableForSale: true,
-      price: {amount: '0', currencyCode: 'USD'},
-    },
-  );
+  const resolveInitialVariant = () => {
+    if (variantParam) {
+      const matched = variants.find(
+        (v: any) => v.id === variantParam || v.id.endsWith(`/${variantParam}`),
+      );
+      if (matched) return matched;
+    }
+    return (
+      variants[0] || {
+        id: '',
+        title: 'Default',
+        availableForSale: true,
+        price: {amount: '0', currencyCode: 'USD'},
+      }
+    );
+  };
+
+  const [selectedVariant, setSelectedVariant] = useState(resolveInitialVariant);
 
   const images = product.images?.nodes || [];
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const resolveVariantImageIndex = (variant: any) => {
+    if (variant?.image?.id) {
+      const idx = images.findIndex((img: any) => img?.id === variant.image.id);
+      if (idx >= 0) return idx;
+    }
+    return 0;
+  };
+
+  const [activeImageIndex, setActiveImageIndex] = useState(() =>
+    resolveVariantImageIndex(resolveInitialVariant()),
+  );
 
   // Laser Engraving State
   const [engravingEnabled, setEngravingEnabled] = useState(false);
   const [engravedName, setEngravedName] = useState('');
+  const [engravingError, setEngravingError] = useState<string | null>(null);
 
   const [showAddedFeedback, setShowAddedFeedback] = useState(false);
-
-  // Reset all product-specific state on client-side navigation.
-  // useState initializers only run on mount; when React Router reuses
-  // this component for a different product, stale variant/quantity state
-  // persists — causing the wrong merchandiseId to be sent to cart.addLines.
-  // ScrollRestoration doesn't reset scroll when the route pattern is the same.
-  useEffect(() => {
-    const firstVariant = variants[0] || {
-      id: '',
-      title: 'Default',
-      availableForSale: true,
-      price: {amount: '0', currencyCode: 'USD'},
-    };
-    setSelectedVariant(firstVariant);
-    setQuantity(1);
-    setActiveImageIndex(0);
-    setIsGalleryExpanded(false);
-    setEngravingEnabled(false);
-    setEngravedName('');
-    setShowAddedFeedback(false);
-    window.scrollTo(0, 0);
-  }, [product.id]);
 
   // Gallery Expand state
   const [isGalleryExpanded, setIsGalleryExpanded] = useState(false);
 
-  // Sticky Mobile Buy Bar: show when buy box scrolls out of viewport
+  // Sticky Mobile Buy Bar: show only after main buy box scrolls above top of viewport
   const buyBoxRef = useRef<HTMLDivElement>(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
+
+  // Reset product-specific state on client-side navigation while respecting ?variant=
+  useEffect(() => {
+    const initialVariant = resolveInitialVariant();
+    setSelectedVariant(initialVariant);
+    setQuantity(1);
+    setActiveImageIndex(resolveVariantImageIndex(initialVariant));
+    setIsGalleryExpanded(false);
+    setEngravingEnabled(false);
+    setEngravedName('');
+    setEngravingError(null);
+    setShowAddedFeedback(false);
+    setShowStickyBar(false);
+    window.scrollTo(0, 0);
+  }, [product.id]);
+
+  // Synchronize selectedVariant when ?variant= changes via client-side link on the same PDP
+  useEffect(() => {
+    if (!variantParam) return;
+    const matched = variants.find(
+      (v: any) => v.id === variantParam || v.id.endsWith(`/${variantParam}`),
+    );
+    if (matched && matched.id !== selectedVariant?.id) {
+      setSelectedVariant(matched);
+      setActiveImageIndex(resolveVariantImageIndex(matched));
+    }
+  }, [variantParam, product.id]);
 
   useEffect(() => {
     const el = buyBoxRef.current;
     if (!el) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setShowStickyBar(!entry.isIntersecting),
+      ([entry]) => {
+        setShowStickyBar(
+          !entry.isIntersecting && entry.boundingClientRect.bottom < 0,
+        );
+      },
       {threshold: 0},
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, [product.id]);
 
-  // Variant switching: update active photo if variant has matching image
+  // Variant switching: update active photo & ?variant= query parameter cleanly
   const handleSelectVariant = (variant: typeof selectedVariant) => {
     setSelectedVariant(variant);
 
@@ -530,6 +561,13 @@ export default function ProductDetailRoute() {
       if (imgIdx >= 0) {
         setActiveImageIndex(imgIdx);
       }
+    }
+
+    if (typeof window !== 'undefined' && variant.id) {
+      const shortId = variant.id.split('/').pop() || variant.id;
+      const url = new URL(window.location.href);
+      url.searchParams.set('variant', shortId);
+      window.history.replaceState(null, '', `${url.pathname}${url.search}`);
     }
   };
 
@@ -562,12 +600,28 @@ export default function ProductDetailRoute() {
     fetcher.formData?.get('intent') !== 'buy_now';
   const isAvailable = selectedVariant.availableForSale;
 
+  const emptyEngravingMessage =
+    currentLanguage === 'ID'
+      ? 'Masukkan nama atau inisial untuk grafir, atau matikan opsi grafir.'
+      : currentLanguage === 'AR'
+        ? 'يرجى إدخال الاسم أو الحروف للنقش، أو إلغاء تفعيل خيار النقش.'
+        : 'Please enter the name or initials to engrave, or untick engraving.';
+
+  const validateEngravingBeforeSubmit = () => {
+    if (engravingEnabled && !engravedName.trim()) {
+      setEngravingError(emptyEngravingMessage);
+      const inputEl = document.getElementById('engraving-name');
+      inputEl?.scrollIntoView({behavior: 'smooth', block: 'center'});
+      inputEl?.focus();
+      return false;
+    }
+    setEngravingError(null);
+    return true;
+  };
+
   const handleAddToCart = () => {
     if (!isAvailable || !selectedVariant.id) return;
-    if (engravingEnabled && !engravedName.trim()) {
-      document.getElementById('engraving-name')?.focus();
-      return;
-    }
+    if (!validateEngravingBeforeSubmit()) return;
 
     fetcher.submit(
       {
@@ -582,10 +636,7 @@ export default function ProductDetailRoute() {
 
   const handleBuyNow = () => {
     if (!isAvailable || !selectedVariant.id) return;
-    if (engravingEnabled && !engravedName.trim()) {
-      document.getElementById('engraving-name')?.focus();
-      return;
-    }
+    if (!validateEngravingBeforeSubmit()) return;
 
     fetcher.submit(
       {
@@ -643,7 +694,7 @@ export default function ProductDetailRoute() {
   ]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-canvas">
       <Analytics.ProductView
         data={{
           products: [
@@ -661,7 +712,7 @@ export default function ProductDetailRoute() {
       />
       <StructuredData schema={[productSchema as any, breadcrumbSchema as any]} />
       {/* Breadcrumb Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 sm:py-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 sm:py-5">
         <Breadcrumb
           items={[
             {
@@ -691,25 +742,27 @@ export default function ProductDetailRoute() {
           </div>
 
           {/* Right Column: Product Info & Commerce Controls (5 cols on lg - CSS Sticky) */}
-          <div className="lg:col-span-5 flex flex-col space-y-6 pt-1 lg:pt-0 lg:sticky lg:top-24 lg:self-start">
-            {/* Brand Heritage Kicker (Strictly 1 line on mobile & desktop) */}
-            <div className="flex items-center gap-1.5 sm:gap-2 mb-2 whitespace-nowrap overflow-hidden">
-              <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-accent-cognac font-medium shrink-0">
+          <div className="lg:col-span-5 flex flex-col space-y-5 pt-1 lg:pt-0 lg:sticky lg:top-24 lg:self-start">
+            {/* Brand Heritage Kicker */}
+            <div className="flex items-center gap-2 mb-1 whitespace-nowrap overflow-hidden">
+              <span className="text-xs font-sans tracking-[0.14em] uppercase text-accent-cognac font-semibold shrink-0">
                 {ui.pdpKicker}
               </span>
-              <span className="text-neutral-300 shrink-0">•</span>
-              <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.12em] sm:tracking-[0.22em] uppercase text-neutral-600 shrink-0">
+              <span className="text-border-strong shrink-0" aria-hidden="true">
+                •
+              </span>
+              <span className="text-xs font-sans tracking-[0.12em] uppercase text-text-muted shrink-0 truncate">
                 {ui.pdpOrigin}
               </span>
             </div>
 
             {/* Product Title */}
-            <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-text-primary font-normal tracking-tight leading-tight mb-3">
+            <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-text-primary font-normal tracking-[-0.015em] leading-tight mb-2">
               {product.title.replace(/^Reven\s+/i, '')}
             </h1>
 
             {/* Pricing Matrix */}
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-3">
               <Price
                 amount={priceAmount}
                 compareAtAmount={compareAtPriceAmount}
@@ -718,43 +771,53 @@ export default function ProductDetailRoute() {
               />
             </div>
 
-            {/* Variant Selector (Colors & Urgency Indicator) */}
+            {/* Variant Selector */}
             <VariantSelector
               variants={variants}
               selectedVariant={selectedVariant}
               onSelectVariant={handleSelectVariant}
-              labels={{select: t.product.selectColor, inStock: t.product.inStock, soldOut: t.product.soldOut}}
+              labels={{
+                select: t.product.selectColor,
+                inStock: t.product.inStock,
+                soldOut: t.product.soldOut,
+              }}
             />
 
             {/* Laser Name Engraving Customizer */}
-            <div className="my-2">
-              {engravingAllowed && (
+            {engravingAllowed && (
+              <div className="my-2">
                 <LaserEngravingCustomizer
                   enabled={engravingEnabled}
-                  onToggle={setEngravingEnabled}
+                  onToggle={(next) => {
+                    setEngravingEnabled(next);
+                    if (!next) setEngravingError(null);
+                  }}
                   engravedName={engravedName}
-                  onNameChange={setEngravedName}
+                  onNameChange={(val) => {
+                    setEngravedName(val);
+                    if (val.trim()) setEngravingError(null);
+                  }}
+                  error={engravingError}
                   language={currentLanguage}
                 />
-              )}
-            </div>
+              </div>
+            )}
 
             {/* Primary Buy Box Container */}
-            <div ref={buyBoxRef} className="pt-4 space-y-3">
+            <div id="main-buy-box" ref={buyBoxRef} className="pt-3 space-y-3">
               {/* Row 1: Quantity Capsule + Add to Bag */}
               <div className="flex items-center gap-2.5 sm:gap-3">
-                {/* Quantity Capsule */}
-                <div className="flex items-center justify-between w-28 sm:w-32 h-12 sm:h-13 px-2 rounded-none border border-[#DCD5C8] bg-[#FAF8F5] text-[#1A1614] select-none shrink-0">
+                <div className="flex items-center justify-between w-32 sm:w-36 h-12 sm:h-13 px-1 rounded-none border border-border-strong bg-white text-text-primary select-none shrink-0">
                   <button
                     type="button"
                     disabled={quantity <= 1 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label={ui.decreaseQty}
-                    className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-[#EFECE6] transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-11 h-11 rounded-none flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface transition-colors disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <Minus className="w-3.5 h-3.5" />
+                    <Minus className="w-4 h-4" />
                   </button>
-                  <span className="font-semibold text-sm sm:text-base font-mono w-7 text-center">
+                  <span className="font-semibold text-sm sm:text-base font-mono tabular-nums w-8 text-center">
                     {quantity}
                   </span>
                   <button
@@ -762,9 +825,9 @@ export default function ProductDetailRoute() {
                     disabled={quantity >= 99 || !isAvailable}
                     onClick={() => setQuantity((q) => Math.min(99, q + 1))}
                     aria-label={ui.increaseQty}
-                    className="w-8 h-8 rounded-none flex items-center justify-center text-neutral-600 hover:text-neutral-900 hover:bg-[#EFECE6] transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-11 h-11 rounded-none flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface transition-colors disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <Plus className="w-4 h-4" />
                   </button>
                 </div>
 
@@ -776,9 +839,9 @@ export default function ProductDetailRoute() {
                   onClick={handleAddToCart}
                   variant="outline"
                   size="lg"
-                  className="group flex-1 h-12 sm:h-13 rounded-none border border-[#1A1614] bg-transparent text-[#1A1614] hover:bg-[#1A1614] hover:text-[#FAF8F5] font-mono tracking-[0.2em] text-xs uppercase flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-2xs active:scale-[0.99]"
+                  className="group flex-1 h-12 sm:h-13 rounded-none border border-[#1A1614] bg-transparent text-[#1A1614] hover:bg-[#1A1614] hover:text-canvas font-sans font-medium tracking-[0.12em] text-xs uppercase flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <AtelierBagIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
+                  <AtelierBagIcon className="w-4 h-4" />
                   <span>
                     {isAdding
                       ? t.product.addingToBag
@@ -797,9 +860,9 @@ export default function ProductDetailRoute() {
                 onClick={handleBuyNow}
                 variant="primary"
                 size="lg"
-                className="w-full h-12 sm:h-13 bg-[#8F4820] hover:bg-[#783915] text-white font-mono tracking-[0.2em] text-xs uppercase rounded-none shadow-xs flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.99]"
+                className="w-full h-12 sm:h-13 bg-accent-cognac hover:bg-accent-cognac-hover text-white font-sans font-medium tracking-[0.12em] text-xs uppercase rounded-none flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <Lock className="w-4 h-4 text-[#C29B4A]" />
+                <Lock className="w-4 h-4 text-[#E5BA82]" />
                 <span>
                   {isBuyingNow
                     ? t.product.addingToBag
@@ -815,12 +878,12 @@ export default function ProductDetailRoute() {
               </Button>
 
               {showAddedFeedback && (
-                <div className="py-2.5 px-0 flex items-center justify-between text-xs font-mono text-neutral-800 animate-in fade-in duration-300">
+                <div className="py-2.5 px-0 flex items-center justify-between text-xs font-sans text-text-primary">
                   <div className="flex items-center gap-2">
-                    <span className="w-4 h-4 rounded-none bg-[#C29B4A]/20 text-[#8F4820] flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                    <span className="w-4 h-4 rounded-none bg-accent-cognac/15 text-accent-cognac flex items-center justify-center shrink-0">
+                      <Check className="w-3 h-3 stroke-[2.5]" />
                     </span>
-                    <span className="font-light tracking-wide text-neutral-700">
+                    <span className="text-text-secondary">
                       {selectedVariant.title &&
                       !selectedVariant.title.toLowerCase().includes('default')
                         ? `${selectedVariant.title} • `
@@ -843,9 +906,19 @@ export default function ProductDetailRoute() {
                         );
                       }
                     }}
-                    className="text-[11px] font-mono uppercase tracking-wider text-neutral-900 hover:text-accent-cognac underline underline-offset-4 cursor-pointer font-medium"
+                    className="min-h-7 text-xs font-sans uppercase tracking-[0.1em] text-text-primary hover:text-accent-cognac underline underline-offset-4 cursor-pointer font-medium"
                   >
-                    {t.cart.bagTitle} ({fetcher.data?.cart?.totalQuantity || quantity}) <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
+                    {t.cart.bagTitle} (
+                    <span className="font-mono tabular-nums">
+                      {fetcher.data?.cart?.totalQuantity || quantity}
+                    </span>
+                    ){' '}
+                    <span
+                      aria-hidden="true"
+                      className="inline-block rtl:-scale-x-100"
+                    >
+                      →
+                    </span>
                   </button>
                 </div>
               )}
@@ -860,7 +933,6 @@ export default function ProductDetailRoute() {
 
             {/* Collapsible Accordions (Specs, Capacity, Free Gift, Warranty) */}
             <ProductAccordions
-              productTitle={product.title.replace(/^Reven\s+/i, '')}
               descriptionHtml={product.descriptionHtml}
               language={currentLanguage}
               giftLabel={
@@ -871,14 +943,23 @@ export default function ProductDetailRoute() {
             />
 
             {/* Product meta: facts already in Shopify, same values as the Product JSON-LD */}
-            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-neutral-200/60 pt-4 text-xs text-text-secondary">
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-border-subtle pt-4 text-xs text-text-secondary">
               {selectedVariant.sku ? (
                 <>
-                  <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaSku}</dt>
-                  <dd className="text-text-primary" translate="no">{selectedVariant.sku}</dd>
+                  <dt className="font-sans font-medium uppercase tracking-[0.12em] text-text-muted">
+                    {ui.metaSku}
+                  </dt>
+                  <dd
+                    className="font-mono tabular-nums text-text-primary"
+                    translate="no"
+                  >
+                    {selectedVariant.sku}
+                  </dd>
                 </>
               ) : null}
-              <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaCategory}</dt>
+              <dt className="font-sans font-medium uppercase tracking-[0.12em] text-text-muted">
+                {ui.metaCategory}
+              </dt>
               <dd>
                 <Link
                   to={`/collections/${relatedCollection.handle}`}
@@ -887,15 +968,25 @@ export default function ProductDetailRoute() {
                   {relatedCollection.title}
                 </Link>
               </dd>
-              <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaBrand}</dt>
-              <dd className="text-text-primary" translate="no">Reven Leather</dd>
-              <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaAvailability}</dt>
+              <dt className="font-sans font-medium uppercase tracking-[0.12em] text-text-muted">
+                {ui.metaBrand}
+              </dt>
+              <dd className="text-text-primary" translate="no">
+                Reven Leather
+              </dd>
+              <dt className="font-sans font-medium uppercase tracking-[0.12em] text-text-muted">
+                {ui.metaAvailability}
+              </dt>
               <dd className="text-text-primary">
-                {selectedVariant.availableForSale ? ui.metaInStock : ui.metaOutOfStock}
+                {selectedVariant.availableForSale
+                  ? ui.metaInStock
+                  : ui.metaOutOfStock}
               </dd>
               {engravingAllowed ? (
                 <>
-                  <dt className="font-mono uppercase tracking-wider text-neutral-500">{ui.metaEngraving}</dt>
+                  <dt className="font-sans font-medium uppercase tracking-[0.12em] text-text-muted">
+                    {ui.metaEngraving}
+                  </dt>
                   <dd>
                     <Link
                       to="/collections/gratis-grafir"
@@ -913,14 +1004,16 @@ export default function ProductDetailRoute() {
 
       {/* Related Products Section */}
       {relatedProducts.length > 0 && (
-        <section className="border-t border-neutral-200/60 bg-[#FAF9F6] py-16 sm:py-20">
+        <section className="border-t border-border-subtle bg-surface py-16 sm:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Centered Clean Minimalist Header */}
             <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-tight text-[#1A1614]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-[-0.015em] text-text-primary">
                 {t.product.relatedCreationsTitle}
               </h2>
-              <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
+              <p className="text-base font-sans text-text-secondary mt-2 leading-relaxed">
+                {ui.pagesClosingBody}
+              </p>
+              <div className="w-12 h-px bg-accent-cognac/40 mx-auto mt-3" />
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">

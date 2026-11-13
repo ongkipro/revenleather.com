@@ -89,7 +89,6 @@ export async function loader({request, context}: LoaderFunctionArgs) {
       });
       products = (data?.products?.nodes || []) as ProductCardFragment[];
 
-      // Fallback to EN if non-EN search (e.g. Arabic market) returned 0 results
       if (products.length === 0 && storefront.i18n.language !== 'EN') {
         try {
           const fallbackData = await storefront.query(SEARCH_QUERY, {
@@ -113,7 +112,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 
   return {
     searchTerm: q,
-    products: products,
+    products,
     locale: storefront.i18n,
   };
 }
@@ -143,7 +142,6 @@ export default function SearchRoute() {
     <div className="min-h-screen bg-canvas py-8 md:py-14">
       <Analytics.SearchView data={{searchTerm, searchResults: products}} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb Navigation */}
         <Breadcrumb
           className="mb-6 sm:mb-8"
           items={
@@ -153,9 +151,9 @@ export default function SearchRoute() {
           }
         />
 
-        {/* Search Header Form */}
+        {/* Search Header Form (text-base on mobile prevents iOS input auto-zoom) */}
         <div className="max-w-2xl mx-auto text-center mb-10">
-          <h1 className="font-serif text-3xl sm:text-4xl text-text-primary font-normal mb-4">
+          <h1 className="font-serif text-3xl sm:text-4xl text-text-primary font-normal tracking-[-0.015em] mb-4">
             {ui.searchTitle}
           </h1>
 
@@ -167,11 +165,11 @@ export default function SearchRoute() {
               defaultValue={searchTerm}
               placeholder={ui.searchPlaceholder}
               aria-label={ui.searchLabel}
-              className="w-full bg-[#FAF8F5] border border-[#DCD5C8] rounded-none ps-12 pe-28 py-3.5 text-xs font-mono text-[#1A1614] focus:outline-none focus:border-[#8F4820] shadow-2xs transition-colors"
+              className="w-full bg-surface border border-border-strong rounded-none ps-12 pe-28 py-3.5 text-base sm:text-sm font-sans text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cognac transition-colors"
             />
             <button
               type="submit"
-              className="absolute end-2 px-5 py-2 rounded-none bg-[#1A1614] text-[#FAF8F5] hover:bg-[#8F4820] font-mono uppercase tracking-[0.2em] text-xs transition-colors duration-300 cursor-pointer active:scale-[0.98]"
+              className="absolute end-2 min-h-10 px-5 py-2 rounded-none bg-[#1C1917] text-white hover:bg-accent-cognac font-sans font-medium uppercase tracking-[0.16em] text-xs transition-colors duration-200 cursor-pointer"
             >
               {ui.searchButton}
             </button>
@@ -181,8 +179,8 @@ export default function SearchRoute() {
         {/* Results */}
         {searchTerm && products.length > 0 && (
           <div>
-            <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#DCD5C8] text-xs font-mono uppercase tracking-[0.2em]">
-              <span className="text-[#1A1614]">
+            <div className="flex items-center justify-between pb-4 mb-8 border-b border-border-subtle text-xs font-sans font-medium uppercase tracking-[0.16em]">
+              <span className="text-text-primary">
                 {fill(ui.foundFor, {count: String(products.length), query: searchTerm})}
               </span>
             </div>
@@ -200,7 +198,10 @@ export default function SearchRoute() {
           <ZeroSearchResult
             query={searchTerm}
             onSelectSuggestion={(kw) => {
-              window.location.href = localizePath(`/search?q=${encodeURIComponent(kw)}`, window.location.pathname);
+              window.location.href = localizePath(
+                `/search?q=${encodeURIComponent(kw)}`,
+                window.location.pathname,
+              );
             }}
           />
         )}

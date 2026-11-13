@@ -1,6 +1,5 @@
 import * as React from 'react';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
-import {ChevronDown} from 'lucide-react';
 import {clsx} from 'clsx';
 import {twMerge} from 'tailwind-merge';
 
@@ -28,14 +27,20 @@ export const AccordionTrigger = React.forwardRef<
         ref={ref}
         className={twMerge(
           clsx(
-            'flex flex-1 items-center justify-between py-4 font-sans font-medium text-sm text-text-primary transition-all hover:text-accent-cognac text-left [&[data-state=open]>svg]:rotate-180 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac rounded-none',
+            'flex flex-1 items-center justify-between py-4 font-sans font-medium text-sm text-text-primary transition-colors hover:text-accent-cognac text-start cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac rounded-none [&[data-state=open]_.acc-plus]:hidden [&[data-state=closed]_.acc-minus]:hidden',
             className,
           ),
         )}
         {...props}
       >
         {children}
-        <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 text-text-muted" />
+        <span
+          aria-hidden="true"
+          className="ms-3 text-base leading-none font-sans font-normal text-text-muted shrink-0 select-none"
+        >
+          <span className="acc-plus">+</span>
+          <span className="acc-minus">−</span>
+        </span>
       </AccordionPrimitive.Trigger>
     </h2>
   </AccordionPrimitive.Header>
@@ -50,7 +55,7 @@ export const AccordionContent = React.forwardRef<
     ref={ref}
     className={twMerge(
       clsx(
-        'overflow-hidden text-sm text-text-secondary leading-relaxed transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down pb-4 pt-1',
+        'overflow-hidden text-sm text-text-secondary leading-relaxed data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down pb-4 pt-1',
         className,
       ),
     )}

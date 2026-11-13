@@ -7,6 +7,7 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 import {getBaseUrl, getHreflangLinks} from '~/lib/domain';
+import {normalizeCmsHtml} from '~/lib/cms-html';
 
 const LEGACY_POLICY_REDIRECTS: Record<string, string> = {
   'kebijakan-privasi': 'privacy-policy',
@@ -218,7 +219,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
   return {
     title: policyNode.title,
-    body: policyNode.body,
+    body: normalizeCmsHtml(policyNode.body),
     handle,
     description: seoMeta.description,
     locale: storefront.i18n,
@@ -242,22 +243,22 @@ export default function PolicyRoute() {
   });
 
   return (
-    <div className="min-h-screen bg-canvas py-8 md:py-14 select-none">
+    <div className="min-h-screen bg-canvas py-8 md:py-14">
       <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />
         <div className="text-center mb-10">
-          <div className="w-12 h-12 rounded-none bg-[#FAF8F5] border border-[#DCD5C8] flex items-center justify-center mx-auto mb-4 text-[#8F4820]">
-            <ShieldCheck className="w-6 h-6 text-[#C29B4A]" />
+          <div className="w-12 h-12 rounded-none bg-surface border border-border-subtle flex items-center justify-center mx-auto mb-4 text-accent-cognac">
+            <ShieldCheck className="w-6 h-6 text-accent-cognac" />
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl text-[#1A1614] font-normal">
+          <h1 className="font-serif text-3xl sm:text-4xl text-text-primary font-normal tracking-[-0.015em]">
             {title}
           </h1>
-          <div className="w-12 h-px bg-[#C29B4A]/60 mx-auto mt-3" />
+          <div className="w-12 h-px bg-accent-cognac/50 mx-auto mt-3" />
         </div>
 
         <div
-          className="prose prose-sm sm:prose max-w-none text-[#5E564E] leading-relaxed bg-[#FAF8F5] p-6 sm:p-10 rounded-none border border-[#DCD5C8] space-y-4"
+          className="prose max-w-none text-text-secondary prose-p:text-base leading-relaxed bg-white p-6 sm:p-10 rounded-none border border-border-subtle space-y-4"
           dangerouslySetInnerHTML={{__html: body}}
         />
       </div>
