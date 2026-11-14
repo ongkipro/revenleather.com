@@ -124,8 +124,8 @@ export const HeroBanner: React.FC = () => {
   };
 
   return (
-    <section className="relative w-full min-h-[540px] h-[78svh] max-h-[760px] flex items-center justify-center bg-[#0E0C0A] text-white overflow-hidden select-none">
-      {/* 1. Full-Width Video Background with High-Priority LCP Poster */}
+    <section className="relative w-full min-h-[580px] h-[calc(100svh-2.25rem)] flex items-center justify-center bg-[#0E0C0A] text-white overflow-hidden select-none">
+      {/* 1. Full-Viewport Video Background with High-Priority LCP Poster */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <img
           src={heroPosterMobileUrl}
@@ -155,39 +155,17 @@ export const HeroBanner: React.FC = () => {
           </video>
         )}
 
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-black/40" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0E0C0A]/85 via-black/20 to-[#0E0C0A]/85" />
       </div>
 
-      {/* 2. Ambient Motion Control (Bottom Start — Crisp Opaque Plaque) */}
-      <div className="absolute bottom-5 start-5 lg:bottom-7 lg:start-8 z-20">
-        <button
-          type="button"
-          onClick={togglePlayback}
-          aria-label={isPlaying ? t.pause : t.play}
-          className="inline-flex items-center gap-2 min-h-9 px-3.5 py-2 bg-[#120F0D]/90 hover:bg-[#120F0D] border border-white/15 text-xs font-sans font-medium uppercase tracking-[0.16em] text-neutral-200 hover:text-[#E5BA82] transition-colors duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
-        >
-          {isPlaying ? (
-            <>
-              <Pause className="w-3.5 h-3.5 text-[#C29B4A]" />
-              <span>{t.pause}</span>
-            </>
-          ) : (
-            <>
-              <Play className="w-3.5 h-3.5 text-[#C29B4A]" />
-              <span>{t.play}</span>
-            </>
-          )}
-        </button>
-      </div>
-
-      {/* 3. Foreground Content Container */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-12 text-center flex flex-col items-center justify-center">
+      {/* 2. Foreground Editorial Lockup */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-20 text-center flex flex-col items-center justify-center">
         <div className="text-[#E5BA82] text-xs font-sans tracking-[0.22em] uppercase font-semibold mb-4 sm:mb-6">
           <span>{t.kicker}</span>
         </div>
 
-        <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal tracking-[-0.015em] leading-[1.06] text-[#F8F5F0] mb-6 sm:mb-8 max-w-4xl">
+        <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-normal tracking-[-0.015em] leading-[1.05] text-[#F8F5F0] mb-7 sm:mb-9 max-w-4xl">
           {t.headline1} <br />
           <span className="italic font-light text-[#E5BA82]">{t.headline2}</span>
         </h1>
@@ -197,7 +175,7 @@ export const HeroBanner: React.FC = () => {
             asChild
             variant="primary"
             size="lg"
-            className="bg-accent-cognac hover:bg-[#783915] text-white font-medium rounded-none px-8 sm:px-10 h-12 tracking-[0.16em] font-sans text-xs uppercase cursor-pointer transition-colors duration-200 shadow-lg"
+            className="bg-accent-cognac hover:bg-[#733918] text-white font-medium rounded-none px-8 sm:px-10 h-12 tracking-[0.16em] font-sans text-xs uppercase cursor-pointer transition-colors duration-200 shadow-lg"
           >
             <Link to="/collections/all" className="inline-flex items-center justify-center gap-3">
               <span>{t.exploreCta}</span>
@@ -207,45 +185,66 @@ export const HeroBanner: React.FC = () => {
         </div>
       </div>
 
-      {/* 4. Discreet Atelier Spotlight (Bottom End — Opaque Plaque, Localized Title & Price) */}
-      <div className="absolute bottom-5 end-5 lg:bottom-7 lg:end-8 z-20 hidden md:block">
-        <Link
-          to={`/products/${spotlightHandle}`}
-          className="inline-flex items-center gap-3.5 bg-[#120F0D]/90 hover:bg-[#120F0D] border border-white/15 hover:border-[#C29B4A]/50 p-2.5 pe-4 rounded-none transition-colors duration-200 group select-none"
-        >
-          <div className="w-12 h-14 rounded-none overflow-hidden bg-[#1A1512] shrink-0">
-            <img
-              src={spotlightThumb}
-              alt={spotlight?.featuredImage?.altText || spotlightTitle}
-              width={48}
-              height={56}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
-              loading="lazy"
-            />
-          </div>
-          <div className="text-start space-y-0.5">
-            <div className="flex items-center gap-2 text-xs">
-              <span className="font-sans tracking-[0.14em] text-[#E5BA82] uppercase font-medium">
-                {t.inFilm}
-              </span>
-              {formattedSpotlightPrice && (
-                <>
-                  <span className="text-white/30" aria-hidden="true">•</span>
-                  <span className="font-sans tabular-nums text-[#F8F5F0] font-semibold">
-                    {formattedSpotlightPrice}
-                  </span>
-                </>
-              )}
+      {/* 3. Aligned Bottom Horizon Rail (Motion Control + Atelier Spotlight) */}
+      <div className="absolute inset-x-0 bottom-5 sm:bottom-7 z-20 pointer-events-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between gap-4">
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={isPlaying ? t.pause : t.play}
+            className="pointer-events-auto inline-flex items-center gap-2 min-h-10 px-3.5 py-2 bg-[#120F0D]/90 hover:bg-[#120F0D] border border-white/15 text-xs font-sans font-medium uppercase tracking-[0.16em] text-neutral-200 hover:text-[#E5BA82] transition-colors duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A]"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="w-3.5 h-3.5 text-[#C29B4A]" />
+                <span>{t.pause}</span>
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5 text-[#C29B4A]" />
+                <span>{t.play}</span>
+              </>
+            )}
+          </button>
+
+          <Link
+            to={`/products/${spotlightHandle}`}
+            className="pointer-events-auto hidden md:inline-flex items-center gap-3.5 bg-[#120F0D]/90 hover:bg-[#120F0D] border border-white/15 hover:border-[#C29B4A]/50 p-2.5 pe-4 rounded-none transition-colors duration-200 group select-none"
+          >
+            <div className="w-12 h-14 rounded-none overflow-hidden bg-[#1A1512] shrink-0">
+              <img
+                src={spotlightThumb}
+                alt={spotlight?.featuredImage?.altText || spotlightTitle}
+                width={48}
+                height={56}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
+                loading="lazy"
+              />
             </div>
-            <span className="font-serif text-base font-normal text-[#F8F5F0] group-hover:text-[#E5BA82] transition-colors leading-tight block">
-              {spotlightTitle}
-            </span>
-            <span className="text-xs text-neutral-300 block">
-              {t.spotlightMaterial}
-            </span>
-          </div>
-          <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#E5BA82] group-hover:translate-x-0.5 transition-transform duration-200 ms-1 shrink-0 rtl:-scale-x-100" />
-        </Link>
+            <div className="text-start space-y-0.5">
+              <div className="flex items-center gap-2 text-xs">
+                <span className="font-sans tracking-[0.14em] text-[#E5BA82] uppercase font-medium">
+                  {t.inFilm}
+                </span>
+                {formattedSpotlightPrice && (
+                  <>
+                    <span className="text-white/30" aria-hidden="true">•</span>
+                    <span className="font-sans tabular-nums text-[#F8F5F0] font-semibold">
+                      {formattedSpotlightPrice}
+                    </span>
+                  </>
+                )}
+              </div>
+              <span className="font-serif text-base font-normal text-[#F8F5F0] group-hover:text-[#E5BA82] transition-colors leading-tight block">
+                {spotlightTitle}
+              </span>
+              <span className="text-xs text-neutral-300 block">
+                {t.spotlightMaterial}
+              </span>
+            </div>
+            <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#E5BA82] group-hover:translate-x-0.5 transition-transform duration-200 ms-1 shrink-0 rtl:-scale-x-100" />
+          </Link>
+        </div>
       </div>
     </section>
   );

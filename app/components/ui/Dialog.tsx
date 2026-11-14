@@ -17,10 +17,7 @@ export const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={twMerge(
-      clsx(
-        'fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-        className,
-      ),
+      clsx('atelier-overlay fixed inset-0 z-50 bg-[#120F0D]/60', className),
     )}
     {...props}
   />
@@ -33,26 +30,26 @@ export const DialogContent = React.forwardRef<
 >(({className, children, ...props}, ref) => {
   const closeLabel = useUi().close;
   return (
-  <DialogPortal>
-    <DialogOverlay />
-    <DialogPrimitive.Content
-      ref={ref}
-      className={twMerge(
-        clsx(
-          'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 bg-surface p-6 shadow-2xl duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] rounded-none border border-border-subtle',
-          className,
-        ),
-      )}
-      {...props}
-    >
-      {children}
-      <DialogPrimitive.Close className="absolute end-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-none text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-colors outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac cursor-pointer">
-        <X className="h-5 w-5" />
-        <span className="sr-only">{closeLabel}</span>
-      </DialogPrimitive.Close>
-    </DialogPrimitive.Content>
-  </DialogPortal>
-);
+    <DialogPortal>
+      <DialogOverlay />
+      <DialogPrimitive.Content
+        ref={ref}
+        className={twMerge(
+          clsx(
+            'atelier-dialog-centered fixed left-1/2 top-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 bg-canvas text-text-primary p-6 shadow-[0_24px_64px_rgba(18,15,13,0.28)] rounded-none border border-border-subtle outline-none',
+            className,
+          ),
+        )}
+        {...props}
+      >
+        {children}
+        <DialogPrimitive.Close className="absolute end-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-none text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-colors outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac cursor-pointer">
+          <X className="h-5 w-5" />
+          <span className="sr-only">{closeLabel}</span>
+        </DialogPrimitive.Close>
+      </DialogPrimitive.Content>
+    </DialogPortal>
+  );
 });
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
@@ -76,7 +73,7 @@ export const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={twMerge(
-      clsx('font-serif text-2xl font-medium tracking-[-0.015em] text-text-primary', className),
+      clsx('font-serif text-2xl font-normal tracking-[-0.015em] text-text-primary', className),
     )}
     {...props}
   />

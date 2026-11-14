@@ -1,10 +1,9 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {useLocation, useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {X, ArrowRight, ShieldCheck, User} from 'lucide-react';
 import {ACCOUNT_URL} from '~/lib/domain';
-import * as DialogPrimitive from '@radix-ui/react-dialog';
-import {Drawer, DrawerContent} from '~/components/ui/Drawer';
+import {Drawer, DrawerContent, DrawerTitle, DrawerClose} from '~/components/ui/Drawer';
 import {CountrySelector} from './CountrySelector';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
@@ -30,6 +29,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
     : 'EN';
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
+  const isRTL = currentLanguage === 'AR';
   const t = getTranslations(currentLanguage);
   const ui = useUi();
   const localizedCollections = ((rootData?.collections || []) as Array<{
@@ -37,28 +37,32 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
     title: string;
   }>).filter((c) => c.handle !== 'gratis-grafir');
 
+  // Guard against closing immediately when MobileDrawer lazy-mounts on first open
+  const prevLocationRef = useRef(`${location.pathname}${location.search}`);
   useEffect(() => {
-    if (isOpen) {
-      onClose();
+    const nextLocation = `${location.pathname}${location.search}`;
+    if (prevLocationRef.current !== nextLocation) {
+      prevLocationRef.current = nextLocation;
+      if (isOpen) {
+        onClose();
+      }
     }
-  }, [location.pathname, location.search]);
+  }, [location.pathname, location.search, isOpen, onClose]);
 
   return (
     <Drawer open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DrawerContent
-        side="full"
-        className="w-full h-[100dvh] flex flex-col select-none border-none outline-none bg-canvas text-text-primary"
+        side={isRTL ? 'right' : 'left'}
+        className="w-full max-w-[380px] sm:max-w-sm h-[100dvh] flex flex-col select-none border-e border-border-subtle outline-none bg-canvas text-text-primary"
       >
-        <DialogPrimitive.Title className="sr-only">{ui.openMenu}</DialogPrimitive.Title>
+        <DrawerTitle className="sr-only">{ui.openMenu}</DrawerTitle>
 
-        {/* 1. Header */}
-        <div className="relative flex items-center justify-between px-5 h-16 border-b border-border-subtle bg-canvas sticky top-0 z-20 shrink-0 select-none">
-          <div className="w-11 h-11" aria-hidden="true" />
-
+        {/* 1. Drawer Header */}
+        <div className="flex items-center justify-between px-5 h-16 border-b border-border-subtle bg-canvas sticky top-0 z-20 shrink-0">
           <Link
             to="/"
             onClick={onClose}
-            className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center cursor-pointer"
+            className="inline-flex items-center gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac"
             aria-label={ui.brandHome}
           >
             <img
@@ -66,25 +70,29 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               alt="Reven Leather"
               width={160}
               height={208}
-              className="h-11 w-auto object-contain"
+              className="h-9 w-auto object-contain"
             />
+            <span className="font-serif text-lg tracking-[-0.01em] text-text-primary">
+              Reven Leather
+            </span>
           </Link>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={ui.closeMenu}
-            className="w-11 h-11 rounded-none flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <DrawerClose asChild>
+            <button
+              type="button"
+              aria-label={ui.closeMenu}
+              className="w-11 h-11 -me-2 rounded-none flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </DrawerClose>
         </div>
 
-        {/* 2. Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-7 space-y-9">
+        {/* 2. Scrollable Editorial Body */}
+        <div className="flex-1 overflow-y-auto px-5 py-6 space-y-7">
           {/* Shop by Category */}
-          <div className="animate-mobile-reveal delay-50">
-            <div className="flex items-center justify-between mb-4">
+          <div>
+            <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-sans uppercase tracking-[0.18em] font-semibold text-accent-cognac">
                 {t.nav.collections}
               </span>
@@ -101,13 +109,16 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               </Link>
             </div>
 
-            <nav aria-label={t.nav.collections} className="flex flex-col divide-y divide-border-subtle border-y border-border-subtle">
+            <nav
+              aria-label={t.nav.collections}
+              className="flex flex-col divide-y divide-border-subtle border-y border-border-subtle"
+            >
               <Link
                 to="/collections/all"
                 onClick={onClose}
-                className="group flex items-center justify-between py-3.5 text-text-primary hover:text-accent-cognac transition-colors"
+                className="group flex items-center justify-between py-3 text-text-primary hover:text-accent-cognac transition-colors"
               >
-                <span className="text-xl font-serif font-medium tracking-[-0.01em]">
+                <span className="text-lg font-serif font-medium tracking-[-0.01em]">
                   {t.nav.archive}
                 </span>
                 <ArrowRight className="w-4 h-4 text-accent-cognac rtl:-scale-x-100" />
@@ -116,12 +127,12 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               <Link
                 to="/collections/gratis-grafir"
                 onClick={onClose}
-                className="group flex items-center justify-between py-3.5 text-text-primary hover:text-accent-cognac transition-colors"
+                className="group flex items-center justify-between py-3 text-text-primary hover:text-accent-cognac transition-colors"
               >
-                <span className="text-xl font-serif font-medium tracking-[-0.01em]">
+                <span className="text-lg font-serif font-medium tracking-[-0.01em]">
                   {t.nav.laserService}
                 </span>
-                <span className="text-xs font-sans uppercase tracking-[0.14em] px-2.5 py-1 bg-accent-cognac/10 text-accent-cognac font-medium">
+                <span className="text-xs font-sans uppercase tracking-[0.14em] px-2 py-0.5 bg-surface-elevated text-accent-cognac font-medium border border-border-subtle">
                   {ui.bespoke}
                 </span>
               </Link>
@@ -131,9 +142,9 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
                   key={col.handle}
                   to={`/collections/${col.handle}`}
                   onClick={onClose}
-                  className="group flex items-center justify-between py-3.5 text-text-primary hover:text-accent-cognac transition-colors"
+                  className="group flex items-center justify-between py-3 text-text-primary hover:text-accent-cognac transition-colors"
                 >
-                  <span className="text-xl font-serif font-normal tracking-[-0.01em]">
+                  <span className="text-lg font-serif font-normal tracking-[-0.01em]">
                     {col.title}
                   </span>
                   <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent-cognac transition-colors rtl:-scale-x-100" />
@@ -142,67 +153,42 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             </nav>
           </div>
 
-          {/* Atelier & Care */}
-          <div className="space-y-3 animate-mobile-reveal delay-150">
+          {/* Atelier & Heritage */}
+          <div className="space-y-2.5">
             <span className="text-xs font-sans uppercase tracking-[0.18em] font-semibold text-accent-cognac block">
               {t.footer.atelierServices}
             </span>
-            <div className="grid grid-cols-1 gap-1">
-              <Link
-                to="/pages/our-heritage"
-                onClick={onClose}
-                className="py-2 text-base font-sans text-text-secondary hover:text-text-primary transition-colors"
-              >
-                {t.nav.heritage}
-              </Link>
-              <Link
-                to="/pages/materials-craftsmanship"
-                onClick={onClose}
-                className="py-2 text-base font-sans text-text-secondary hover:text-text-primary transition-colors"
-              >
-                {t.nav.craftsmanship}
-              </Link>
-              <Link
-                to="/pages/leather-care"
-                onClick={onClose}
-                className="py-2 text-base font-sans text-text-secondary hover:text-text-primary transition-colors"
-              >
-                {t.nav.leatherCare}
-              </Link>
-              <Link
-                to="/pages/warranty"
-                onClick={onClose}
-                className="py-2 text-base font-sans text-text-secondary hover:text-text-primary transition-colors"
-              >
-                {t.nav.warranty}
-              </Link>
-              <Link
-                to="/pages/contact-us"
-                onClick={onClose}
-                className="py-2 text-base font-sans text-text-secondary hover:text-text-primary transition-colors"
-              >
-                {t.nav.contact}
-              </Link>
+            <div className="flex flex-col divide-y divide-border-subtle/70">
+              {[
+                {to: '/pages/materials-craftsmanship', label: t.nav.craftsmanship},
+                {to: '/pages/our-heritage', label: t.nav.heritage},
+                {to: '/pages/leather-care', label: t.nav.leatherCare},
+                {to: '/pages/warranty', label: t.nav.warranty},
+                {to: '/pages/contact-us', label: t.nav.contact},
+              ].map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={onClose}
+                  className="py-2.5 min-h-10 flex items-center justify-between text-sm font-sans text-text-secondary hover:text-text-primary transition-colors"
+                >
+                  <span>{item.label}</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-text-muted rtl:-scale-x-100" />
+                </Link>
+              ))}
             </div>
           </div>
 
-          {/* Atelier Hallmark Guarantee */}
-          <div className="pt-4 border-t border-border-subtle animate-mobile-reveal delay-200">
-            <div className="flex items-start gap-3.5">
-              <ShieldCheck className="w-5 h-5 shrink-0 mt-0.5 text-accent-cognac" />
-              <div className="space-y-1">
-                <h4 className="text-sm font-semibold text-text-primary">
-                  {t.accordions.warrantyTitle}
-                </h4>
-                <p className="text-sm leading-relaxed text-text-secondary">
-                  {t.accordions.defaultWarrantyText}
-                </p>
-              </div>
-            </div>
+          {/* Atelier Hallmark Line */}
+          <div className="pt-2 flex items-center gap-2.5 text-xs text-text-muted">
+            <ShieldCheck className="w-4 h-4 shrink-0 text-accent-cognac" />
+            <span>{t.accordions.warrantyTitle}</span>
           </div>
+        </div>
 
-          {/* Shipping Destination & Currency Selector */}
-          <div className="pt-4 pb-2 border-t border-border-subtle animate-mobile-reveal delay-250 flex items-center justify-between">
+        {/* 3. Sticky Utility Footer: Market Switcher + Customer Account (Always Above the Fold) */}
+        <div className="sticky bottom-0 inset-x-0 px-5 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] border-t border-border-subtle bg-surface z-20 shrink-0 space-y-2.5">
+          <div className="flex items-center justify-between min-h-9">
             <span className="text-xs font-sans uppercase tracking-[0.14em] text-text-muted font-medium">
               {ui.market}
             </span>
@@ -212,29 +198,17 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               isDark={false}
             />
           </div>
-        </div>
 
-        {/* 3. Sticky Bottom: Customer Account Touchpoint */}
-        <div className="sticky bottom-0 left-0 right-0 px-5 py-4 border-t border-border-subtle bg-canvas z-20 shrink-0">
           <a
             href={ACCOUNT_URL}
             onClick={onClose}
-            className="flex items-center justify-between p-3.5 rounded-none border border-border-subtle bg-surface hover:border-accent-cognac/50 transition-colors duration-150 group select-none"
+            className="pt-2.5 border-t border-border-subtle min-h-10 flex items-center justify-between gap-3 text-text-primary hover:text-accent-cognac transition-colors group"
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-none flex items-center justify-center shrink-0 bg-[#1C1917] text-white">
-                <User className="w-4 h-4" />
-              </div>
-              <div className="min-w-0 text-start">
-                <span className="text-xs font-semibold tracking-wide text-text-primary block">
-                  {ui.account}
-                </span>
-                <span className="text-xs truncate mt-0.5 block text-text-secondary">
-                  {ui.accountCta}
-                </span>
-              </div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent-cognac transition-colors shrink-0 ms-2 rtl:-scale-x-100" />
+            <span className="inline-flex items-center gap-2.5 text-xs font-sans uppercase tracking-[0.14em] font-semibold whitespace-nowrap">
+              <User className="w-4 h-4 text-accent-cognac shrink-0" />
+              <span>{ui.account}</span>
+            </span>
+            <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent-cognac transition-colors shrink-0 rtl:-scale-x-100" />
           </a>
         </div>
       </DrawerContent>

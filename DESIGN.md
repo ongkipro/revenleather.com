@@ -12,7 +12,7 @@ Won't do:
 3. No fake review stars, paid-engraving copy drift, `Sparkles` icons, or `< 12px` micro-labels.
 
 Sections on `/` (6 sections, each with one job):
-1. `HeroBanner` — flagship workshop film/poster (`78svh` max `760px`) with one primary catalog CTA and localized spotlight piece.
+1. `HeroBanner` — full-viewport flagship workshop film/poster (`100svh` minus `36px` announcement rail) with one primary catalog CTA and localized spotlight piece.
 2. `CollectionsGrid` — 6 leather categories (`3×2` editorial grid on `md+`, horizontal snap strip on mobile).
 3. `BestsellerTabs` — 4 best-selling creations from live Storefront API.
 4. `ScrollingHeroImages` — single-viewport interactive Atelier Material Switcher (*Crazy Horse*, *Full Grain*, *Nappa*) linking to real filtered catalog URLs.
@@ -20,7 +20,7 @@ Sections on `/` (6 sections, each with one job):
 6. `PatinaShowcase` — Day-1 vs Year-3 natural patina comparison.
 
 ### Composition contract
-- C1: Hero (`HeroBanner`) caps at `78svh` (`max-h: 760px`) so `CollectionsGrid` peeks cleanly on desktop and mobile viewports without scroll-jacking.
+- C1: Hero (`HeroBanner`) fills the exact initial viewport (`calc(100svh - 2.25rem)` beneath the `36px` `AnnouncementBar`) with transparent top `Header` transitioning to Warm Alabaster `#F8F5F0` on scroll or MegaMenu open.
 - C2: Global overlays (`MegaMenu`, `MobileDrawer`, `SearchModal`, `CartDrawer`, `FilterDrawer`) use one opaque Warm Alabaster `#F8F5F0` surface across every route (`/` and subpages) with logical RTL alignment on `/ar`.
 - C3: Product cards and PDP gallery tiles preserve `1:1` square framing matching Shopify studio assets, with trilingual (`EN`/`ID`/`AR`) leather swatch resolution and `?variant=` URL handoff.
 - C4: PDP buy box keeps complimentary CNC laser engraving (`reven.free_engraving` on 33 approved models) validated inline before submit, and `StickyMobileBuyBar` appears only after `#main-buy-box` scrolls above the viewport.
@@ -56,6 +56,7 @@ Sections on `/` (6 sections, each with one job):
 - Never use `transition-all` or `backdrop-blur`. Under `prefers-reduced-motion: reduce`, animations and smooth scroll disable cleanly and hero video pauses.
 
 ## Allow
+allow: hero-height — owner requested full-viewport 100svh flagship workshop film hero on homepage.
 allow: nav-label — localized Indonesian and Arabic leather and collection titles naturally exceed 16 characters on a single line without wrapping.
 allow: primary-actions — Hero pairs one primary catalog CTA with video pause and spotlight link; PDP buy box exposes color variant buttons alongside Add to Bag and Buy Now.
 allow: first-viewport-words — Storefront PLP, PDP, and Atelier pages expose genuine catalog counts, specification tables, and concierge details above the fold.

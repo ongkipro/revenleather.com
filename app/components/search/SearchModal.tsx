@@ -138,13 +138,12 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogPortal>
-        <DialogOverlay className="fixed inset-0 z-50 bg-black/65 flex flex-col justify-start items-center">
-          {/* Unified Warm Alabaster (#F8F5F0) Atelier Sheet Across All Routes */}
-          <DialogPrimitive.Content
-            aria-describedby={undefined}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col bg-canvas text-text-primary sm:border-b border-border-strong shadow-2xl select-none outline-none"
-          >
+        <DialogOverlay />
+        {/* Unified Warm Alabaster (#F8F5F0) Atelier Sheet Across All Routes */}
+        <DialogPrimitive.Content
+          aria-describedby={undefined}
+          className="atelier-sheet-top fixed inset-x-0 top-0 z-50 w-full h-[100dvh] sm:h-auto sm:max-h-[92dvh] flex flex-col bg-canvas text-text-primary sm:border-b border-border-strong shadow-[0_24px_64px_rgba(18,15,13,0.28)] select-none outline-none"
+        >
             <DialogPrimitive.Title className="sr-only">
               {ui.searchLabel}
             </DialogPrimitive.Title>
@@ -399,7 +398,6 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
               </div>
             </div>
           </DialogPrimitive.Content>
-        </DialogOverlay>
       </DialogPortal>
     </Dialog>
   );

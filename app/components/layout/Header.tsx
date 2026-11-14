@@ -9,6 +9,7 @@ import {ACCOUNT_URL} from '~/lib/domain';
 import {getTranslations, fill} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 import logoDarkUrl from '~/assets/logo-header.webp?url';
+import logoWhiteUrl from '~/assets/logo-header-white.webp?url';
 import {useUi} from '~/lib/ui-strings';
 
 export interface HeaderProps {
@@ -41,38 +42,15 @@ export const Header: React.FC<HeaderProps> = ({
   const tNav = getTranslations(currentLanguage).nav;
   const ui = useUi();
 
-  const adminLinks = ((rootData?.headerMenu || []) as {title: string; url?: string | null}[])
-    .map((item) => {
-      let path = '/';
-      try {
-        path =
-          new URL(item.url || '/', 'https://revenleather.com').pathname.replace(
-            /^\/(id|ar|en)(?=\/|$)/,
-            '',
-          ) || '/';
-      } catch {}
-      const known =
-        path === '/pages/contact-us'
-          ? ui.contactShort
-          : path === '/pages/our-heritage'
-            ? tNav.heritage
-            : path === '/pages/materials-craftsmanship'
-              ? tNav.craftsmanship
-              : null;
-      return {to: path, label: known || item.title};
-    })
-    .filter((l) => !l.to.startsWith('/collections') && l.to !== '/');
-
-  const navLinks = adminLinks.length
-    ? adminLinks
-    : [
-        {to: '/pages/materials-craftsmanship', label: tNav.craftsmanship},
-        {to: '/pages/our-heritage', label: tNav.heritage},
-      ];
+  const coreLinks = [
+    {to: '/pages/materials-craftsmanship', label: tNav.craftsmanship, xlOnly: false},
+    {to: '/pages/our-heritage', label: tNav.heritage, xlOnly: false},
+    {to: '/pages/contact-us', label: ui.contactShort, xlOnly: true},
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 25);
+      setIsScrolled(window.scrollY > 24);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, {passive: true});
@@ -93,30 +71,34 @@ export const Header: React.FC<HeaderProps> = ({
   }, [isMegaMenuOpen]);
 
   const normalizedPath = location.pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
-  const isDarkNav = isHome;
 
-  const navTextColor = isDarkNav
+  // Transparent ivory chrome ONLY over the un-scrolled 100svh homepage film when MegaMenu is closed.
+  // Scrolling or opening MegaMenu transitions seamlessly into the signature Warm Alabaster (#F8F5F0) sheet.
+  const isTransparentHero = isHome && !isScrolled && !isMegaMenuOpen;
+
+  const navTextColor = isTransparentHero
     ? 'text-[#F8F5F0]/85 hover:text-[#E5BA82]'
     : 'text-text-secondary hover:text-text-primary';
-  const navActiveColor = isDarkNav
+  const navActiveColor = isTransparentHero
     ? 'text-[#F8F5F0] hover:text-[#E5BA82]'
     : 'text-text-primary hover:text-accent-cognac';
-  const iconColor = isDarkNav
+  const iconColor = isTransparentHero
     ? 'text-[#F8F5F0] hover:text-[#E5BA82]'
     : 'text-text-primary hover:text-accent-cognac';
-  const iconHoverBg = isDarkNav ? 'hover:bg-white/10' : 'hover:bg-black/5';
+  const iconHoverBg = isTransparentHero
+    ? 'hover:bg-white/10'
+    : 'hover:bg-surface-elevated';
 
-  // Opaque surfaces eliminate glassmorphic bleed-through and align with --header-sticky-h (64px / 72px)
   const headerPositionAndSurface = isHome
     ? isScrolled
-      ? 'fixed top-0 left-0 right-0 h-16 md:h-[72px] bg-[#120F0D] text-[#F8F5F0] border-b border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.35)]'
+      ? 'fixed top-0 inset-x-0 h-16 md:h-[72px] bg-canvas text-text-primary border-b border-border-subtle shadow-[0_6px_24px_rgba(28,25,23,0.06)]'
       : isMegaMenuOpen
-        ? 'absolute top-9 left-0 right-0 h-20 md:h-24 bg-[#120F0D] text-[#F8F5F0] border-b border-white/10'
-        : 'absolute top-9 left-0 right-0 h-20 md:h-24 bg-transparent text-[#F8F5F0]'
-    : 'sticky top-0 left-0 right-0 h-16 md:h-[72px] bg-canvas text-text-primary border-b border-border-subtle';
+        ? 'absolute top-9 inset-x-0 h-20 md:h-[88px] bg-canvas text-text-primary border-b border-border-subtle'
+        : 'absolute top-9 inset-x-0 h-20 md:h-[88px] bg-transparent text-[#F8F5F0] border-b border-white/10'
+    : 'sticky top-0 inset-x-0 h-16 md:h-[72px] bg-canvas text-text-primary border-b border-border-subtle';
 
   const logoSizeClass =
-    isHome && !isScrolled ? 'h-14 sm:h-16 lg:h-[72px]' : 'h-11 sm:h-12';
+    isHome && !isScrolled ? 'h-12 sm:h-14 md:h-[58px]' : 'h-10 md:h-11';
 
   return (
     <>
@@ -125,8 +107,8 @@ export const Header: React.FC<HeaderProps> = ({
         className={`w-full z-40 flex items-center transition-colors duration-200 ${headerPositionAndSurface}`}
       >
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
-          {/* Left: Mobile Hamburger & Desktop Nav */}
-          <div className="flex items-center gap-3 lg:gap-6">
+          {/* Left: Mobile Hamburger & Desktop Editorial Nav */}
+          <div className="flex items-center gap-3 lg:gap-5">
             <button
               type="button"
               onClick={onOpenMobileNav}
@@ -136,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
               <Menu className="w-5 h-5" />
             </button>
 
-            <nav className="hidden lg:flex items-center gap-7 xl:gap-8 text-sm font-medium tracking-wide">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-sm font-medium tracking-[0.02em]">
               <button
                 type="button"
                 aria-expanded={isMegaMenuOpen}
@@ -160,12 +142,12 @@ export const Header: React.FC<HeaderProps> = ({
                 <span>{tNav.collections}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    isDarkNav ? 'text-[#C29B4A]' : 'text-text-muted'
+                    isTransparentHero ? 'text-[#E5BA82]' : 'text-text-muted'
                   } ${isMegaMenuOpen ? 'rotate-180 text-accent-cognac' : ''}`}
                 />
               </button>
 
-              {navLinks.map((link) => {
+              {coreLinks.map((link) => {
                 const isCurrent = normalizedPath === link.to;
                 return (
                   <Link
@@ -173,7 +155,9 @@ export const Header: React.FC<HeaderProps> = ({
                     to={link.to}
                     aria-current={isCurrent ? 'page' : undefined}
                     onMouseEnter={() => setIsMegaMenuOpen(false)}
-                    className={`inline-flex items-center min-h-11 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac ${
+                    className={`${
+                      link.xlOnly ? 'hidden xl:inline-flex' : 'inline-flex'
+                    } items-center min-h-11 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac ${
                       isCurrent ? navActiveColor : navTextColor
                     }`}
                   >
@@ -184,7 +168,7 @@ export const Header: React.FC<HeaderProps> = ({
             </nav>
           </div>
 
-          {/* Center: Brand Identity Logo */}
+          {/* Center: Brand Identity Crest */}
           <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto">
             <Link
               to="/"
@@ -192,13 +176,11 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label={ui.brandHome}
             >
               <img
-                src={logoDarkUrl}
+                src={isTransparentHero ? logoWhiteUrl : logoDarkUrl}
                 alt="Reven Leather"
                 width={160}
                 height={208}
-                className={`w-auto object-contain transition-opacity duration-200 group-hover:opacity-90 ${
-                  isDarkNav ? 'brightness-0 invert' : ''
-                } ${logoSizeClass}`}
+                className={`w-auto object-contain transition-opacity duration-200 group-hover:opacity-85 ${logoSizeClass}`}
                 loading="eager"
               />
             </Link>
@@ -210,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
               <CountrySelector
                 currentCountry={country}
                 currentLanguage={rootData?.locale?.language || 'EN'}
-                isDark={isDarkNav}
+                isDark={isTransparentHero}
               />
             </div>
 
@@ -239,7 +221,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <AtelierBagIcon className="w-5 h-5" />
               {cartQuantity > 0 && (
-                <span className="absolute top-1 end-1 bg-accent-cognac text-white text-xs font-mono tabular-nums font-semibold min-w-5 h-5 px-1 rounded-none flex items-center justify-center shadow-xs">
+                <span className="absolute top-1 end-1 bg-accent-cognac text-white text-xs font-mono tabular-nums font-semibold min-w-5 h-5 px-1 rounded-none flex items-center justify-center">
                   {cartQuantity > 99 ? '99+' : cartQuantity}
                 </span>
               )}
@@ -256,7 +238,7 @@ export const Header: React.FC<HeaderProps> = ({
       {isMegaMenuOpen && (
         <div
           onClick={() => setIsMegaMenuOpen(false)}
-          className="fixed inset-0 bg-black/55 z-30 transition-opacity duration-200"
+          className="fixed inset-0 bg-[#120F0D]/55 z-30 transition-opacity duration-200"
           aria-hidden="true"
         />
       )}

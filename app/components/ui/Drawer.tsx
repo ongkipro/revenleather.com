@@ -15,10 +15,7 @@ export const DrawerOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={twMerge(
-      clsx(
-        'fixed inset-0 z-50 bg-black/60 transition-opacity duration-200 data-[state=open]:opacity-100 data-[state=closed]:opacity-0',
-        className,
-      ),
+      clsx('atelier-overlay fixed inset-0 z-50 bg-[#120F0D]/60', className),
     )}
     {...props}
   />
@@ -36,13 +33,13 @@ export const DrawerContent = React.forwardRef<
 >(({side = 'right', className, children, ...props}, ref) => {
   const sideClasses = {
     right:
-      'inset-y-0 right-0 h-full w-full max-w-md border-l border-border-subtle data-[state=open]:translate-x-0 data-[state=closed]:translate-x-full',
+      'atelier-drawer-right inset-y-0 right-0 h-[100dvh] w-full max-w-md border-l border-border-subtle',
     left:
-      'inset-y-0 left-0 h-full w-full max-w-md border-r border-border-subtle data-[state=open]:translate-x-0 data-[state=closed]:-translate-x-full',
+      'atelier-drawer-left inset-y-0 left-0 h-[100dvh] w-full max-w-md border-r border-border-subtle',
     bottom:
-      'inset-x-0 bottom-0 max-h-[85vh] rounded-none border-t border-border-subtle data-[state=open]:translate-y-0 data-[state=closed]:translate-y-full',
+      'atelier-drawer-bottom inset-x-0 bottom-0 max-h-[88dvh] rounded-none border-t border-border-subtle',
     full:
-      'inset-0 h-full w-full h-[100dvh] max-w-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:slide-in-from-top-1.5 data-[state=closed]:slide-out-to-top-1.5 duration-250 ease-out',
+      'atelier-overlay inset-0 h-[100dvh] w-full max-w-none',
   };
 
   return (
@@ -52,7 +49,7 @@ export const DrawerContent = React.forwardRef<
         ref={ref}
         className={twMerge(
           clsx(
-            'fixed z-50 bg-canvas shadow-2xl transition-transform duration-250 ease-out flex flex-col',
+            'fixed z-50 bg-canvas text-text-primary shadow-[0_24px_64px_rgba(18,15,13,0.28)] flex flex-col outline-none will-change-transform',
             sideClasses[side],
             className,
           ),
@@ -73,7 +70,7 @@ export const DrawerHeader = ({
   <div
     className={twMerge(
       clsx(
-        'flex items-center justify-between p-5 border-b border-border-subtle bg-canvas sticky top-0 z-10',
+        'flex items-center justify-between px-5 sm:px-6 h-16 border-b border-border-subtle bg-canvas sticky top-0 z-10 shrink-0',
         className,
       ),
     )}
@@ -89,7 +86,7 @@ export const DrawerTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={twMerge(
-      clsx('font-serif text-xl font-medium tracking-[-0.015em] text-text-primary', className),
+      clsx('font-serif text-xl font-normal tracking-[-0.015em] text-text-primary', className),
     )}
     {...props}
   />

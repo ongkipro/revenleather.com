@@ -8,7 +8,6 @@ import {
   DrawerClose,
 } from '~/components/ui/Drawer';
 import {X, Plus} from 'lucide-react';
-import {AtelierBagIcon} from '~/components/ui/AtelierBagIcon';
 import {Button} from '~/components/ui/Button';
 import {CartLineItem} from './CartLineItem';
 import {CartMilestoneBar} from './CartMilestoneBar';
@@ -167,24 +166,19 @@ export function CartDrawer({
         className="w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col shadow-2xl select-none border-s border-border-subtle outline-none bg-canvas text-text-primary"
       >
         {/* 1. Header */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-canvas border-b border-border-subtle sticky top-0 z-20 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-none flex items-center justify-center shrink-0 bg-accent-cognac/10 text-accent-cognac">
-              <AtelierBagIcon className="w-4 h-4" />
-            </div>
-            <DrawerTitle className="font-serif text-lg sm:text-xl font-normal flex items-center gap-2 text-text-primary">
-              <span>{tCart.bagTitle}</span>
-              <span className="text-xs font-mono tabular-nums font-medium px-2 py-0.5 rounded-none bg-surface text-text-primary border border-border-subtle">
-                {totalQuantity}
-              </span>
-            </DrawerTitle>
-          </div>
+        <div className="flex items-center justify-between px-5 sm:px-6 h-16 bg-canvas border-b border-border-subtle sticky top-0 z-20 shrink-0">
+          <DrawerTitle className="font-serif text-xl font-normal flex items-baseline gap-2 text-text-primary">
+            <span>{tCart.bagTitle}</span>
+            <span className="text-sm font-sans tabular-nums font-normal text-text-muted">
+              ({totalQuantity})
+            </span>
+          </DrawerTitle>
 
           <DrawerClose asChild>
             <button
               type="button"
               aria-label={tCart.closeBag}
-              className="w-11 h-11 rounded-none flex items-center justify-center transition-colors duration-200 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac text-text-secondary hover:text-text-primary hover:bg-surface"
+              className="w-11 h-11 -me-2 rounded-none flex items-center justify-center transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac text-text-secondary hover:text-text-primary hover:bg-surface-elevated"
             >
               <X className="w-5 h-5" />
             </button>
@@ -314,7 +308,7 @@ export function CartDrawer({
 
         {/* 3. Drawer Footer */}
         {lines.length > 0 && (
-          <div className="sticky bottom-0 inset-x-0 bg-canvas border-t border-border-subtle p-5 space-y-2.5 shrink-0">
+          <div className="sticky bottom-0 inset-x-0 bg-canvas border-t border-border-subtle p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] space-y-2.5 shrink-0">
             <div className="flex items-center justify-between text-sm">
               <span className="text-xs uppercase font-sans font-medium tracking-[0.12em] text-text-secondary">
                 {tCart.subtotal}

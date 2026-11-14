@@ -230,22 +230,25 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
                   ? 'أصالة الجلود الطبيعية'
                   : 'Shop by Hide'}
             </span>
-            <div className="space-y-2.5">
+            <div className="divide-y divide-border-subtle border-y border-border-subtle">
               {leatherSeries.map((item) => (
                 <Link
                   key={item.title}
                   to={item.to}
                   onClick={onClose}
-                  className={`group block p-3 rounded-none transition-colors ${theme.cardBg}`}
+                  className="group flex items-center justify-between gap-3 py-2.5 transition-colors"
                 >
-                  <span
-                    className={`font-serif text-base font-normal ${theme.hoverAccent} transition-colors block`}
-                  >
-                    {item.title}
-                  </span>
-                  <span className={`text-xs block mt-0.5 ${theme.subtext}`}>
-                    {item.subtitle}
-                  </span>
+                  <div className="min-w-0">
+                    <span
+                      className={`font-serif text-base font-normal text-text-primary ${theme.hoverAccent} transition-colors block`}
+                    >
+                      {item.title}
+                    </span>
+                    <span className={`text-xs block mt-0.5 ${theme.subtext}`}>
+                      {item.subtitle}
+                    </span>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-text-muted group-hover:text-accent-cognac group-hover:translate-x-0.5 transition-transform shrink-0 rtl:-scale-x-100" />
                 </Link>
               ))}
             </div>

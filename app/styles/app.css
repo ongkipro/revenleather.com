@@ -89,39 +89,92 @@
   transition-timing-function: var(--ease-spring);
 }
 
-/* Lightweight Mobile Staggered Menu Item Reveal */
-@keyframes mobileItemReveal {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Hardware-accelerated Radix Drawer & Dialog keyframes (compatible with Radix Presence) */
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes drawerSlideInRight {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes drawerSlideOutRight {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(100%, 0, 0); }
+}
+@keyframes drawerSlideInLeft {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes drawerSlideOutLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+@keyframes drawerSlideInBottom {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes drawerSlideOutBottom {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 100%, 0); }
+}
+@keyframes dialogRevealIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes dialogRevealOut {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 0; transform: translate3d(0, 8px, 0); }
 }
 
-.animate-mobile-reveal {
-  animation: mobileItemReveal 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+@keyframes sheetSlideInTop {
+  from { opacity: 0; transform: translate3d(0, -14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes sheetSlideOutTop {
+  from { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 0; transform: translate3d(0, -14px, 0); }
 }
 
-.delay-50 {
-  animation-delay: 40ms;
+.atelier-overlay[data-state="open"] {
+  animation: overlayFadeIn 200ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
-.delay-100 {
-  animation-delay: 80ms;
+.atelier-overlay[data-state="closed"] {
+  animation: overlayFadeOut 160ms ease-out forwards;
 }
-.delay-150 {
-  animation-delay: 120ms;
+.atelier-drawer-right[data-state="open"] {
+  animation: drawerSlideInRight 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-.delay-200 {
-  animation-delay: 160ms;
+.atelier-drawer-right[data-state="closed"] {
+  animation: drawerSlideOutRight 200ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
-.delay-250 {
-  animation-delay: 200ms;
+.atelier-drawer-left[data-state="open"] {
+  animation: drawerSlideInLeft 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-.delay-300 {
-  animation-delay: 240ms;
+.atelier-drawer-left[data-state="closed"] {
+  animation: drawerSlideOutLeft 200ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+.atelier-drawer-bottom[data-state="open"] {
+  animation: drawerSlideInBottom 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.atelier-drawer-bottom[data-state="closed"] {
+  animation: drawerSlideOutBottom 180ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+.atelier-dialog-centered[data-state="open"] {
+  animation: dialogRevealIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.atelier-dialog-centered[data-state="closed"] {
+  animation: dialogRevealOut 150ms ease-out forwards;
+}
+.atelier-sheet-top[data-state="open"] {
+  animation: sheetSlideInTop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.atelier-sheet-top[data-state="closed"] {
+  animation: sheetSlideOutTop 150ms ease-out forwards;
 }
 
 /* Luxury Atelier Editorial Callout / Marginalia */

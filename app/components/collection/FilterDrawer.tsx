@@ -185,18 +185,20 @@ export function FilterDrawer({
         side={isRTL ? 'left' : 'right'}
         className="w-full sm:max-w-md bg-canvas border-s border-border-strong"
       >
-        <DrawerHeader className="flex items-center justify-between border-b border-border-subtle py-4 px-6 bg-canvas">
-          <div className="flex items-center gap-2.5">
-            <SlidersHorizontal className="w-4 h-4 text-accent-cognac" />
-            <DrawerTitle className="font-serif text-xl font-normal text-text-primary">
-              {ui.collectionFilters}
-            </DrawerTitle>
-          </div>
+        <DrawerHeader className="flex items-center justify-between border-b border-border-subtle h-16 px-5 sm:px-6 bg-canvas">
+          <DrawerTitle className="font-serif text-xl font-normal flex items-baseline gap-2 text-text-primary">
+            <span>{ui.collectionFilters}</span>
+            {activeCount > 0 && (
+              <span className="text-sm font-sans tabular-nums font-normal text-accent-cognac">
+                ({activeCount})
+              </span>
+            )}
+          </DrawerTitle>
           <DrawerClose asChild>
             <button
               type="button"
               aria-label={ui.closeFilters}
-              className="w-11 h-11 inline-flex items-center justify-center rounded-none text-text-muted hover:text-text-primary hover:bg-surface-elevated transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac"
+              className="w-11 h-11 -me-2 inline-flex items-center justify-center rounded-none text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac"
             >
               <X className="w-5 h-5" />
             </button>
