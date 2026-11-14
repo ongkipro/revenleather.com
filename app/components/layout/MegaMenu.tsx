@@ -95,7 +95,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
   }));
 
   const theme = {
-    bg: 'bg-canvas text-text-primary border-b border-border-strong shadow-[0_24px_64px_rgba(28,25,23,0.16)]',
+    bg: 'bg-canvas text-text-primary shadow-[0_24px_64px_rgba(28,25,23,0.16)]',
     headerText: 'text-accent-cognac',
     titleText: 'text-text-primary',
     linkText: 'text-text-secondary hover:text-accent-cognac',
@@ -109,7 +109,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
     hoverAccent: 'group-hover:text-accent-cognac',
     iconAccent: 'text-accent-cognac',
     dotAccent: 'bg-accent-cognac',
-    footerText: 'text-text-secondary border-t border-border-subtle',
+    footerText: 'text-text-secondary',
     allLink: 'text-accent-cognac hover:text-text-primary',
   };
 
@@ -230,13 +230,13 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
                   ? 'أصالة الجلود الطبيعية'
                   : 'Shop by Hide'}
             </span>
-            <div className="divide-y divide-border-subtle border-y border-border-subtle">
+            <div className="space-y-3">
               {leatherSeries.map((item) => (
                 <Link
                   key={item.title}
                   to={item.to}
                   onClick={onClose}
-                  className="group flex items-center justify-between gap-3 py-2.5 transition-colors"
+                  className="group flex items-center justify-between gap-3 py-1 transition-colors"
                 >
                   <div className="min-w-0">
                     <span
@@ -306,7 +306,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
 
         {/* Bottom Reassurance Bar */}
         <div
-          className={`mt-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-xs ${theme.footerText}`}
+          className={`mt-8 px-4 py-3 bg-surface-warm flex flex-wrap items-center justify-between gap-4 text-xs ${theme.footerText}`}
         >
           <div className="flex flex-wrap items-center gap-6">
             <span className="flex items-center gap-2">

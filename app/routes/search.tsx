@@ -179,7 +179,7 @@ export default function SearchRoute() {
         {/* Results */}
         {searchTerm && products.length > 0 && (
           <div>
-            <div className="flex items-center justify-between pb-4 mb-8 border-b border-border-subtle text-xs font-sans font-medium uppercase tracking-[0.16em]">
+            <div className="flex items-center justify-between mb-6 text-xs font-sans font-medium uppercase tracking-[0.16em]">
               <span className="text-text-primary">
                 {fill(ui.foundFor, {count: String(products.length), query: searchTerm})}
               </span>

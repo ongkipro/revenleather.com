@@ -48,7 +48,7 @@ export function EmptyCartRecovery({
 
   return (
     <div className="py-6 space-y-6">
-      <div className="pb-6 border-b border-border-subtle space-y-3">
+      <div className="space-y-3">
         <h3 className="font-serif text-2xl font-normal tracking-[-0.015em] text-text-primary">
           {t.emptyBagTitle}
         </h3>
@@ -73,11 +73,11 @@ export function EmptyCartRecovery({
             <span>{t.quickAddLabel}</span>
           </div>
 
-          <div className="divide-y divide-border-subtle border-y border-border-subtle">
+          <div className="space-y-2.5">
             {displayItems.map((item) => (
               <div
                 key={item.handle}
-                className="flex items-center justify-between gap-3 py-3 transition-colors"
+                className="flex items-center justify-between gap-3 p-2.5 bg-surface transition-colors"
               >
                 {item.imageUrl && (
                   <Link

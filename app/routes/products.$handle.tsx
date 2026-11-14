@@ -943,7 +943,7 @@ export default function ProductDetailRoute() {
             />
 
             {/* Product meta: facts already in Shopify, same values as the Product JSON-LD */}
-            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-border-subtle pt-4 text-xs text-text-secondary">
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 pt-2 text-xs text-text-secondary">
               {selectedVariant.sku ? (
                 <>
                   <dt className="font-sans font-medium uppercase tracking-[0.12em] text-text-muted">
@@ -1004,7 +1004,7 @@ export default function ProductDetailRoute() {
 
       {/* Related Products Section */}
       {relatedProducts.length > 0 && (
-        <section className="border-t border-border-subtle bg-surface py-16 sm:py-20">
+        <section className="bg-surface-warm py-16 sm:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-[-0.015em] text-text-primary">
@@ -1013,7 +1013,6 @@ export default function ProductDetailRoute() {
               <p className="text-base font-sans text-text-secondary mt-2 leading-relaxed">
                 {ui.pagesClosingBody}
               </p>
-              <div className="w-12 h-px bg-accent-cognac/40 mx-auto mt-3" />
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">

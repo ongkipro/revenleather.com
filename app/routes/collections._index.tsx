@@ -190,7 +190,7 @@ export default function CollectionsIndexRoute() {
       <StructuredData schema={[collectionSchema as any, breadcrumbSchema as any]} />
 
       {/* 1. Page Header & Breadcrumb */}
-      <section className="relative bg-canvas border-b border-border-subtle py-8 md:py-12">
+      <section className="relative bg-canvas pt-8 pb-4 md:pt-12 md:pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb className="mb-6" items={[{label: ui.collections}]} />
 
@@ -198,8 +198,7 @@ export default function CollectionsIndexRoute() {
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.015em] text-text-primary">
               {ui.collectionsKicker}
             </h1>
-            <div className="w-12 h-px bg-accent-cognac/60 mx-auto mt-3 mb-4" />
-            <p className="text-base text-text-secondary max-w-xl mx-auto leading-relaxed">
+            <p className="mt-3 text-base text-text-secondary max-w-xl mx-auto leading-relaxed">
               {ui.collectionsIntro}
             </p>
           </div>
@@ -304,7 +303,7 @@ export default function CollectionsIndexRoute() {
         </div>
 
         {/* 3. Full Catalog CTA Banner */}
-        <div className="mt-14 sm:mt-18 bg-surface border border-border-strong p-8 sm:p-12 text-center relative overflow-hidden">
+        <div className="mt-14 sm:mt-18 bg-surface p-8 sm:p-12 text-center relative overflow-hidden">
           <div className="max-w-xl mx-auto space-y-3 relative z-10">
             <span className="text-xs font-sans uppercase tracking-[0.18em] text-accent-cognac font-semibold block">
               {ui.catalogKicker}

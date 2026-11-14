@@ -91,11 +91,17 @@ export const Header: React.FC<HeaderProps> = ({
 
   const headerPositionAndSurface = isHome
     ? isScrolled
-      ? 'fixed top-0 inset-x-0 h-16 md:h-[72px] bg-canvas text-text-primary border-b border-border-subtle shadow-[0_6px_24px_rgba(28,25,23,0.06)]'
+      ? `fixed top-0 inset-x-0 h-16 md:h-[72px] bg-canvas text-text-primary ${
+          isMegaMenuOpen ? '' : 'shadow-[0_6px_24px_rgba(28,25,23,0.06)]'
+        }`
       : isMegaMenuOpen
-        ? 'absolute top-9 inset-x-0 h-20 md:h-[88px] bg-canvas text-text-primary border-b border-border-subtle'
-        : 'absolute top-9 inset-x-0 h-20 md:h-[88px] bg-transparent text-[#F8F5F0] border-b border-white/10'
-    : 'sticky top-0 inset-x-0 h-16 md:h-[72px] bg-canvas text-text-primary border-b border-border-subtle';
+        ? 'absolute top-9 inset-x-0 h-20 md:h-[88px] bg-canvas text-text-primary'
+        : 'absolute top-9 inset-x-0 h-20 md:h-[88px] bg-transparent text-[#F8F5F0]'
+    : `sticky top-0 inset-x-0 h-16 md:h-[72px] bg-canvas text-text-primary ${
+        isScrolled && !isMegaMenuOpen
+          ? 'shadow-[0_6px_24px_rgba(28,25,23,0.06)]'
+          : ''
+      }`;
 
   const logoSizeClass =
     isHome && !isScrolled ? 'h-12 sm:h-14 md:h-[58px]' : 'h-10 md:h-11';

@@ -169,7 +169,7 @@ export default function PageRoute() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />
 
-        <header className="mb-10 sm:mb-14 text-center sm:text-start border-b border-border-subtle pb-8 sm:pb-10">
+        <header className="mb-10 sm:mb-14 text-center sm:text-start">
           <div className="text-xs font-sans font-semibold tracking-[0.16em] text-accent-cognac uppercase mb-3">
             {ui.pagesKicker}
           </div>
@@ -184,7 +184,7 @@ export default function PageRoute() {
         />
 
         {/* Editorial Trust Hallmarks */}
-        <section className="mt-16 sm:mt-20 pt-10 sm:pt-12 border-t border-border-subtle">
+        <section className="mt-14 sm:mt-18 p-6 sm:p-10 bg-surface-warm">
           <ul className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center sm:text-start">
             {[
               [ui.pillarAuthKicker, ui.pillarAuthTitle, ui.pillarAuthBody],
@@ -216,7 +216,7 @@ export default function PageRoute() {
         </section>
 
         {/* Bottom Catalog Invitation */}
-        <section className="mt-14 sm:mt-16 pt-8 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-6">
+        <section className="mt-12 sm:mt-14 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-center sm:text-start space-y-1">
             <div className="font-serif italic text-xl sm:text-2xl text-text-primary font-normal">
               {ui.pagesClosingTitle}

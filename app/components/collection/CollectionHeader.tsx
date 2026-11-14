@@ -15,7 +15,7 @@ export function CollectionHeader({
   const cleanTitle = title.replace(/^Reven\s+/i, '');
 
   return (
-    <div className="relative bg-canvas border-b border-border-subtle py-8 md:py-12 select-none">
+    <div className="relative bg-canvas pt-8 pb-6 md:pt-12 md:pb-8 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <Breadcrumb
           className="mb-5"

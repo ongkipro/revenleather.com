@@ -65,7 +65,7 @@ export function ObjectionBadges({
   ];
 
   return (
-    <div className="py-3.5 my-3 border-y border-border-subtle grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 text-xs text-text-secondary select-none">
+    <div className="p-4 my-3 bg-surface-warm grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 text-xs text-text-secondary select-none">
       {items.map((label) => (
         <div key={label} className="flex items-start gap-2.5">
           <span

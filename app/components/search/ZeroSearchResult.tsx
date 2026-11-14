@@ -46,7 +46,7 @@ export function ZeroSearchResult({
       </div>
 
       {/* Direct Atelier Concierge Handoff */}
-      <div className="pt-5 border-t border-border-subtle max-w-sm mx-auto">
+      <div className="p-4 bg-surface-warm max-w-sm mx-auto">
         <span className="text-xs mb-2 block text-text-muted">
           {ui.bespokeQuestion}
         </span>

@@ -248,17 +248,16 @@ export default function PolicyRoute() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />
         <div className="text-center mb-10">
-          <div className="w-12 h-12 rounded-none bg-surface border border-border-subtle flex items-center justify-center mx-auto mb-4 text-accent-cognac">
+          <div className="w-12 h-12 rounded-none bg-surface-warm flex items-center justify-center mx-auto mb-4 text-accent-cognac">
             <ShieldCheck className="w-6 h-6 text-accent-cognac" />
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl text-text-primary font-normal tracking-[-0.015em]">
             {title}
           </h1>
-          <div className="w-12 h-px bg-accent-cognac/50 mx-auto mt-3" />
         </div>
 
         <div
-          className="prose max-w-none text-text-secondary prose-p:text-base leading-relaxed bg-white p-6 sm:p-10 rounded-none border border-border-subtle space-y-4"
+          className="prose max-w-none text-text-secondary prose-p:text-base leading-relaxed bg-white p-6 sm:p-10 rounded-none space-y-4"
           dangerouslySetInnerHTML={{__html: body}}
         />
       </div>

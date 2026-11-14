@@ -119,7 +119,6 @@ export const CollectionsGrid: React.FC = () => {
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.015em] text-text-primary">
               {t.home.collections.title}
             </h2>
-            <div className="w-12 h-px bg-accent-cognac/60 mt-3" />
           </div>
 
           <Link

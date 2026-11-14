@@ -21,7 +21,7 @@ export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
   ).filter((c): c is {handle: string; title: string} => Boolean(c));
 
   return (
-    <div className="text-center py-16 md:py-24 px-6 bg-surface rounded-none border border-border-strong my-8 max-w-2xl mx-auto select-none">
+    <div className="text-center py-16 md:py-24 px-6 bg-surface rounded-none my-8 max-w-2xl mx-auto select-none">
       <div className="w-14 h-14 mx-auto rounded-none bg-canvas border border-border-subtle flex items-center justify-center text-accent-cognac mb-5">
         <SlidersHorizontal className="w-6 h-6" />
       </div>
@@ -45,7 +45,7 @@ export function EmptyFilterState({onReset}: EmptyFilterStateProps) {
         </Button>
       </div>
 
-      <div className="pt-6 border-t border-border-subtle">
+      <div className="p-5 bg-surface-warm">
         <span className="text-xs uppercase font-sans tracking-[0.16em] text-text-muted font-semibold mb-3 block">
           {ui.orExplore}
         </span>

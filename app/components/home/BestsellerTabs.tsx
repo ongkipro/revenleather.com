@@ -36,13 +36,12 @@ export const BestsellerTabs: React.FC<BestsellerTabsProps> = ({
   }, [products]);
 
   return (
-    <section className="py-16 lg:py-24 bg-canvas select-none">
+    <section className="py-16 lg:py-24 bg-surface-warm select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 px-4">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal tracking-[-0.015em] text-text-primary">
             {t.title}
           </h2>
-          <div className="w-12 h-px bg-accent-cognac/60 mx-auto mt-3" />
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">

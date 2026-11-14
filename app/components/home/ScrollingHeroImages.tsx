@@ -359,8 +359,8 @@ export const ScrollingHeroImages: React.FC = () => {
                 </p>
 
                 {/* Atelier Specs Hairline Ledger */}
-                <div className="max-w-2xl mx-auto mb-4 sm:mb-8 border-y border-white/15 divide-y divide-white/10 text-start bg-[#120F0D]/80 px-4 sm:px-6 py-1">
-                  <div className="flex items-center justify-between gap-4 py-2 sm:py-2.5 text-xs">
+                <div className="max-w-2xl mx-auto mb-4 sm:mb-8 text-start bg-[#120F0D]/85 px-5 sm:px-6 py-3 space-y-2">
+                  <div className="flex items-center justify-between gap-4 py-1 text-xs">
                     <span className="text-neutral-300 font-sans uppercase tracking-[0.14em]">
                       {t.specsThickness}
                     </span>
@@ -368,7 +368,7 @@ export const ScrollingHeroImages: React.FC = () => {
                       {scene.specs.thickness}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-4 py-2 sm:py-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-4 py-1 text-xs">
                     <span className="text-neutral-300 font-sans uppercase tracking-[0.14em]">
                       {t.specsFinish}
                     </span>
@@ -376,7 +376,7 @@ export const ScrollingHeroImages: React.FC = () => {
                       {scene.specs.finish}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-4 py-2 sm:py-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-4 py-1 text-xs">
                     <span className="text-neutral-300 font-sans uppercase tracking-[0.14em]">
                       {t.specsTouch}
                     </span>

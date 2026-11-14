@@ -5,6 +5,7 @@
   /* Surfaces & Backgrounds - Modern Vintage Parchment & Antique Noir */
   --color-canvas: #F8F5F0;          /* Warm vintage oatmeal parchment background */
   --color-surface: #FFFFFF;         /* Clean elevated surface */
+  --color-surface-warm: #F2EDE4;    /* Warm sand alternating section surface */
   --color-surface-elevated: #EFEAE1;/* Aged parchment paper tone */
   --color-surface-dark: #120F0D;    /* Antique espresso noir */
   --color-surface-dark-card: #1A1512; /* Rich aged walnut interior */
@@ -226,6 +227,14 @@
   [class*="bg-black"] *
 ) {
   color: var(--color-accent-cognac) !important;
+}
+
+/* Replace CMS horizontal rules with clean editorial breathing room */
+.prose hr {
+  border: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  margin-block: 2rem !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -45,7 +45,7 @@ export function StickyMobileBuyBar({
   const swatchHex = resolveLeatherColorHex(selectedVariant.title);
 
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-canvas border-t border-border-strong px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(26,22,20,0.06)] select-none">
+    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-canvas px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] shadow-[0_-6px_24px_rgba(26,22,20,0.08)] select-none">
       <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           {product.featuredImage && (

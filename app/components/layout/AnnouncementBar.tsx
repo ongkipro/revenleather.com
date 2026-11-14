@@ -51,7 +51,7 @@ export const AnnouncementBar: React.FC = () => {
     <aside
       role="region"
       aria-label={c.region}
-      className="bg-[#120F0D] text-[#E5BA82] text-xs font-sans font-medium tracking-[0.14em] uppercase px-4 select-none relative z-50 h-9 flex items-center justify-center border-b border-white/10"
+      className="bg-[#120F0D] text-[#E5BA82] text-xs font-sans font-medium tracking-[0.14em] uppercase px-4 select-none relative z-50 h-9 flex items-center justify-center"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center truncate">
         <span className="truncate">

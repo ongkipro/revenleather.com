@@ -50,11 +50,11 @@ export function ProductAccordions({
                 <span>{t.specsTitle}</span>
               </AccordionTrigger>
               <AccordionContent className="pt-1 pb-4">
-                <div className="divide-y divide-border-subtle text-sm">
+                <div className="space-y-2 text-sm">
                   {parsed.specs.map((item, idx) => (
                     <div
                       key={idx}
-                      className="py-2.5 flex items-baseline justify-between gap-4"
+                      className="py-1 flex items-baseline justify-between gap-4"
                     >
                       <span className="text-text-muted font-sans text-xs uppercase tracking-[0.12em] shrink-0">
                         {item.label}
@@ -80,7 +80,7 @@ export function ProductAccordions({
               </AccordionTrigger>
               <AccordionContent className="pt-1 pb-4 space-y-3 text-base text-text-secondary leading-relaxed">
                 {parsed.story && (
-                  <p className="text-base text-text-secondary leading-relaxed font-serif italic pb-3 border-b border-border-subtle">
+                  <p className="text-base text-text-secondary leading-relaxed font-serif italic">
                     “{parsed.story}”
                   </p>
                 )}
@@ -127,7 +127,7 @@ export function ProductAccordions({
                 </div>
               )}
 
-              <div className="pt-3 border-t border-border-subtle">
+              <div className="pt-1">
                 <span className="text-xs font-sans font-medium uppercase tracking-[0.12em] text-text-muted block mb-1.5">
                   {t.warrantyCoverageLabel}
                 </span>

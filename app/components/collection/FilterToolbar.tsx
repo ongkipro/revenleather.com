@@ -89,7 +89,7 @@ export function FilterToolbar({
   };
 
   return (
-    <div className="w-full bg-canvas border-b border-border-subtle py-3 sticky top-[var(--header-sticky-h)] z-20 select-none">
+    <div className="w-full bg-surface-warm py-3.5 sticky top-[var(--header-sticky-h)] z-20 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           {/* Product Count Display */}
@@ -145,7 +145,7 @@ export function FilterToolbar({
 
               {isSortOpen && (
                 <div className="absolute top-full end-0 mt-1.5 w-64 sm:w-72 bg-canvas border border-border-strong shadow-[0_12px_36px_rgba(0,0,0,0.12)] rounded-none z-30 py-1 select-none">
-                  <div className="px-4 py-2 border-b border-border-subtle text-xs font-sans uppercase tracking-[0.16em] text-text-muted font-medium">
+                  <div className="px-4 pt-2.5 pb-1.5 text-xs font-sans uppercase tracking-[0.16em] text-text-muted font-medium">
                     {ui.sortBy}
                   </div>
                   {SORT_OPTIONS.map((opt) => {
@@ -179,7 +179,7 @@ export function FilterToolbar({
 
         {/* Active Filter Badges Pill Bar */}
         {hasActiveFilters && (
-          <div className="flex flex-wrap items-center gap-2 pt-3 mt-3 border-t border-border-subtle text-xs">
+          <div className="flex flex-wrap items-center gap-2 pt-2.5 mt-1 text-xs">
             <span className="text-text-muted font-sans text-xs uppercase tracking-[0.14em] font-medium">
               {ui.activeFilters}
             </span>

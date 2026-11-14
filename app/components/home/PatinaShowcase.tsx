@@ -149,12 +149,10 @@ export const PatinaShowcase: React.FC = () => {
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-[-0.015em]">
             {t.title}
           </h2>
-          <div className="w-12 h-px bg-[#C29B4A] mx-auto mt-3" />
         </div>
 
         {/* Horizon Timeline — 3 Phases */}
         <div className="relative mb-12 sm:mb-14">
-          <div className="hidden sm:block absolute top-3 left-[15%] right-[15%] h-px bg-white/25" />
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
             {phases.map((phase) => (
               <div
@@ -181,7 +179,7 @@ export const PatinaShowcase: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-white/20 max-w-lg mx-auto">
+        <div className="pt-2 max-w-lg mx-auto">
           <p className="font-serif italic text-base sm:text-lg text-[#E5BA82] font-light">
             {t.quote}
           </p>

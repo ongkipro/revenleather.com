@@ -70,7 +70,7 @@ export function LaserEngravingCustomizer({
       </div>
 
       {enabled && (
-        <div className="mt-4 pt-4 border-t border-border-subtle space-y-4">
+        <div className="mt-4 pt-1 space-y-4">
           <div>
             <div className="flex items-center justify-between text-xs mb-1.5">
               <label

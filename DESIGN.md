@@ -20,7 +20,7 @@ Sections on `/` (6 sections, each with one job):
 6. `PatinaShowcase` — Day-1 vs Year-3 natural patina comparison.
 
 ### Composition contract
-- C1: Hero (`HeroBanner`) fills the exact initial viewport (`calc(100svh - 2.25rem)` beneath the `36px` `AnnouncementBar`) with transparent top `Header` transitioning to Warm Alabaster `#F8F5F0` on scroll or MegaMenu open.
+- C1: Hero (`HeroBanner`) fills the exact initial viewport (`calc(100svh - 2.25rem)` beneath the borderless `36px` `AnnouncementBar`) with a borderless transparent top `Header` transitioning to Warm Alabaster `#F8F5F0` (soft ambient shadow only when scrolled) on scroll or MegaMenu open; inter-section transitions use `bg-canvas` / `bg-surface-warm` / dark espresso surface shifts rather than `<hr>` or `w-12 h-px` underlines.
 - C2: Global overlays (`MegaMenu`, `MobileDrawer`, `SearchModal`, `CartDrawer`, `FilterDrawer`) use one opaque Warm Alabaster `#F8F5F0` surface across every route (`/` and subpages) with logical RTL alignment on `/ar`.
 - C3: Product cards and PDP gallery tiles preserve `1:1` square framing matching Shopify studio assets, with trilingual (`EN`/`ID`/`AR`) leather swatch resolution and `?variant=` URL handoff.
 - C4: PDP buy box keeps complimentary CNC laser engraving (`reven.free_engraving` on 33 approved models) validated inline before submit, and `StickyMobileBuyBar` appears only after `#main-buy-box` scrolls above the viewport.
@@ -29,15 +29,17 @@ Sections on `/` (6 sections, each with one job):
 
 ### Colour
 - `--color-canvas`: `#F8F5F0` (Warm Alabaster primary page & drawer surface)
-- `--color-surface`: `#F1ECE4` (Warm Sand secondary card & section surface)
+- `--color-surface`: `#FFFFFF` (Clean elevated white surface)
+- `--color-surface-warm`: `#F2EDE4` (Warm Sand alternating section & banner surface)
+- `--color-surface-elevated`: `#EFEAE1` (Aged parchment pill & hover state)
 - `--color-surface-dark`: `#120F0D` (Deep Espresso hero & material-ledger frame)
-- `--color-text-primary`: `#1A1614` (`15.8:1` on canvas)
-- `--color-text-secondary`: `#4A4540` (`8.6:1` on canvas)
-- `--color-text-muted`: `#686159` (`5.60:1` AA on canvas; `5.18:1` AA on surface)
+- `--color-text-primary`: `#1C1917` (`15.1:1` on warm sand; `15.9:1` on canvas)
+- `--color-text-secondary`: `#57534E` (`6.5:1` on warm sand; `7.0:1` on canvas)
+- `--color-text-muted`: `#686159` (`5.2:1` AA on warm sand; `5.60:1` AA on canvas)
 - `--color-accent-cognac`: `#8F4820` (`5.86:1` AA primary brand & interactive accent; hover `#733918`)
 - `--color-accent-gold-dark`: `#E5BA82` (warm brass accent strictly on dark `#120F0D` / `#8F4820` surfaces)
-- `--color-border-subtle`: `#E6E0D6` / `--color-border-strong`: `#D0C8BC`
-- Semantic: `--color-status-success: #285437`, `--color-status-warning: #9A4D18`, `--color-status-error: #A62626`
+- `--color-border-subtle`: `#E8E2D8` / `--color-border-strong`: `#CEC5B6`
+- Semantic: `--color-status-success: #285437`, `--color-status-warning: #9A4608`, `--color-status-error: #A81B34`
 
 ### Type
 - Display / Editorial Headings: `Cormorant Garamond` (`--font-serif`), weight `400–600`, tracking `-0.015em` (`>= 24px`).

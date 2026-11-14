@@ -149,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
   };
 
   return (
-    <footer className="relative bg-[#0E0C0A] text-neutral-300 pt-16 sm:pt-20 pb-12 mt-auto select-none overflow-hidden border-t border-white/10">
+    <footer className="relative bg-[#0E0C0A] text-neutral-300 pt-16 sm:pt-20 pb-12 mt-auto select-none overflow-hidden">
       {/* Ambient Luxury Background Watermark */}
       <div
         aria-hidden="true"
@@ -293,7 +293,7 @@ export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
           {/* 3. Navigation Menus */}
           <div className="md:col-span-4 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:ps-4">
             {/* Menu 1: Curated Collections */}
-            <div className="border-b border-white/10 md:border-none pb-3 md:pb-0">
+            <div className="pb-1 md:pb-0">
               <button
                 type="button"
                 onClick={() => toggleSection('collections')}
@@ -338,7 +338,7 @@ export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
             </div>
 
             {/* Menu 2: Atelier & Services */}
-            <div className="border-b border-white/10 md:border-none pb-3 md:pb-0">
+            <div className="pb-1 md:pb-0">
               <button
                 type="button"
                 onClick={() => toggleSection('services')}
@@ -385,7 +385,7 @@ export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
         </div>
 
         {/* Bottom Ledger: Copyright • Legal Policies • Market Selector */}
-        <div className="pt-8 border-t border-white/10 flex flex-col-reverse lg:flex-row items-center justify-between gap-y-5 gap-x-8 text-xs text-neutral-400">
+        <div className="pt-6 flex flex-col-reverse lg:flex-row items-center justify-between gap-y-5 gap-x-8 text-xs text-neutral-400">
           <span className="tracking-wide text-center lg:text-start">
             {t.footer.rightsReserved}
           </span>

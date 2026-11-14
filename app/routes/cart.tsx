@@ -315,7 +315,7 @@ export default function CartRoute() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: t.pageTitle}]} />
 
-        <header className="mb-8 sm:mb-12 border-b border-border-subtle pb-6 sm:pb-10">
+        <header className="mb-8 sm:mb-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="block text-xs font-sans font-semibold tracking-[0.16em] text-accent-cognac uppercase mb-3">
@@ -367,7 +367,7 @@ export default function CartRoute() {
             </div>
 
             {recommendedProducts.length > 0 && (
-              <section className="border-t border-border-subtle pt-12 sm:pt-16 space-y-8">
+              <section className="bg-surface-warm p-6 sm:p-10 space-y-8">
                 <div className="text-center sm:text-start space-y-1">
                   <span className="block text-xs font-sans tracking-[0.16em] text-accent-cognac uppercase font-semibold">
                     {t.recommendationsKicker}
@@ -386,7 +386,7 @@ export default function CartRoute() {
               <div className="lg:col-span-7 space-y-6">
                 <CartMilestoneBar subtotal={subtotalAmount} currencyCode={currencyCode} />
 
-                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+                <ul className="divide-y divide-border-subtle">
                   {lines.map((line) => (
                     <li key={line.id} className="py-2">
                       <CartLineItem
@@ -399,7 +399,7 @@ export default function CartRoute() {
                   ))}
                 </ul>
 
-                <div className="border-b border-border-subtle pb-4">
+                <div className="pt-1">
                   <OrderNotes
                     initialNote={cart?.note || ''}
                     onSaveNote={handleSaveNote}
@@ -418,11 +418,11 @@ export default function CartRoute() {
 
               <aside
                 aria-labelledby="order-summary-title"
-                className="lg:col-span-5 lg:sticky lg:top-24 border border-border-subtle bg-white p-6 sm:p-8 space-y-6"
+                className="lg:col-span-5 lg:sticky lg:top-24 bg-white p-6 sm:p-8 space-y-6"
               >
                 <h2
                   id="order-summary-title"
-                  className="font-serif text-xl sm:text-2xl text-text-primary font-normal border-b border-border-subtle pb-4"
+                  className="font-serif text-xl sm:text-2xl text-text-primary font-normal"
                 >
                   {t.orderSummary}
                 </h2>
@@ -444,7 +444,7 @@ export default function CartRoute() {
                     <dt className="text-text-secondary">{t.warrantyLine}</dt>
                     <dd className="font-sans font-medium text-status-success">{t.complimentary}</dd>
                   </div>
-                  <div className="border-t border-border-subtle pt-4 flex items-start justify-between gap-4">
+                  <div className="bg-surface-warm p-4 -mx-2 flex items-start justify-between gap-4">
                     <dt>
                       <span className="font-serif text-base text-text-primary block font-medium">{t.totalDue}</span>
                       <span className="text-xs text-text-muted block">{t.totalNote}</span>
@@ -461,7 +461,7 @@ export default function CartRoute() {
                   currencyCode={currencyCode}
                 />
 
-                <ul className="border-t border-border-subtle pt-5 space-y-2.5 text-xs font-sans text-text-secondary">
+                <ul className="pt-2 space-y-2.5 text-xs font-sans text-text-secondary">
                   {[
                     t.trustAuthenticity,
                     t.trustWarranty,
@@ -481,7 +481,7 @@ export default function CartRoute() {
             </div>
 
             {pairings.length > 0 && (
-              <section className="border-t border-border-subtle pt-14 sm:pt-20 space-y-8">
+              <section className="bg-surface-warm p-6 sm:p-10 space-y-8">
                 <div className="text-center sm:text-start space-y-1">
                   <span className="block text-xs font-sans tracking-[0.16em] text-accent-cognac uppercase font-semibold">
                     {t.pairingsKicker}

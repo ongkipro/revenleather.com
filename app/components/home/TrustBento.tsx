@@ -23,18 +23,16 @@ export const TrustBento: React.FC = () => {
   return (
     <section id="features" className="py-16 sm:py-24 bg-canvas select-none text-text-primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Single Clean Hairline Ledger Frame (No Card-in-Card Double Border) */}
-        <div className="border border-border-strong bg-surface p-8 sm:p-12 lg:p-14">
+        <div className="bg-surface-warm p-8 sm:p-12 lg:p-14">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.015em] text-text-primary">
               {t.title}
             </h2>
-            <div className="w-12 h-px bg-accent-cognac/60 mx-auto mt-3" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 lg:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
             {/* Pillar 1 */}
-            <div className="space-y-3 pt-6 sm:pt-0 sm:px-5 first:ps-0">
+            <div className="space-y-3">
               <h3 className="font-serif text-xl font-medium text-text-primary leading-snug">
                 {t.warrantyTitle}
               </h3>
@@ -44,7 +42,7 @@ export const TrustBento: React.FC = () => {
             </div>
 
             {/* Pillar 2 */}
-            <div className="space-y-3 pt-6 sm:pt-0 sm:px-5">
+            <div className="space-y-3">
               <h3 className="font-serif text-xl font-medium text-text-primary leading-snug">
                 {t.cowhideTitle}
               </h3>
@@ -54,7 +52,7 @@ export const TrustBento: React.FC = () => {
             </div>
 
             {/* Pillar 3 */}
-            <div className="space-y-3 pt-6 sm:pt-0 sm:px-5">
+            <div className="space-y-3">
               <h3 className="font-serif text-xl font-medium text-text-primary leading-snug">
                 {t.laserTitle}
               </h3>
@@ -70,7 +68,7 @@ export const TrustBento: React.FC = () => {
             </div>
 
             {/* Pillar 4 */}
-            <div className="space-y-3 pt-6 sm:pt-0 sm:px-5 last:pe-0">
+            <div className="space-y-3">
               <h3 className="font-serif text-xl font-medium text-text-primary leading-snug">
                 {t.unboxingTitle}
               </h3>
