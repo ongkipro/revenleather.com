@@ -7,7 +7,7 @@ Feel: tactile, quiet, grounded.
 Photo style: unretouched `1:1` studio leather photography on warm alabaster/sand frames plus dark espresso workshop hide close-ups.
 Motion profile: subtle (`150ms–500ms` explicit property transitions; respects `prefers-reduced-motion`).
 Won't do:
-1. No scroll-jacked `300vh` sections or desktop auto-scrolling marquees.
+1. No desktop auto-scrolling marquees or unrequested scroll-hijacking outside the pinned 3-chapter leather chronicle.
 2. No split dark/light modal or cart themes across routes, and no `backdrop-blur` glassmorphism.
 3. No fake review stars, paid-engraving copy drift, `Sparkles` icons, or `< 12px` micro-labels.
 
@@ -15,7 +15,7 @@ Sections on `/` (6 sections, each with one job):
 1. `HeroBanner` — full-viewport flagship workshop film/poster (`100svh` minus `36px` announcement rail) with one primary catalog CTA and localized spotlight piece.
 2. `CollectionsGrid` — 6 leather categories (`3×2` editorial grid on `md+`, horizontal snap strip on mobile).
 3. `BestsellerTabs` — 4 best-selling creations from live Storefront API.
-4. `ScrollingHeroImages` — single-viewport interactive Atelier Material Switcher (*Crazy Horse*, *Full Grain*, *Nappa*) linking to real filtered catalog URLs.
+4. `ScrollingHeroImages` — pinned `330vh` scroll-driven 3-chapter Atelier Leather Chronicle (*Crazy Horse*, *Full Grain*, *Nappa*) with chapter stepper, hairline progress bar, and filtered catalog handoff.
 5. `TrustBento` — 4 workshop guarantees (full-grain hide, 1-year warranty, free-shipping threshold, complimentary monogramming).
 6. `PatinaShowcase` — Day-1 vs Year-3 natural patina comparison.
 
