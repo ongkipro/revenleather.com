@@ -1098,3 +1098,19 @@
 - **Tracking check (live)**: Meta pixel 1568437321304661 fires PageView, ViewContent, AddToCart from Hydrogen with variant-ID content_ids and IDR value, browser + CAPI gateway (OpenBridge), all 200; Google Ads/GA/Merchant Center events fire. Meta stats last 30 h include InitiateCheckout and Purchase from the Shopify checkout.
 - **Meta catalog**: the Facebook & Instagram app catalog was disconnected for a re-setup; owner paused the re-setup ("abaikan"). Catalog 1792835165261461 keeps 212 items (EUR, Austria) but no longer syncs. Re-connect from the app with business portfolio **Numa Skin** and dataset **Pixel Reven** when needed; primary market is now United States so it will sync USD.
 - **CSP**: allowed `otlp-http-production.shopifysvc.com` (Shopify perf metrics) in connect-src.
+
+### TASK-63: Meta dataset alignment, storefront Conversions API, checkout click ID
+- **Status**: `[ ] Implemented on branch feat/meta-capi; awaiting Meta traffic permissions, CAPI token in Oxygen, and deploy approval`
+- **Source**: owner, 2026-12-05 — Facebook & Instagram app reinstalled; align Hydrogen Pixel + CAPI with it.
+- **Found (2026-12-05, live)**:
+  - The app's checkout pixel sends to dataset `981684074759670` "Shopify REVEN GLOBAL" (business Numa Skin); Hydrogen still sent to `1568437321304661` "Pixel Reven", so each dataset saw half the funnel.
+  - revenleather.id buyers reached checkout without `_fbc` (different root domain); with `fbclid` in the checkout URL the app pixel sets `_fbc` on checkout.
+  - Dataset `981684074759670` traffic permissions block revenleather.id/.com (console: "unavailable on this website due to it's traffic permission settings"); only checkout fires.
+- **Code**:
+  - `META_PIXEL_ID` default `981684074759670` (`app/lib/analytics.ts`); `PUBLIC_META_PIXEL_ID` still overrides.
+  - `metaTrack()`: Pixel event + `/api/meta-events` beacon with one eventID; server leg `app/lib/meta-capi.ts` (Graph `v27.0`) adds IP (`oxygen-buyer-ip`), user agent, `_fbp`/`_fbc` from cookies; same-site Origin, storefront-event allowlist, custom_data whitelist, 5 events/request. No-op without `META_CAPI_ACCESS_TOKEN`.
+  - `withCheckoutClickId()` appends `fbclid` (from `_fbc`) to the checkout URL (cart/drawer button and PDP Buy Now).
+  - CSP: removed the old pixel's OpenBridge gateway hosts.
+- **Verified**: `pnpm test` (incl. `scripts/check-meta-capi.ts`), `pnpm run typecheck`, `pnpm run build`; Graph accepted a test-coded event from `buildCapiEvents` (`events_received: 1`); local preview proxied as revenleather.id sent PageView/ViewContent/AddToCart to `/api/meta-events` with the Pixel eventID, and the worker reached Graph (dummy token → 190, as expected).
+- **Done when**: Events Manager traffic permissions allow revenleather.com, revenleather.id, checkout.revenleather.com; `META_CAPI_ACCESS_TOKEN` set in Oxygen production; after deploy, Test Events show storefront events as Browser + Server deduplicated and checkout events from the app.
+- **Not taken**: hashed `external_id` (needs a stable first-party ID on both legs; the app's checkout leg uses its own); Meta-enabled CAPI (would duplicate this server leg).

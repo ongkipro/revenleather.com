@@ -3,6 +3,7 @@ import {useRouteLoaderData} from 'react-router';
 import {ArrowRight, ShieldCheck, Lock} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
 import {formatCheckoutUrl} from '~/lib/domain';
+import {withCheckoutClickId} from '~/lib/analytics';
 import {useStorefrontTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 
@@ -41,7 +42,7 @@ export function CheckoutButton({
         : ['Visa', 'Mastercard', 'Apple Pay', 'Shop Pay'];
 
   const handleCheckout = () => {
-    const targetUrl = formatCheckoutUrl(checkoutUrl);
+    const targetUrl = withCheckoutClickId(formatCheckoutUrl(checkoutUrl), document.cookie);
     if (targetUrl) {
       window.location.href = targetUrl;
     }

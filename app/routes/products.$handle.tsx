@@ -23,7 +23,7 @@ import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {getShippingRule} from '~/lib/shipping';
-import {getAttributionAttributes} from '~/lib/analytics';
+import {getAttributionAttributes, withCheckoutClickId} from '~/lib/analytics';
 import {giftPackingNote} from '~/lib/packing';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl, getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
@@ -362,7 +362,10 @@ export async function action({request, context}: ActionFunctionArgs) {
     : await cart.get({cartId: result.cart.id});
 
   if (intent === 'buy_now' && !result.userErrors?.length) {
-    const checkoutUrl = formatCheckoutUrl(result.cart.checkoutUrl);
+    const checkoutUrl = withCheckoutClickId(
+      formatCheckoutUrl(result.cart.checkoutUrl),
+      request.headers.get('cookie'),
+    );
     return Response.json(
       {
         cart: fullCart || result.cart,

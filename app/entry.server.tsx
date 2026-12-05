@@ -86,12 +86,6 @@ export default async function handleRequest(
       'https://www.google.co.id',
       'https://ad.doubleclick.net',
       'https://www.merchant-center-analytics.goog',
-      // Meta pixel "OpenBridge" gateways from connect.facebook.net/signals/config/<pixel>
-      // (verified 2026-11-10). Pinned hosts, not *.on.aws / *.cloud.run, so CSP still
-      // blocks arbitrary multi-tenant endpoints. If Meta rotates them, events stop until
-      // these are updated (check the pixel config URL).
-      'https://fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws',
-      'https://snofje0za8n8.cloud.run',
     ],
     // Meta pixel posts /tr through a hidden iframe on www.facebook.com.
     frameSrc: [

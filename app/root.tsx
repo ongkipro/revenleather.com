@@ -24,6 +24,7 @@ import appleTouchIconUrl from '~/assets/apple-touch-icon.png?url';
 import {PageLayout} from '~/components/layout/PageLayout';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {AdSignals} from '~/components/AdSignals';
+import {META_PIXEL_ID} from '~/lib/analytics';
 import {getUiStrings} from '~/lib/ui-strings';
 import {HALF_MARKUP_COUNTRIES, seaUsdPrice} from '~/lib/shipping';
 
@@ -280,7 +281,7 @@ export async function loader({request, context}: {request: Request; context: any
     // checkout webPixelConfigurations on 2026-11-09). Storefront events reuse the Google
     // & YouTube app's own conversion labels so Ads counts them like the app would.
     tracking: {
-      metaPixelId: env.PUBLIC_META_PIXEL_ID || '1568437321304661',
+      metaPixelId: env.PUBLIC_META_PIXEL_ID || META_PIXEL_ID,
       googleTagIds: (env.PUBLIC_GOOGLE_TAG_ID || 'GT-MBGGB72P,AW-18289394255').split(','),
       googleAdsLabels: {
         page_view: 'AW-18289394255/bCSuCJuz34cdEM-EiJFE',

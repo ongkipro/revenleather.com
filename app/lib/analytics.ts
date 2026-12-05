@@ -4,6 +4,8 @@
  * Responsibility split (Shopify headless):
  * - Storefront (this file, via <Analytics.Provider> subscribe): PageView, ViewContent,
  *   Search, AddToCart. These happen only on Hydrogen pages, so only Hydrogen can send them.
+ * - Each storefront Meta event is sent twice with one eventID: Pixel in the browser and
+ *   Conversions API from the Oxygen worker (/api/meta-events, ~/lib/meta-capi).
  * - Shopify checkout (checkout.revenleather.com): InitiateCheckout, AddPaymentInfo and
  *   Purchase come from the Facebook & Instagram app and the Google & YouTube app
  *   (Web Pixels + server-side CAPI / enhanced conversions). Never fire them here,
@@ -11,6 +13,13 @@
  * - Click IDs and UTMs ride along as hidden cart attributes, so every order keeps its
  *   ad source for offline conversion uploads and reporting.
  */
+
+/**
+ * Dataset "Shopify REVEN GLOBAL" (business Numa Skin), the one the Facebook &
+ * Instagram app sends checkout events to since its 2026-12-05 re-setup. Storefront and
+ * checkout must share it, or Meta sees two half funnels.
+ */
+export const META_PIXEL_ID = '981684074759670';
 
 /** Hidden (underscore) cart attribute keys captured from the landing URL. */
 const CLICK_PARAMS = [
@@ -108,6 +117,50 @@ export function getAttributionAttributes(request: Request): Array<{key: string; 
     }
   }
   return attrs;
+}
+
+/** fbclid inside an _fbc cookie value (fb.<subdomain>.<ms>.<fbclid>). */
+export function fbclidFromFbc(fbc?: string | null): string | null {
+  const parts = String(fbc || '').split('.');
+  return parts.length >= 4 && parts[0] === 'fb' ? parts.slice(3).join('.') || null : null;
+}
+
+/**
+ * Carries the Meta click ID to Shopify checkout. revenleather.id cookies never reach
+ * checkout.revenleather.com, so the app's checkout pixel only sees the click when
+ * fbclid is in the checkout URL (verified 2026-12-05: _fbc set on checkout with it,
+ * empty without). _fbc exists only after marketing consent, so no consent check here.
+ */
+export function withCheckoutClickId(checkoutUrl: string, cookieHeader?: string | null): string {
+  if (!checkoutUrl || !cookieHeader) return checkoutUrl;
+  const fbclid = fbclidFromFbc(readCookie(cookieHeader, '_fbc'));
+  if (!fbclid) return checkoutUrl;
+  try {
+    const url = new URL(checkoutUrl);
+    if (!url.searchParams.has('fbclid')) url.searchParams.set('fbclid', fbclid);
+    return url.toString();
+  } catch {
+    return checkoutUrl;
+  }
+}
+
+/**
+ * Pixel event plus its Conversions API copy, sharing one eventID so Meta keeps one.
+ * Call only after marketingAllowed() and ensureMetaPixel().
+ */
+export function metaTrack(eventName: string, customData?: Record<string, unknown>, eventId?: string) {
+  const id = eventId || `${eventName.toLowerCase()}_${crypto.randomUUID()}`;
+  fbq('track', eventName, customData || {}, {eventID: id});
+  const body = JSON.stringify({
+    events: [{event_name: eventName, event_id: id, event_source_url: window.location.href, custom_data: customData}],
+  });
+  try {
+    if (!navigator.sendBeacon?.('/api/meta-events', new Blob([body], {type: 'application/json'}))) {
+      void fetch('/api/meta-events', {method: 'POST', body, keepalive: true, headers: {'content-type': 'application/json'}});
+    }
+  } catch {
+    // the Pixel copy already went out
+  }
 }
 
 /** Numeric ID from a Shopify GID (gid://shopify/ProductVariant/123 -> 123). */
