@@ -4,11 +4,11 @@ import {
   captureAttribution,
   ensureGoogleTag,
   ensureMetaPixel,
-  fbq,
   googleItemId,
   gtag,
   marketingAllowed,
   metaContentId,
+  metaTrack,
 } from '~/lib/analytics';
 
 interface AdSignalsProps {
@@ -53,7 +53,7 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
 
     subscribe('page_viewed', (payload) => {
       captureAttribution();
-      if (meta()) fbq('track', 'PageView');
+      if (meta()) metaTrack('PageView');
       if (google()) googleEvent('page_view', {page_location: payload.url});
     });
 
@@ -63,7 +63,7 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
       const value = Number(product.price) || 0;
       const currency = payload.shop?.currency;
       if (meta()) {
-        fbq('track', 'ViewContent', {
+        metaTrack('ViewContent', {
           content_ids: [metaContentId(product.variantId)],
           content_type: 'product',
           content_name: product.title,
@@ -92,7 +92,7 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
 
     subscribe('search_viewed', (payload) => {
       if (!payload.searchTerm) return;
-      if (meta()) fbq('track', 'Search', {search_string: payload.searchTerm});
+      if (meta()) metaTrack('Search', {search_string: payload.searchTerm});
       if (google()) googleEvent('search', {search_term: payload.searchTerm});
     });
 
@@ -107,8 +107,7 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
       const value = price * added;
 
       if (meta()) {
-        fbq(
-          'track',
+        metaTrack(
           'AddToCart',
           {
             content_ids: [metaContentId(merchandise.id)],
@@ -118,8 +117,8 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
             value,
             currency,
           },
-          // Deterministic ID so a future server-side AddToCart can deduplicate.
-          {eventID: `atc_${metaContentId(line.id)}_${payload.cart?.updatedAt || ''}`},
+          // Deterministic ID: a replayed bus event dedupes with its first copy.
+          `atc_${metaContentId(line.id)}_${payload.cart?.updatedAt || ''}`,
         );
       }
       if (google()) {
@@ -143,7 +142,7 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
     const onConsent = () => {
       if (!marketingAllowed()) return;
       captureAttribution();
-      if (meta()) fbq('track', 'PageView');
+      if (meta()) metaTrack('PageView');
     };
     // Page-lifetime listener, registered once like the subscriptions above.
     document.addEventListener('visitorConsentCollected', onConsent);
