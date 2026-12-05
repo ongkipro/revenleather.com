@@ -1100,7 +1100,7 @@
 - **CSP**: allowed `otlp-http-production.shopifysvc.com` (Shopify perf metrics) in connect-src.
 
 ### TASK-63: Meta dataset alignment, storefront Conversions API, checkout click ID
-- **Status**: `[ ] Implemented on branch feat/meta-capi; awaiting Meta traffic permissions, CAPI token in Oxygen, and deploy approval`
+- **Status**: `[x] Deployed to production (2026-12-05, commit 15a130f, PR #3)`
 - **Source**: owner, 2026-12-05 — Facebook & Instagram app reinstalled; align Hydrogen Pixel + CAPI with it.
 - **Found (2026-12-05, live)**:
   - The app's checkout pixel sends to dataset `981684074759670` "Shopify REVEN GLOBAL" (business Numa Skin); Hydrogen still sent to `1568437321304661` "Pixel Reven", so each dataset saw half the funnel.
@@ -1113,4 +1113,6 @@
   - CSP: removed the old pixel's OpenBridge gateway hosts.
 - **Verified**: `pnpm test` (incl. `scripts/check-meta-capi.ts`), `pnpm run typecheck`, `pnpm run build`; Graph accepted a test-coded event from `buildCapiEvents` (`events_received: 1`); local preview proxied as revenleather.id sent PageView/ViewContent/AddToCart to `/api/meta-events` with the Pixel eventID, and the worker reached Graph (dummy token → 190, as expected).
 - **Done when**: Events Manager traffic permissions allow revenleather.com, revenleather.id, checkout.revenleather.com; `META_CAPI_ACCESS_TOKEN` set in Oxygen production; after deploy, Test Events show storefront events as Browser + Server deduplicated and checkout events from the app.
+- **Live (2026-12-05, revenleather.id, Indonesian IP)**: Pixel `981684074759670` sends PageView/ViewContent/AddToCart with `fbc` and no traffic-permission warning; `/api/meta-events` answers 204 for each; the checkout URL carries `fbclid` and the app's checkout PageView/InitiateCheckout carry `fbc`. Dataset stats (last 4 h): BROWSER 10, SERVER 9. Owner set traffic permissions and `META_CAPI_ACCESS_TOKEN` (Production only, secret). revenleather.com not tested directly (geo redirect to .id).
+- **Catalog**: app catalog "Shopify Reven" `1879021726673046` has 82 products = the 82 active products published to the Facebook & Instagram channel (215 variants); `grafir-nama` (engraving service) is intentionally not published.
 - **Not taken**: hashed `external_id` (needs a stable first-party ID on both legs; the app's checkout leg uses its own); Meta-enabled CAPI (would duplicate this server leg).
