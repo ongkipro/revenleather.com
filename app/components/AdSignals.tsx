@@ -1,6 +1,7 @@
 import {useEffect, useRef} from 'react';
 import {useAnalytics, type CartLineUpdatePayload} from '@shopify/hydrogen';
 import {
+  CONTACT_LINK_SELECTOR,
   captureAttribution,
   ensureGoogleTag,
   ensureMetaPixel,
@@ -40,7 +41,10 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
 
     // Pixels load lazily on the first consented event; the bus only delivers
     // events once Shopify's Customer Privacy API allows analytics processing.
-    const meta = () => marketingAllowed() && ensureMetaPixel(metaPixelId);
+    /** Runs send once the pixel is ready; keeps bus order and skips without consent. */
+    const meta = (send: () => void) => {
+      if (marketingAllowed()) void ensureMetaPixel(metaPixelId).then((ok) => ok && send());
+    };
     const google = () => marketingAllowed() && ensureGoogleTag(googleTagIds);
     /** gtag event plus the matching Ads conversion label, when the app defines one. */
     const googleEvent = (name: string, params: Record<string, unknown>) => {
@@ -53,7 +57,7 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
 
     subscribe('page_viewed', (payload) => {
       captureAttribution();
-      if (meta()) metaTrack('PageView');
+      meta(() => metaTrack('PageView'));
       if (google()) googleEvent('page_view', {page_location: payload.url});
     });
 
@@ -62,15 +66,16 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
       if (!product) return;
       const value = Number(product.price) || 0;
       const currency = payload.shop?.currency;
-      if (meta()) {
+      meta(() =>
         metaTrack('ViewContent', {
           content_ids: [metaContentId(product.variantId)],
+          contents: [{id: metaContentId(product.variantId), quantity: 1}],
           content_type: 'product',
           content_name: product.title,
           value,
           currency,
-        });
-      }
+        }),
+      );
       if (google()) {
         googleEvent('view_item', {
           currency,
@@ -92,7 +97,7 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
 
     subscribe('search_viewed', (payload) => {
       if (!payload.searchTerm) return;
-      if (meta()) metaTrack('Search', {search_string: payload.searchTerm});
+      meta(() => metaTrack('Search', {search_string: payload.searchTerm}));
       if (google()) googleEvent('search', {search_term: payload.searchTerm});
     });
 
@@ -106,7 +111,7 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
       const currency = merchandise.price?.currencyCode;
       const value = price * added;
 
-      if (meta()) {
+      meta(() =>
         metaTrack(
           'AddToCart',
           {
@@ -119,8 +124,8 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
           },
           // Deterministic ID: a replayed bus event dedupes with its first copy.
           `atc_${metaContentId(line.id)}_${payload.cart?.updatedAt || ''}`,
-        );
-      }
+        ),
+      );
       if (google()) {
         const items = [
           {
@@ -142,10 +147,16 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
     const onConsent = () => {
       if (!marketingAllowed()) return;
       captureAttribution();
-      if (meta()) metaTrack('PageView');
+      meta(() => metaTrack('PageView'));
     };
-    // Page-lifetime listener, registered once like the subscriptions above.
+    // Page-lifetime listeners, registered once like the subscriptions above.
     document.addEventListener('visitorConsentCollected', onConsent);
+    // Contact = a real WhatsApp/phone tap (CMS pages render these links), not a CTA view.
+    document.addEventListener('click', (event) => {
+      if ((event.target as Element | null)?.closest?.(CONTACT_LINK_SELECTOR)) {
+        meta(() => metaTrack('Contact'));
+      }
+    });
 
     ready();
   }, [subscribe, ready, metaPixelId, googleTagIds, googleAdsLabels]);

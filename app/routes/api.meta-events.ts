@@ -16,12 +16,15 @@ export async function action({request, context}: ActionFunctionArgs) {
     } catch {
       // ignore malformed body
     }
-    const events = buildCapiEvents(request, body);
-    const send = sendCapiEvents(events, {
-      pixelId: env.PUBLIC_META_PIXEL_ID || META_PIXEL_ID,
-      token,
-      testCode: env.META_CAPI_TEST_EVENT_CODE,
-    }).catch((error) => console.error('Meta CAPI send failed:', error));
+    const send = buildCapiEvents(request, body)
+      .then((events) =>
+        sendCapiEvents(events, {
+          pixelId: env.PUBLIC_META_PIXEL_ID || META_PIXEL_ID,
+          token,
+          testCode: env.META_CAPI_TEST_EVENT_CODE,
+        }),
+      )
+      .catch((error) => console.error('Meta CAPI send failed:', error));
     if (waitUntil) waitUntil(send);
     else await send;
   }
