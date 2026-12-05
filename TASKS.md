@@ -1123,4 +1123,11 @@
   - Server leg skips bots (`isbot`) and requests without a user agent; one retry on 429/5xx/network (`shouldRetry`), no retry on 4xx.
   - Verified: tests (hash parity Web Crypto = Node, bot, malformed cookie, Contact, retry policy), typecheck, build; local preview proxied as revenleather.id: Pixel `ud[external_id]` = SHA-256(`_rl_vid`), PageView/ViewContent/Contact share event_id with the server beacon.
 - **Live (2026-12-05, commit 4ac5168, PR #4)**: revenleather.id PDP → Add to Cart → WhatsApp tap → checkout: Pixel 981684074759670 PageView/ViewContent/AddToCart/Contact all carry `ud[external_id]` = SHA-256(`_rl_vid`) and `fbc`, each paired with a server beacon of the same event_id (204); checkout URL carries `fbclid`; the app's checkout PageView/InitiateCheckout carry `fbc` (its own external_id is not ours).
+- **Checkpoint (2026-12-05)** — open, in order:
+  1. Owner: verified advertiser for Malaysia on ad account Reven Malaysia - 01 (act_40356474390632647, business East Retail Network). Meta rejects any ad set edit with "Advertiser is missing" (compliance_section).
+  2. Then agent (approval per change): re-run `validate_only`, move the 5 PAUSED ad sets from pixel 1568437321304661 to 981684074759670 / PURCHASE. Prepared in the dotads workspace (`brand.json`, `campaigns/my-catalog-sales-v8-dataset.json`, NOTES.md 2026-12-05); deploy dry-run is SKIP + DRIFT, so the switch is an in-place update or new PAUSED objects.
+  3. Owner: Events Manager > Shopify REVEN GLOBAL: Browser + Server, deduplication, EMQ per storefront event.
+  4. Owner: test revenleather.com from a non-ID IP (VPN): `facebook.com/tr` + `/api/meta-events` on PDP.
+  5. Owner: Settings > Customer privacy banner for consent regions (Malaysia: no banner, owner decision 2026-11-13).
+  - Deferred: Bank Deposit orders count as app Purchase before payment (monitor); `external_id` from the Shopify customer ID for logged-in buyers; app catalog `1879021726673046` Content IDs not readable with the NUMAREVEN token.
 - **Not taken**: Meta-enabled CAPI (would duplicate this server leg); a durable outbox (storefront signals only; Purchase is the app's).
