@@ -8,11 +8,14 @@
  * Instagram app, which sends its own browser + server events from Shopify checkout.
  */
 
+import {isbot} from 'isbot';
+import {sha256Hex, VISITOR_COOKIE, VISITOR_ID_PATTERN} from './analytics.ts';
+
 // Verified against graph.facebook.com on 2026-12-05 (v27.0 live, v28.0 unknown).
 export const META_GRAPH_API_VERSION = 'v27.0';
 
 /** Storefront-only events; checkout events belong to the Shopify app. */
-const STOREFRONT_EVENTS = new Set(['PageView', 'ViewContent', 'Search', 'AddToCart']);
+const STOREFRONT_EVENTS = new Set(['PageView', 'ViewContent', 'Search', 'AddToCart', 'Contact']);
 const MAX_EVENTS = 5;
 const MAX_TEXT = 500;
 const SITE_HOST = /(?:^|\.)revenleather\.(?:com|id)$/;
@@ -23,7 +26,7 @@ export interface CapiEvent {
   event_time: number;
   event_source_url: string;
   action_source: 'website';
-  user_data: Record<string, string>;
+  user_data: Record<string, string | string[]>;
   custom_data?: Record<string, unknown>;
 }
 
@@ -73,7 +76,11 @@ function customData(input: unknown): Record<string, unknown> | undefined {
  * storefront events; same-site Origin, the event allowlist and per-request caps
  * bound it. Add a signed per-page token if the dataset ever shows abuse.
  */
-export function buildCapiEvents(request: Request, body: unknown, now = Date.now()): CapiEvent[] {
+export async function buildCapiEvents(
+  request: Request,
+  body: unknown,
+  now = Date.now(),
+): Promise<CapiEvent[]> {
   const origin = request.headers.get('origin');
   try {
     if (!origin || !SITE_HOST.test(new URL(origin).hostname)) return [];
@@ -83,19 +90,25 @@ export function buildCapiEvents(request: Request, body: unknown, now = Date.now(
   const events = (body as {events?: unknown})?.events;
   if (!Array.isArray(events)) return [];
 
+  const ua = request.headers.get('user-agent');
+  // Bots that run JS still reach this endpoint; the Pixel's own bot filter never sees it.
+  if (!text(ua) || isbot(ua)) return [];
+
   const cookieHeader = request.headers.get('cookie') || '';
-  const userData: Record<string, string> = {};
+  const userData: Record<string, string | string[]> = {};
   const ip =
     request.headers.get('oxygen-buyer-ip') ||
     request.headers.get('cf-connecting-ip') ||
     request.headers.get('x-forwarded-for')?.split(',')[0];
-  const ua = request.headers.get('user-agent');
   const fbp = readCookie(cookieHeader, '_fbp');
   const fbc = readCookie(cookieHeader, '_fbc');
   if (text(ip)) userData.client_ip_address = text(ip)!;
   if (text(ua)) userData.client_user_agent = text(ua)!;
   if (fbp) userData.fbp = fbp;
   if (fbc) userData.fbc = fbc;
+  // Same cookie the Pixel hashed at init (~/lib/analytics ensureMetaPixel).
+  const visitorId = readCookie(cookieHeader, VISITOR_COOKIE);
+  if (visitorId && VISITOR_ID_PATTERN.test(visitorId)) userData.external_id = [await sha256Hex(visitorId)];
 
   const out: CapiEvent[] = [];
   for (const raw of events.slice(0, MAX_EVENTS) as any[]) {
@@ -122,15 +135,40 @@ export function buildCapiEvents(request: Request, body: unknown, now = Date.now(
   return out;
 }
 
-/** Posts events to the dataset; failures are logged, never surfaced to the buyer. */
+/** 429, 5xx and network errors are worth one more try; 4xx means the payload is wrong. */
+export function shouldRetry(status: number | null): boolean {
+  return status === null || status === 429 || status >= 500;
+}
+
+/**
+ * Posts events to the dataset; failures are logged, never surfaced to the buyer.
+ *
+ * lazy: one retry inside the same waitUntil, no outbox. These are storefront signals
+ * (Purchase is the app's); Oxygen has no storage binding here. Add a queue + outbox
+ * before this endpoint ever carries a conversion that must not be lost.
+ */
 export async function sendCapiEvents(
   events: CapiEvent[],
   {pixelId, token, testCode}: {pixelId: string; token: string; testCode?: string},
 ): Promise<void> {
   if (!events.length || !pixelId || !token) return;
-  const response = await fetch(
-    `https://graph.facebook.com/${META_GRAPH_API_VERSION}/${pixelId}/events`,
-    {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const status = await postOnce(events, pixelId, token, testCode);
+    if (status !== null && status < 300) return;
+    if (attempt === 2 || !shouldRetry(status)) return;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+}
+
+async function postOnce(
+  events: CapiEvent[],
+  pixelId: string,
+  token: string,
+  testCode?: string,
+): Promise<number | null> {
+  let response: Response;
+  try {
+    response = await fetch(`https://graph.facebook.com/${META_GRAPH_API_VERSION}/${pixelId}/events`, {
       method: 'POST',
       headers: {'content-type': 'application/json'},
       // Token in the body, not the URL, so it never lands in request logs.
@@ -139,10 +177,14 @@ export async function sendCapiEvents(
         access_token: token,
         ...(testCode ? {test_event_code: testCode} : {}),
       }),
-    },
-  );
+    });
+  } catch (error) {
+    console.error('Meta CAPI network error:', error);
+    return null;
+  }
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
     console.error(`Meta CAPI ${response.status}: ${detail.slice(0, 300)}`);
   }
+  return response.status;
 }

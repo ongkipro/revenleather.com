@@ -21,6 +21,10 @@
  */
 export const META_PIXEL_ID = '981684074759670';
 
+/** Contact links in CMS pages and buttons: WhatsApp and phone. */
+export const CONTACT_LINK_SELECTOR =
+  'a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/"], a[href^="whatsapp:"], a[href^="tel:"]';
+
 /** Hidden (underscore) cart attribute keys captured from the landing URL. */
 const CLICK_PARAMS = [
   'fbclid',
@@ -146,7 +150,7 @@ export function withCheckoutClickId(checkoutUrl: string, cookieHeader?: string |
 
 /**
  * Pixel event plus its Conversions API copy, sharing one eventID so Meta keeps one.
- * Call only after marketingAllowed() and ensureMetaPixel().
+ * Call only after marketingAllowed() and once ensureMetaPixel() resolved true.
  */
 export function metaTrack(eventName: string, customData?: Record<string, unknown>, eventId?: string) {
   const id = eventId || `${eventName.toLowerCase()}_${crypto.randomUUID()}`;
@@ -182,13 +186,46 @@ export function googleItemId(country: string, productGid: string, variantGid: st
   return `shopify_${country}_${numericId(productGid)}_${numericId(variantGid)}`;
 }
 
-let metaLoaded = false;
+let metaReady: Promise<boolean> | null = null;
 let googleLoaded = false;
 
-/** Loads the Meta pixel (same pixel/dataset as the Facebook & Instagram app). */
-export function ensureMetaPixel(pixelId: string): boolean {
-  if (!pixelId || typeof window === 'undefined') return false;
-  if (metaLoaded) return true;
+/** First-party visitor ID behind Meta external_id (no account on most visits). */
+export const VISITOR_COOKIE = '_rl_vid';
+const VISITOR_DAYS = 365;
+export const VISITOR_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+/** Lowercase hex SHA-256 (Web Crypto: browser, Oxygen worker and Node alike). */
+export async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Returns the visitor ID, minting it on first consented visit. Root-domain cookie so
+ * revenleather.com and its subdomains share it; the server reads the same cookie, so
+ * Pixel and CAPI hash the same value. Never taken from the URL.
+ */
+function ensureVisitorId(): string | null {
+  const existing = readCookie(document.cookie, VISITOR_COOKIE);
+  if (existing && VISITOR_ID_PATTERN.test(existing)) return existing;
+  const id = crypto.randomUUID();
+  document.cookie =
+    `${VISITOR_COOKIE}=${id}; path=/; max-age=${VISITOR_DAYS * 86400}; samesite=lax; secure` +
+    rootCookieDomain(window.location.hostname);
+  return id;
+}
+
+/**
+ * Loads the Meta pixel (same dataset as the Facebook & Instagram app) once, initialised
+ * with the hashed external_id. Resolves in call order, so queued events keep their order.
+ * Call only after marketingAllowed().
+ */
+export function ensureMetaPixel(pixelId: string): Promise<boolean> {
+  if (!pixelId || typeof window === 'undefined') return Promise.resolve(false);
+  return (metaReady ??= initMetaPixel(pixelId));
+}
+
+async function initMetaPixel(pixelId: string): Promise<boolean> {
   const w = window as any;
   if (!w.fbq) {
     const fbq: any = function (...args: unknown[]) {
@@ -208,8 +245,10 @@ export function ensureMetaPixel(pixelId: string): boolean {
   // Events are sent explicitly from the Hydrogen analytics bus; skip Meta's automatic
   // button/microdata scanning, which only adds main-thread work.
   w.fbq('set', 'autoConfig', false, pixelId);
-  w.fbq('init', pixelId);
-  metaLoaded = true;
+  // fbevents passes 64-hex values through unhashed, so both legs carry this exact string.
+  const visitorId = ensureVisitorId();
+  const externalId = visitorId ? await sha256Hex(visitorId).catch(() => null) : null;
+  w.fbq('init', pixelId, externalId ? {external_id: externalId} : {});
   return true;
 }
 

@@ -1115,4 +1115,11 @@
 - **Done when**: Events Manager traffic permissions allow revenleather.com, revenleather.id, checkout.revenleather.com; `META_CAPI_ACCESS_TOKEN` set in Oxygen production; after deploy, Test Events show storefront events as Browser + Server deduplicated and checkout events from the app.
 - **Live (2026-12-05, revenleather.id, Indonesian IP)**: Pixel `981684074759670` sends PageView/ViewContent/AddToCart with `fbc` and no traffic-permission warning; `/api/meta-events` answers 204 for each; the checkout URL carries `fbclid` and the app's checkout PageView/InitiateCheckout carry `fbc`. Dataset stats (last 4 h): BROWSER 10, SERVER 9. Owner set traffic permissions and `META_CAPI_ACCESS_TOKEN` (Production only, secret). revenleather.com not tested directly (geo redirect to .id).
 - **Catalog**: app catalog "Shopify Reven" `1879021726673046` has 82 products = the 82 active products published to the Facebook & Instagram channel (215 variants); `grafir-nama` (engraving service) is intentionally not published.
-- **Not taken**: hashed `external_id` (needs a stable first-party ID on both legs; the app's checkout leg uses its own); Meta-enabled CAPI (would duplicate this server leg).
+- **Precision pass (2026-12-05, branch feat/meta-capi-precision)**:
+  - `external_id`: random first-party visitor ID (`_rl_vid`, UUID v4, root-domain cookie, 365 days, minted only after marketing consent), SHA-256 on both legs; the Pixel is initialised with the hash (fbevents passes 64-hex through), the server hashes the same cookie and ignores malformed values. The app's checkout leg keeps its own external_id.
+  - Pixel init awaits the hash; events wait on one promise so bus order is kept.
+  - `Contact` on WhatsApp/phone link taps (CMS pages), Pixel + CAPI.
+  - ViewContent carries `contents`.
+  - Server leg skips bots (`isbot`) and requests without a user agent; one retry on 429/5xx/network (`shouldRetry`), no retry on 4xx.
+  - Verified: tests (hash parity Web Crypto = Node, bot, malformed cookie, Contact, retry policy), typecheck, build; local preview proxied as revenleather.id: Pixel `ud[external_id]` = SHA-256(`_rl_vid`), PageView/ViewContent/Contact share event_id with the server beacon.
+- **Not taken**: Meta-enabled CAPI (would duplicate this server leg); a durable outbox (storefront signals only; Purchase is the app's).
