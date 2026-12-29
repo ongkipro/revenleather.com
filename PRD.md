@@ -110,6 +110,7 @@ Re-architect **Reven Leather** into Indonesia's flagship digital-native luxury l
 - **REQ-26** (Event-driven): When the buyer presses `⌘K` or clicks the search icon, the system shall open an accessible modal dialog executing predictive queries against products and collections with sub-100ms debounced results.
 
 ### 4.7 Editorial Craftsmanship Journal & Reading Suite (`/blogs/jurnal/*`)
+> Not in the current storefront: `/blogs/*` redirects to home. REQ-27 to REQ-29 apply only if the journal returns.
 - **REQ-27** (Ubiquitous): The system shall render educational craftsmanship journal articles at `/blogs/:blogHandle/:articleHandle` using Medium-standard reading ergonomics (`max-w-[700px]`, 65–75 CPL) with fixed top reading progress indicator (`h-[2.5px] bg-[#8F4820]`).
 - **REQ-28** (Event-driven): The journal page shall calculate dynamic reading duration derived from word count (`Math.ceil(words / 200)`), provide interactive story claps/appreciation with local persistence (`localStorage`), and provide top/bottom social sharing bars (WhatsApp, X, Copy Link, Web Share).
 - **REQ-29** (Ubiquitous): The journal author attribution shall showcase authentic Indonesian leather artisan photography from Bululawang, Malang, reinforcing maison credibility.

@@ -28,10 +28,10 @@ All catalog, collection, editorial, institutional, and policy content is queried
 
 - **Products & Variants**: 80 Active Products (209 SKUs) with localized titles, descriptions, SEO metadata, and multi-currency pricing.
 - **Collections & Navigation**: 10 Curated Collections (`handbag-clutch`, `sling-bag`, `dompet-wallet`, `aksesoris-kulit`, `ikat-pinggang-belt`, `waist-bag`, `laptop-sleeve`, `backpack-tas-ransel`, `totebag`, `layanan-kustom`) + `main-menu` navigation queried in `root.tsx` and `/collections/*`.
-- **Journal Articles**: 20 Editorial Long-Form Articles in `/blogs/jurnal/*` queried directly from Shopify Blogs API.
+- **Journal**: retired; `/blogs/*` redirects (301) to the home page.
 - **Institutional Pages**: 10 Atelier Pages (`about-us`, `our-heritage`, `materials-craftsmanship`, `warranty`, `contact-us`, `leather-care`, `faq`, `bespoke-corporate`, `shipping`, `data-sharing-opt-out`) rendered directly from Shopify Pages API (`page.body` & `page.seo`).
 - **Store Policies**: Privacy Policy, Terms of Service, Refund Policy, and Shipping Policy rendered directly from Shopify Shop Policies API (`/policies/*`).
-- **Dynamic XML Sitemap (`/sitemap.xml`)**: Queries live `products`, `collections`, `pages`, and `articles` directly from Shopify Storefront API with `<lastmod>` timestamps.
+- **Dynamic XML Sitemap (`/sitemap.xml`)**: Queries live `products`, `collections` and `pages` directly from Shopify Storefront API with `<lastmod>` timestamps.
 
 ---
 
@@ -55,7 +55,7 @@ Reven Leather/
 │   │   ├── seo/                   # JSON-LD StructuredData script injector
 │   │   └── ui/                    # Radix UI primitives (Button, Dialog, Accordion, Drawer, Badge)
 │   ├── lib/                       # Storefront context, i18n, fragments, analytics & pricing helpers
-│   ├── routes/                    # File-based routes (Home, PDP, Collection, Journal, Pages, SEO)
+│   ├── routes/                    # File-based routes (Home, PDP, Collection, Pages, SEO)
 │   └── styles/                    # Tailwind CSS v4 design tokens and base styles
 ├── public/                        # Static visual assets (hero posters, leather textures, logos)
 └── storefrontapi.generated.d.ts   # Auto-generated GraphQL types from Shopify Storefront API

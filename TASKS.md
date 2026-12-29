@@ -943,7 +943,7 @@
 ---
 
 ### TASK-53: Country-Locked Shopify Markets & Consent-Gated Ad Signals
-- **Status**: `[ ] Implemented on branch feat/market-lock-ad-signals; awaiting deploy approval and Admin setup`
+- **Status**: `[x] Deployed to production (2026-11-09, commit 431fcc6)`
 - **Primary Requirement**: `REQ-33`, `REQ-34`, `REQ-35`, `REQ-36`, `REQ-37`
 - **Target Files**:
   - `app/lib/i18n.ts`, `server.ts`, `app/components/layout/CountrySelector.tsx`
@@ -1146,3 +1146,12 @@
 - **Browser rerun**: `node ~/Documents/work/notes/reven-task64-browser-check.cjs` against `shopify hydrogen preview --port 4517` (needs an env file with the public Storefront values and any `SESSION_SECRET`; the one used was deleted).
 - **Done when**: owner approves; committed and PR opened; Oxygen preview checked on a phone; merged (merging to `main` deploys production); the original bugs no longer reproduce live.
 - **Open, separate approval**: variant photos (72 of 75 multi-variant products have no variant media; live Admin data). The remaining review findings are not started.
+
+### TASK-65: Remaining storefront review findings and Meta PageView accuracy
+- **Status**: `[ ] In progress — verified locally (2026-12-30), in the same PR as TASK-64; not merged`
+- **Source**: owner, 2026-12-30, asked to finish the open review findings. Finding numbers refer to the review note named in TASK-64.
+- **Meta PageView (new, measured on live with sends blocked)**: fbevents sent its own PageView without an eventID on every URL change, including a colour pick and after an opt-out, and dropped ours after the first page. `disablePushState` and `allowDuplicatePageViews` now give one PageView with an eventID per page. Browser PageView counts in Events Manager will change after deploy; this is expected.
+- **Fixed**: 3 (images up to 20), 4, 7, 8, 9, 12, 13, 17, 18, 19, 21, 22, 23, 24, 26, 28, 29, 30, 32, 35, 36; malformed cookies no longer drop CAPI events.
+- **Follow-ups to TASK-64 from an independent review (Gemini via AGY)**: revoke/grant Meta consent, clear every `_gcl_*` cookie, clear ad cookies for returning visitors with Global Privacy Control, refresh the opt-out panel after re-consent, "Saved" and error notices no longer go stale.
+- **Not done**: 5 (discount links and cart permalinks: optional, owner decision), 31 (variant photos: live Admin data, separate approval).
+- **Done when**: Oxygen preview checked on a phone; merged; Events Manager shows PageView as Browser + Server deduplicated.
