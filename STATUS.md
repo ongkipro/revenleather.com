@@ -5,7 +5,8 @@
 **Production URL**: [https://revenleather.com](https://revenleather.com) • [https://revenleather.id](https://revenleather.id) • [https://revenleather.com/ar](https://revenleather.com/ar)  
 **Shopify Core Store**: `euzdfv-ur.myshopify.com` (`gid://shopify/HydrogenStorefront/1000180487`)  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
-**Last Updated**: 2026-11-09  
+**Last Updated**: 2026-12-29  
+**Next verified action**: TASK-64 — check the PR preview on a phone (Safari/iOS) and have the Arabic copy read; then ask the owner before merging.  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---

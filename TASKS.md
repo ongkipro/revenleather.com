@@ -1131,3 +1131,18 @@
   5. Owner: Settings > Customer privacy banner for consent regions (Malaysia: no banner, owner decision 2026-11-13).
   - Deferred: Bank Deposit orders count as app Purchase before payment (monitor); `external_id` from the Shopify customer ID for logged-in buyers; app catalog `1879021726673046` Content IDs not readable with the NUMAREVEN token.
 - **Not taken**: Meta-enabled CAPI (would duplicate this server leg); a durable outbox (storefront signals only; Purchase is the app's).
+
+### TASK-64: Cart, Arabic/search and US opt-out fixes from the storefront review
+- **Status**: `[ ] In progress — verified locally (2026-12-29), PR open from this branch; not merged or deployed to production`
+- **Source**: owner, 2026-12-29, approved the review recommendation. All 32 findings: `~/Documents/work/notes/reven-storefront-review-2026-12-29.md`. Shopify export without orders/customers: `~/Documents/work/notes/reven-shopify-pull-2026-12-29/`.
+- **Where**: worktree `~/Projects/.worktrees/revenleather/fix-cart-ar-privacy`, branch `fix/cart-ar-search-optout`, based on `f811be5`.
+- **Code**:
+  - Cart: the drawer reads the shared cart state, not its last fetcher response; `/cart` prefers the loader cart once idle; `acceptReplacementCart()` accepts the new cart Shopify returns for an expired cart ID; localized `CartError` on PDP, drawer and `/cart`; the order note shows "Saved" only after the server accepted it.
+  - Arabic: `/ar.data` resolves to AR; in-app links in CMS pages and policies keep `/ar`.
+  - Search: `search(types: PRODUCT, first: 100)` replaces `products(query:)`; Indonesian terms are translated, not OR-ed. Paginate past 100 products (catalog: 83).
+  - Privacy: ad events also require `saleOfDataAllowed()`; opt-out clears the ad cookies; `DataSaleOptOut` replaces Shopify's embedded form (browser-level only, no opt-out by email).
+- **Verified (2026-12-29)**: `pnpm test` (new `scripts/check-storefront-rules.ts`), typecheck, build, route check; 35/35 browser scenarios on a local preview; the real Customer Privacy API stored `sale_of_data: no`. Afterwards one word in the Indonesian error text changed; test, typecheck and build were rerun, the browser run was not. US visitor state was simulated.
+- **Not verified**: Safari/iOS, a real US visitor, checkout payment. New Arabic copy has not been read by a native speaker.
+- **Browser rerun**: `node ~/Documents/work/notes/reven-task64-browser-check.cjs` against `shopify hydrogen preview --port 4517` (needs an env file with the public Storefront values and any `SESSION_SECRET`; the one used was deleted).
+- **Done when**: owner approves; committed and PR opened; Oxygen preview checked on a phone; merged (merging to `main` deploys production); the original bugs no longer reproduce live.
+- **Open, separate approval**: variant photos (72 of 75 multi-variant products have no variant media; live Admin data). The remaining review findings are not started.
