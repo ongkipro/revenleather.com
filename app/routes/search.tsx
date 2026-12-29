@@ -7,7 +7,7 @@ import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {ProductGrid} from '~/components/collection/ProductGrid';
 import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
-import {expandSearchQuery} from '~/lib/search-terms';
+import {translateSearchQuery} from '~/lib/search-terms';
 import {useUi} from '~/lib/ui-strings';
 import {localizePath} from '~/components/ui/LocaleLink';
 import {fill} from '~/lib/translations';
@@ -56,15 +56,19 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   ];
 };
 
+// `search` ranks by relevance and understands Arabic; `products(query:)` does neither.
+// lazy: first 100 covers the 83-product catalog; paginate when it outgrows that.
 const SEARCH_QUERY = `#graphql
   query SearchProducts(
     $query: String!
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
-    products(first: 24, query: $query) {
+    search(query: $query, types: PRODUCT, first: 100) {
       nodes {
-        ...ProductCard
+        ... on Product {
+          ...ProductCard
+        }
       }
     }
   }
@@ -79,32 +83,20 @@ export async function loader({request, context}: LoaderFunctionArgs) {
   let products: ProductCardFragment[] = [];
 
   if (q.trim()) {
-    try {
+    const search = async (query: string) => {
       const data = await storefront.query(SEARCH_QUERY, {
         variables: {
-          query: expandSearchQuery(q),
+          query,
           country: storefront.i18n.country,
           language: storefront.i18n.language,
         },
       });
-      products = (data?.products?.nodes || []) as ProductCardFragment[];
-
-      if (products.length === 0 && storefront.i18n.language !== 'EN') {
-        try {
-          const fallbackData = await storefront.query(SEARCH_QUERY, {
-            variables: {
-              query: expandSearchQuery(q),
-              country: storefront.i18n.country,
-              language: 'EN',
-            },
-          });
-          if (fallbackData?.products?.nodes?.length) {
-            products = fallbackData.products.nodes as ProductCardFragment[];
-          }
-        } catch {
-          // keep empty
-        }
-      }
+      return (data?.search?.nodes || []) as ProductCardFragment[];
+    };
+    try {
+      const translated = translateSearchQuery(q);
+      products = await search(translated);
+      if (!products.length && translated !== q) products = await search(q);
     } catch (e) {
       console.error(e);
     }

@@ -1,7 +1,8 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, redirect} from 'react-router';
-import {Link} from '~/components/ui/LocaleLink';
+import {Link, localizePath} from '~/components/ui/LocaleLink';
+import {DataSaleOptOut} from '~/components/privacy/DataSaleOptOut';
 import {ArrowRight} from 'lucide-react';
 
 import {StructuredData} from '~/components/seo/StructuredData';
@@ -108,6 +109,15 @@ const PAGE_QUERY = `#graphql
   }
 ` as const;
 
+const OPT_OUT_HANDLE = 'data-sharing-opt-out';
+
+/** Drops Shopify's embedded opt-out form; <DataSaleOptOut> replaces it. */
+const stripOptOutEmbed = (html: string) =>
+  html
+    .replace(/<div id="pc--optOutFormContainer"[\s\S]*?<\/div>/i, '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<link\b[^>]*>/gi, '');
+
 export async function loader({request, params, context}: LoaderFunctionArgs) {
   const {handle} = params;
   const {storefront} = context;
@@ -138,7 +148,10 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
   return {
     title: data.page.title,
-    body: normalizeCmsHtml(data.page.body),
+    body: normalizeCmsHtml(
+      handle === OPT_OUT_HANDLE ? stripOptOutEmbed(data.page.body) : data.page.body,
+      (path) => localizePath(path, new URL(request.url).pathname),
+    ),
     handle,
     seo: data.page.seo,
     locale: storefront.i18n,
@@ -182,6 +195,8 @@ export default function PageRoute() {
           className="prose prose-neutral max-w-none leading-relaxed prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-[-0.015em] prose-h2:text-2xl prose-h3:text-xl prose-p:text-base prose-p:text-text-secondary"
           dangerouslySetInnerHTML={{__html: body}}
         />
+
+        {handle === OPT_OUT_HANDLE && <DataSaleOptOut />}
 
         {/* Editorial Trust Hallmarks */}
         <section className="mt-14 sm:mt-18 p-6 sm:p-10 bg-surface-warm">

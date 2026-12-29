@@ -3,6 +3,7 @@ import {useAnalytics, type CartLineUpdatePayload} from '@shopify/hydrogen';
 import {
   CONTACT_LINK_SELECTOR,
   captureAttribution,
+  clearAdCookies,
   ensureGoogleTag,
   ensureMetaPixel,
   googleItemId,
@@ -10,6 +11,7 @@ import {
   marketingAllowed,
   metaContentId,
   metaTrack,
+  updateGoogleConsent,
 } from '~/lib/analytics';
 
 interface AdSignalsProps {
@@ -145,7 +147,9 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
     // Banner consent arrives after the first page_viewed; capture the landing click IDs
     // and send the PageView the bus could not deliver.
     const onConsent = () => {
-      if (!marketingAllowed()) return;
+      const allowed = marketingAllowed();
+      updateGoogleConsent(allowed);
+      if (!allowed) return clearAdCookies();
       captureAttribution();
       meta(() => metaTrack('PageView'));
     };

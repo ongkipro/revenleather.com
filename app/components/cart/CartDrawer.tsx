@@ -14,6 +14,8 @@ import {CartMilestoneBar} from './CartMilestoneBar';
 import {OrderNotes} from './OrderNotes';
 import {CheckoutButton} from './CheckoutButton';
 import {EmptyCartRecovery} from './EmptyCartRecovery';
+import {CartError} from './CartError';
+import {hasCartError} from '~/lib/cart-result';
 import {formatMoney} from '~/lib/currency';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
@@ -64,10 +66,11 @@ export function CartDrawer({
   const isRTL = currentLanguage === 'AR';
   const tCart = getTranslations(currentLanguage).cart;
 
-  const fetcher = useFetcher<{cart?: CartApiQueryFragment}>();
+  const fetcher = useFetcher<{cart?: CartApiQueryFragment; userErrors?: unknown[]; error?: string}>();
 
-  const cart: CartApiQueryFragment | null =
-    fetcher.data?.cart || propCart || rootData?.cart || null;
+  // The fetcher keeps its last response while the drawer stays mounted, so reading the cart
+  // from it hides later adds. The effect below hands each response to the shared cart state.
+  const cart: CartApiQueryFragment | null = propCart || rootData?.cart || null;
 
   React.useEffect(() => {
     if (fetcher.data?.cart) {
@@ -105,6 +108,12 @@ export function CartDrawer({
   );
 
   const isMutating = fetcher.state === 'submitting';
+  const cartFailed = hasCartError(fetcher.data);
+  // Closing the drawer dismisses the notice for that response.
+  const [dismissed, setDismissed] = React.useState<unknown>(null);
+  React.useEffect(() => {
+    if (!isOpen) setDismissed(fetcher.data);
+  }, [isOpen]);
   const cartAction = isRTL ? '/ar/cart' : '/cart';
 
   const handleUpdateQuantity = (lineId: string, quantity: number) => {
@@ -187,6 +196,7 @@ export function CartDrawer({
 
         {/* 2. Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
+          <CartError show={cartFailed && !isMutating && dismissed !== fetcher.data} />
           {lines.length === 0 ? (
             <EmptyCartRecovery
               onQuickAdd={handleQuickAdd}
@@ -301,6 +311,7 @@ export function CartDrawer({
                 initialNote={cart?.note || ''}
                 onSaveNote={handleSaveNote}
                 isSaving={isMutating}
+                hasError={cartFailed}
               />
             </div>
           )}

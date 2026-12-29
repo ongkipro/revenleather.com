@@ -12,9 +12,11 @@ import {
   useMilestoneThresholds,
 } from '~/components/cart/CartMilestoneBar';
 import {OrderNotes} from '~/components/cart/OrderNotes';
+import {CartError} from '~/components/cart/CartError';
 import {CheckoutButton} from '~/components/cart/CheckoutButton';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatMoney} from '~/lib/currency';
+import {acceptReplacementCart, hasCartError} from '~/lib/cart-result';
 import {getAttributionAttributes} from '~/lib/analytics';
 import {GIFT_LOOKUP_QUERY, giftPackingNote} from '~/lib/packing';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
@@ -133,11 +135,13 @@ export async function action({request, context}: ActionFunctionArgs) {
           n?.id && n.product ? [[n.id, giftPackingNote(n.product.freeGift?.value)] as [string, string | undefined]] : [],
         ),
       );
-      result = await cart.addLines(
-        lines.map((l) => {
-          const note = giftById.get(l.merchandiseId);
-          return {merchandiseId: l.merchandiseId, quantity: l.quantity, attributes: note ? [{key: '_bonus', value: note}] : []};
-        }),
+      result = acceptReplacementCart(
+        await cart.addLines(
+          lines.map((l) => {
+            const note = giftById.get(l.merchandiseId);
+            return {merchandiseId: l.merchandiseId, quantity: l.quantity, attributes: note ? [{key: '_bonus', value: note}] : []};
+          }),
+        ),
       );
       break;
     }
@@ -235,12 +239,13 @@ export default function CartRoute() {
     recommendedProducts = [],
     locale,
   } = useLoaderData<typeof loader>();
-  const fetcher = useFetcher<{cart?: CartApiQueryFragment}>();
+  const fetcher = useFetcher<{cart?: CartApiQueryFragment; userErrors?: unknown[]; error?: string}>();
   const cartAction = locale?.language === 'AR' ? '/ar/cart' : '/cart';
 
-  // Optimistic cart state: prefer fetcher response if available, else loader cart
+  // The response is newest only while the loader revalidates after it; once idle, the loader
+  // cart also includes changes made in the drawer.
   const cart: CartApiQueryFragment | null =
-    fetcher.data?.cart || initialCart || null;
+    (fetcher.state === 'loading' && fetcher.data?.cart) || initialCart || null;
 
   const lines = cart?.lines?.nodes || [];
   const totalQuantity = cart?.totalQuantity || 0;
@@ -251,6 +256,7 @@ export default function CartRoute() {
   const checkoutUrl = cart?.checkoutUrl;
 
   const isMutating = fetcher.state === 'submitting';
+  const cartFailed = hasCartError(fetcher.data);
 
   // Handle quantity stepper
   const handleUpdateQuantity = (lineId: string, quantity: number) => {
@@ -343,6 +349,8 @@ export default function CartRoute() {
           </div>
         </header>
 
+        <CartError show={cartFailed && !isMutating} />
+
         {lines.length === 0 ? (
           <div className="space-y-16 sm:space-y-24 py-8">
             <div className="max-w-xl mx-auto text-center space-y-6">
@@ -404,6 +412,7 @@ export default function CartRoute() {
                     initialNote={cart?.note || ''}
                     onSaveNote={handleSaveNote}
                     isSaving={isMutating}
+                    hasError={cartFailed}
                   />
                 </div>
 

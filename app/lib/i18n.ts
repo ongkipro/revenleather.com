@@ -44,7 +44,8 @@ const DEV_HOST = /^(localhost|127\.0\.0\.1)$|\.tryhydrogen\.dev$|\.myshopify\.de
 
 export const isDevHost = (hostname: string) => DEV_HOST.test(hostname);
 export const isIndonesiaHost = (hostname: string) => /(^|\.)revenleather\.id$/.test(hostname);
-export const isArabicPath = (pathname: string) => /^\/ar(?=\/|$)/.test(pathname);
+/** Also matches `/ar.data`, React Router's data request for the Arabic home page. */
+export const isArabicPath = (pathname: string) => /^\/ar(?=\/|\.data$|$)/.test(pathname);
 
 /** Buyer country from Oxygen geolocation (shopify.dev Oxygen runtime headers). */
 export function getGeoCountry(request: Request): string | null {

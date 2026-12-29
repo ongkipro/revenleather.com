@@ -44,10 +44,15 @@ const ATTRIBUTION_KEYS = new Set<string>([...CLICK_PARAMS, 'landing_page', 'land
 const ATTRIBUTION_DAYS = 90;
 const MAX_VALUE_LENGTH = 255;
 
-/** Marketing consent from Shopify's Customer Privacy API (region aware). */
+/**
+ * May this visit be shared with ad platforms? Needs marketing consent and no "do not sell
+ * or share" opt-out, which Shopify stores separately and also sets from the browser's
+ * Global Privacy Control signal in opt-out regions (US states).
+ */
 export function marketingAllowed(): boolean {
   try {
-    return Boolean((window as any).Shopify?.customerPrivacy?.marketingAllowed?.());
+    const privacy = (window as any).Shopify?.customerPrivacy;
+    return Boolean(privacy?.marketingAllowed?.()) && privacy.saleOfDataAllowed?.() !== false;
   } catch {
     return false;
   }
@@ -77,6 +82,24 @@ export function captureAttribution(): void {
   document.cookie =
     `${ATTRIBUTION_COOKIE}=${encodeURIComponent(JSON.stringify(found))}; path=/; ` +
     `max-age=${ATTRIBUTION_DAYS * 86400}; samesite=lax; secure${rootCookieDomain(window.location.hostname)}`;
+}
+
+/** Tells an already loaded Google tag about a consent change (no-op before it loads). */
+export function updateGoogleConsent(granted: boolean): void {
+  const value = granted ? 'granted' : 'denied';
+  gtag('consent', 'update', {ad_storage: value, ad_user_data: value, ad_personalization: value});
+}
+
+/**
+ * After an opt-out, drops the ad cookies, which would otherwise still reach new cart
+ * attributes and the checkout URL. New events are already stopped by marketingAllowed().
+ */
+export function clearAdCookies(): void {
+  const domain = rootCookieDomain(window.location.hostname);
+  for (const name of [ATTRIBUTION_COOKIE, VISITOR_COOKIE, '_fbp', '_fbc', '_gcl_aw', '_ttp']) {
+    document.cookie = `${name}=; path=/; max-age=0`;
+    if (domain) document.cookie = `${name}=; path=/; max-age=0${domain}`;
+  }
 }
 
 function readCookie(cookieHeader: string, name: string): string | null {

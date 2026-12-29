@@ -8,6 +8,7 @@ import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {normalizeCmsHtml} from '~/lib/cms-html';
+import {localizePath} from '~/components/ui/LocaleLink';
 
 const LEGACY_POLICY_REDIRECTS: Record<string, string> = {
   'kebijakan-privasi': 'privacy-policy',
@@ -219,7 +220,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
   return {
     title: policyNode.title,
-    body: normalizeCmsHtml(policyNode.body),
+    body: normalizeCmsHtml(policyNode.body, (path) => localizePath(path, new URL(request.url).pathname)),
     handle,
     description: seoMeta.description,
     locale: storefront.i18n,

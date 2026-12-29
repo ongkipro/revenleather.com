@@ -145,6 +145,11 @@ const EN = {
   notFoundBody: 'The piece or page you are looking for may have moved or is no longer available.',
   errorTitle: 'Temporary Service Notice',
   returnHome: 'Return to Homepage',
+  optOutBody: 'Opt out of the sale or sharing of your personal data on this browser.',
+  optOutButton: 'Opt out',
+  optOutDone: 'This browser is opted out. We no longer share your activity with advertising partners.',
+  optOutError: 'We could not save your choice. Please try again.',
+  optOutNotApplicable: 'This opt-out applies to visitors browsing from US states with these privacy rights.',
 };
 
 export type UiStrings = typeof EN;
@@ -281,6 +286,11 @@ const ID: UiStrings = {
   notFoundBody: 'Produk atau halaman yang Anda cari mungkin telah dipindahkan atau tidak tersedia lagi.',
   errorTitle: 'Gangguan Sementara',
   returnHome: 'Kembali ke Beranda',
+  optOutBody: 'Hentikan penjualan atau pembagian data pribadi Anda di browser ini.',
+  optOutButton: 'Berhenti bagikan data',
+  optOutDone: 'Pilihan Anda tersimpan di browser ini. Aktivitas Anda tidak lagi dibagikan ke mitra iklan.',
+  optOutError: 'Pilihan Anda belum tersimpan. Silakan coba lagi.',
+  optOutNotApplicable: 'Pilihan ini berlaku untuk pengunjung dari negara bagian AS yang mengatur hak privasi tersebut.',
 };
 
 const AR: UiStrings = {
@@ -415,6 +425,11 @@ const AR: UiStrings = {
   notFoundBody: 'ربما نُقلت القطعة أو الصفحة التي تبحث عنها أو لم تعد متاحة.',
   errorTitle: 'إشعار خدمة مؤقت',
   returnHome: 'العودة إلى الصفحة الرئيسية',
+  optOutBody: 'أوقف بيع بياناتك الشخصية أو مشاركتها على هذا المتصفح.',
+  optOutButton: 'إيقاف المشاركة',
+  optOutDone: 'تم حفظ اختيارك على هذا المتصفح. لن نشارك نشاطك مع شركاء الإعلانات بعد الآن.',
+  optOutError: 'تعذّر حفظ اختيارك. يرجى المحاولة مرة أخرى.',
+  optOutNotApplicable: 'ينطبق هذا الخيار على الزوار من الولايات الأمريكية التي تكفل هذه الحقوق.',
 };
 
 const STRINGS: Record<LanguageCode, UiStrings> = {EN, ID, AR};

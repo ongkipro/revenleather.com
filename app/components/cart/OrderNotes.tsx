@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import {FileText, Check, ChevronDown} from 'lucide-react';
 import {useStorefrontTranslations} from '~/lib/translations';
 
@@ -6,17 +6,20 @@ interface OrderNotesProps {
   initialNote?: string;
   onSaveNote: (note: string) => void;
   isSaving?: boolean;
+  hasError?: boolean;
 }
 
 export function OrderNotes({
   initialNote = '',
   onSaveNote,
   isSaving = false,
+  hasError = false,
 }: OrderNotesProps) {
   const t = useStorefrontTranslations().cart;
   const [isOpen, setIsOpen] = useState(Boolean(initialNote));
   const [note, setNote] = useState(initialNote);
   const [isSaved, setIsSaved] = useState(false);
+  const savePending = useRef(false);
 
   useEffect(() => {
     setNote(initialNote);
@@ -24,11 +27,20 @@ export function OrderNotes({
 
   const handleBlur = () => {
     if (note !== initialNote) {
+      savePending.current = true;
       onSaveNote(note);
-      setIsSaved(true);
-      setTimeout(() => setIsSaved(false), 2000);
     }
   };
+
+  // Confirm only after the server answered, and only if it accepted the note.
+  useEffect(() => {
+    if (isSaving || !savePending.current) return;
+    savePending.current = false;
+    if (hasError) return;
+    setIsSaved(true);
+    const timer = setTimeout(() => setIsSaved(false), 2000);
+    return () => clearTimeout(timer);
+  }, [isSaving]);
 
   return (
     <div className="pt-2 pb-1">

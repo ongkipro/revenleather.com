@@ -114,6 +114,7 @@ export interface StorefrontTranslations {
     notesToggle: string;
     notesHint: string;
     notesSaved: string;
+    updateError: string;
     saving: string;
     milestoneAddForShipping: string;
     milestoneShipping: string;
@@ -339,6 +340,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       notesToggle: 'Order notes & gift message',
       notesHint: 'Saved automatically when you leave the field',
       notesSaved: 'Saved',
+      updateError: 'We could not update your bag. Please check it and try again.',
       saving: 'Saving…',
       milestoneAddForShipping: 'Add {amount} for free shipping',
       milestoneShipping: 'Free shipping',
@@ -575,6 +577,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       notesToggle: 'Catatan pesanan & pesan hadiah',
       notesHint: 'Tersimpan otomatis setelah selesai mengetik',
       notesSaved: 'Tersimpan',
+      updateError: 'Keranjang belum bisa diperbarui. Periksa isinya, lalu coba lagi.',
       saving: 'Menyimpan…',
       milestoneAddForShipping: 'Tambah {amount} lagi untuk gratis ongkir',
       milestoneShipping: 'Gratis ongkir',
@@ -811,6 +814,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       notesToggle: 'ملاحظات الطلب ورسالة الهدية',
       notesHint: 'تُحفظ تلقائياً عند مغادرة الحقل',
       notesSaved: 'تم الحفظ',
+      updateError: 'تعذّر تحديث حقيبة التسوق. يرجى مراجعتها ثم المحاولة مرة أخرى.',
       saving: 'جارٍ الحفظ…',
       milestoneAddForShipping: 'أضف {amount} للشحن المجاني',
       milestoneShipping: 'شحن مجاني',

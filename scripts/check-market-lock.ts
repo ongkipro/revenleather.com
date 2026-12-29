@@ -34,6 +34,12 @@ assert.equal(locale('https://revenleather.com/', 'SA', GOOGLEBOT), 'US/EN', 'cra
 assert.equal(locale('https://revenleather.com/ar', undefined, GOOGLEBOT), 'AE/AR');
 assert.equal(locale('http://localhost:3000/?country=ID'), 'ID/ID', 'dev hosts accept ?country');
 
+// React Router asks for the Arabic home data at /ar.data; it must stay Arabic.
+assert.equal(locale('https://revenleather.com/ar.data', 'SA'), 'SA/AR');
+assert.equal(locale('https://revenleather.com/ar.data', 'JP'), 'AE/AR');
+assert.equal(locale('https://revenleather.com/ar/_.data', 'SA'), 'SA/AR');
+assert.equal(locale('https://revenleather.com/articles', 'SA'), 'SA/EN', 'only the /ar segment is Arabic');
+
 // Redirect: humans land on their market domain; crawlers and non-HTML never redirect.
 assert.equal(redirect('https://revenleather.com/products/a?x=1', 'ID'), 'https://revenleather.id/products/a?x=1');
 assert.equal(redirect('https://revenleather.com/ar/products/a', 'ID'), 'https://revenleather.id/products/a');

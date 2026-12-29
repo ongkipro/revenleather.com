@@ -5,8 +5,9 @@
  * 2. Enforces 12px minimum text floor, Inter sans UI labels, and clean transitions.
  * 3. Deduplicates multiple contact links (wa.me, whatsapp:, tel:, mailto:, m.me, t.me)
  *    so each page carries at most one standalone contact CTA (preserving inner markup).
+ * 4. Runs in-app links through `localize`, so Arabic pages keep visitors inside /ar.
  */
-export function normalizeCmsHtml(rawHtml: string): string {
+export function normalizeCmsHtml(rawHtml: string, localize: (path: string) => string = (path) => path): string {
   if (!rawHtml) return '';
 
   let html = rawHtml.replace(/class=(["'])([^"']*)\1/gi, (_m, quote, cls: string) => {
@@ -18,6 +19,11 @@ export function normalizeCmsHtml(rawHtml: string): string {
       .replace(/\btext-\[#C29B4A\]/gi, 'text-[#C29B4A] cms-gold-text');
     return `class=${quote}${next}${quote}`;
   });
+
+  html = html.replace(
+    /(<a\b[^>]*?\shref=)(["'])(\/[^"']*)\2/gi,
+    (_m, before: string, quote: string, path: string) => `${before}${quote}${localize(path)}${quote}`,
+  );
 
   const contactAnchorRegex =
     /<a\b([^>]*href=["'](?:https?:\/\/(?:api\.whatsapp\.com|wa\.me)\/|whatsapp:|tel:|mailto:|https?:\/\/(?:www\.)?m\.me\/|https?:\/\/t\.me\/)[^"']*["'][^>]*)>([\s\S]*?)<\/a>/gi;

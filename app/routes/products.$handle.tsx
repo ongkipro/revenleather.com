@@ -24,6 +24,8 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {getShippingRule} from '~/lib/shipping';
 import {getAttributionAttributes, withCheckoutClickId} from '~/lib/analytics';
+import {acceptReplacementCart, hasCartError} from '~/lib/cart-result';
+import {CartError} from '~/components/cart/CartError';
 import {giftPackingNote} from '~/lib/packing';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl, getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
@@ -316,7 +318,9 @@ export async function action({request, context}: ActionFunctionArgs) {
     attributes.push({key: '_grafir_nama', value: engraving}, {key: '_grafir', value: 'Gratis'});
   }
 
-  const result = await cart.addLines([{merchandiseId, quantity, attributes}]);
+  const result = acceptReplacementCart(
+    await cart.addLines([{merchandiseId, quantity, attributes}]),
+  );
 
   if (!result?.cart?.id) {
     console.error('cart.addLines failed or returned null cart:', JSON.stringify(result));
@@ -454,6 +458,7 @@ export default function ProductDetailRoute() {
     success?: boolean;
     cart?: any;
     redirectTo?: string;
+    userErrors?: unknown[];
   }>();
 
   const relatedCollection = resolveProductCollection(product as any);
@@ -502,6 +507,7 @@ export default function ProductDetailRoute() {
   const [engravingError, setEngravingError] = useState<string | null>(null);
 
   const [showAddedFeedback, setShowAddedFeedback] = useState(false);
+  const [addFailed, setAddFailed] = useState(false);
 
   // Gallery Expand state
   const [isGalleryExpanded, setIsGalleryExpanded] = useState(false);
@@ -521,6 +527,7 @@ export default function ProductDetailRoute() {
     setEngravedName('');
     setEngravingError(null);
     setShowAddedFeedback(false);
+    setAddFailed(false);
     setShowStickyBar(false);
     window.scrollTo(0, 0);
   }, [product.id]);
@@ -576,6 +583,7 @@ export default function ProductDetailRoute() {
 
   // Redirect to checkout when Buy Now completes, or open Cart Drawer on Add to Cart
   useEffect(() => {
+    setAddFailed(hasCartError(fetcher.data));
     if (fetcher.data?.redirectTo) {
       window.location.href = fetcher.data.redirectTo;
     } else if (fetcher.data?.success && fetcher.data?.cart) {
@@ -879,6 +887,8 @@ export default function ProductDetailRoute() {
                 </span>
                 <ArrowRight className="w-4 h-4 rtl:-scale-x-100" />
               </Button>
+
+              <CartError show={addFailed && fetcher.state === 'idle'} />
 
               {showAddedFeedback && (
                 <div className="py-2.5 px-0 flex items-center justify-between text-xs font-sans text-text-primary">
