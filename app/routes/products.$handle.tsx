@@ -33,7 +33,7 @@ import {formatCheckoutUrl} from '~/lib/checkout-url';
 import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
-import {getOptimizedShopifyImage, getShopifySrcSet, leadWithVariantPhoto} from '~/lib/images';
+import {getOptimizedShopifyImage, getShopifySrcSet, lacksOwnPhoto, leadWithVariantPhoto} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
 import {useUi} from '~/lib/ui-strings';
 import type {LanguageCode} from '~/lib/i18n';
@@ -739,6 +739,11 @@ export default function ProductDetailRoute() {
               onSelectImage={setActiveImageIndex}
               isExpanded={isGalleryExpanded}
               onToggleExpand={setIsGalleryExpanded}
+              colorNotPictured={
+                lacksOwnPhoto(selectedVariant, product.featuredImage?.id)
+                  ? selectedVariant.title
+                  : undefined
+              }
             />
           </div>
 

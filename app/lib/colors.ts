@@ -90,7 +90,41 @@ const SPECIFIC_SHADE_OVERRIDES: Array<{match: string; hex: string}> = [
   {match: 'cokelat muda', hex: '#8B5A2B'},
   {match: 'coklat muda', hex: '#8B5A2B'},
   {match: 'بني فاتح', hex: '#8B5A2B'},
+  {match: 'dark tan', hex: '#7A3E22'},
+  {match: 'tan tua', hex: '#7A3E22'},
+  {match: 'تان داكن', hex: '#7A3E22'},
+  {match: 'grey', hex: '#6B6864'},
+  {match: 'gray', hex: '#6B6864'},
+  {match: 'abu-abu', hex: '#6B6864'},
+  {match: 'رمادي', hex: '#6B6864'},
+  // "Woxy Walnut" before "Woxy", and both before plain walnut.
+  {match: 'woxy walnut', hex: '#5A3423'},
+  {match: 'walnut woxy', hex: '#5A3423'},
+  {match: 'جوزي ووكسي', hex: '#5A3423'},
   {match: 'woxy', hex: '#4A2810'},
+  {match: 'ووكسي', hex: '#4A2810'},
+  {match: 'walnut', hex: '#6B4433'},
+  {match: 'جوزي', hex: '#6B4433'},
+];
+
+/** Grain drawn over the tone, so "Brown Woven" and "Brown" are not the same chip. */
+const GRAINS: Array<{tokens: string[]; backgroundImage: string; backgroundSize?: string}> = [
+  {
+    tokens: ['woven', 'anyam', 'منسوج'],
+    backgroundImage:
+      'repeating-linear-gradient(45deg, rgb(255 255 255 / 0.28) 0 1.5px, transparent 1.5px 5px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.4) 0 1.5px, transparent 1.5px 5px)',
+  },
+  {
+    tokens: ['croco', 'buaya', 'التمساح'],
+    backgroundImage:
+      'linear-gradient(rgb(255 255 255 / 0.3) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.3) 1px, transparent 1px)',
+    backgroundSize: '5px 4px',
+  },
+  {
+    tokens: ['crazy horse', 'كريزي هورس'],
+    backgroundImage:
+      'linear-gradient(115deg, transparent 20%, rgb(255 255 255 / 0.3) 38%, transparent 52%, rgb(0 0 0 / 0.25) 74%, transparent 90%)',
+  },
 ];
 
 /**
@@ -129,6 +163,20 @@ export function resolveLeatherColorHex(raw?: string | null): string {
   }
 
   return findCanonicalColor(normalized)?.hex ?? '#78716C';
+}
+
+/** Inline style of a colour chip: tone, plus the grain when the name carries one. */
+export function leatherSwatchStyle(title?: string | null): {
+  backgroundColor: string;
+  backgroundImage?: string;
+  backgroundSize?: string;
+} {
+  const name = (title || '').toLowerCase();
+  const grain = GRAINS.find(({tokens}) => tokens.some((token) => hasColorToken(name, token)));
+  return {
+    backgroundColor: resolveLeatherColorHex(title),
+    ...(grain && {backgroundImage: grain.backgroundImage, backgroundSize: grain.backgroundSize}),
+  };
 }
 
 export function matchesCanonicalColor(variantValue: string, filterKey: string): boolean {

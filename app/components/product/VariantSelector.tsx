@@ -2,7 +2,7 @@ import React from 'react';
 import {Check} from 'lucide-react';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import {useUi} from '~/lib/ui-strings';
-import {resolveLeatherColorHex} from '~/lib/colors';
+import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 
 type VariantNode = NonNullable<ProductCardFragment['variants']>['nodes'][number];
 
@@ -45,7 +45,6 @@ export function VariantSelector({
             {variants.map((v) => {
               const isSelected = v.id === selectedVariant.id;
               const isAvailable = v.availableForSale;
-              const swatchHex = resolveLeatherColorHex(v.title);
 
               return (
                 <button
@@ -60,14 +59,14 @@ export function VariantSelector({
                       : 'bg-canvas border border-border-strong text-text-secondary font-medium hover:border-[#1A1614] hover:text-text-primary'
                   } disabled:opacity-40 disabled:cursor-not-allowed`}
                 >
-                  <span
-                    className="w-4 h-4 rounded-none shrink-0 ring-1 ring-inset ring-black/20 flex items-center justify-center"
-                    style={{backgroundColor: swatchHex}}
+                  <LeatherSwatch
+                    title={v.title}
+                    className="w-5 h-5 p-[5px] ring-1 ring-inset ring-black/20"
                   >
                     {isSelected && (
                       <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                     )}
-                  </span>
+                  </LeatherSwatch>
 
                   <span>{v.title}</span>
 

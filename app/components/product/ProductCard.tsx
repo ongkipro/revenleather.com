@@ -4,8 +4,9 @@ import {Plus} from 'lucide-react';
 import {Price} from '~/components/ui/Price';
 import {Badge} from '~/components/ui/Badge';
 import {Button} from '~/components/ui/Button';
-import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
-import {resolveLeatherColorHex, variantHasColor} from '~/lib/colors';
+import {ColorNotPictured, LeatherSwatch} from '~/components/product/LeatherSwatch';
+import {getOptimizedShopifyImage, getShopifySrcSet, lacksOwnPhoto} from '~/lib/images';
+import {variantHasColor} from '~/lib/colors';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
@@ -133,6 +134,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
+        {hasMultipleColors && lacksOwnPhoto(activeVariant, product.featuredImage?.id) && (
+          <ColorNotPictured title={activeVariant.title} compact />
+        )}
+
         {/* Quick Add Trigger on Hover / Focus */}
         {onQuickAdd && isAvailable && (
           <div className="absolute bottom-3 end-3 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 z-10">
@@ -179,7 +184,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="flex items-center justify-center gap-1 pt-0.5 w-full">
             <div className="flex items-center justify-center gap-0.5">
               {variants.slice(0, 5).map((v, idx) => {
-                const colorHex = resolveLeatherColorHex(v.title);
                 const isSelected = idx === selectedVariantIndex;
 
                 return (
@@ -197,13 +201,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     aria-label={fill(ui.selectColor, {color: v.title})}
                     className="w-7 h-7 flex items-center justify-center cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac group/swatch"
                   >
-                    <span
-                      className={`w-3.5 h-3.5 rounded-none transition-transform duration-150 block ${
+                    <LeatherSwatch
+                      title={v.title}
+                      className={`w-3.5 h-3.5 transition-transform duration-150 ${
                         isSelected
                           ? 'ring-2 ring-offset-1 ring-text-primary scale-105'
                           : 'ring-1 ring-inset ring-black/20 group-hover/swatch:scale-110 opacity-85 group-hover/swatch:opacity-100'
                       }`}
-                      style={{backgroundColor: colorHex}}
                     />
                   </button>
                 );

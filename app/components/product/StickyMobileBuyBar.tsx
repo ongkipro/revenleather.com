@@ -3,7 +3,7 @@ import {Button} from '~/components/ui/Button';
 import {formatMoney} from '~/lib/currency';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
-import {resolveLeatherColorHex} from '~/lib/colors';
+import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 import type {LanguageCode} from '~/lib/i18n';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
@@ -42,7 +42,6 @@ export function StickyMobileBuyBar({
   const hasRealVariant =
     Boolean(selectedVariant.title) &&
     !selectedVariant.title.toLowerCase().includes('default');
-  const swatchHex = resolveLeatherColorHex(selectedVariant.title);
   const photo = selectedVariant.image || product.featuredImage;
 
   return (
@@ -76,10 +75,9 @@ export function StickyMobileBuyBar({
                   <span aria-hidden="true" className="text-border-strong shrink-0">
                     •
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="w-2.5 h-2.5 shrink-0 ring-1 ring-inset ring-black/15"
-                    style={{backgroundColor: swatchHex}}
+                  <LeatherSwatch
+                    title={selectedVariant.title}
+                    className="w-3 h-3 ring-1 ring-inset ring-black/20"
                   />
                   <span className="truncate">{selectedVariant.title}</span>
                 </span>

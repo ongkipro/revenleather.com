@@ -3,6 +3,7 @@ import {ZoomIn, ChevronLeft, ChevronRight, ChevronUp, X} from 'lucide-react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {Dialog, DialogPortal, DialogOverlay, DialogClose, useReturnFocus} from '~/components/ui/Dialog';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
+import {ColorNotPictured} from '~/components/product/LeatherSwatch';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 
@@ -21,6 +22,8 @@ export interface ProductGalleryProps {
   onSelectImage?: (index: number) => void;
   isExpanded?: boolean;
   onToggleExpand?: (expanded: boolean) => void;
+  /** Name of the chosen colour when these photos show other colours only. */
+  colorNotPictured?: string;
 }
 
 export function ProductGallery({
@@ -30,6 +33,7 @@ export function ProductGallery({
   onSelectImage,
   isExpanded: controlledExpanded,
   onToggleExpand,
+  colorNotPictured,
 }: ProductGalleryProps) {
   const ui = useUi();
   const [isZoomOpen, setIsZoomOpen] = useState(false);
@@ -180,6 +184,8 @@ export function ProductGallery({
             className="w-full h-full object-cover object-center pointer-events-none select-none"
           />
 
+          {colorNotPictured && <ColorNotPictured title={colorNotPictured} />}
+
           {/* Discreet Corner Zoom Button */}
           <button
             type="button"
@@ -325,6 +331,8 @@ export function ProductGallery({
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300 ease-out"
                 />
 
+                {idx === 0 && colorNotPictured && <ColorNotPictured title={colorNotPictured} />}
+
                 {!isFourthWithOverlay && (
                   <div className="absolute top-3 right-3 rtl:right-auto rtl:left-3 p-2 rounded-none bg-canvas text-text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-border-subtle pointer-events-none">
                     <ZoomIn className="w-3.5 h-3.5 text-accent-cognac" />
@@ -425,7 +433,11 @@ export function ProductGallery({
               </div>
 
               <div className="mt-3 text-center text-xs font-sans text-neutral-300 flex items-center gap-2">
-                <span>{ui.textureCaption}</span>
+                <span>
+                  {colorNotPictured
+                    ? `${colorNotPictured.split(' / ')[0]}: ${ui.colorNotPictured}`
+                    : ui.textureCaption}
+                </span>
                 <span className="text-white/30">•</span>
                 <span className="font-mono tabular-nums text-[#E5BA82]">
                   {zoomIndex + 1} / {displayImages.length}

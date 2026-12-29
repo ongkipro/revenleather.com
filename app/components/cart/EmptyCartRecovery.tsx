@@ -2,6 +2,7 @@ import React from 'react';
 import {Plus, ArrowRight} from 'lucide-react';
 import {Link} from '~/components/ui/LocaleLink';
 import {Button} from '~/components/ui/Button';
+import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 import {formatMoney} from '~/lib/currency';
 import {variantLabel} from '~/lib/colors';
 import {getOptimizedShopifyImage} from '~/lib/images';
@@ -110,7 +111,16 @@ export function EmptyCartRecovery({
                   </Link>
                   <span className="text-xs font-semibold font-sans tabular-nums text-text-secondary block mt-0.5">
                     {formatMoney(item.price, currencyCode)}
-                    {item.color && <span className="font-normal text-text-muted"> • {item.color}</span>}
+                    {item.color && (
+                      <span className="font-normal text-text-muted">
+                        {' • '}
+                        <LeatherSwatch
+                          title={item.color}
+                          className="inline-block! align-[-1px] me-1 w-3 h-3 ring-1 ring-inset ring-black/20"
+                        />
+                        {item.color}
+                      </span>
+                    )}
                   </span>
                 </div>
 

@@ -5,10 +5,10 @@ import {acceptReplacementCart, cartClientAction, hasCartError, lastCartChange} f
 import {translateSearchQuery} from '../app/lib/search-terms.ts';
 import {normalizeCmsHtml} from '../app/lib/cms-html.ts';
 import {formatCheckoutUrl} from '../app/lib/checkout-url.ts';
-import {matchesCanonicalColor, variantHasColor, variantLabel} from '../app/lib/colors.ts';
+import {leatherSwatchStyle, matchesCanonicalColor, resolveLeatherColorHex, variantHasColor, variantLabel} from '../app/lib/colors.ts';
 import {throwMissing} from '../app/lib/storefront-errors.ts';
 import {clearAdCookies, marketingAllowed} from '../app/lib/analytics.ts';
-import {leadWithVariantPhoto} from '../app/lib/images.ts';
+import {lacksOwnPhoto, leadWithVariantPhoto} from '../app/lib/images.ts';
 
 // Cart: response shapes recorded from cartLinesAdd with an expired cart ID.
 const gone = {message: 'The specified cart does not exist.', field: ['cartId']};
@@ -147,5 +147,35 @@ assert.equal(matchesCanonicalColor('Tan Natural', 'Tan'), true);
 const photos = [{id: 'a'}, {id: 'b'}, {id: 'c'}];
 const order = (id?: string | null) => leadWithVariantPhoto(photos, id).map((p) => p.id).join('');
 assert.deepEqual([order('c'), order('a'), order('gone'), order(null)], ['cab', 'abc', 'abc', 'abc']);
+
+// A variant without its own photo is marked until it gets one; every other variant never is.
+const woven = {id: 'gid://shopify/ProductVariant/47810894823478', image: {id: 'first'}};
+assert.equal(lacksOwnPhoto(woven, 'first'), true);
+assert.equal(lacksOwnPhoto({...woven, image: null}, 'first'), true);
+assert.equal(lacksOwnPhoto({...woven, image: {id: 'own'}}, 'first'), false);
+assert.equal(lacksOwnPhoto({id: 'gid://shopify/ProductVariant/1', image: {id: 'first'}}, 'first'), false);
+assert.equal(lacksOwnPhoto(null, 'first'), false);
+
+// Colour chips: siblings differ, and a colour looks the same in all three languages.
+const chip = (title: string) => JSON.stringify(leatherSwatchStyle(title));
+for (const names of [
+  ['Brown', 'Cokelat', 'بني'],
+  ['Brown Woven', 'Cokelat Anyam', 'بني منسوج'],
+  ['Black Croco', 'Hitam Motif Buaya', 'أسود بنقشة التمساح'],
+  ['Tan', 'Tan', 'تان'],
+  ['Dark Tan / 13 Inch', 'Tan Tua / 13 Inci', 'تان داكن / 13 بوصة'],
+  ['Tan Crazy Horse', 'Tan Crazy Horse', 'تان كريزي هورس'],
+  ['Walnut Brown', 'Cokelat Walnut', 'بني جوزي'],
+  ['Woxy Walnut', 'Walnut Woxy', 'جوزي ووكسي'],
+  ['Woxy Brown', 'Cokelat Woxy', 'بني ووكسي'],
+  ['Dark Brown', 'Cokelat Tua', 'بني داكن'],
+  ['Light Brown', 'Cokelat Muda', 'بني فاتح'],
+  ['Grey', 'Abu-abu', 'رمادي'],
+]) {
+  assert.equal(new Set(names.map(chip)).size, 1, names[0]);
+}
+const tones = ['Brown', 'Brown Woven', 'Tan', 'Dark Tan', 'Tan Crazy Horse', 'Walnut Brown', 'Woxy Walnut', 'Woxy Brown', 'Dark Brown', 'Grey', 'Black', 'Black Croco'];
+assert.equal(new Set(tones.map(chip)).size, tones.length);
+assert.notEqual(resolveLeatherColorHex('Grey'), resolveLeatherColorHex('no such colour'));
 
 console.log('storefront rules: all checks passed');

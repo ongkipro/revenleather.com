@@ -16,6 +16,7 @@ import {CheckoutButton} from './CheckoutButton';
 import {EmptyCartRecovery} from './EmptyCartRecovery';
 import {CartError} from './CartError';
 import {useCartActions} from '~/lib/use-cart';
+import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 import {formatMoney} from '~/lib/currency';
 import {variantLabel} from '~/lib/colors';
 import {getOptimizedShopifyImage} from '~/lib/images';
@@ -210,7 +211,16 @@ export function CartDrawer({
                             </Link>
                             <span className="text-xs font-sans tabular-nums font-semibold text-accent-cognac">
                               {formatMoney(itemPrice, itemCurrency)}
-                              {color && <span className="font-normal text-text-muted"> • {color}</span>}
+                              {color && (
+                                <span className="font-normal text-text-muted">
+                                  {' • '}
+                                  <LeatherSwatch
+                                    title={color}
+                                    className="inline-block! align-[-1px] me-1 w-3 h-3 ring-1 ring-inset ring-black/20"
+                                  />
+                                  {color}
+                                </span>
+                              )}
                             </span>
                           </div>
                           <Button

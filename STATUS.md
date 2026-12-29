@@ -6,7 +6,7 @@
 **Shopify Core Store**: `euzdfv-ur.myshopify.com` (`gid://shopify/HydrogenStorefront/1000180487`)  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
 **Last Updated**: 2026-12-30  
-**Next verified action**: TASK-65 — check the live store on a real iPhone, have the Arabic copy read, and confirm the 22 open variant photos.  
+**Next verified action**: TASK-65 — check the live store on a real iPhone, and have the Arabic copy read by a native speaker.  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---

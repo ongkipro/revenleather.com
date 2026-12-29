@@ -1,6 +1,7 @@
 import React from 'react';
 import {Minus, Plus, Trash2} from 'lucide-react';
 import {Link} from '~/components/ui/LocaleLink';
+import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 import {formatMoney} from '~/lib/currency';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
@@ -90,8 +91,14 @@ export function CartLineItem({
           </div>
 
           {merchandise.title && merchandise.title !== 'Default Title' && (
-            <span className="block text-xs font-sans text-text-muted mt-0.5">
-              {t.variant}: {merchandise.title}
+            <span className="flex items-center gap-1.5 text-xs font-sans text-text-muted mt-0.5">
+              <LeatherSwatch
+                title={merchandise.title}
+                className="w-3 h-3 ring-1 ring-inset ring-black/20"
+              />
+              <span>
+                {t.variant}: {merchandise.title}
+              </span>
             </span>
           )}
 

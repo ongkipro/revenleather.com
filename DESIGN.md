@@ -22,7 +22,7 @@ Sections on `/` (6 sections, each with one job):
 ### Composition contract
 - C1: Hero (`HeroBanner`) fills the exact initial viewport (`calc(100svh - 2.25rem)` beneath the borderless `36px` `AnnouncementBar`) with a borderless transparent top `Header` transitioning to Warm Alabaster `#F8F5F0` (soft ambient shadow only when scrolled) on scroll or MegaMenu open; inter-section transitions use `bg-canvas` / `bg-surface-warm` / dark espresso surface shifts rather than `<hr>` or `w-12 h-px` underlines.
 - C2: Global overlays (`MegaMenu`, `MobileDrawer`, `SearchModal`, `CartDrawer`, `FilterDrawer`) use one opaque Warm Alabaster `#F8F5F0` surface across every route (`/` and subpages) with logical RTL alignment on `/ar`.
-- C3: Product cards and PDP gallery tiles preserve `1:1` square framing matching Shopify studio assets, with trilingual (`EN`/`ID`/`AR`) leather swatch resolution and `?variant=` URL handoff.
+- C3: Product cards and PDP gallery tiles preserve `1:1` square framing matching Shopify studio assets, with trilingual (`EN`/`ID`/`AR`) leather swatch resolution and `?variant=` URL handoff. A chosen colour without a photo of its own never passes off another colour's photo as its own: the photo carries a square leather chip with the colour name and a short note (`ColorNotPictured`; name only on cards). Chips (`LeatherSwatch`) show the tone plus a CSS grain for woven, croco and crazy horse, and repeat next to the colour name in the cart.
 - C4: PDP buy box keeps complimentary CNC laser engraving (`reven.free_engraving` on 33 approved models) validated inline before submit, and `StickyMobileBuyBar` appears only after `#main-buy-box` scrolls above the viewport.
 
 ## Tokens
