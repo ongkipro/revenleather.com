@@ -5,8 +5,8 @@
 **Production URL**: [https://revenleather.com](https://revenleather.com) • [https://revenleather.id](https://revenleather.id) • [https://revenleather.com/ar](https://revenleather.com/ar)  
 **Shopify Core Store**: `euzdfv-ur.myshopify.com` (`gid://shopify/HydrogenStorefront/1000180487`)  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
-**Last Updated**: 2026-12-29  
-**Next verified action**: TASK-64 — check the PR preview on a phone (Safari/iOS) and have the Arabic copy read; then ask the owner before merging.  
+**Last Updated**: 2026-12-30  
+**Next verified action**: TASK-65 — check the live store on a real iPhone, have the Arabic copy read, and confirm the 22 open variant photos.  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
 
 ---
@@ -75,3 +75,4 @@
 | `3024d32` & `cfd137a` | **Native Shopify Analytics & Meta App Sync**: Wire `getShopAnalytics` and `<Analytics.Provider>` + `<Analytics.ProductView>` / `<Analytics.CollectionView>` / `<Analytics.CartView>` / `<Analytics.SearchView>` to sync directly with Shopify Customer Events and the official Facebook & Instagram by Meta App (Web Pixels + Server-side CAPI), plus first-party `_fbp`/`_fbc` cart attribute forwarding. | `42035749908` (🟢 SUCCESS) |
 | `431fcc6` | **Country-locked Shopify Markets & ad signals (TASK-53)**: geo market lock + `.com`/`.id` redirect, hardcoded ID price table removed, consent-gated Meta/Google storefront events, click-ID cart attributes, Hydrogen 2026.4.8. Admin same day: market handles renamed, US market split (+25%), ID price list re-attached and synced to reven.id, shipping Rp 20.000 / USD 1.99 with free thresholds, 3 products added. | `42673118521` (🟢 SUCCESS) |
 | `b76fb4f`, `119f85e` | **CSP fix for ad signals**: Meta pixel sends were all blocked by CSP (OpenBridge gateway `connect-src` *.on.aws / *.cloud.run; those hosts were removed again in TASK-63, `/tr` iframe `frame-src` www.facebook.com) and Google ccm / Merchant Center beacons too; allowed them, and stripped the cart token from AddToCart `event_id`. | 🟢 SUCCESS |
+| PR #5 | **Storefront review fixes and variant photos (TASK-64, TASK-65)**: cart changes sent one at a time, notices instead of the error screen, Global Privacy Control and opt-out honoured everywhere, one Meta PageView per page, 503 during Shopify outages, relevance search, 156 variant photos, Hydrogen 2026.4.9 and React Router 7.18.8. | Runs and live evidence in PR #5 |

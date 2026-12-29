@@ -1133,7 +1133,7 @@
 - **Not taken**: Meta-enabled CAPI (would duplicate this server leg); a durable outbox (storefront signals only; Purchase is the app's).
 
 ### TASK-64: Cart, Arabic/search and US opt-out fixes from the storefront review
-- **Status**: `[ ] In progress — verified locally (2026-12-29), PR open from this branch; not merged or deployed to production`
+- **Status**: `[ ] Merged with PR #5 (2026-12-30), which deploys production; open: a real iPhone, a real US visitor, the Arabic copy read by a native speaker`
 - **Source**: owner, 2026-12-29, approved the review recommendation. All 32 findings: `~/Documents/work/notes/reven-storefront-review-2026-12-29.md`. Shopify export without orders/customers: `~/Documents/work/notes/reven-shopify-pull-2026-12-29/`.
 - **Where**: worktree `~/Projects/.worktrees/revenleather/fix-cart-ar-privacy`, branch `fix/cart-ar-search-optout`, based on `f811be5`.
 - **Code**:
@@ -1145,15 +1145,20 @@
 - **Not verified**: Safari/iOS, a real US visitor, checkout payment. New Arabic copy has not been read by a native speaker.
 - **Browser rerun**: `node ~/Documents/work/notes/reven-task64-browser-check.cjs` against `shopify hydrogen preview --port 4517` (needs an env file with the public Storefront values and any `SESSION_SECRET`; the one used was deleted).
 - **Done when**: owner approves; committed and PR opened; Oxygen preview checked on a phone; merged (merging to `main` deploys production); the original bugs no longer reproduce live.
-- **Open, separate approval**: variant photos (72 of 75 multi-variant products have no variant media; live Admin data). The remaining review findings are not started.
+- **Continued in**: TASK-65 (remaining findings, pre-merge review, variant photos). Where the two differ, TASK-65 describes the current code.
 
-### TASK-65: Remaining storefront review findings and Meta PageView accuracy
-- **Status**: `[ ] In progress — verified locally (2026-12-30), in the same PR as TASK-64; not merged`
-- **Source**: owner, 2026-12-30, asked to finish the open review findings. Finding numbers refer to the review note named in TASK-64.
-- **Meta PageView (new, measured on live with sends blocked)**: fbevents sent its own PageView without an eventID on every URL change, including a colour pick and after an opt-out, and dropped ours after the first page. `disablePushState` and `allowDuplicatePageViews` now give one PageView with an eventID per page. Browser PageView counts in Events Manager will change after deploy; this is expected.
-- **Fixed**: 3 (images up to 20), 4, 7, 8, 9, 12, 13, 17, 18, 19, 21, 22, 23, 24, 26, 28, 29, 30, 32, 35, 36; malformed cookies no longer drop CAPI events.
-- **Follow-ups to TASK-64 from an independent review (Gemini via AGY)**: revoke/grant Meta consent, clear every `_gcl_*` cookie, clear ad cookies for returning visitors with Global Privacy Control, refresh the opt-out panel after re-consent, "Saved" and error notices no longer go stale.
-- **Not done**: 5 (discount links and cart permalinks: optional, owner decision).
-- **Variant photos (31)**: proposal ready in `~/Documents/work/notes/reven-variant-photos-2026-12-30/`, matched twice independently and checked by eye: 156 variants ready, 22 to confirm, 30 without a usable photo. Nothing written to Shopify; needs separate approval.
-- **Known limit**: if the root loader itself fails on revenleather.id, the error page renders in English first and switches to Indonesian in the browser.
-- **Done when**: Oxygen preview checked on a phone; merged; Events Manager shows PageView as Browser + Server deduplicated.
+### TASK-65: Remaining review findings, pre-merge review, variant photos
+- **Status**: `[ ] Merged with PR #5 (2026-12-30), which deploys production; live evidence in the PR comments; open items below`
+- **Source**: owner, 2026-12-30: finish the open review findings, review and improve, attach the variant photos, and keep the code current with Hydrogen and Oxygen. Finding numbers refer to the review note named in TASK-64.
+- **Meta PageView**: fbevents sent its own PageView without an eventID on every URL change, including a colour pick and after an opt-out, and dropped ours after the first page. `disablePushState` and `allowDuplicatePageViews` now give one PageView with an eventID per page. Browser PageView counts in Events Manager change after the deploy; this is expected.
+- **Fixed from the review**: 3 (images up to 20), 4, 7, 8, 9, 12, 13, 17, 18, 19, 21, 22, 23, 24, 26, 28, 29, 30, 31, 32, 35, 36; malformed cookies no longer drop CAPI events.
+- **Pre-merge review (33 findings, 32 confirmed, all fixed)**:
+  - Cart: every change goes through `cartClientAction()`, which sends them one at a time. Shopify answered 200 to two changes sent together but kept only one in 2 of 28 runs (28 of 28 kept afterwards). A dropped connection or an outage shows the notice instead of the error screen. A note typed right before checkout is saved first. `useLatestCart()` and `useCartActions()` (`app/lib/use-cart.ts`) are shared by the drawer and `/cart`.
+  - Privacy: Global Privacy Control is read by our code, because Shopify's script checks it before the region is known. No ad event before `consentStatus` is `loaded`. An opt-out also reaches other open tabs and pages restored by Back, which reload. Landing click IDs wait in memory for consent.
+  - Outages: `.catch(throwOutage)` on every loader query that a page needs, 503 headers set in `server.ts`, and a failed cart read no longer takes pages down.
+  - Listing and search: an unchanged filter keeps the longer list, a price filter carries its currency, a card opens on the filtered colour, a failed search says so, dialogs return keyboard focus.
+- **Packages**: Hydrogen 2026.4.9, React Router 7.18.8, mini-oxygen 4.5.0; the Oxygen compatibility date is unchanged. Not taken on purpose: Hydrogen 2026.10 and React Router 8 (new architecture, a separate migration), CLI 5, TypeScript 7.
+- **Variant photos (31)**: 156 variants on 69 products have their own photo since 2026-12-30 (`productVariantsBulkUpdate` with `mediaId`). The state before is in `~/Documents/work/notes/reven-variant-photos-2026-12-30/before-write/`; `productVariantDetachMedia` undoes it. The gallery, cards, cart and quick-add rows lead with the variant's photo (REQ-16).
+- **Verified (2026-12-30)**: `pnpm test`, typecheck, build, route check; browser scenarios on a local preview in Chromium and in WebKit, the engine behind Safari (scripts: `~/Documents/work/notes/reven-task65-checks/`). Meta and Google sends were blocked; the US region was simulated with Shopify's real consent script.
+- **Known limits**: the first cart change made offline, before the `/cart` code has loaded, still shows the error screen. A product opened within an hour before its photo was attached can show the old photo until the Storefront cache expires.
+- **Open**: a real iPhone, a real US visitor and a real payment; Events Manager shows PageView as Browser + Server deduplicated; owner confirms 22 variant photos (`perlu-dicek.json`); 30 variants have no usable photo (`tanpa-foto.txt`); 5 (discount links and cart permalinks: optional, owner decision).
