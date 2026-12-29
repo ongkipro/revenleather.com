@@ -1153,5 +1153,7 @@
 - **Meta PageView (new, measured on live with sends blocked)**: fbevents sent its own PageView without an eventID on every URL change, including a colour pick and after an opt-out, and dropped ours after the first page. `disablePushState` and `allowDuplicatePageViews` now give one PageView with an eventID per page. Browser PageView counts in Events Manager will change after deploy; this is expected.
 - **Fixed**: 3 (images up to 20), 4, 7, 8, 9, 12, 13, 17, 18, 19, 21, 22, 23, 24, 26, 28, 29, 30, 32, 35, 36; malformed cookies no longer drop CAPI events.
 - **Follow-ups to TASK-64 from an independent review (Gemini via AGY)**: revoke/grant Meta consent, clear every `_gcl_*` cookie, clear ad cookies for returning visitors with Global Privacy Control, refresh the opt-out panel after re-consent, "Saved" and error notices no longer go stale.
-- **Not done**: 5 (discount links and cart permalinks: optional, owner decision), 31 (variant photos: live Admin data, separate approval).
+- **Not done**: 5 (discount links and cart permalinks: optional, owner decision).
+- **Variant photos (31)**: proposal ready in `~/Documents/work/notes/reven-variant-photos-2026-12-30/`, matched twice independently and checked by eye: 156 variants ready, 22 to confirm, 30 without a usable photo. Nothing written to Shopify; needs separate approval.
+- **Known limit**: if the root loader itself fails on revenleather.id, the error page renders in English first and switches to Indonesian in the browser.
 - **Done when**: Oxygen preview checked on a phone; merged; Events Manager shows PageView as Browser + Server deduplicated.

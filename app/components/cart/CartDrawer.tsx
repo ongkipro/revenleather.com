@@ -114,10 +114,12 @@ export function CartDrawer({
   React.useEffect(() => {
     if (!isOpen) setDismissed(fetcher.data);
   }, [isOpen]);
-  // So does a later successful change made elsewhere, such as an add on a product page.
+  // So does a successful add elsewhere, which announces itself with `open-cart`.
   React.useEffect(() => {
-    if (propCart?.updatedAt !== fetcher.data?.cart?.updatedAt) setDismissed(fetcher.data);
-  }, [propCart?.updatedAt]);
+    const dismiss = () => setDismissed(fetcher.data);
+    window.addEventListener('open-cart', dismiss);
+    return () => window.removeEventListener('open-cart', dismiss);
+  }, [fetcher.data]);
   const cartAction = isRTL ? '/ar/cart' : '/cart';
 
   const handleUpdateQuantity = (lineId: string, quantity: number) => {
