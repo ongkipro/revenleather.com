@@ -43,16 +43,17 @@ export function StickyMobileBuyBar({
     Boolean(selectedVariant.title) &&
     !selectedVariant.title.toLowerCase().includes('default');
   const swatchHex = resolveLeatherColorHex(selectedVariant.title);
+  const photo = selectedVariant.image || product.featuredImage;
 
   return (
     <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-canvas px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] shadow-[0_-6px_24px_rgba(26,22,20,0.08)] select-none">
       <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          {product.featuredImage && (
+          {photo && (
             <div className="hidden sm:block w-10 h-10 rounded-none overflow-hidden border border-border-strong bg-surface shrink-0">
               <img
-                src={getOptimizedShopifyImage(product.featuredImage.url, 120)}
-                alt={product.featuredImage.altText || displayTitle}
+                src={getOptimizedShopifyImage(photo.url, 120)}
+                alt={photo.altText || displayTitle}
                 width={40}
                 height={40}
                 loading="lazy"

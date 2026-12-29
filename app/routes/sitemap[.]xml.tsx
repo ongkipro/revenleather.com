@@ -103,10 +103,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
   } catch (e) {
     console.error('Error fetching dynamic sitemap entries:', e);
     // A partial sitemap would be cached for an hour and drop every product; crawlers retry a 503.
-    return new Response('Sitemap temporarily unavailable', {
-      status: 503,
-      headers: {'Retry-After': '300', 'Cache-Control': 'no-store'},
-    });
+    return new Response('Sitemap temporarily unavailable', {status: 503});
   }
 
   const allEntries = [

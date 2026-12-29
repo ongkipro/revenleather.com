@@ -13,6 +13,7 @@ import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import heroPosterUrl from '~/assets/videos/reven-hero-bg-poster.webp?url';
 import heroPosterMobileUrl from '~/assets/videos/reven-hero-bg-poster-mobile.webp?url';
+import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 
 export function links() {
   return [
@@ -99,10 +100,11 @@ export async function loader({context}: LoaderFunctionArgs) {
       language: storefront.i18n.language,
     },
     cache: storefront.CacheLong(),
-  });
+  }).catch(throwOutage);
+  if (!data?.products) throwMissing(data, 'Products not found');
 
   return {
-    products: (data?.products?.nodes || []) as ProductCardFragment[],
+    products: data.products.nodes as ProductCardFragment[],
     locale: storefront.i18n,
   };
 }

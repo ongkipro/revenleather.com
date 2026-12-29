@@ -10,6 +10,25 @@ export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogPortal = DialogPrimitive.Portal;
 export const DialogClose = DialogPrimitive.Close;
 
+/**
+ * Returns focus to whatever opened the dialog. Radix only does that for its own Trigger, which
+ * the cart, search, menu and photo zoom do not have. Safari does not focus a tapped button;
+ * then there is nothing to return to and Radix decides.
+ */
+export function useReturnFocus() {
+  const opener = React.useRef<HTMLElement | null>(null);
+  return {
+    onOpenAutoFocus: () => {
+      opener.current = document.activeElement as HTMLElement | null;
+    },
+    onCloseAutoFocus: (event: Event) => {
+      if (!opener.current || opener.current === document.body) return;
+      event.preventDefault();
+      opener.current.focus({preventScroll: true});
+    },
+  };
+}
+
 export const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>

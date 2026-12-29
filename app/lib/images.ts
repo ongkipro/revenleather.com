@@ -30,3 +30,12 @@ export function getShopifySrcSet(
     .map((w) => `${getOptimizedShopifyImage(url, w)} ${w}w`)
     .join(', ');
 }
+
+/** Product photos with the chosen variant's own photo first, the rest in their Admin order (REQ-16). */
+export function leadWithVariantPhoto<T extends {id?: string | null}>(
+  photos: T[],
+  variantPhotoId?: string | null,
+): T[] {
+  const lead = variantPhotoId ? photos.find((photo) => photo?.id === variantPhotoId) : undefined;
+  return lead ? [lead, ...photos.filter((photo) => photo !== lead)] : photos;
+}

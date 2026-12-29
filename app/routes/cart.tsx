@@ -1,6 +1,6 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
-import {useLoaderData, useFetcher} from 'react-router';
+import {useLoaderData} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
 import {ArrowRight} from 'lucide-react';
@@ -16,11 +16,13 @@ import {CartError} from '~/components/cart/CartError';
 import {CheckoutButton} from '~/components/cart/CheckoutButton';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatMoney} from '~/lib/currency';
-import {acceptReplacementCart, hasCartError} from '~/lib/cart-result';
+import {acceptReplacementCart, cartClientAction} from '~/lib/cart-result';
+import {throwOutage} from '~/lib/storefront-errors';
+import {useCartActions, useLatestCart} from '~/lib/use-cart';
 import {getAttributionAttributes} from '~/lib/analytics';
 import {GIFT_LOOKUP_QUERY, giftPackingNote} from '~/lib/packing';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
-import type {CartApiQueryFragment, ProductCardFragment} from 'storefrontapi.generated';
+import type {ProductCardFragment} from 'storefrontapi.generated';
 import {useStorefrontTranslations} from '~/lib/translations';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -70,7 +72,7 @@ export async function loader({context}: LoaderFunctionArgs) {
   const {cart, storefront} = context;
 
   const [cartData, recommendedData] = await Promise.all([
-    cart.get(),
+    cart.get().catch(throwOutage),
     storefront
       .query(RECOMMENDED_PRODUCTS_QUERY, {
         variables: {
@@ -235,19 +237,15 @@ export async function action({request, context}: ActionFunctionArgs) {
   );
 }
 
+export const clientAction = cartClientAction;
+
 export default function CartRoute() {
   const {
     cart: initialCart,
     recommendedProducts = [],
-    locale,
   } = useLoaderData<typeof loader>();
-  const fetcher = useFetcher<{cart?: CartApiQueryFragment; userErrors?: unknown[]; error?: string}>();
-  const cartAction = locale?.language === 'AR' ? '/ar/cart' : '/cart';
-
-  // The response is newest only while the loader revalidates after it; once idle, the loader
-  // cart also includes changes made in the drawer.
-  const cart: CartApiQueryFragment | null =
-    (fetcher.state === 'loading' && fetcher.data?.cart) || initialCart || null;
+  const cart = useLatestCart(initialCart);
+  const {isMutating, hasError, ...cartActions} = useCartActions();
 
   const lines = cart?.lines?.nodes || [];
   const totalQuantity = cart?.totalQuantity || 0;
@@ -257,57 +255,12 @@ export default function CartRoute() {
   const currencyCode = cart?.cost?.subtotalAmount?.currencyCode || 'USD';
   const checkoutUrl = cart?.checkoutUrl;
 
-  const isMutating = fetcher.state === 'submitting';
-  const cartFailed = hasCartError(fetcher.data);
-
-  // Handle quantity stepper
-  const handleUpdateQuantity = (lineId: string, quantity: number) => {
-    fetcher.submit(
-      {
-        action: 'LinesUpdate',
-        lines: JSON.stringify([{id: lineId, quantity}]),
-      },
-      {action: cartAction, method: 'POST'},
-    );
-  };
-
-  // Handle remove line item
-  const handleRemoveLine = (lineId: string) => {
-    fetcher.submit(
-      {
-        action: 'LinesRemove',
-        lineIds: JSON.stringify([lineId]),
-      },
-      {action: cartAction, method: 'POST'},
-    );
-  };
-
-  // Handle save order note
-  const handleSaveNote = (note: string) => {
-    fetcher.submit(
-      {
-        action: 'UpdateNote',
-        note,
-      },
-      {action: cartAction, method: 'POST'},
-    );
-  };
-
   const t = useStorefrontTranslations().cart;
   const inCart = new Set(
     lines.map((line) => ('product' in line.merchandise ? line.merchandise.product.handle : '')),
   );
   const pairings = recommendedProducts.filter((p: any) => !inCart.has(p.handle));
   const shippingIsFree = subtotalAmount >= useMilestoneThresholds(currencyCode).tier2Shipping;
-
-  // Synchronize cart with header and drawer
-  React.useEffect(() => {
-    if (fetcher.data?.cart && typeof window !== 'undefined') {
-      window.dispatchEvent(
-        new CustomEvent('cart-updated', {detail: {cart: fetcher.data.cart}}),
-      );
-    }
-  }, [fetcher.data?.cart]);
 
   const recommendationGrid = (items: any[]) => (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
@@ -351,7 +304,7 @@ export default function CartRoute() {
           </div>
         </header>
 
-        <CartError show={cartFailed && !isMutating} />
+        <CartError show={hasError} />
 
         {lines.length === 0 ? (
           <div className="space-y-16 sm:space-y-24 py-8">
@@ -401,8 +354,8 @@ export default function CartRoute() {
                     <li key={line.id} className="py-2">
                       <CartLineItem
                         line={line}
-                        onUpdateQuantity={handleUpdateQuantity}
-                        onRemove={handleRemoveLine}
+                        onUpdateQuantity={cartActions.updateQuantity}
+                        onRemove={cartActions.removeLine}
                         isUpdating={isMutating}
                       />
                     </li>
@@ -412,9 +365,9 @@ export default function CartRoute() {
                 <div className="pt-1">
                   <OrderNotes
                     initialNote={cart?.note || ''}
-                    onSaveNote={handleSaveNote}
-                    isSaving={isMutating}
-                    hasError={cartFailed}
+                    onSaveNote={cartActions.saveNote}
+                    isSaving={cartActions.isSavingNote}
+                    hasError={cartActions.noteFailed}
                   />
                 </div>
 
@@ -469,6 +422,7 @@ export default function CartRoute() {
                 <CheckoutButton
                   checkoutUrl={checkoutUrl}
                   disabled={isMutating || !checkoutUrl}
+                  beforeCheckout={cartActions.noteSettled}
                   currencyCode={currencyCode}
                 />
 

@@ -4,13 +4,17 @@ import {
   CONTACT_LINK_SELECTOR,
   captureAttribution,
   clearAdCookies,
+  dataSaleOptedOut,
   ensureGoogleTag,
   ensureMetaPixel,
   googleItemId,
   gtag,
+  loadedPrivacyApi,
   marketingAllowed,
   metaContentId,
   metaTrack,
+  OPT_OUT_KEY,
+  rememberLanding,
   updateAdConsent,
 } from '~/lib/analytics';
 
@@ -40,6 +44,22 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
   useEffect(() => {
     if (subscribed.current) return;
     subscribed.current = true;
+    rememberLanding();
+
+    // A page restored by Back (usually from checkout), or left open in another tab, still holds
+    // the consent and the bag it loaded with, and fbevents sends its own PageView (no event ID)
+    // on restore. Silence the tags and load the page again. Registered before fbevents loads,
+    // so this listener runs first.
+    const startOver = () => {
+      updateAdConsent(false);
+      window.location.reload();
+    };
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) startOver();
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === OPT_OUT_KEY) startOver();
+    });
 
     // Pixels load lazily on the first consented event; the bus only delivers
     // events once Shopify's Customer Privacy API allows analytics processing.
@@ -157,8 +177,8 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
     // A returning visitor may have turned on Global Privacy Control since the last visit;
     // no consent event fires then, so check once when the privacy API is ready.
     const onPrivacyReady = () => {
-      const privacy = (window as any).Shopify?.customerPrivacy;
-      if (privacy?.consentStatus === 'loaded' && !privacy.saleOfDataAllowed()) clearAdCookies();
+      const privacy = loadedPrivacyApi();
+      if (privacy && dataSaleOptedOut(privacy)) clearAdCookies();
     };
     onPrivacyReady();
     document.addEventListener('shopifyCustomerPrivacyApiLoaded', onPrivacyReady);

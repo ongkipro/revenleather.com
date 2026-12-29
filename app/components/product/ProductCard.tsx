@@ -5,7 +5,7 @@ import {Price} from '~/components/ui/Price';
 import {Badge} from '~/components/ui/Badge';
 import {Button} from '~/components/ui/Button';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
-import {resolveLeatherColorHex} from '~/lib/colors';
+import {resolveLeatherColorHex, variantHasColor} from '~/lib/colors';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
@@ -17,6 +17,8 @@ export interface ProductCardProps {
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
   shouldLoadImage?: boolean;
+  /** Colours the listing is filtered by; the card starts on a matching variant. */
+  colors?: string[];
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
@@ -26,11 +28,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   loading = 'lazy',
   fetchPriority = 'auto',
   shouldLoadImage = true,
+  colors = [],
 }) => {
   const ui = useUi();
-  const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
+  // null until the buyer points at a swatch; from then on the card keeps showing that colour.
+  const [pickedIndex, setPickedIndex] = useState<number | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const variants = product.variants?.nodes || [];
+  const selectedVariantIndex =
+    pickedIndex ?? Math.max(variants.findIndex((variant) => variantHasColor(variant, colors)), 0);
   const activeVariant = variants[selectedVariantIndex] || variants[0];
 
   const hasMultipleColors =
@@ -42,7 +48,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     product.featuredImage?.url ||
     product.images?.nodes?.[0]?.url;
 
-  const secondaryImage = product.images?.nodes?.[1]?.url || primaryImage;
+  // The first variant's own photo is often the second product photo, so take the one not shown yet.
+  const secondaryImage = product.images?.nodes?.find((img) => img.url !== primaryImage)?.url;
 
   const minPrice =
     activeVariant?.price?.amount || product.priceRange.minVariantPrice.amount;
@@ -92,7 +99,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 decoding={fetchPriority === 'high' ? 'sync' : 'async'}
                 className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105"
               />
-              {isHovered && secondaryImage && secondaryImage !== primaryImage && (
+              {isHovered && pickedIndex === null && secondaryImage && (
                 <img
                   src={getOptimizedShopifyImage(secondaryImage, 480)}
                   srcSet={getShopifySrcSet(secondaryImage, [320, 480, 640])}
@@ -183,9 +190,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      setSelectedVariantIndex(idx);
+                      setPickedIndex(idx);
                     }}
-                    onMouseEnter={() => setSelectedVariantIndex(idx)}
+                    onMouseEnter={() => setPickedIndex(idx)}
                     title={v.title}
                     aria-label={fill(ui.selectColor, {color: v.title})}
                     className="w-7 h-7 flex items-center justify-center cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent-cognac group/swatch"

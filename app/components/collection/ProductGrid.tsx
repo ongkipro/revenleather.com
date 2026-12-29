@@ -11,6 +11,8 @@ interface ProductGridProps {
   hasMore?: boolean;
   onLoadMore?: () => void;
   isLoadingMore?: boolean;
+  /** Colours the listing is filtered by. */
+  colors?: string[];
 }
 
 export function ProductGrid({
@@ -19,6 +21,7 @@ export function ProductGrid({
   hasMore = false,
   onLoadMore,
   isLoadingMore = false,
+  colors = [],
 }: ProductGridProps) {
   const ui = useUi();
   const displayTotal = totalCount ?? products.length;
@@ -29,8 +32,10 @@ export function ProductGrid({
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
         {products.map((product, idx) => (
           <ProductCard
-            key={product.id}
+            // A new colour filter also forgets the swatches pointed at under the old one.
+            key={`${product.id}|${colors}`}
             product={product}
+            colors={colors}
             loading={idx < 4 ? 'eager' : 'lazy'}
             fetchPriority={idx < 2 ? 'high' : 'auto'}
           />

@@ -13,9 +13,9 @@ import {TrustStrip} from '~/components/collection/TrustStrip';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {formatMoney} from '~/lib/currency';
-import {matchesCanonicalColor} from '~/lib/colors';
+import {matchesCanonicalColor, variantHasColor} from '~/lib/colors';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
-import {throwMissing} from '~/lib/storefront-errors';
+import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 import {useVisibleCount} from '~/lib/use-visible-count';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 
@@ -156,7 +156,7 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
 
   if (handle && RETIRED_COLLECTIONS[handle]) {
     const {pathname} = new URL(request.url);
-    return redirect(pathname.replace(/[^/]+$/, RETIRED_COLLECTIONS[handle]), 301);
+    return redirect(pathname.replace(/[^/]+\/?$/, RETIRED_COLLECTIONS[handle]), 301);
   }
 
   if (!handle) {
@@ -175,7 +175,7 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
         language: storefront.i18n.language,
       },
       cache: storefront.CacheLong(),
-    });
+    }).catch(throwOutage);
     if (!allData?.products) throwMissing(allData, 'Products not found');
     products = (allData.products.nodes || []) as ProductCardFragment[];
   } else {
@@ -186,7 +186,7 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
         language: storefront.i18n.language,
       },
       cache: storefront.CacheLong(),
-    });
+    }).catch(throwOutage);
 
     if (data?.collection) {
       collection = data.collection;
@@ -250,8 +250,10 @@ export default function CollectionRoute() {
   const activeSort = searchParams.get('sort') || 'featured';
   const leatherParam = searchParams.get('leather') || '';
   const colorParam = searchParams.get('color') || '';
-  const hasUserMinPrice = searchParams.has('minPrice');
-  const hasUserMaxPrice = searchParams.has('maxPrice');
+  // The link may come from another market (or the /ar switch), where 100 is a different amount.
+  const pricesApply = searchParams.get('currency') === currencyCode;
+  const hasUserMinPrice = pricesApply && searchParams.has('minPrice');
+  const hasUserMaxPrice = pricesApply && searchParams.has('maxPrice');
 
   const minPrice = hasUserMinPrice
     ? parseInt(searchParams.get('minPrice')!, 10)
@@ -280,6 +282,8 @@ export default function CollectionRoute() {
   );
 
   const handleFilterChange = (newFilters: FilterValues) => {
+    // The same choice again would only add a history entry and shrink a loaded-more list.
+    if (JSON.stringify(newFilters) === JSON.stringify(filters)) return;
     const params = new URLSearchParams();
 
     if (
@@ -301,12 +305,18 @@ export default function CollectionRoute() {
     if (newFilters.priceRange[1] < maxPriceBound) {
       params.set('maxPrice', newFilters.priceRange[1].toString());
     }
+    if (params.has('minPrice') || params.has('maxPrice')) params.set('currency', currencyCode);
 
     setSearchParams(params, {preventScrollReset: true});
   };
 
   const handleResetFilters = () => {
-    setSearchParams(new URLSearchParams(), {preventScrollReset: true});
+    handleFilterChange({
+      leatherTypes: [],
+      colors: [],
+      priceRange: [minPriceBound, maxPriceBound],
+      sort: 'featured',
+    });
   };
 
   const filterProductsByDraft = React.useCallback(
@@ -332,12 +342,7 @@ export default function CollectionRoute() {
 
       if (draft.colors.length > 0) {
         result = result.filter((p) => {
-          const hasVariantColor = p.variants?.nodes?.some((v) => {
-            const optMatch = v.selectedOptions?.some((opt) =>
-              draft.colors.some((c) => matchesCanonicalColor(opt.value, c)),
-            );
-            return optMatch || draft.colors.some((c) => matchesCanonicalColor(v.title, c));
-          });
+          const hasVariantColor = p.variants?.nodes?.some((v) => variantHasColor(v, draft.colors));
           const hasColorInTitle = draft.colors.some((c) =>
             matchesCanonicalColor(p.title, c),
           );
@@ -489,6 +494,7 @@ export default function CollectionRoute() {
             totalCount={filteredProducts.length}
             hasMore={hasMore}
             onLoadMore={loadMore}
+            colors={activeColors}
           />
         )}
       </div>

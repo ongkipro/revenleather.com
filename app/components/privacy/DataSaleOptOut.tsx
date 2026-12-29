@@ -1,9 +1,11 @@
 import {useEffect, useState} from 'react';
+import {dataSaleOptedOut, loadedPrivacyApi, OPT_OUT_KEY} from '~/lib/analytics';
 import {useUi} from '~/lib/ui-strings';
 
-type Status = 'loading' | 'ready' | 'saving' | 'done' | 'notApplicable' | 'error';
+type Status = 'loading' | 'unavailable' | 'ready' | 'saving' | 'done' | 'notApplicable' | 'error';
 
-const privacyApi = () => (window as any).Shopify?.customerPrivacy;
+/** How long the privacy script may take before the page says that something is wrong. */
+const LOAD_TIMEOUT_MS = 8000;
 
 /**
  * "Do not sell or share" opt-out for this browser. Replaces Shopify's embedded Online Store
@@ -16,16 +18,21 @@ export function DataSaleOptOut() {
 
   useEffect(() => {
     const read = () => {
-      const api = privacyApi();
-      if (api?.consentStatus !== 'loaded') return;
-      const next = !api.saleOfDataAllowed() ? 'done' : api.saleOfDataRegion() ? 'ready' : 'notApplicable';
+      const api = loadedPrivacyApi();
+      if (!api) return;
+      const next = dataSaleOptedOut(api) ? 'done' : api.saleOfDataRegion() ? 'ready' : 'notApplicable';
       // Keep a failed save visible; the button stays available.
       setStatus((current) => (current === 'error' && next === 'ready' ? current : next));
     };
     read();
     const events = ['shopifyCustomerPrivacyApiLoaded', 'visitorConsentCollected'];
     for (const name of events) document.addEventListener(name, read);
+    const timer = setTimeout(
+      () => setStatus((current) => (current === 'loading' ? 'unavailable' : current)),
+      LOAD_TIMEOUT_MS,
+    );
     return () => {
+      clearTimeout(timer);
       for (const name of events) document.removeEventListener(name, read);
     };
   }, []);
@@ -34,9 +41,16 @@ export function DataSaleOptOut() {
     setStatus('saving');
     try {
       // Trust the stored state, not the callback: it also runs when saving failed.
-      privacyApi().setTrackingConsent({sale_of_data: false}, () =>
-        setStatus(privacyApi().saleOfDataAllowed() ? 'error' : 'done'),
-      );
+      const api = (window as any).Shopify.customerPrivacy;
+      api.setTrackingConsent({sale_of_data: false}, () => {
+        if (api.saleOfDataAllowed()) return setStatus('error');
+        setStatus('done');
+        try {
+          localStorage.setItem(OPT_OUT_KEY, String(Date.now()));
+        } catch {
+          // Storage is blocked: other open tabs follow on their next full load.
+        }
+      });
     } catch {
       setStatus('error');
     }
@@ -60,7 +74,13 @@ export function DataSaleOptOut() {
         </>
       )}
       <p role="status" className="text-base font-medium text-text-primary">
-        {status === 'done' ? ui.optOutDone : status === 'error' ? ui.optOutError : ''}
+        {status === 'done'
+          ? ui.optOutDone
+          : status === 'error'
+            ? ui.optOutError
+            : status === 'unavailable'
+              ? ui.errorBody
+              : ''}
       </p>
     </div>
   );

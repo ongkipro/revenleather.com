@@ -32,7 +32,9 @@ export const Header: React.FC<HeaderProps> = ({
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const hoverOpenedAtRef = useRef(0);
   const location = useLocation();
-  const isHome = /^\/(ar\/?)?$/.test(location.pathname);
+  // Without home data the error screen shows instead of the film, and ivory text on it is invisible.
+  const homeLoaded = useRouteLoaderData('routes/_index') !== undefined;
+  const isHome = homeLoaded && /^\/(ar\/?)?$/.test(location.pathname);
 
   const rawLang = rootData?.locale?.language
     ? String(rootData.locale.language).toUpperCase()

@@ -12,7 +12,7 @@ import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 import {useFreeShippingLabel} from '~/components/cart/CartMilestoneBar';
-import {throwMissing} from '~/lib/storefront-errors';
+import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 import {normalizeCmsHtml} from '~/lib/cms-html';
 
 const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
@@ -141,7 +141,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
       language: storefront.i18n.language,
     },
     cache: storefront.CacheLong(),
-  });
+  }).catch(throwOutage);
 
   if (!data?.page) throwMissing(data, 'Page not found');
 

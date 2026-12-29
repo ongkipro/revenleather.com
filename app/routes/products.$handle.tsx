@@ -24,21 +24,26 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {generateProductSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {getShippingRule} from '~/lib/shipping';
 import {getAttributionAttributes, withCheckoutClickId} from '~/lib/analytics';
-import {acceptReplacementCart, hasCartError} from '~/lib/cart-result';
+import {acceptReplacementCart, cartClientAction, hasCartError} from '~/lib/cart-result';
+import {announceCart} from '~/lib/use-cart';
 import {CartError} from '~/components/cart/CartError';
 import {giftPackingNote} from '~/lib/packing';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl} from '~/lib/checkout-url';
-import {throwMissing} from '~/lib/storefront-errors';
+import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
-import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
+import {getOptimizedShopifyImage, getShopifySrcSet, leadWithVariantPhoto} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
 import {useUi} from '~/lib/ui-strings';
 import type {LanguageCode} from '~/lib/i18n';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
-export const meta: MetaFunction<typeof loader> = ({data}) => {
+/** The variant named in ?variant=, by full or numeric ID. */
+const findVariant = (variants: any[], param?: string | null) =>
+  param ? variants.find((v) => v.id === param || v.id.endsWith(`/${param}`)) : undefined;
+
+export const meta: MetaFunction<typeof loader> = ({data, location}) => {
   if (!data?.product) {
     return [
       {title: 'Product Not Found - Reven Leather'},
@@ -75,6 +80,11 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     product.featuredImage?.url ||
     product.images?.nodes?.[0]?.url ||
     getBrandLogoUrl(baseUrl);
+  // The gallery opens on this photo, so it is the one worth preloading.
+  const variants = product.variants?.nodes || [];
+  const leadPhoto =
+    (findVariant(variants, new URLSearchParams(location.search).get('variant')) || variants[0])?.image?.url ||
+    ogImage;
   const minPrice = product.priceRange?.minVariantPrice?.amount;
   const currencyCode =
     product.priceRange?.minVariantPrice?.currencyCode || 'USD';
@@ -108,14 +118,15 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {name: 'twitter:title', content: seoTitle},
     {name: 'twitter:description', content: seoDesc},
     {name: 'twitter:image', content: ogImage},
-    ...(ogImage && ogImage.includes('cdn.shopify.com')
+    ...(leadPhoto.includes('cdn.shopify.com')
       ? [
           {
             tagName: 'link' as const,
             rel: 'preload',
             as: 'image',
-            href: getOptimizedShopifyImage(ogImage, 720),
-            imageSrcSet: getShopifySrcSet(ogImage, [360, 540, 720]),
+            href: getOptimizedShopifyImage(leadPhoto, 720),
+            // Same widths as the gallery, or a sharp phone screen downloads the photo twice.
+            imageSrcSet: getShopifySrcSet(leadPhoto, [360, 540, 720, 960]),
             imageSizes: '(min-width: 1024px) 30vw, 100vw',
             fetchPriority: 'high',
             type: 'image/webp',
@@ -239,7 +250,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
       language: storefront.i18n.language,
     },
     cache: storefront.CacheLong(),
-  });
+  }).catch(throwOutage);
 
   const product = data?.product;
 
@@ -393,6 +404,8 @@ export async function action({request, context}: ActionFunctionArgs) {
   );
 }
 
+export const clientAction = cartClientAction;
+
 export function resolveProductCollection(product: {
   title?: string;
   handle?: string;
@@ -475,13 +488,8 @@ export default function ProductDetailRoute() {
 
   const variants = product.variants?.nodes || [];
   const resolveInitialVariant = () => {
-    if (variantParam) {
-      const matched = variants.find(
-        (v: any) => v.id === variantParam || v.id.endsWith(`/${variantParam}`),
-      );
-      if (matched) return matched;
-    }
     return (
+      findVariant(variants, variantParam) ||
       variants[0] || {
         id: '',
         title: 'Default',
@@ -493,18 +501,10 @@ export default function ProductDetailRoute() {
 
   const [selectedVariant, setSelectedVariant] = useState(resolveInitialVariant);
 
-  const images = product.images?.nodes || [];
-  const resolveVariantImageIndex = (variant: any) => {
-    if (variant?.image?.id) {
-      const idx = images.findIndex((img: any) => img?.id === variant.image.id);
-      if (idx >= 0) return idx;
-    }
-    return 0;
-  };
-
-  const [activeImageIndex, setActiveImageIndex] = useState(() =>
-    resolveVariantImageIndex(resolveInitialVariant()),
-  );
+  // The chosen colour's photo leads the phone slider and the desktop grid, so index 0 is always that photo.
+  const productImages = product.images?.nodes || [];
+  const images = leadWithVariantPhoto(productImages, selectedVariant?.image?.id);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   // Laser Engraving State
   const [engravingEnabled, setEngravingEnabled] = useState(false);
@@ -526,7 +526,7 @@ export default function ProductDetailRoute() {
     const initialVariant = resolveInitialVariant();
     setSelectedVariant(initialVariant);
     setQuantity(1);
-    setActiveImageIndex(resolveVariantImageIndex(initialVariant));
+    setActiveImageIndex(0);
     setIsGalleryExpanded(false);
     setEngravingEnabled(false);
     setEngravedName('');
@@ -539,13 +539,10 @@ export default function ProductDetailRoute() {
 
   // Synchronize selectedVariant when ?variant= changes via client-side link on the same PDP
   useEffect(() => {
-    if (!variantParam) return;
-    const matched = variants.find(
-      (v: any) => v.id === variantParam || v.id.endsWith(`/${variantParam}`),
-    );
+    const matched = findVariant(variants, variantParam);
     if (matched && matched.id !== selectedVariant?.id) {
       setSelectedVariant(matched);
-      setActiveImageIndex(resolveVariantImageIndex(matched));
+      setActiveImageIndex(0);
     }
   }, [variantParam, product.id, locationKey]);
 
@@ -555,11 +552,11 @@ export default function ProductDetailRoute() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setShowStickyBar(
-          !entry.isIntersecting && entry.boundingClientRect.bottom < 0,
-        );
+        setShowStickyBar(!entry.isIntersecting);
       },
-      {threshold: 0},
+      // Everything below the screen counts as visible, so the box is out only once it is above.
+      // Otherwise a jump past it (Back to a scrolled page) goes unnoticed and the bar stays away.
+      {rootMargin: '0px 0px 100000px 0px'},
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -568,15 +565,7 @@ export default function ProductDetailRoute() {
   // Variant switching: update active photo & ?variant= query parameter cleanly
   const handleSelectVariant = (variant: typeof selectedVariant) => {
     setSelectedVariant(variant);
-
-    if (variant.image) {
-      const imgIdx = images.findIndex(
-        (img: any) => Boolean(img?.id && img.id === variant.image?.id),
-      );
-      if (imgIdx >= 0) {
-        setActiveImageIndex(imgIdx);
-      }
-    }
+    setActiveImageIndex(0);
 
     if (typeof window !== 'undefined' && variant.id) {
       const shortId = variant.id.split('/').pop() || variant.id;
@@ -588,19 +577,15 @@ export default function ProductDetailRoute() {
 
   // Redirect to checkout when Buy Now completes, or open Cart Drawer on Add to Cart
   useEffect(() => {
-    setAddFailed(hasCartError(fetcher.data));
+    const failed = hasCartError(fetcher.data);
+    setAddFailed(failed);
+    if (failed) setShowAddedFeedback(false);
     if (fetcher.data?.redirectTo) {
       window.location.href = fetcher.data.redirectTo;
     } else if (fetcher.data?.success && fetcher.data?.cart) {
       setShowAddedFeedback(true);
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(
-          new CustomEvent('cart-updated', {detail: {cart: fetcher.data.cart}}),
-        );
-        window.dispatchEvent(
-          new CustomEvent('open-cart', {detail: {cart: fetcher.data.cart}}),
-        );
-      }
+      announceCart(fetcher.data.cart);
+      window.dispatchEvent(new Event('open-cart'));
       const timer = setTimeout(() => {
         setShowAddedFeedback(false);
       }, 5000);
@@ -677,7 +662,7 @@ export default function ProductDetailRoute() {
     title: product.title.replace(/^Reven\s+/i, ''),
     description: product.seo?.description || undefined,
     url: productUrl,
-    images: images.map((img: any) => img?.url || '').filter(Boolean),
+    images: productImages.map((img: any) => img?.url || '').filter(Boolean),
     productGroupId: product.id.split('/').pop() || product.handle,
     category: product.category?.name || undefined,
     country: locale?.country || 'US',
@@ -915,22 +900,10 @@ export default function ProductDetailRoute() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (typeof window !== 'undefined') {
-                        window.dispatchEvent(
-                          new CustomEvent('open-cart', {
-                            detail: {cart: fetcher.data?.cart},
-                          }),
-                        );
-                      }
-                    }}
+                    onClick={() => window.dispatchEvent(new Event('open-cart'))}
                     className="min-h-7 text-xs font-sans uppercase tracking-[0.1em] text-text-primary hover:text-accent-cognac underline underline-offset-4 cursor-pointer font-medium"
                   >
-                    {t.cart.bagTitle} (
-                    <span className="font-mono tabular-nums">
-                      {fetcher.data?.cart?.totalQuantity || quantity}
-                    </span>
-                    ){' '}
+                    {t.cart.bagTitle}{' '}
                     <span
                       aria-hidden="true"
                       className="inline-block rtl:-scale-x-100"

@@ -159,3 +159,17 @@ export function getCanonicalColorLabel(key: string, language?: string): string {
   const found = CANONICAL_COLORS.find((c) => c.key.toLowerCase() === key.toLowerCase());
   return found ? found.labels[lang] : key;
 }
+
+/** Does this variant come in one of the filtered colours? */
+export function variantHasColor(
+  variant: {title: string; selectedOptions?: Array<{value: string}>},
+  colors: string[],
+): boolean {
+  const names = [variant.title, ...(variant.selectedOptions || []).map((option) => option.value)];
+  return colors.some((color) => names.some((name) => matchesCanonicalColor(name, color)));
+}
+
+/** Colour to print next to a quick-add row; empty for products without variants. */
+export function variantLabel(title?: string | null): string {
+  return title && !title.toLowerCase().includes('default') ? title : '';
+}

@@ -3,6 +3,7 @@ import {Plus, ArrowRight} from 'lucide-react';
 import {Link} from '~/components/ui/LocaleLink';
 import {Button} from '~/components/ui/Button';
 import {formatMoney} from '~/lib/currency';
+import {variantLabel} from '~/lib/colors';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import {useStorefrontTranslations} from '~/lib/translations';
 
@@ -12,6 +13,7 @@ interface QuickAddItem {
   price: number;
   handle: string;
   variantId: string;
+  color: string;
   imageUrl?: string | null;
 }
 
@@ -40,7 +42,9 @@ export function EmptyCartRecovery({
         price: parseFloat(p.priceRange?.minVariantPrice?.amount || '0'),
         handle: p.handle,
         variantId: p.variants?.nodes?.[0]?.id || '',
-        imageUrl: p.featuredImage?.url || null,
+        // The row adds the first variant, so it shows and names that one.
+        color: variantLabel(p.variants?.nodes?.[0]?.title),
+        imageUrl: p.variants?.nodes?.[0]?.image?.url || p.featuredImage?.url || null,
       }));
     }
     return [];
@@ -106,6 +110,7 @@ export function EmptyCartRecovery({
                   </Link>
                   <span className="text-xs font-semibold font-sans tabular-nums text-text-secondary block mt-0.5">
                     {formatMoney(item.price, currencyCode)}
+                    {item.color && <span className="font-normal text-text-muted"> • {item.color}</span>}
                   </span>
                 </div>
 

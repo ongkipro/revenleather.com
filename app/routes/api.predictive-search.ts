@@ -63,8 +63,9 @@ export async function loader({request, context}: LoaderFunctionArgs) {
       },
     });
 
-    let rawProducts = (data?.predictiveSearch?.products || []) as any[];
-    let collections = data?.predictiveSearch?.collections || [];
+    if (!data?.predictiveSearch) throw new Error(JSON.stringify(data?.errors));
+    let rawProducts = (data.predictiveSearch.products || []) as any[];
+    let collections = data.predictiveSearch.collections || [];
 
     // Fallback to EN catalog index if non-EN language returned 0 products (e.g. Arabic market)
     if (rawProducts.length === 0 && (language !== 'EN' || expandSearchQuery(q) !== q)) {
@@ -93,6 +94,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     });
   } catch (error) {
     console.error('Predictive search error:', error);
-    return Response.json({products: [], collections: []});
+    // An outage must not read as "no results".
+    return Response.json({products: [], collections: []}, {status: 503});
   }
 }

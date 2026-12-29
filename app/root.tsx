@@ -20,9 +20,9 @@ import faviconIcoUrl from '~/assets/favicon.ico?url';
 import faviconPngUrl from '~/assets/favicon.png?url';
 import appleTouchIconUrl from '~/assets/apple-touch-icon.png?url';
 import {PageLayout} from '~/components/layout/PageLayout';
-import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {AdSignals} from '~/components/AdSignals';
 import {META_PIXEL_ID} from '~/lib/analytics';
+import {useLatestCart} from '~/lib/use-cart';
 import {RouteError} from '~/components/ui/RouteError';
 import {HALF_MARKUP_COUNTRIES, seaUsdPrice} from '~/lib/shipping';
 
@@ -37,9 +37,12 @@ const SearchModal = React.lazy(() =>
 
 export const shouldRevalidate: ShouldRevalidateFunction = ({
   formMethod,
+  actionStatus,
   currentUrl,
   nextUrl,
 }) => {
+  // Offline or Shopify down: reloading would fail too and show the error screen.
+  if (actionStatus && actionStatus >= 500) return false;
   if (formMethod && formMethod !== 'GET') return true;
   if (currentUrl.toString() === nextUrl.toString()) return true;
   return false;
@@ -120,6 +123,9 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
               amount
               currencyCode
             }
+            image {
+              url
+            }
           }
         }
       }
@@ -177,7 +183,11 @@ export async function loader({request, context}: {request: Request; context: any
   const {storefront, env, cart} = context;
 
   const [cartData, localizationData, baseUsdData] = await Promise.all([
-    cart.get(),
+    // A failed cart read must not take the whole site down; the cookie keeps the cart for the next load.
+    cart.get().catch((e: any) => {
+      console.error('Failed to load cart:', e);
+      return undefined;
+    }),
     storefront
       .query(ROOT_LOCALIZATION_QUERY, {
         variables: {
@@ -373,9 +383,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
 
 export default function App() {
   const data = useLoaderData<typeof loader>();
-  const [activeCart, setActiveCart] = useState<CartApiQueryFragment | null>(
-    data?.cart || null,
-  );
+  const activeCart = useLatestCart(data?.cart);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [hasOpenedCart, setHasOpenedCart] = useState(false);
@@ -390,38 +398,14 @@ export default function App() {
     setIsSearchOpen(true);
   };
 
-  // Sync state whenever root loader updates
+  // Global listeners for openers outside this component (PDP) and the search shortcut
   useEffect(() => {
-    if (data?.cart) {
-      setActiveCart(data.cart);
-    }
-  }, [data?.cart]);
-
-  // Global listeners for instant cart updates from PDP, QuickAdd, Drawer, Cart page
-  useEffect(() => {
-    const handleCartUpdated = (
-      e: CustomEvent<{cart?: CartApiQueryFragment}>,
-    ) => {
-      if (e.detail?.cart) {
-        setActiveCart(e.detail.cart);
-      }
-    };
-
-    const handleOpenCart = (e: CustomEvent<{cart?: CartApiQueryFragment}>) => {
-      if (e.detail?.cart) {
-        setActiveCart(e.detail.cart);
-      }
-      setHasOpenedCart(true);
-      setIsCartOpen(true);
-    };
-
     const handleOpenSearch = () => {
       setHasOpenedSearch(true);
       setIsSearchOpen(true);
     };
 
-    window.addEventListener('cart-updated', handleCartUpdated as EventListener);
-    window.addEventListener('open-cart', handleOpenCart as EventListener);
+    window.addEventListener('open-cart', openCart);
     window.addEventListener('open-search', handleOpenSearch);
 
     // Lives here because SearchModal is only mounted after its first opening.
@@ -435,14 +419,7 @@ export default function App() {
     window.addEventListener('keydown', handleShortcut);
 
     return () => {
-      window.removeEventListener(
-        'cart-updated',
-        handleCartUpdated as EventListener,
-      );
-      window.removeEventListener(
-        'open-cart',
-        handleOpenCart as EventListener,
-      );
+      window.removeEventListener('open-cart', openCart);
       window.removeEventListener('open-search', handleOpenSearch);
       window.removeEventListener('keydown', handleShortcut);
     };
@@ -475,7 +452,6 @@ export default function App() {
               isOpen={isCartOpen}
               onOpenChange={setIsCartOpen}
               cart={activeCart}
-              onCartChange={setActiveCart}
               recommendedProducts={data?.recommendedProducts}
             />
           </React.Suspense>

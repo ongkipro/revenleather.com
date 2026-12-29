@@ -7,7 +7,7 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
-import {throwMissing} from '~/lib/storefront-errors';
+import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 import {normalizeCmsHtml} from '~/lib/cms-html';
 import {localizePath} from '~/components/ui/LocaleLink';
 
@@ -225,7 +225,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
       language: storefront.i18n.language,
     },
     cache: storefront.CacheLong(),
-  });
+  }).catch(throwOutage);
 
   const shop = data?.shop;
   const policyNode =

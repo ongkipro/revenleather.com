@@ -109,7 +109,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 
   return withStatus(
     {searchTerm: q, products, failed, locale: storefront.i18n},
-    failed ? {status: 503, headers: {'Retry-After': '60'}} : undefined,
+    failed ? {status: 503} : undefined,
   );
 }
 
@@ -118,6 +118,15 @@ export default function SearchRoute() {
   const ui = useUi();
 
   const {visibleCount, hasMore, loadMore} = useVisibleCount(products.length);
+
+  // React only updates defaultValue, so after Back the box would keep the later search.
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const shownTerm = React.useRef(searchTerm);
+  React.useEffect(() => {
+    if (searchTerm === shownTerm.current) return; // Keeps text typed while the page was loading.
+    shownTerm.current = searchTerm;
+    if (inputRef.current) inputRef.current.value = searchTerm;
+  }, [searchTerm]);
 
   const visibleProducts = React.useMemo(() => {
     return products.slice(0, visibleCount);
@@ -145,6 +154,7 @@ export default function SearchRoute() {
           <Form method="get" className="relative flex items-center">
             <Search className="w-5 h-5 text-accent-cognac absolute start-4 pointer-events-none" />
             <input
+              ref={inputRef}
               type="text"
               name="q"
               defaultValue={searchTerm}

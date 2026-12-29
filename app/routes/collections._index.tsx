@@ -14,6 +14,7 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
+import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const isID = data?.locale?.language === 'ID';
@@ -97,9 +98,10 @@ export async function loader({context}: LoaderFunctionArgs) {
       language: storefront.i18n.language,
     },
     cache: storefront.CacheLong(),
-  });
+  }).catch(throwOutage);
+  if (!data?.collections) throwMissing(data, 'Collections not found');
 
-  const collections = ((data?.collections?.nodes || []) as any[])
+  const collections = (data.collections.nodes as any[])
     .filter((c) => c.handle && c.handle !== 'frontpage' && c.products?.nodes?.length > 0)
     .map((c) => ({
       handle: String(c.handle),

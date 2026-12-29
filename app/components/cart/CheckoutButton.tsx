@@ -10,6 +10,8 @@ import type {LanguageCode} from '~/lib/i18n';
 interface CheckoutButtonProps {
   checkoutUrl?: string;
   disabled?: boolean;
+  /** Finishes saving a note typed just before the tap. Answers whether to go on to checkout. */
+  beforeCheckout: () => Promise<boolean>;
   currencyCode?: string;
   language?: LanguageCode;
 }
@@ -17,6 +19,7 @@ interface CheckoutButtonProps {
 export function CheckoutButton({
   checkoutUrl,
   disabled = false,
+  beforeCheckout,
   currencyCode,
   language,
 }: CheckoutButtonProps) {
@@ -41,7 +44,12 @@ export function CheckoutButton({
         ? ['Visa', 'Mastercard', 'Apple Pay', 'Mada']
         : ['Visa', 'Mastercard', 'Apple Pay', 'Shop Pay'];
 
-  const handleCheckout = () => {
+  const [isWaiting, setIsWaiting] = React.useState(false);
+  const handleCheckout = async () => {
+    setIsWaiting(true);
+    const ready = await beforeCheckout();
+    setIsWaiting(false);
+    if (!ready) return;
     const targetUrl = withCheckoutClickId(formatCheckoutUrl(checkoutUrl), document.cookie);
     if (targetUrl) {
       window.location.href = targetUrl;
@@ -53,6 +61,7 @@ export function CheckoutButton({
       <Button
         type="button"
         disabled={disabled || !checkoutUrl}
+        isLoading={isWaiting}
         onClick={handleCheckout}
         variant="primary"
         size="lg"

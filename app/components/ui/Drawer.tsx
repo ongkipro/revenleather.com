@@ -2,6 +2,7 @@ import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {clsx} from 'clsx';
 import {twMerge} from 'tailwind-merge';
+import {useReturnFocus} from './Dialog';
 
 export const Drawer = DialogPrimitive.Root;
 export const DrawerTrigger = DialogPrimitive.Trigger;
@@ -31,6 +32,7 @@ export const DrawerContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   DrawerContentProps
 >(({side = 'right', className, children, ...props}, ref) => {
+  const returnFocus = useReturnFocus();
   const sideClasses = {
     right:
       'atelier-drawer-right inset-y-0 right-0 h-[100dvh] w-full max-w-md border-l border-border-subtle',
@@ -54,6 +56,7 @@ export const DrawerContent = React.forwardRef<
             className,
           ),
         )}
+        {...returnFocus}
         {...props}
       >
         {children}

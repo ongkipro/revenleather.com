@@ -44,23 +44,47 @@ const ATTRIBUTION_KEYS = new Set<string>([...CLICK_PARAMS, 'landing_page', 'land
 const ATTRIBUTION_DAYS = 90;
 const MAX_VALUE_LENGTH = 255;
 
+/** Shopify's Customer Privacy API, or null until it knows this visitor's region and choices. */
+export function loadedPrivacyApi(): any {
+  const privacy = (window as any).Shopify?.customerPrivacy;
+  // Until then its methods answer "allowed" for everyone.
+  return privacy?.consentStatus === 'loaded' ? privacy : null;
+}
+
 /**
- * May this visit be shared with ad platforms? Needs marketing consent and no "do not sell
- * or share" opt-out, which Shopify stores separately and also sets from the browser's
- * Global Privacy Control signal in opt-out regions (US states).
+ * "Do not sell or share": chosen on the opt-out page, or sent by the browser as Global Privacy
+ * Control. Shopify reads that signal once at start-up, when Hydrogen does not know the region
+ * yet, so it goes unrecorded and has to be read here.
  */
+export function dataSaleOptedOut(privacy: any): boolean {
+  const signal = Boolean((navigator as any).globalPrivacyControl);
+  return !privacy.saleOfDataAllowed() || (signal && privacy.saleOfDataRegion());
+}
+
+/** May this visit be shared with ad platforms? Needs marketing consent and no opt-out. */
 export function marketingAllowed(): boolean {
   try {
-    const privacy = (window as any).Shopify?.customerPrivacy;
-    return Boolean(privacy?.marketingAllowed?.()) && privacy.saleOfDataAllowed?.() !== false;
+    const privacy = loadedPrivacyApi();
+    return Boolean(privacy?.marketingAllowed()) && !dataSaleOptedOut(privacy);
   } catch {
     return false;
   }
 }
 
+/** localStorage key that tells the other open tabs about an opt-out made in this one. */
+export const OPT_OUT_KEY = 'rl_opt_out';
+
 function rootCookieDomain(hostname: string): string {
   const match = hostname.match(/(?:^|\.)(revenleather\.(?:com|id))$/);
   return match ? `; domain=.${match[1]}` : '';
+}
+
+/** Where this page load started. In memory only: nothing may be stored before consent. */
+let landing: {url: URL; at: Date} | null = null;
+
+/** Call once per page load; the shopper may have moved on by the time consent is known. */
+export function rememberLanding(): void {
+  landing = {url: new URL(window.location.href), at: new Date()};
 }
 
 /**
@@ -68,20 +92,27 @@ function rootCookieDomain(hostname: string): string {
  * the root domain. Runs only after marketing consent.
  */
 export function captureAttribution(): void {
-  if (typeof window === 'undefined' || !marketingAllowed()) return;
-  const params = new URLSearchParams(window.location.search);
+  if (!landing || !marketingAllowed()) return;
+  const {url, at} = landing;
+  landing = null;
   const found: Record<string, string> = {};
   for (const key of CLICK_PARAMS) {
-    const value = params.get(key)?.trim();
+    const value = url.searchParams.get(key)?.trim();
     if (value) found[key] = value.slice(0, MAX_VALUE_LENGTH);
   }
   if (!Object.keys(found).length) return;
 
-  found.landing_page = `${window.location.origin}${window.location.pathname}`.slice(0, MAX_VALUE_LENGTH);
-  found.landed_at = new Date().toISOString();
-  document.cookie =
-    `${ATTRIBUTION_COOKIE}=${encodeURIComponent(JSON.stringify(found))}; path=/; ` +
-    `max-age=${ATTRIBUTION_DAYS * 86400}; samesite=lax; secure${rootCookieDomain(window.location.hostname)}`;
+  found.landing_page = `${url.origin}${url.pathname}`.slice(0, MAX_VALUE_LENGTH);
+  found.landed_at = at.toISOString();
+  const options = `; path=/; max-age=${ATTRIBUTION_DAYS * 86400}; samesite=lax; secure${rootCookieDomain(url.hostname)}`;
+  document.cookie = `${ATTRIBUTION_COOKIE}=${encodeURIComponent(JSON.stringify(found))}${options}`;
+
+  // The Meta pixel builds _fbc from the current URL, which may have lost the click ID by now.
+  // Written as is, because Meta needs it unchanged; anything but a plain token could alter the cookie.
+  const fbclid = url.searchParams.get('fbclid')?.trim() || '';
+  if (/^[\w.-]+$/.test(fbclid) && fbclidFromFbc(readCookie(document.cookie, '_fbc')) !== fbclid) {
+    document.cookie = `_fbc=fb.1.${at.getTime()}.${fbclid}${options}`;
+  }
 }
 
 /** Tells already loaded ad tags about a consent change (no-op before they load). */

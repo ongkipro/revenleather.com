@@ -1,13 +1,14 @@
 // Run: node scripts/check-storefront-rules.ts
 // Expired carts, search terms, Arabic CMS links and the ad-sharing gate.
 import assert from 'node:assert/strict';
-import {acceptReplacementCart, hasCartError} from '../app/lib/cart-result.ts';
+import {acceptReplacementCart, cartClientAction, hasCartError, lastCartChange} from '../app/lib/cart-result.ts';
 import {translateSearchQuery} from '../app/lib/search-terms.ts';
 import {normalizeCmsHtml} from '../app/lib/cms-html.ts';
 import {formatCheckoutUrl} from '../app/lib/checkout-url.ts';
-import {matchesCanonicalColor} from '../app/lib/colors.ts';
+import {matchesCanonicalColor, variantHasColor, variantLabel} from '../app/lib/colors.ts';
 import {throwMissing} from '../app/lib/storefront-errors.ts';
 import {clearAdCookies, marketingAllowed} from '../app/lib/analytics.ts';
+import {leadWithVariantPhoto} from '../app/lib/images.ts';
 
 // Cart: response shapes recorded from cartLinesAdd with an expired cart ID.
 const gone = {message: 'The specified cart does not exist.', field: ['cartId']};
@@ -19,6 +20,39 @@ assert.equal(hasCartError(acceptReplacementCart({cart: null, userErrors: [badIte
 assert.equal(hasCartError(acceptReplacementCart({cart, userErrors: []})), false);
 assert.equal(hasCartError(undefined), false);
 assert.equal(hasCartError({error: 'Invalid lines payload'}), true);
+
+// Cart changes go out one at a time, and a failed one neither blocks the next nor throws.
+const sent: string[] = [];
+const change = (name: string, answer: () => unknown) => () =>
+  cartClientAction({
+    serverAction: async () => {
+      sent.push(`${name} sent`);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      sent.push(`${name} answered`);
+      return answer();
+    },
+  });
+const offline = () => {
+  throw new TypeError('Failed to fetch');
+};
+const redirect = new Response(null, {status: 302});
+const [note, failed, quantity, moved] = await Promise.all([
+  change('note', () => 'saved')(),
+  change('offline', offline)(),
+  change('quantity', () => 'two')(),
+  change('moved', () => Promise.reject(redirect))().catch((error) => error),
+]);
+assert.deepEqual([note, quantity, moved], ['saved', 'two', redirect]);
+assert.equal(hasCartError((failed as {data: object}).data), true, 'a dropped connection shows the notice');
+assert.equal((failed as {init: ResponseInit}).init.status, 503);
+assert.deepEqual(
+  sent,
+  ['note', 'offline', 'quantity', 'moved'].flatMap((name) => [`${name} sent`, `${name} answered`]),
+);
+await change('offline', offline)();
+assert.equal(hasCartError((await lastCartChange()) as object), true, 'checkout sees that a note was not saved');
+await change('note', () => ({success: true}))();
+assert.equal(hasCartError((await lastCartChange()) as object), false);
 
 // Search: Indonesian terms become the catalog's English ones, specific terms first.
 assert.equal(translateSearchQuery('Tas Ransel'), 'backpack');
@@ -34,14 +68,30 @@ assert.equal(normalizeCmsHtml(html, (p) => `/ar${p}`), html.replace('"/pages', '
 assert.equal(normalizeCmsHtml(html), html);
 
 // Ads: marketing consent AND no sale-of-data opt-out (GPC or the opt-out page).
-const allowed = (privacy?: object) => {
-  (globalThis as any).window = {Shopify: {customerPrivacy: privacy}};
+const allowed = (state: object = {}, gpc = false) => {
+  const privacy = {status: 'loaded', marketing: true, sale: true, optOutRegion: false, ...state};
+  Object.defineProperty(navigator, 'globalPrivacyControl', {value: gpc, configurable: true});
+  (globalThis as any).window = {
+    Shopify: {
+      customerPrivacy: {
+        consentStatus: privacy.status,
+        marketingAllowed: () => privacy.marketing,
+        saleOfDataAllowed: () => privacy.sale,
+        saleOfDataRegion: () => privacy.optOutRegion,
+      },
+    },
+  };
   return marketingAllowed();
 };
-assert.equal(allowed({marketingAllowed: () => true, saleOfDataAllowed: () => true}), true);
-assert.equal(allowed({marketingAllowed: () => true, saleOfDataAllowed: () => false}), false);
-assert.equal(allowed({marketingAllowed: () => false, saleOfDataAllowed: () => true}), false);
-assert.equal(allowed(undefined), false);
+assert.equal(allowed(), true);
+assert.equal(allowed({sale: false}), false);
+assert.equal(allowed({marketing: false}), false);
+assert.equal(allowed({status: 'loading'}), false, 'unknown consent is not consent');
+assert.equal(allowed({optOutRegion: true}), true);
+assert.equal(allowed({optOutRegion: true}, true), false, 'Global Privacy Control is an opt-out in US states');
+assert.equal(allowed({}, true), true, 'and has no meaning elsewhere');
+(globalThis as any).window = {};
+assert.equal(marketingAllowed(), false);
 
 // Opt-out clears every ad cookie, including Google's variants, and nothing else.
 const cleared = new Set<string>();
@@ -66,6 +116,14 @@ for (const host of ['revenleather.com', 'revenleather.id', 'checkout.revenleathe
 }
 assert.equal(formatCheckoutUrl(null), '');
 
+// A card opens on the filtered colour, and a quick-add row names the colour it adds.
+assert.equal(variantHasColor({title: 'Tan'}, ['Black', 'Tan']), true);
+assert.equal(variantHasColor({title: 'M', selectedOptions: [{value: 'M'}, {value: 'Black'}]}, ['Black']), true);
+assert.equal(variantHasColor({title: 'Dark Brown'}, ['Brown']), false);
+assert.equal(variantHasColor({title: 'Tan'}, []), false);
+assert.equal(variantLabel('Default Title'), '');
+assert.equal(variantLabel('Black'), 'Black');
+
 // Outage is 503, a missing resource is 404.
 const statusOf = (data: {errors?: unknown} | null) => {
   try {
@@ -84,5 +142,10 @@ assert.equal(statusOf(null), 404);
 // Colour filter: "natural" is a leather finish, not a tan.
 assert.equal(matchesCanonicalColor('Natural Javanese Cowhide', 'Tan'), false);
 assert.equal(matchesCanonicalColor('Tan Natural', 'Tan'), true);
+
+// REQ-16: the chosen colour's photo comes first, nothing is lost, unknown photos change nothing.
+const photos = [{id: 'a'}, {id: 'b'}, {id: 'c'}];
+const order = (id?: string | null) => leadWithVariantPhoto(photos, id).map((p) => p.id).join('');
+assert.deepEqual([order('c'), order('a'), order('gone'), order(null)], ['cab', 'abc', 'abc', 'abc']);
 
 console.log('storefront rules: all checks passed');

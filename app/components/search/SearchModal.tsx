@@ -5,7 +5,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 import {Search, X, ArrowRight, Loader2, ShieldCheck, ArrowUpRight} from 'lucide-react';
-import {Dialog, DialogPortal, DialogOverlay} from '~/components/ui/Dialog';
+import {Dialog, DialogPortal, DialogOverlay, useReturnFocus} from '~/components/ui/Dialog';
 import {ZeroSearchResult} from './ZeroSearchResult';
 import {formatMoney} from '~/lib/currency';
 import {getOptimizedShopifyImage} from '~/lib/images';
@@ -45,6 +45,8 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
   const [collections, setCollections] = useState<SearchCollection[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const returnFocus = useReturnFocus();
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -83,6 +85,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
       setCollections([]);
       setIsLoading(false);
       setHasSearched(false);
+      setFailed(false);
       return;
     }
 
@@ -99,18 +102,21 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
           )}`,
           {signal: controller.signal},
         );
-        if (res.ok) {
-          const data = (await res.json()) as {
-            products: SearchProduct[];
-            collections: SearchCollection[];
-          };
-          if (controller.signal.aborted) return;
-          setProducts(data.products || []);
-          setCollections(data.collections || []);
-          setHasSearched(true);
-        }
+        if (!res.ok) throw new Error(`Search answered ${res.status}`);
+        const data = (await res.json()) as {
+          products: SearchProduct[];
+          collections: SearchCollection[];
+        };
+        if (controller.signal.aborted) return;
+        setProducts(data.products || []);
+        setCollections(data.collections || []);
+        setHasSearched(true);
+        setFailed(false);
       } catch (err) {
-        if (!controller.signal.aborted) console.error('Search fetch failed:', err);
+        if (controller.signal.aborted) return;
+        console.error('Search fetch failed:', err);
+        setHasSearched(false);
+        setFailed(true);
       } finally {
         if (!controller.signal.aborted) setIsLoading(false);
       }
@@ -134,6 +140,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
         {/* Unified Warm Alabaster (#F8F5F0) Atelier Sheet Across All Routes */}
         <DialogPrimitive.Content
           aria-describedby={undefined}
+          {...returnFocus}
           className="atelier-sheet-top fixed inset-x-0 top-0 z-50 w-full h-[100dvh] sm:h-auto sm:max-h-[92dvh] flex flex-col bg-canvas text-text-primary sm:border-b border-border-strong shadow-[0_24px_64px_rgba(18,15,13,0.28)] select-none outline-none"
         >
             <DialogPrimitive.Title className="sr-only">
@@ -272,6 +279,12 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                       ))}
                     </div>
                   </div>
+                )}
+
+                {failed && (
+                  <p role="alert" className="py-6 text-base text-text-primary">
+                    {ui.errorBody}
+                  </p>
                 )}
 
                 {/* State 2: Has Results */}

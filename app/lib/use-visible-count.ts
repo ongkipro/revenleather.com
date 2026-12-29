@@ -1,4 +1,4 @@
-import {useState, useSyncExternalStore} from 'react';
+import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {useLocation} from 'react-router';
 
 const PAGE_SIZE = 12;
@@ -17,6 +17,23 @@ export function useVisibleCount(total: number) {
 
   const saved = hydrated ? Number(state?.visibleCount) || PAGE_SIZE : PAGE_SIZE;
   const count = Math.min(loaded?.key === key ? loaded.count : saved, total);
+
+  // A reload restores the scroll while the list is still short, and Safari then slides to the
+  // footer as it grows. Repeat React Router's saved position once the full list is back.
+  const reloaded = useRef(!hydrated);
+  useEffect(() => {
+    if (!hydrated || !reloaded.current || count <= PAGE_SIZE) return;
+    try {
+      const top = JSON.parse(sessionStorage.getItem('react-router-scroll-positions') || '{}')[key];
+      if (typeof top !== 'number') return;
+      const jump = () => window.scrollTo({top, behavior: 'instant'});
+      jump();
+      // Once more, because the smooth scroll that was already running still adds its last step.
+      requestAnimationFrame(jump);
+    } catch {
+      // Storage can be blocked; the shopper then starts near the top of the list.
+    }
+  }, [hydrated]);
 
   const loadMore = () => {
     const next = Math.min(count + PAGE_SIZE, total);

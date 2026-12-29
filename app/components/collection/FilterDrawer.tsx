@@ -133,7 +133,8 @@ export function FilterDrawer({
     });
   };
 
-  const priceStep = maxPriceLimit > 10000 ? 25000 : maxPriceLimit > 1000 ? 50 : 5;
+  // 0.5% to 5% of the top price, whatever the currency.
+  const priceStep = [5, 50, 500, 5000].find((step) => maxPriceLimit <= step * 200) ?? 25000;
 
   const clampPrice = (price: number) => Math.min(Math.max(price, minPriceLimit), maxPriceLimit);
 

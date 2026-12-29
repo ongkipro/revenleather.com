@@ -1,5 +1,5 @@
 import React from 'react';
-import {useFetcher, useRouteLoaderData} from 'react-router';
+import {useRouteLoaderData} from 'react-router';
 import {Link} from '~/components/ui/LocaleLink';
 import {
   Drawer,
@@ -15,8 +15,9 @@ import {OrderNotes} from './OrderNotes';
 import {CheckoutButton} from './CheckoutButton';
 import {EmptyCartRecovery} from './EmptyCartRecovery';
 import {CartError} from './CartError';
-import {hasCartError} from '~/lib/cart-result';
+import {useCartActions} from '~/lib/use-cart';
 import {formatMoney} from '~/lib/currency';
+import {variantLabel} from '~/lib/colors';
 import {getOptimizedShopifyImage} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
@@ -26,20 +27,17 @@ interface CartDrawerProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   cart?: CartApiQueryFragment | null;
-  onCartChange?: (cart: CartApiQueryFragment) => void;
   recommendedProducts?: any[];
 }
 
 export function CartDrawer({
   isOpen,
   onOpenChange,
-  cart: propCart,
-  onCartChange,
+  cart = null,
   recommendedProducts: propRecommended,
 }: CartDrawerProps) {
   const rootData = useRouteLoaderData('root') as
     | {
-        cart?: CartApiQueryFragment | null;
         country?: string;
         locale?: {
           language?: LanguageCode;
@@ -66,23 +64,6 @@ export function CartDrawer({
   const isRTL = currentLanguage === 'AR';
   const tCart = getTranslations(currentLanguage).cart;
 
-  const fetcher = useFetcher<{cart?: CartApiQueryFragment; userErrors?: unknown[]; error?: string}>();
-
-  // The fetcher keeps its last response while the drawer stays mounted, so reading the cart
-  // from it hides later adds. The effect below hands each response to the shared cart state.
-  const cart: CartApiQueryFragment | null = propCart || rootData?.cart || null;
-
-  React.useEffect(() => {
-    if (fetcher.data?.cart) {
-      onCartChange?.(fetcher.data.cart);
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(
-          new CustomEvent('cart-updated', {detail: {cart: fetcher.data.cart}}),
-        );
-      }
-    }
-  }, [fetcher.data?.cart]);
-
   const lines = cart?.lines?.nodes || [];
   const totalQuantity = cart?.totalQuantity || 0;
   const subtotalAmount = cart?.cost?.subtotalAmount?.amount
@@ -107,70 +88,12 @@ export function CartDrawer({
     (p: any) => !cartProductHandles.has(p.handle),
   );
 
-  const isMutating = fetcher.state === 'submitting';
-  const cartFailed = hasCartError(fetcher.data);
-  // Closing the drawer dismisses the notice for that response.
-  const [dismissed, setDismissed] = React.useState<unknown>(null);
+  const {isMutating, hasError, dismissErrors, ...cartActions} = useCartActions();
+  // Closing the drawer dismisses the notice.
   React.useEffect(() => {
-    if (!isOpen) setDismissed(fetcher.data);
+    if (!isOpen) dismissErrors();
   }, [isOpen]);
-  // So does a successful add elsewhere, which announces itself with `open-cart`.
-  React.useEffect(() => {
-    const dismiss = () => setDismissed(fetcher.data);
-    window.addEventListener('open-cart', dismiss);
-    return () => window.removeEventListener('open-cart', dismiss);
-  }, [fetcher.data]);
-  const cartAction = isRTL ? '/ar/cart' : '/cart';
-
-  const handleUpdateQuantity = (lineId: string, quantity: number) => {
-    fetcher.submit(
-      {
-        action: 'LinesUpdate',
-        lines: JSON.stringify([{id: lineId, quantity}]),
-      },
-      {action: cartAction, method: 'POST'},
-    );
-  };
-
-  const handleRemoveLine = (lineId: string) => {
-    fetcher.submit(
-      {
-        action: 'LinesRemove',
-        lineIds: JSON.stringify([lineId]),
-      },
-      {action: cartAction, method: 'POST'},
-    );
-  };
-
-  const handleSaveNote = (note: string) => {
-    fetcher.submit(
-      {
-        action: 'UpdateNote',
-        note,
-      },
-      {action: cartAction, method: 'POST'},
-    );
-  };
-
-  const handleQuickAdd = (item: {
-    title: string;
-    price: number;
-    handle: string;
-    variantId: string;
-  }) => {
-    fetcher.submit(
-      {
-        action: 'LinesAdd',
-        lines: JSON.stringify([
-          {
-            merchandiseId: item.variantId,
-            quantity: 1,
-          },
-        ]),
-      },
-      {action: cartAction, method: 'POST'},
-    );
-  };
+  const handleQuickAdd = (item: {variantId: string}) => cartActions.addVariant(item.variantId);
 
   const closeDrawer = () => onOpenChange(false);
 
@@ -202,7 +125,7 @@ export function CartDrawer({
 
         {/* 2. Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
-          <CartError show={cartFailed && !isMutating && dismissed !== fetcher.data} />
+          <CartError show={hasError} />
           {lines.length === 0 ? (
             <EmptyCartRecovery
               onQuickAdd={handleQuickAdd}
@@ -223,8 +146,8 @@ export function CartDrawer({
                   <CartLineItem
                     key={line.id}
                     line={line}
-                    onUpdateQuantity={handleUpdateQuantity}
-                    onRemove={handleRemoveLine}
+                    onUpdateQuantity={cartActions.updateQuantity}
+                    onRemove={cartActions.removeLine}
                     onClose={closeDrawer}
                     isUpdating={isMutating}
                   />
@@ -246,7 +169,11 @@ export function CartDrawer({
                       const itemCurrency =
                         item.priceRange?.minVariantPrice?.currencyCode ||
                         currencyCode;
-                      const variantId = item.variants?.nodes?.[0]?.id || '';
+                      // The row adds the first variant, so it shows and names that one.
+                      const variant = item.variants?.nodes?.[0];
+                      const variantId = variant?.id || '';
+                      const color = variantLabel(variant?.title);
+                      const photoUrl = variant?.image?.url || item.featuredImage?.url;
                       const displayTitle = (item.title || '').replace(
                         /^Reven\s+/i,
                         '',
@@ -257,17 +184,14 @@ export function CartDrawer({
                           key={item.id}
                           className="flex items-center justify-between gap-2.5 p-2.5 rounded-none border border-border-subtle bg-white hover:border-border-strong transition-colors"
                         >
-                          {item.featuredImage?.url && (
+                          {photoUrl && (
                             <Link
                               to={`/products/${item.handle}`}
                               onClick={closeDrawer}
                               className="w-11 h-11 rounded-none overflow-hidden shrink-0 bg-surface"
                             >
                               <img
-                                src={getOptimizedShopifyImage(
-                                  item.featuredImage.url,
-                                  96,
-                                )}
+                                src={getOptimizedShopifyImage(photoUrl, 96)}
                                 alt={displayTitle}
                                 width={44}
                                 height={44}
@@ -286,6 +210,7 @@ export function CartDrawer({
                             </Link>
                             <span className="text-xs font-sans tabular-nums font-semibold text-accent-cognac">
                               {formatMoney(itemPrice, itemCurrency)}
+                              {color && <span className="font-normal text-text-muted"> • {color}</span>}
                             </span>
                           </div>
                           <Button
@@ -293,14 +218,7 @@ export function CartDrawer({
                             size="sm"
                             variant="outline"
                             disabled={isMutating || !variantId}
-                            onClick={() =>
-                              handleQuickAdd({
-                                title: item.title,
-                                price: itemPrice,
-                                handle: item.handle,
-                                variantId,
-                              })
-                            }
+                            onClick={() => handleQuickAdd({variantId})}
                             className="rounded-none px-3 min-h-9 text-xs font-sans font-medium uppercase tracking-[0.08em] shrink-0 cursor-pointer border border-border-strong bg-canvas text-text-primary hover:bg-accent-cognac hover:border-accent-cognac hover:text-white transition-colors"
                           >
                             <Plus className="w-3.5 h-3.5 me-1" />
@@ -315,9 +233,9 @@ export function CartDrawer({
 
               <OrderNotes
                 initialNote={cart?.note || ''}
-                onSaveNote={handleSaveNote}
-                isSaving={isMutating}
-                hasError={cartFailed}
+                onSaveNote={cartActions.saveNote}
+                isSaving={cartActions.isSavingNote}
+                hasError={cartActions.noteFailed}
               />
             </div>
           )}
@@ -342,6 +260,7 @@ export function CartDrawer({
             <CheckoutButton
               checkoutUrl={checkoutUrl}
               disabled={isMutating || !checkoutUrl}
+              beforeCheckout={cartActions.noteSettled}
               currencyCode={currencyCode}
               language={currentLanguage}
             />

@@ -51,6 +51,11 @@ export default {
       const response = await handleRequest(request);
       // HTML and loader data depend on the buyer's country (market, currency, redirect).
       response.headers.append('Vary', 'oxygen-buyer-country');
+      if (response.status === 503) {
+        // Set here because React Router drops the headers of a thrown Response.
+        response.headers.set('Retry-After', '60');
+        response.headers.set('Cache-Control', 'no-store');
+      }
 
       if (hydrogenContext.session.isPending) {
         response.headers.set(

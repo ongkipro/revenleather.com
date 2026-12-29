@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import {ZoomIn, ChevronLeft, ChevronRight, ChevronUp, X} from 'lucide-react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import {Dialog, DialogPortal, DialogOverlay, DialogClose} from '~/components/ui/Dialog';
+import {Dialog, DialogPortal, DialogOverlay, DialogClose, useReturnFocus} from '~/components/ui/Dialog';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
@@ -77,6 +77,7 @@ export function ProductGallery({
     onSelectImage?.(idx);
   };
 
+  const returnFocus = useReturnFocus();
   const openZoomAt = (idx: number) => {
     setZoomIndex(idx);
     setIsZoomOpen(true);
@@ -131,13 +132,13 @@ export function ProductGallery({
 
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
   useEffect(() => {
-    if (thumbnailRefs.current[selectedIndex]) {
-      thumbnailRefs.current[selectedIndex]?.scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      });
-    }
+    const thumb = thumbnailRefs.current[selectedIndex];
+    const strip = thumb?.parentElement;
+    if (!thumb || !strip) return;
+    // Centre the thumbnail by moving the strip only: scrollIntoView would move the page too.
+    const t = thumb.getBoundingClientRect();
+    const s = strip.getBoundingClientRect();
+    strip.scrollBy({left: t.left + t.width / 2 - (s.left + s.width / 2), behavior: 'smooth'});
   }, [selectedIndex]);
 
   const nextZoom = () => {
@@ -368,6 +369,7 @@ export function ProductGallery({
           <DialogOverlay className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4">
             <DialogPrimitive.Content
               aria-describedby={undefined}
+              {...returnFocus}
               className="relative max-w-4xl w-full max-h-[92vh] flex flex-col items-center justify-center outline-none"
             >
               <DialogPrimitive.Title className="sr-only">
