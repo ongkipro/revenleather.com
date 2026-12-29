@@ -72,6 +72,8 @@ export async function loader({request, context}: LoaderFunctionArgs) {
       cache: storefront.CacheLong(),
     });
 
+    if (data?.errors) throw new Error(JSON.stringify(data.errors));
+
     if (data?.collections?.nodes) {
       collectionUrls = data.collections.nodes
         // Empty collections are thin pages; keep them out of the index.
@@ -100,6 +102,11 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     }
   } catch (e) {
     console.error('Error fetching dynamic sitemap entries:', e);
+    // A partial sitemap would be cached for an hour and drop every product; crawlers retry a 503.
+    return new Response('Sitemap temporarily unavailable', {
+      status: 503,
+      headers: {'Retry-After': '300', 'Cache-Control': 'no-store'},
+    });
   }
 
   const allEntries = [

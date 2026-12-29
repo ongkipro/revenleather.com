@@ -12,6 +12,7 @@ import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 import {useFreeShippingLabel} from '~/components/cart/CartMilestoneBar';
+import {throwMissing} from '~/lib/storefront-errors';
 import {normalizeCmsHtml} from '~/lib/cms-html';
 
 const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
@@ -142,9 +143,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
     cache: storefront.CacheLong(),
   });
 
-  if (!data?.page) {
-    throw new Response('Page not found', {status: 404});
-  }
+  if (!data?.page) throwMissing(data, 'Page not found');
 
   return {
     title: data.page.title,

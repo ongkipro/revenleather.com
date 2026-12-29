@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {
   Outlet,
-  useRouteError,
-  isRouteErrorResponse,
   type ShouldRevalidateFunction,
   Links,
   Meta,
@@ -25,7 +23,7 @@ import {PageLayout} from '~/components/layout/PageLayout';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {AdSignals} from '~/components/AdSignals';
 import {META_PIXEL_ID} from '~/lib/analytics';
-import {getUiStrings} from '~/lib/ui-strings';
+import {RouteError} from '~/components/ui/RouteError';
 import {HALF_MARKUP_COUNTRIES, seaUsdPrice} from '~/lib/shipping';
 
 const CartDrawer = React.lazy(() =>
@@ -426,6 +424,16 @@ export default function App() {
     window.addEventListener('open-cart', handleOpenCart as EventListener);
     window.addEventListener('open-search', handleOpenSearch);
 
+    // Lives here because SearchModal is only mounted after its first opening.
+    const handleShortcut = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setHasOpenedSearch(true);
+        setIsSearchOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+
     return () => {
       window.removeEventListener(
         'cart-updated',
@@ -436,6 +444,7 @@ export default function App() {
         handleOpenCart as EventListener,
       );
       window.removeEventListener('open-search', handleOpenSearch);
+      window.removeEventListener('keydown', handleShortcut);
     };
   }, []);
 
@@ -481,37 +490,4 @@ export default function App() {
   );
 }
 
-export function ErrorBoundary() {
-  const error = useRouteError();
-  const errorStatus = isRouteErrorResponse(error) ? error.status : 500;
-  if (errorStatus !== 404) console.error(error);
-  // Root loader data may be missing here, so resolve the language from the URL.
-  const lang =
-    typeof window === 'undefined'
-      ? 'EN'
-      : /(^|\.)revenleather\.id$/.test(window.location.hostname)
-        ? 'ID'
-        : /^\/ar(\/|$)/.test(window.location.pathname)
-          ? 'AR'
-          : 'EN';
-  const ui = getUiStrings(useRouteLoaderData<typeof loader>('root')?.locale?.language || lang);
-
-  return (
-    <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-6 text-center">
-      <div className="w-16 h-16 rounded-none bg-surface-elevated border border-border-subtle flex items-center justify-center mb-6 text-accent-cognac font-serif text-2xl font-semibold" aria-hidden="true">
-        RL
-      </div>
-      <h1 className="font-serif text-4xl text-text-primary mb-3">
-        {errorStatus === 404 ? ui.notFoundTitle : ui.errorTitle}
-      </h1>
-      {/* Never render raw error messages to shoppers; they are logged above. */}
-      <p className="text-text-secondary max-w-md mb-8 leading-relaxed text-base">{ui.notFoundBody}</p>
-      <a
-        href={lang === 'AR' ? '/ar' : '/'}
-        className="inline-flex items-center justify-center px-6 py-3 rounded-none font-sans font-medium uppercase tracking-[0.16em] text-xs bg-accent-cognac text-white hover:bg-[#783915] transition-colors shadow-xs"
-      >
-        {ui.returnHome}
-      </a>
-    </div>
-  );
-}
+export const ErrorBoundary = RouteError;

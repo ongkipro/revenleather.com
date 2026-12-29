@@ -1,6 +1,6 @@
 import React from 'react';
 import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
-import {useLoaderData, Form} from 'react-router';
+import {data as withStatus, useLoaderData, Form} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {Search} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
@@ -10,6 +10,7 @@ import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {translateSearchQuery} from '~/lib/search-terms';
 import {useUi} from '~/lib/ui-strings';
 import {localizePath} from '~/components/ui/LocaleLink';
+import {useVisibleCount} from '~/lib/use-visible-count';
 import {fill} from '~/lib/translations';
 import {getBaseUrl} from '~/lib/domain';
 import type {ProductCardFragment} from 'storefrontapi.generated';
@@ -81,6 +82,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
   const {storefront} = context;
 
   let products: ProductCardFragment[] = [];
+  let failed = false;
 
   if (q.trim()) {
     const search = async (query: string) => {
@@ -91,44 +93,35 @@ export async function loader({request, context}: LoaderFunctionArgs) {
           language: storefront.i18n.language,
         },
       });
-      return (data?.search?.nodes || []) as ProductCardFragment[];
+      if (!data?.search) throw new Error(`Search failed: ${JSON.stringify(data?.errors)}`);
+      return (data.search.nodes || []) as ProductCardFragment[];
     };
     try {
       const translated = translateSearchQuery(q);
       products = await search(translated);
       if (!products.length && translated !== q) products = await search(q);
     } catch (e) {
+      // An outage must not read as "no results".
+      failed = true;
       console.error(e);
     }
   }
 
-  return {
-    searchTerm: q,
-    products,
-    locale: storefront.i18n,
-  };
+  return withStatus(
+    {searchTerm: q, products, failed, locale: storefront.i18n},
+    failed ? {status: 503, headers: {'Retry-After': '60'}} : undefined,
+  );
 }
 
 export default function SearchRoute() {
-  const {searchTerm, products} = useLoaderData<typeof loader>();
+  const {searchTerm, products, failed} = useLoaderData<typeof loader>();
   const ui = useUi();
 
-  const PAGE_SIZE = 12;
-  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
-
-  React.useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [searchTerm]);
+  const {visibleCount, hasMore, loadMore} = useVisibleCount(products.length);
 
   const visibleProducts = React.useMemo(() => {
     return products.slice(0, visibleCount);
   }, [products, visibleCount]);
-
-  const hasMore = visibleCount < products.length;
-
-  const handleLoadMore = () => {
-    setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, products.length));
-  };
 
   return (
     <div className="min-h-screen bg-canvas py-8 md:py-14">
@@ -181,12 +174,18 @@ export default function SearchRoute() {
               products={visibleProducts}
               totalCount={products.length}
               hasMore={hasMore}
-              onLoadMore={handleLoadMore}
+              onLoadMore={loadMore}
             />
           </div>
         )}
 
-        {searchTerm && products.length === 0 && (
+        {failed && (
+          <p role="alert" className="text-center text-base text-text-primary">
+            {ui.errorBody}
+          </p>
+        )}
+
+        {searchTerm && !failed && products.length === 0 && (
           <ZeroSearchResult
             query={searchTerm}
             onSelectSuggestion={(kw) => {

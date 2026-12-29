@@ -28,6 +28,7 @@ export function OrderNotes({
   const handleBlur = () => {
     if (note !== initialNote) {
       savePending.current = true;
+      setIsSaved(false);
       onSaveNote(note);
     }
   };
@@ -38,9 +39,13 @@ export function OrderNotes({
     savePending.current = false;
     if (hasError) return;
     setIsSaved(true);
+  }, [isSaving]);
+
+  useEffect(() => {
+    if (!isSaved) return;
     const timer = setTimeout(() => setIsSaved(false), 2000);
     return () => clearTimeout(timer);
-  }, [isSaving]);
+  }, [isSaved]);
 
   return (
     <div className="pt-2 pb-1">

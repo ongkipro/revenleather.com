@@ -4,7 +4,10 @@ import assert from 'node:assert/strict';
 import {acceptReplacementCart, hasCartError} from '../app/lib/cart-result.ts';
 import {translateSearchQuery} from '../app/lib/search-terms.ts';
 import {normalizeCmsHtml} from '../app/lib/cms-html.ts';
-import {marketingAllowed} from '../app/lib/analytics.ts';
+import {formatCheckoutUrl} from '../app/lib/checkout-url.ts';
+import {matchesCanonicalColor} from '../app/lib/colors.ts';
+import {throwMissing} from '../app/lib/storefront-errors.ts';
+import {clearAdCookies, marketingAllowed} from '../app/lib/analytics.ts';
 
 // Cart: response shapes recorded from cartLinesAdd with an expired cart ID.
 const gone = {message: 'The specified cart does not exist.', field: ['cartId']};
@@ -26,7 +29,7 @@ assert.equal(translateSearchQuery('محفظة'), 'محفظة');
 assert.equal(translateSearchQuery('Bifold Wallet'), 'Bifold Wallet');
 
 // CMS links: only in-app paths are localized.
-const html = '<a class="x" href="/pages/contact-us">a</a><a href="https://wa.me/1">b</a><a href=\'#top\'>c</a>';
+const html = '<a class="x" href="/pages/contact-us">a</a><a href="https://wa.me/1">b</a><a href=\'#top\'>c</a><a href="//cdn.shopify.com/a.pdf">d</a>';
 assert.equal(normalizeCmsHtml(html, (p) => `/ar${p}`), html.replace('"/pages', '"/ar/pages'));
 assert.equal(normalizeCmsHtml(html), html);
 
@@ -39,5 +42,47 @@ assert.equal(allowed({marketingAllowed: () => true, saleOfDataAllowed: () => tru
 assert.equal(allowed({marketingAllowed: () => true, saleOfDataAllowed: () => false}), false);
 assert.equal(allowed({marketingAllowed: () => false, saleOfDataAllowed: () => true}), false);
 assert.equal(allowed(undefined), false);
+
+// Opt-out clears every ad cookie, including Google's variants, and nothing else.
+const cleared = new Set<string>();
+(globalThis as any).window = {location: {hostname: 'www.revenleather.com'}};
+(globalThis as any).document = {
+  get cookie() {
+    return 'cart=x; _fbp=1; _fbc=2; _gcl_au=3; _gcl_gb=4; _rl_vid=5; _shopify_y=6';
+  },
+  set cookie(value: string) {
+    cleared.add(value.split('=')[0]);
+  },
+};
+clearAdCookies();
+assert.deepEqual([...cleared], ['_fbp', '_fbc', '_gcl_au', '_gcl_gb', '_rl_vid']);
+
+// Checkout: only the checkout subdomain reaches Shopify; path and cart key must survive.
+for (const host of ['revenleather.com', 'revenleather.id', 'checkout.revenleather.com']) {
+  assert.equal(
+    formatCheckoutUrl(`https://${host}/id/cart/c/abc?key=k1`),
+    'https://checkout.revenleather.com/id/cart/c/abc?key=k1',
+  );
+}
+assert.equal(formatCheckoutUrl(null), '');
+
+// Outage is 503, a missing resource is 404.
+const statusOf = (data: {errors?: unknown} | null) => {
+  try {
+    throwMissing(data, 'missing');
+  } catch (e) {
+    return (e as Response).status;
+  }
+};
+const {error} = console;
+console.error = () => {};
+assert.equal(statusOf({errors: [{message: 'boom'}]}), 503);
+console.error = error;
+assert.equal(statusOf({}), 404);
+assert.equal(statusOf(null), 404);
+
+// Colour filter: "natural" is a leather finish, not a tan.
+assert.equal(matchesCanonicalColor('Natural Javanese Cowhide', 'Tan'), false);
+assert.equal(matchesCanonicalColor('Tan Natural', 'Tan'), true);
 
 console.log('storefront rules: all checks passed');

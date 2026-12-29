@@ -15,6 +15,8 @@ import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo'
 import {formatMoney} from '~/lib/currency';
 import {matchesCanonicalColor} from '~/lib/colors';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {throwMissing} from '~/lib/storefront-errors';
+import {useVisibleCount} from '~/lib/use-visible-count';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -174,7 +176,8 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
       },
       cache: storefront.CacheLong(),
     });
-    products = (allData?.products?.nodes || []) as ProductCardFragment[];
+    if (!allData?.products) throwMissing(allData, 'Products not found');
+    products = (allData.products.nodes || []) as ProductCardFragment[];
   } else {
     const data = await storefront.query(COLLECTION_QUERY, {
       variables: {
@@ -189,7 +192,7 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
       collection = data.collection;
       products = (data.collection.products?.nodes || []) as ProductCardFragment[];
     } else {
-      throw new Response('Collection not found', {status: 404});
+      throwMissing(data, 'Collection not found');
     }
   }
 
@@ -391,33 +394,11 @@ export default function CollectionRoute() {
     return result;
   }, [filterProductsByDraft, filters]);
 
-  const PAGE_SIZE = 12;
-  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE);
-  const [isLoadingMore, setIsLoadingMore] = React.useState(false);
-
-  const filterKey = `${leatherParam}|${colorParam}|${minPrice}|${maxPrice}|${activeSort}`;
-  const prevFilterKeyRef = React.useRef(filterKey);
-
-  React.useEffect(() => {
-    if (prevFilterKeyRef.current !== filterKey) {
-      prevFilterKeyRef.current = filterKey;
-      setVisibleCount(PAGE_SIZE);
-    }
-  }, [filterKey]);
+  const {visibleCount, hasMore, loadMore} = useVisibleCount(filteredProducts.length);
 
   const visibleProducts = React.useMemo(() => {
     return filteredProducts.slice(0, visibleCount);
   }, [filteredProducts, visibleCount]);
-
-  const hasMore = visibleCount < filteredProducts.length;
-
-  const handleLoadMore = () => {
-    setIsLoadingMore(true);
-    setTimeout(() => {
-      setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, filteredProducts.length));
-      setIsLoadingMore(false);
-    }, 120);
-  };
 
   const isID = locale?.language === 'ID';
   const isAR = locale?.language === 'AR';
@@ -507,8 +488,7 @@ export default function CollectionRoute() {
             products={visibleProducts}
             totalCount={filteredProducts.length}
             hasMore={hasMore}
-            isLoadingMore={isLoadingMore}
-            onLoadMore={handleLoadMore}
+            onLoadMore={loadMore}
           />
         )}
       </div>

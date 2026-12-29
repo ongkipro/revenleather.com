@@ -21,7 +21,7 @@ export function normalizeCmsHtml(rawHtml: string, localize: (path: string) => st
   });
 
   html = html.replace(
-    /(<a\b[^>]*?\shref=)(["'])(\/[^"']*)\2/gi,
+    /(<a\b[^>]*?\shref=)(["'])(\/(?!\/)[^"']*)\2/gi,
     (_m, before: string, quote: string, path: string) => `${before}${quote}${localize(path)}${quote}`,
   );
 

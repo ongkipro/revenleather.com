@@ -7,6 +7,17 @@ import {
 } from '@shopify/hydrogen';
 import type {EntryContext} from 'react-router';
 
+// Google Ads beacons go to the visitor's country domain, and CSP cannot wildcard a TLD.
+// One per country in SHOPIFY_MARKETS that has one (google.com/supported_domains, 2026-12-30).
+const GOOGLE_ADS_HOSTS = [
+  'https://pagead2.googlesyndication.com',
+  ...[
+    'com', 'com.my', 'com.sg', 'at', 'com.au', 'ca', 'co.uk', 'co.nz', 'ae',
+    'com.bh', 'com.eg', 'iq', 'com.kw', 'com.lb', 'co.ma', 'com.om', 'com.pk', 'ps',
+    'com.qa', 'com.sa', 'sr', 'com.tj', 'tn', 'co.tz', 'co.id',
+  ].map((tld) => `https://www.google.${tld}`),
+];
+
 export default async function handleRequest(
   request: Request,
   responseStatusCode: number,
@@ -56,8 +67,7 @@ export default async function handleRequest(
       'https://*.g.doubleclick.net',
       'https://googleads.g.doubleclick.net',
       'https://www.googleadservices.com',
-      'https://www.google.com',
-      'https://www.google.co.id',
+      ...GOOGLE_ADS_HOSTS,
       'https://ad.doubleclick.net',
       'data:',
       'blob:',
@@ -82,8 +92,7 @@ export default async function handleRequest(
       'https://*.g.doubleclick.net',
       'https://googleads.g.doubleclick.net',
       'https://www.googleadservices.com',
-      'https://www.google.com',
-      'https://www.google.co.id',
+      ...GOOGLE_ADS_HOSTS,
       'https://ad.doubleclick.net',
       'https://www.merchant-center-analytics.goog',
     ],

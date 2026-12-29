@@ -2,7 +2,7 @@ import React from 'react';
 import {useRouteLoaderData} from 'react-router';
 import {ArrowRight, ShieldCheck, Lock} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
-import {formatCheckoutUrl} from '~/lib/domain';
+import {formatCheckoutUrl} from '~/lib/checkout-url';
 import {withCheckoutClickId} from '~/lib/analytics';
 import {useStorefrontTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';

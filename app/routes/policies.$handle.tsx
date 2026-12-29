@@ -7,6 +7,7 @@ import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
+import {throwMissing} from '~/lib/storefront-errors';
 import {normalizeCmsHtml} from '~/lib/cms-html';
 import {localizePath} from '~/components/ui/LocaleLink';
 
@@ -165,6 +166,28 @@ const POLICIES_QUERY = `#graphql
   }
 ` as const;
 
+/** Page headings; Shopify returns its built-in policy titles in English for every market. */
+const POLICY_HEADINGS: Record<'ID' | 'AR' | 'EN', Record<string, string>> = {
+  EN: {
+    'privacy-policy': 'Privacy Policy',
+    'terms-of-service': 'Terms of Service',
+    'refund-policy': 'Refund Policy',
+    'shipping-policy': 'Shipping Policy',
+  },
+  ID: {
+    'privacy-policy': 'Kebijakan Privasi',
+    'terms-of-service': 'Syarat & Ketentuan',
+    'refund-policy': 'Kebijakan Pengembalian',
+    'shipping-policy': 'Kebijakan Pengiriman',
+  },
+  AR: {
+    'privacy-policy': 'سياسة الخصوصية',
+    'terms-of-service': 'الشروط والأحكام',
+    'refund-policy': 'سياسة الإرجاع والاسترداد',
+    'shipping-policy': 'سياسة الشحن',
+  },
+};
+
 const VALID_POLICY_HANDLES = new Set([
   'privacy-policy',
   'terms-of-service',
@@ -178,6 +201,11 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
   if (!handle) {
     throw new Response('Policy handle required', {status: 400});
+  }
+
+  // Linked from Shopify's generated privacy policy.
+  if (handle === 'contact-information') {
+    return redirect(localizePath('/pages/contact-us', new URL(request.url).pathname), 301);
   }
 
   // 301 Permanent Redirect for legacy Indonesian handles
@@ -209,9 +237,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
           ? shop?.refundPolicy
           : shop?.shippingPolicy || data?.shippingPage;
 
-  if (!policyNode?.body) {
-    throw new Response('Policy not found', {status: 404});
-  }
+  if (!policyNode?.body) throwMissing(data, 'Policy not found');
 
   const langKey = (storefront.i18n.language === 'ID' || storefront.i18n.language === 'AR'
     ? storefront.i18n.language
@@ -219,7 +245,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
   const seoMeta = POLICY_META[langKey][handle] || POLICY_META.EN[handle];
 
   return {
-    title: policyNode.title,
+    title: POLICY_HEADINGS[langKey][handle],
     body: normalizeCmsHtml(policyNode.body, (path) => localizePath(path, new URL(request.url).pathname)),
     handle,
     description: seoMeta.description,

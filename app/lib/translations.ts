@@ -291,7 +291,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       exploreArchive: 'Explore Collections',
       subtotal: 'Subtotal:',
       checkoutDisclaimer:
-        'Taxes and shipping calculated at checkout. Backed by 1-year warranty.',
+        'Taxes included. Shipping calculated at checkout. Backed by 1-year warranty.',
       proceedCheckout: 'Proceed to Checkout',
       viewFullBag: 'View Full Bag & Summary',
       remove: 'Remove',
@@ -528,7 +528,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       exploreArchive: 'Jelajahi Koleksi',
       subtotal: 'Subtotal:',
       checkoutDisclaimer:
-        'Pajak dan ongkos kirim dihitung saat checkout. Dilindungi garansi resmi 1 tahun.',
+        'Harga sudah termasuk pajak. Ongkos kirim dihitung saat checkout. Dilindungi garansi resmi 1 tahun.',
       proceedCheckout: 'Lanjut ke Pembayaran',
       viewFullBag: 'Lihat Ringkasan Keranjang',
       remove: 'Hapus',
@@ -765,7 +765,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       exploreArchive: 'استعرض التشكيلات',
       subtotal: 'المجموع الفرعي:',
       checkoutDisclaimer:
-        'تُحسب الضرائب وتكاليف الشحن عند إتمام الطلب. مدعوم بضمان لمدة عام كامل.',
+        'الأسعار شاملة الضرائب. تُحسب تكاليف الشحن عند إتمام الطلب. مدعوم بضمان لمدة عام كامل.',
       proceedCheckout: 'المتابعة إلى الدفع الآمن',
       viewFullBag: 'عرض حقيبة التسوق الكاملة',
       remove: 'إزالة',

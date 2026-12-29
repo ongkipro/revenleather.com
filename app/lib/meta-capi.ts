@@ -36,7 +36,11 @@ function text(value: unknown, max = MAX_TEXT): string | undefined {
 
 function readCookie(cookieHeader: string, name: string): string | undefined {
   const match = cookieHeader.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
-  return match ? text(decodeURIComponent(match[1])) : undefined;
+  try {
+    return match ? text(decodeURIComponent(match[1])) : undefined;
+  } catch {
+    return undefined; // malformed escape: skip this cookie, keep the event
+  }
 }
 
 /** Only the fields the storefront sends; anything else in the body is dropped. */

@@ -253,8 +253,9 @@
 }
 
 /* Arabic Quiet Luxury Typography & RTL Geometry */
+/* Override the variable: body and .font-sans read it directly. */
 [dir="rtl"] {
-  font-family: "Cairo", "Inter", -apple-system, sans-serif;
+  --font-sans: "Cairo", "Inter", -apple-system, sans-serif;
 }
 
 [dir="rtl"] .font-serif,

@@ -213,9 +213,11 @@ export async function action({request, context}: ActionFunctionArgs) {
   const attributionAttrs = getAttributionAttributes(request);
   if (attributionAttrs.length > 0 && result.cart.id) {
     try {
-      await cart.updateAttributes(attributionAttrs, {cartId: result.cart.id});
-    } catch {
-      // non-fatal
+      const saved = await cart.updateAttributes(attributionAttrs, {cartId: result.cart.id});
+      if (saved.userErrors?.length) console.error('Cart attribution rejected:', saved.userErrors);
+    } catch (e) {
+      // Non-fatal: the shopper's cart is already saved.
+      console.error('Failed to save cart attribution:', e);
     }
   }
 

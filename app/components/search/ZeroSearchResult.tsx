@@ -6,11 +6,14 @@ import {Link} from '~/components/ui/LocaleLink';
 interface ZeroSearchResultProps {
   query: string;
   onSelectSuggestion: (keyword: string) => void;
+  /** Called when the contact link is followed, so a surrounding modal can close. */
+  onNavigate?: () => void;
 }
 
 export function ZeroSearchResult({
   query,
   onSelectSuggestion,
+  onNavigate,
 }: ZeroSearchResultProps) {
   const ui = useUi();
   return (
@@ -52,6 +55,7 @@ export function ZeroSearchResult({
         </span>
         <Link
           to="/pages/contact-us"
+          onClick={onNavigate}
           className="inline-flex items-center justify-center gap-2 min-h-9 text-xs font-sans font-semibold uppercase tracking-[0.14em] underline underline-offset-4 transition-colors text-accent-cognac hover:text-text-primary"
         >
           <span>{ui.contactConcierge}</span>

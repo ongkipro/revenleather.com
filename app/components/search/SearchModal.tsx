@@ -78,21 +78,6 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
   }, [isOpen]);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        onOpenChange(!isOpen);
-      }
-      if (e.key === 'Escape' && isOpen) {
-        onOpenChange(false);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onOpenChange]);
-
-  useEffect(() => {
     if (!query.trim()) {
       setProducts([]);
       setCollections([]);
@@ -102,6 +87,8 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
     }
 
     setIsLoading(true);
+    // Aborted when the query changes, so a slow older answer cannot replace a newer one.
+    const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(
@@ -110,24 +97,29 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
           )}&country=${encodeURIComponent(searchCountry)}&lang=${encodeURIComponent(
             searchLang,
           )}`,
+          {signal: controller.signal},
         );
         if (res.ok) {
           const data = (await res.json()) as {
             products: SearchProduct[];
             collections: SearchCollection[];
           };
+          if (controller.signal.aborted) return;
           setProducts(data.products || []);
           setCollections(data.collections || []);
           setHasSearched(true);
         }
       } catch (err) {
-        console.error('Search fetch failed:', err);
+        if (!controller.signal.aborted) console.error('Search fetch failed:', err);
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) setIsLoading(false);
       }
     }, 150);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query, searchCountry, searchLang]);
 
   const handleSelectLink = (path: string) => {
@@ -382,6 +374,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                     <ZeroSearchResult
                       query={query}
                       onSelectSuggestion={(kw) => setQuery(kw)}
+                      onNavigate={() => onOpenChange(false)}
                     />
                   )}
               </div>

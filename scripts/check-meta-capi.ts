@@ -80,6 +80,9 @@ const GOOGLEBOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.co
 assert.deepEqual(await buildCapiEvents(req('https://revenleather.id', {'user-agent': GOOGLEBOT}), {events: [event()]}), []);
 assert.deepEqual(await buildCapiEvents(req('https://revenleather.id', {'user-agent': ''}), {events: [event()]}), []);
 // external_id only from a well-formed visitor cookie.
+const [badEscape] = await buildCapiEvents(req('https://revenleather.id', {cookie: '_fbc=%E0%A4%A; _fbp=fb.1.1.2'}), {events: [event()]});
+assert.equal(badEscape.user_data.fbc, undefined, 'malformed cookie is skipped');
+assert.equal(badEscape.user_data.fbp, 'fb.1.1.2', 'and the event still goes out');
 const [badVid] = await buildCapiEvents(req('https://revenleather.id', {cookie: '_rl_vid=../../etc'}), {events: [event()]});
 assert.equal(badVid.user_data.external_id, undefined);
 // Contact is a storefront event.

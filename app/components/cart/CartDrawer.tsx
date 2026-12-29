@@ -114,6 +114,10 @@ export function CartDrawer({
   React.useEffect(() => {
     if (!isOpen) setDismissed(fetcher.data);
   }, [isOpen]);
+  // So does a later successful change made elsewhere, such as an add on a product page.
+  React.useEffect(() => {
+    if (propCart?.updatedAt !== fetcher.data?.cart?.updatedAt) setDismissed(fetcher.data);
+  }, [propCart?.updatedAt]);
   const cartAction = isRTL ? '/ar/cart' : '/cart';
 
   const handleUpdateQuantity = (lineId: string, quantity: number) => {

@@ -84,19 +84,24 @@ export function captureAttribution(): void {
     `max-age=${ATTRIBUTION_DAYS * 86400}; samesite=lax; secure${rootCookieDomain(window.location.hostname)}`;
 }
 
-/** Tells an already loaded Google tag about a consent change (no-op before it loads). */
-export function updateGoogleConsent(granted: boolean): void {
+/** Tells already loaded ad tags about a consent change (no-op before they load). */
+export function updateAdConsent(granted: boolean): void {
   const value = granted ? 'granted' : 'denied';
   gtag('consent', 'update', {ad_storage: value, ad_user_data: value, ad_personalization: value});
+  fbq('consent', granted ? 'grant' : 'revoke');
 }
 
+const AD_COOKIES = /^(_fbp|_fbc|_ttp|_gcl_\w+)$/;
+
 /**
- * After an opt-out, drops the ad cookies, which would otherwise still reach new cart
- * attributes and the checkout URL. New events are already stopped by marketingAllowed().
+ * Drops the ad cookies of a visitor who opted out; they would otherwise still reach new
+ * cart attributes and the checkout URL. marketingAllowed() already stops new events.
  */
 export function clearAdCookies(): void {
   const domain = rootCookieDomain(window.location.hostname);
-  for (const name of [ATTRIBUTION_COOKIE, VISITOR_COOKIE, '_fbp', '_fbc', '_gcl_aw', '_ttp']) {
+  for (const pair of document.cookie.split(';')) {
+    const name = pair.split('=')[0].trim();
+    if (!AD_COOKIES.test(name) && name !== ATTRIBUTION_COOKIE && name !== VISITOR_COOKIE) continue;
     document.cookie = `${name}=; path=/; max-age=0`;
     if (domain) document.cookie = `${name}=; path=/; max-age=0${domain}`;
   }
@@ -257,6 +262,11 @@ async function initMetaPixel(pixelId: string): Promise<boolean> {
     fbq.push = fbq;
     fbq.loaded = true;
     fbq.version = '2.0';
+    // Otherwise fbevents sends its own PageView on every URL change (even a colour pick),
+    // without our eventID, so it never dedupes with the server copy.
+    fbq.disablePushState = true;
+    // ...and it drops every PageView after the first, which would lose ours on client navigation.
+    fbq.allowDuplicatePageViews = true;
     fbq.queue = [];
     w.fbq = fbq;
     w._fbq = fbq;

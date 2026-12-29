@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useRef} from 'react';
 import type {MetaFunction, LoaderFunctionArgs, ActionFunctionArgs} from 'react-router';
-import {useLoaderData, useFetcher, useSearchParams} from 'react-router';
+import {useLoaderData, useFetcher, useLocation, useSearchParams} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {Link} from '~/components/ui/LocaleLink';
 import {ProductGallery} from '~/components/product/ProductGallery';
@@ -28,7 +28,9 @@ import {acceptReplacementCart, hasCartError} from '~/lib/cart-result';
 import {CartError} from '~/components/cart/CartError';
 import {giftPackingNote} from '~/lib/packing';
 import {ProductCard} from '~/components/product/ProductCard';
-import {formatCheckoutUrl, getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
+import {formatCheckoutUrl} from '~/lib/checkout-url';
+import {throwMissing} from '~/lib/storefront-errors';
+import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {StickyMobileBuyBar} from '~/components/product/StickyMobileBuyBar';
 import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {getTranslations} from '~/lib/translations';
@@ -166,7 +168,7 @@ const PRODUCT_DETAIL_QUERY = `#graphql
         width
         height
       }
-      images(first: 10) {
+      images(first: 20) {
         nodes {
           id
           url
@@ -241,9 +243,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 
   const product = data?.product;
 
-  if (!product) {
-    throw new Response('Product not found', {status: 404});
-  }
+  if (!product) throwMissing(data, 'Product not found');
 
   const rawRecommendations = (data?.recommendedProducts?.nodes || []) as ProductCardFragment[];
   const relatedProducts = rawRecommendations
@@ -354,9 +354,11 @@ export async function action({request, context}: ActionFunctionArgs) {
   const attributionAttrs = getAttributionAttributes(request);
   if (attributionAttrs.length > 0 && result.cart.id) {
     try {
-      await cart.updateAttributes(attributionAttrs, {cartId: result.cart.id});
-    } catch {
-      // non-fatal
+      const saved = await cart.updateAttributes(attributionAttrs, {cartId: result.cart.id});
+      if (saved.userErrors?.length) console.error('Cart attribution rejected:', saved.userErrors);
+    } catch (e) {
+      // Non-fatal: the shopper's cart is already saved.
+      console.error('Failed to save cart attribution:', e);
     }
   }
 
@@ -465,6 +467,9 @@ export default function ProductDetailRoute() {
 
   const [searchParams] = useSearchParams();
   const variantParam = searchParams.get('variant');
+  // Changes on every link click. Picking a colour rewrites ?variant= outside React Router,
+  // so a link back to the first variant would otherwise look like no change.
+  const {key: locationKey} = useLocation();
 
   const [quantity, setQuantity] = useState(1);
 
@@ -542,7 +547,7 @@ export default function ProductDetailRoute() {
       setSelectedVariant(matched);
       setActiveImageIndex(resolveVariantImageIndex(matched));
     }
-  }, [variantParam, product.id]);
+  }, [variantParam, product.id, locationKey]);
 
   useEffect(() => {
     const el = buyBoxRef.current;
@@ -685,7 +690,7 @@ export default function ProductDetailRoute() {
       availableForSale: v.availableForSale,
       url: `${productUrl}?variant=${v.id.split('/').pop()}`,
       image: v.image?.url,
-      color: v.selectedOptions?.find((o: any) => /^(colou?r|warna)$/i.test(o.name))?.value,
+      color: v.selectedOptions?.find((o: any) => /^(colou?r|warna|اللون|لون)$/i.test(o.name))?.value,
     })),
   });
 

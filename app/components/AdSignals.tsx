@@ -11,7 +11,7 @@ import {
   marketingAllowed,
   metaContentId,
   metaTrack,
-  updateGoogleConsent,
+  updateAdConsent,
 } from '~/lib/analytics';
 
 interface AdSignalsProps {
@@ -144,17 +144,24 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
       }
     });
 
-    // Banner consent arrives after the first page_viewed; capture the landing click IDs
-    // and send the PageView the bus could not deliver.
+    // Consent can arrive before the next page_viewed; capture the landing click IDs now.
+    // The bus itself delivers the queued PageView, so sending one here would double it.
     const onConsent = () => {
       const allowed = marketingAllowed();
-      updateGoogleConsent(allowed);
+      updateAdConsent(allowed);
       if (!allowed) return clearAdCookies();
       captureAttribution();
-      meta(() => metaTrack('PageView'));
     };
     // Page-lifetime listeners, registered once like the subscriptions above.
     document.addEventListener('visitorConsentCollected', onConsent);
+    // A returning visitor may have turned on Global Privacy Control since the last visit;
+    // no consent event fires then, so check once when the privacy API is ready.
+    const onPrivacyReady = () => {
+      const privacy = (window as any).Shopify?.customerPrivacy;
+      if (privacy?.consentStatus === 'loaded' && !privacy.saleOfDataAllowed()) clearAdCookies();
+    };
+    onPrivacyReady();
+    document.addEventListener('shopifyCustomerPrivacyApiLoaded', onPrivacyReady);
     // Contact = a real WhatsApp/phone tap (CMS pages render these links), not a CTA view.
     document.addEventListener('click', (event) => {
       if ((event.target as Element | null)?.closest?.(CONTACT_LINK_SELECTOR)) {

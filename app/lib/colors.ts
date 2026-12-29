@@ -63,7 +63,7 @@ export const CANONICAL_COLORS: CanonicalColorDef[] = [
     key: 'Tan',
     hex: '#A35D2E',
     labels: {EN: 'Tan / Camel', ID: 'Tan', AR: 'تان / جملي'},
-    tokens: ['tan', 'camel', 'saddle', 'caramel', 'natural', 'تان', 'جملي', 'عسلي'],
+    tokens: ['tan', 'camel', 'saddle', 'caramel', 'تان', 'جملي', 'عسلي'],
   },
   {
     key: 'Navy',

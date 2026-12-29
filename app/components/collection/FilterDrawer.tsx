@@ -133,11 +133,16 @@ export function FilterDrawer({
     });
   };
 
+  const priceStep = maxPriceLimit > 10000 ? 25000 : maxPriceLimit > 1000 ? 50 : 5;
+
+  const clampPrice = (price: number) => Math.min(Math.max(price, minPriceLimit), maxPriceLimit);
+
   const handlePriceChange = (value: number[]) => {
     if (value.length >= 2) {
       setLocalFilters((prev) => ({
         ...prev,
-        priceRange: [value[0], value[1]],
+        // The slider ends on whole steps outside the real bounds; keep the real prices.
+        priceRange: [clampPrice(value[0]), clampPrice(value[1])],
       }));
     }
   };
@@ -310,9 +315,10 @@ export function FilterDrawer({
               <span>{formatMoney(localFilters.priceRange[1], currencyCode)}</span>
             </div>
             <Slider
-              min={minPriceLimit}
-              max={maxPriceLimit}
-              step={maxPriceLimit > 10000 ? 25000 : maxPriceLimit > 1000 ? 50 : 5}
+              dir={isRTL ? 'rtl' : 'ltr'}
+              min={Math.floor(minPriceLimit / priceStep) * priceStep}
+              max={Math.ceil(maxPriceLimit / priceStep) * priceStep}
+              step={priceStep}
               value={localFilters.priceRange}
               onValueChange={handlePriceChange}
               className="py-2"

@@ -18,11 +18,16 @@ export function DataSaleOptOut() {
     const read = () => {
       const api = privacyApi();
       if (api?.consentStatus !== 'loaded') return;
-      setStatus(!api.saleOfDataAllowed() ? 'done' : api.saleOfDataRegion() ? 'ready' : 'notApplicable');
+      const next = !api.saleOfDataAllowed() ? 'done' : api.saleOfDataRegion() ? 'ready' : 'notApplicable';
+      // Keep a failed save visible; the button stays available.
+      setStatus((current) => (current === 'error' && next === 'ready' ? current : next));
     };
     read();
-    document.addEventListener('shopifyCustomerPrivacyApiLoaded', read);
-    return () => document.removeEventListener('shopifyCustomerPrivacyApiLoaded', read);
+    const events = ['shopifyCustomerPrivacyApiLoaded', 'visitorConsentCollected'];
+    for (const name of events) document.addEventListener(name, read);
+    return () => {
+      for (const name of events) document.removeEventListener(name, read);
+    };
   }, []);
 
   const optOut = () => {
