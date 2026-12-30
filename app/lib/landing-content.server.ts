@@ -1,3 +1,4 @@
+import {BAGS, type Bag} from '~/lib/landing-bags.server';
 import type {LandingEntry, LandingPage} from '~/lib/landing-pages';
 
 /**
@@ -19,11 +20,97 @@ const photos = (handle: string) => ({
   ways: ['work', 'road', 'evening'].map((name) => file(handle, `way-${name}`)),
 });
 
+const hasAllPhotos = (handle: string) => {
+  const {hero, details, lifestyle, ways} = photos(handle);
+  return [hero, ...details, ...lifestyle, ...ways].every(Boolean);
+};
+
 /** Numeric variant ID -> texture file. */
 const leathers = (handle: string, names: Record<string, string>) =>
   Object.fromEntries(Object.entries(names).map(([id, name]) => [id, file(handle, `leather-${name}`)]));
 
+/** What every bag in `landing-bags.server.ts` shares. */
+const SHARED = {
+  EN: {
+    cowhide: 'Genuine cowhide',
+    lambskin: 'Genuine lambskin',
+    warranty: '1-year warranty',
+    certified: 'Certificate included',
+    origin: 'Made in Indonesia',
+    box: 'Reven box',
+    dustBag: 'Dust bag',
+    certificate: 'Authenticity certificate',
+    warrantyCard: '1-year warranty card',
+    waysTitle: 'Three ways to carry it.',
+    moments: ['At work', 'On the road', 'In the evening'],
+    inBox: 'Certificate of authenticity in every box',
+    usage: '1-year usage warranty',
+    returns: '30-day returns, unused and complete',
+    engraving: 'Free name engraving',
+  },
+  ID: {
+    cowhide: 'Kulit sapi asli',
+    lambskin: 'Kulit domba asli',
+    warranty: 'Garansi 1 tahun',
+    certified: 'Bersertifikat',
+    origin: 'Buatan Indonesia',
+    box: 'Box Reven',
+    dustBag: 'Dust bag',
+    certificate: 'Sertifikat keaslian',
+    warrantyCard: 'Kartu garansi 1 tahun',
+    waysTitle: 'Tiga momen, satu tas.',
+    moments: ['Saat bekerja', 'Di perjalanan', 'Malam hari'],
+    inBox: 'Sertifikat keaslian di setiap box',
+    usage: 'Garansi pemakaian 1 tahun',
+    returns: 'Bisa dikembalikan 30 hari, belum dipakai dan lengkap',
+    engraving: 'Gratis grafir nama',
+  },
+};
+
+function bagText(bag: Bag, language: 'EN' | 'ID'): LandingEntry['text']['EN'] {
+  const copy = bag[language];
+  const t = SHARED[language];
+  const promises = [
+    {promise: t.inBox, icon: 'certificate' as const},
+    bag.noWarranty ? {promise: t.returns, icon: 'returns' as const} : {promise: t.usage, icon: 'warranty' as const},
+    {promise: t.engraving, icon: 'engraving' as const},
+  ];
+  return {
+    headline: copy.headline,
+    lead: copy.lead,
+    points: [t[bag.leather ?? 'cowhide'], bag.noWarranty ? t.certified : t.warranty, t.origin],
+    story: {title: copy.story[0], text: copy.story[1]},
+    features: {title: copy.why, items: copy.features.map(([icon, title, text]) => ({icon, title, text}))},
+    box: [
+      {icon: 'tote', title: bag.name},
+      {icon: 'box', title: t.box},
+      {icon: 'bag', title: t.dustBag},
+      {icon: 'certificate', title: t.certificate},
+      ...(bag.noWarranty ? [] : [{icon: 'warranty' as const, title: t.warrantyCard}]),
+    ],
+    faq: copy.faq.map(([q, a]) => ({q, a})),
+    waysTitle: t.waysTitle,
+    waysText: copy.ways.map(([title, text], i) => ({moment: t.moments[i], title, text, ...promises[i]})),
+    closing: copy.closing,
+    heroAlt: copy.hero,
+    captions: copy.captions,
+    lifestyleAlts: copy.alts,
+  };
+}
+
 const LANDING_PAGES: Record<string, LandingEntry> = {
+  ...Object.fromEntries(
+    // A page exists once all its photos do.
+    Object.entries(BAGS).filter(([handle]) => hasAllPhotos(handle)).map(([handle, bag]) => [
+      handle,
+      {
+        ...photos(handle),
+        heroIndex: bag.heroIndex,
+        leathers: leathers(handle, bag.leathers),
+        text: {EN: bagText(bag, 'EN'), ID: bagText(bag, 'ID')},
+      },
+    ]),
+  ),
   'bilfold-wallet': {
     ...photos('bilfold-wallet'),
     leathers: leathers('bilfold-wallet', {

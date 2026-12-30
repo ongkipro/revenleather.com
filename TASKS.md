@@ -1267,8 +1267,17 @@
 - **Listings**: 26 products, the FAQ, the bespoke page and the engraving collection in EN, ID and AR.
 - **Done when**: merged; live, a 24 character name reaches the bag on `/products/gio-handbag`, marked free.
 
+### TASK-76: Landing pages for the other 26 engravable models
+- **Status**: `[ ] First 9 built and tested, release needs the owner's approval; the other 17 wait for their scene images`
+- **Source**: owner, 2026-12-30: build landing pages for every model with engraving, with generated scene images.
+- **Pages**: 26 at `/lp/<handle>`, English on .com and Indonesian on .id, 34 landing pages in total. Text in `app/lib/landing-bags.server.ts`, facts from the Shopify descriptions only.
+- **First 9**: Adam, Asgard, Barry, Darius, Frontier, Futura, Gio, Magnus, Mahameru. A page exists only when all its photos do, so adding the images to `app/assets/lp/<handle>/` publishes the rest.
+- **Exceptions**: Bonature promises no 1-year warranty, because its listing does not; the Khalid Clutch and Pouch are lambskin; Asgard shows colours with sizes and a "From" price.
+- **Images**: hero, details and leather textures come from the product photos. The three everyday scenes, and the lifestyle photos of Greyson and the Khalids, are generated brand scenes, never shown as customer photos.
+- **Done when**: merged; live, each page answers 200, shows the product page's price, and hands a named piece to checkout.
+
 ### TASK-77: Free engraving as the main selling point of the landing pages
-- **Status**: `[ ] Built and tested; release needs the owner's approval`
+- **Status**: `[x] Released with the owner's approval 2026-12-31; live check in the PR comments`
 - **Source**: owner, 2026-12-30: engraving comes first as the selling point.
 - **Page**: right below the hero, the buyer types a name and sees it on leather; the hero banner leads there. The buy sheet opens with that name filled in.
 - **Honest preview**: labelled as an example on tan leather; position and size depend on the bag. No "worth Rp ..." claim, because the price includes engraving.

@@ -125,6 +125,7 @@ scripts/*.ts
 
 - [colors.ts](app/lib/colors.ts): colour names in EN, ID and AR, chip tones and grain, colour filter.
 - [images.ts](app/lib/images.ts): CDN sizes, variant photo first, list of variants without a photo (`lacksOwnPhoto`).
+- [landing-bags.server.ts](app/lib/landing-bags.server.ts): short form of the landing page text for 26 bags, server only.
 - [landing-content.server.ts](app/lib/landing-content.server.ts): landing page text and photos per product handle, server only.
 - [engraving.ts](app/lib/engraving.ts): name engraving: free or paid per product, add-on lines, quantity sync, piece count.
 - [landing-pages.ts](app/lib/landing-pages.ts): landing page types, shared labels, shipping and returns wording.
