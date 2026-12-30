@@ -257,14 +257,20 @@ export async function loader({params, context}: LoaderFunctionArgs) {
     throw new Response('Product handle required', {status: 400});
   }
 
-  const data = await storefront.query(PRODUCT_DETAIL_QUERY, {
-    variables: {
-      handle,
-      country: storefront.i18n.country,
-      language: storefront.i18n.language,
-    },
-    cache: storefront.CacheLong(),
-  }).catch(throwOutage);
+  const variables = {
+    handle,
+    country: storefront.i18n.country,
+    language: storefront.i18n.language,
+  };
+  let data = await storefront
+    .query(PRODUCT_DETAIL_QUERY, {variables, cache: storefront.CacheLong()})
+    .catch(throwOutage);
+  // A cached miss would hide a new or renamed product for hours: ask Shopify again.
+  if (!data?.product) {
+    data = await storefront
+      .query(PRODUCT_DETAIL_QUERY, {variables, cache: storefront.CacheNone()})
+      .catch(throwOutage);
+  }
 
   const product = data?.product;
 

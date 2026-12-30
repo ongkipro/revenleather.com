@@ -173,14 +173,20 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
     if (!allData?.products) throwMissing(allData, 'Products not found');
     products = (allData.products.nodes || []) as ProductCardFragment[];
   } else {
-    const data = await storefront.query(COLLECTION_QUERY, {
-      variables: {
-        handle,
-        country: storefront.i18n.country,
-        language: storefront.i18n.language,
-      },
-      cache: storefront.CacheLong(),
-    }).catch(throwOutage);
+    const variables = {
+      handle,
+      country: storefront.i18n.country,
+      language: storefront.i18n.language,
+    };
+    let data = await storefront
+      .query(COLLECTION_QUERY, {variables, cache: storefront.CacheLong()})
+      .catch(throwOutage);
+    // A cached miss would hide a new or renamed collection for hours: ask Shopify again.
+    if (!data?.collection) {
+      data = await storefront
+        .query(COLLECTION_QUERY, {variables, cache: storefront.CacheNone()})
+        .catch(throwOutage);
+    }
 
     if (data?.collection) {
       collection = data.collection;

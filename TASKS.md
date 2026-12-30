@@ -1219,4 +1219,5 @@
 - **Listings**: 33 products, the FAQ, the bespoke page and the engraving collection say "for an extra fee" in EN, ID and AR. The add-on itself is hidden from listings, search, sitemap and the ad channels.
 - **`reven.free_engraving`**: the metafield keeps its name but now only marks models with an approved engraving position.
 - **Release step**: rename the collection handle `gratis-grafir` to `name-engraving` together with the production deploy; the old address answers 301.
+- **Found at release**: the site kept a cached "not found" for the new collection address. Collection, page and product routes now ask Shopify again, uncached, before answering 404.
 - **Done when**: merged; live, a bag with engraving reaches Shopify checkout with the fee in IDR, MYR and USD, and `/collections/name-engraving` answers 200.

@@ -128,14 +128,20 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
     return {title, seo, handle, intro: null, ...structureLegalHtml(normalizeCmsHtml(body, localize)), locale: storefront.i18n};
   }
 
-  const data = await storefront.query(PAGE_QUERY, {
-    variables: {
-      handle,
-      country: storefront.i18n.country,
-      language: storefront.i18n.language,
-    },
-    cache: storefront.CacheLong(),
-  }).catch(throwOutage);
+  const variables = {
+    handle,
+    country: storefront.i18n.country,
+    language: storefront.i18n.language,
+  };
+  let data = await storefront
+    .query(PAGE_QUERY, {variables, cache: storefront.CacheLong()})
+    .catch(throwOutage);
+  // A cached miss would hide a new or renamed page for hours: ask Shopify again.
+  if (!data?.page) {
+    data = await storefront
+      .query(PAGE_QUERY, {variables, cache: storefront.CacheNone()})
+      .catch(throwOutage);
+  }
 
   if (!data?.page) throwMissing(data, 'Page not found');
 
