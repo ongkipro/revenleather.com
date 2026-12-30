@@ -4,7 +4,7 @@ import {getHreflangLinks, ID_URL, PRIMARY_URL} from '~/lib/domain';
 const SITEMAP_QUERY = `#graphql
   query SitemapData($country: CountryCode, $language: LanguageCode)
   @inContext(country: $country, language: $language) {
-    products(first: 250) {
+    products(first: 250, query: "tag_not:addon") {
       nodes {
         handle
         updatedAt

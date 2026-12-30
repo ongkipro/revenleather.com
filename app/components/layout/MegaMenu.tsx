@@ -207,7 +207,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
               ))}
               <li>
                 <Link
-                  to="/collections/gratis-grafir"
+                  to="/collections/name-engraving"
                   onClick={onClose}
                   className={`group flex items-center min-h-8 py-1 transition-colors ${theme.linkText}`}
                 >
@@ -342,7 +342,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({isOpen, onClose}) => {
           </div>
 
           <Link
-            to="/collections/gratis-grafir"
+            to="/collections/name-engraving"
             onClick={onClose}
             className={`inline-flex items-center gap-1.5 min-h-8 font-medium transition-colors ${theme.headerText} hover:underline`}
           >

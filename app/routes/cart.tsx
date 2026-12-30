@@ -20,6 +20,7 @@ import {acceptReplacementCart, cartClientAction} from '~/lib/cart-result';
 import {throwOutage} from '~/lib/storefront-errors';
 import {useCartActions, useLatestCart} from '~/lib/use-cart';
 import {getAttributionAttributes} from '~/lib/analytics';
+import {countPieces, engravingFor, isEngravingLine, withEngravingQuantities} from '~/lib/engraving';
 import {GIFT_LOOKUP_QUERY, giftPackingNote} from '~/lib/packing';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import type {ProductCardFragment} from 'storefrontapi.generated';
@@ -59,7 +60,7 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
-    products(first: 8, sortKey: BEST_SELLING) {
+    products(first: 8, sortKey: BEST_SELLING, query: "tag_not:addon") {
       nodes {
         ...ProductCard
       }
@@ -157,7 +158,10 @@ export async function action({request, context}: ActionFunctionArgs) {
       if (!rawLines || !lines.length || lines.length !== rawLines.length) {
         return Response.json({error: 'Invalid lines payload'}, {status: 400});
       }
-      result = await cart.updateLines(lines.map((l) => ({id: l.id, quantity: l.quantity})));
+      const current = await cart.get();
+      const updates = withEngravingQuantities(current?.lines?.nodes ?? [], lines.map((l) => ({id: l.id, quantity: l.quantity})));
+      if (!updates.length) return Response.json({error: 'Invalid lines payload'}, {status: 400});
+      result = await cart.updateLines(updates);
       break;
     }
     case 'LinesRemove': {
@@ -165,6 +169,25 @@ export async function action({request, context}: ActionFunctionArgs) {
         (id): id is string => typeof id === 'string',
       );
       if (!lineIds.length) return Response.json({error: 'Invalid lineIds payload'}, {status: 400});
+      // Removing only the engraving also takes the name off its piece, or it would be engraved unpaid.
+      const nodes = (await cart.get())?.lines?.nodes ?? [];
+      const engraved = nodes.filter(
+        (line) => !lineIds.includes(line.id) && lineIds.includes(engravingFor(nodes, line.id)?.id ?? ''),
+      );
+      if (engraved.length) {
+        const cleared = await cart.updateLines(
+          engraved.map((line) => ({
+            id: line.id,
+            attributes: line.attributes
+              .filter((a) => !a.key.startsWith('_grafir'))
+              .map((a) => ({key: a.key, value: a.value ?? ''})),
+          })),
+        );
+        if (!cleared?.cart?.id || cleared.userErrors?.length) {
+          result = cleared;
+          break;
+        }
+      }
       result = await cart.removeLines(lineIds);
       break;
     }
@@ -248,7 +271,7 @@ export default function CartRoute() {
   const {isMutating, hasError, ...cartActions} = useCartActions();
 
   const lines = cart?.lines?.nodes || [];
-  const totalQuantity = cart?.totalQuantity || 0;
+  const totalQuantity = countPieces(cart);
   const subtotalAmount = cart?.cost?.subtotalAmount?.amount
     ? parseFloat(cart.cost.subtotalAmount.amount)
     : 0;
@@ -347,10 +370,11 @@ export default function CartRoute() {
                 <CartMilestoneBar subtotal={subtotalAmount} currencyCode={currencyCode} />
 
                 <ul className="divide-y divide-border-subtle">
-                  {lines.map((line) => (
+                  {lines.filter((line) => !isEngravingLine(line)).map((line) => (
                     <li key={line.id} className="py-2">
                       <CartLineItem
                         line={line}
+                        engraving={engravingFor(lines, line.id)}
                         onUpdateQuantity={cartActions.updateQuantity}
                         onRemove={cartActions.removeLine}
                         isUpdating={isMutating}

@@ -8,6 +8,7 @@ import {normalizeCmsHtml, splitCmsIntro, structureLegalHtml} from '../app/lib/cm
 import {formatCheckoutUrl} from '../app/lib/checkout-url.ts';
 import {leatherSwatchStyle, matchesCanonicalColor, resolveLeatherColorHex, variantHasColor, variantLabel} from '../app/lib/colors.ts';
 import {throwMissing} from '../app/lib/storefront-errors.ts';
+import {countPieces, engravingFor, isCatalogProduct, withEngravingQuantities} from '../app/lib/engraving.ts';
 import {clearAdCookies, marketingAllowed} from '../app/lib/analytics.ts';
 import {lacksOwnPhoto, leadWithVariantPhoto} from '../app/lib/images.ts';
 
@@ -219,5 +220,19 @@ for (const names of [
 const tones = ['Brown', 'Brown Woven', 'Tan', 'Dark Tan', 'Tan Crazy Horse', 'Walnut Brown', 'Woxy Walnut', 'Woxy Brown', 'Dark Brown', 'Grey', 'Black', 'Black Croco'];
 assert.equal(new Set(tones.map(chip)).size, tones.length);
 assert.notEqual(resolveLeatherColorHex('Grey'), resolveLeatherColorHex('no such colour'));
+
+// Paid engraving: follows its own piece, is not a piece itself, and cannot be changed alone.
+const bagLine = (id: string, quantity: number) => ({id, quantity, merchandise: {product: {handle: 'oslo-multibag'}}});
+const feeLine = (id: string, quantity: number, parent: string) => ({id, quantity, merchandise: {product: {handle: 'grafir-nama'}}, parentRelationship: {parent: {id: parent}}});
+const bag = [bagLine('a', 2), feeLine('a-fee', 2, 'a'), bagLine('b', 1), feeLine('b-fee', 1, 'b'), bagLine('c', 1)];
+assert.equal(countPieces({lines: {nodes: bag}}), 4);
+assert.equal(engravingFor(bag, 'b')?.id, 'b-fee');
+assert.equal(engravingFor(bag, 'c'), undefined);
+assert.deepEqual(withEngravingQuantities(bag, [{id: 'a', quantity: 3}]), [{id: 'a', quantity: 3}, {id: 'a-fee', quantity: 3}]);
+assert.deepEqual(withEngravingQuantities(bag, [{id: 'c', quantity: 5}]), [{id: 'c', quantity: 5}]);
+assert.deepEqual(withEngravingQuantities(bag, [{id: 'a-fee', quantity: 1}]), []);
+assert.equal(isCatalogProduct({handle: 'grafir-nama'}), false);
+assert.equal(currentPath('/products/grafir-nama'), '/collections/name-engraving');
+assert.equal(currentPath('/ar/collections/gratis-grafir'), '/ar/collections/name-engraving');
 
 console.log('storefront rules: all checks passed');

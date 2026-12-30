@@ -142,6 +142,13 @@ export const CART_QUERY_FRAGMENT = `#graphql
           key
           value
         }
+        ... on CartLine {
+          parentRelationship {
+            parent {
+              id
+            }
+          }
+        }
       }
     }
   }
@@ -218,6 +225,13 @@ export const CART_MUTATE_FRAGMENT = `#graphql
         attributes {
           key
           value
+        }
+        ... on CartLine {
+          parentRelationship {
+            parent {
+              id
+            }
+          }
         }
       }
     }

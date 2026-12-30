@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
             : 'Bespoke & Corporate Inquiries',
     },
     {
-      to: '/collections/gratis-grafir',
+      to: '/collections/name-engraving',
       label: t.nav.laserService,
       isHighlight: true,
     },

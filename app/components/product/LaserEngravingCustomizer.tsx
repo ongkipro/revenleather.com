@@ -4,6 +4,8 @@ import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 
 interface LaserEngravingCustomizerProps {
+  /** Formatted price of the add-on, per piece. */
+  fee: string;
   enabled: boolean;
   onToggle: (enabled: boolean) => void;
   engravedName: string;
@@ -15,6 +17,7 @@ interface LaserEngravingCustomizerProps {
 }
 
 export function LaserEngravingCustomizer({
+  fee,
   enabled,
   onToggle,
   engravedName,
@@ -61,11 +64,9 @@ export function LaserEngravingCustomizer({
               <span className="text-sm font-sans font-semibold text-text-primary">
                 {t.laserEngravingTitle}
               </span>
-              {!note && (
-                <span className="text-xs font-sans uppercase tracking-[0.12em] font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
-                  {t.laserEngravingFree}
-                </span>
-              )}
+              <span className="text-xs font-sans font-semibold tabular-nums whitespace-nowrap px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
+                +{fee}
+              </span>
             </div>
             {!note && (
               <span className="block text-xs font-sans text-text-secondary mt-0.5">

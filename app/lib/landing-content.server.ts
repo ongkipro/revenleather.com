@@ -173,7 +173,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Three ways to carry it.',
         waysText: [
-          {moment: 'At work', title: 'Your desk essentials, together.', text: 'Phone, keys and cards sit in three separate compartments.', promise: 'Your name engraved for free', icon: 'engraving'},
+          {moment: 'At work', title: 'Your desk essentials, together.', text: 'Phone, keys and cards sit in three separate compartments.', promise: 'Certificate of authenticity in every box', icon: 'certificate'},
           {moment: 'On the road', title: 'Hands free, bag in front.', text: 'The long strap turns it into a sling bag.', promise: '1-year usage warranty', icon: 'warranty'},
           {moment: 'In the evening', title: 'Swap the strap, change the look.', text: 'With the hand strap it becomes a slim handbag.', promise: '30-day returns, unused and not engraved', icon: 'returns'},
         ],
@@ -211,7 +211,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Tiga momen, satu tas.',
         waysText: [
-          {moment: 'Saat bekerja', title: 'Barang penting jadi satu.', text: 'HP, kunci, dan kartu punya tempat di tiga kompartemen.', promise: 'Grafir nama gratis', icon: 'engraving'},
+          {moment: 'Saat bekerja', title: 'Barang penting jadi satu.', text: 'HP, kunci, dan kartu punya tempat di tiga kompartemen.', promise: 'Sertifikat keaslian di setiap box', icon: 'certificate'},
           {moment: 'Di perjalanan', title: 'Tangan bebas, tas di depan.', text: 'Tali panjangnya membuatnya jadi slingbag.', promise: 'Garansi pemakaian 1 tahun', icon: 'warranty'},
           {moment: 'Malam hari', title: 'Ganti tali, ganti gaya.', text: 'Dengan tali handbag, tampilannya jadi lebih formal.', promise: 'Bisa dikembalikan 30 hari, belum dipakai dan tanpa grafir', icon: 'returns'},
         ],
@@ -255,7 +255,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Three ways to carry it.',
         waysText: [
-          {moment: 'At work', title: 'From desk to meeting in one hand.', text: 'Phone, cards and cash stay together, out of your pockets.', promise: 'Your name engraved for free', icon: 'engraving'},
+          {moment: 'At work', title: 'From desk to meeting in one hand.', text: 'Phone, cards and cash stay together, out of your pockets.', promise: 'Certificate of authenticity in every box', icon: 'certificate'},
           {moment: 'On the road', title: 'Easy to grab, easy to find.', text: 'The back compartment keeps your phone within reach.', promise: '1-year usage warranty', icon: 'warranty'},
           {moment: 'In the evening', title: 'Plain enough for a jacket.', text: 'A clean front with one small pin suits formal events.', promise: '30-day returns, unused and not engraved', icon: 'returns'},
         ],
@@ -292,7 +292,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Tiga momen, satu tas.',
         waysText: [
-          {moment: 'Saat bekerja', title: 'Dari meja ke meeting, satu genggaman.', text: 'HP, kartu, dan uang jadi satu, saku tetap kosong.', promise: 'Grafir nama gratis', icon: 'engraving'},
+          {moment: 'Saat bekerja', title: 'Dari meja ke meeting, satu genggaman.', text: 'HP, kartu, dan uang jadi satu, saku tetap kosong.', promise: 'Sertifikat keaslian di setiap box', icon: 'certificate'},
           {moment: 'Di perjalanan', title: 'Gampang diambil dan dicari.', text: 'Ruang belakangnya membuat HP mudah dijangkau.', promise: 'Garansi pemakaian 1 tahun', icon: 'warranty'},
           {moment: 'Malam hari', title: 'Pas dengan jas.', text: 'Bagian depan polos dengan satu pin kecil, cocok untuk acara formal.', promise: 'Bisa dikembalikan 30 hari, belum dipakai dan tanpa grafir', icon: 'returns'},
         ],
@@ -337,7 +337,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Three ways to carry it.',
         waysText: [
-          {moment: 'At work', title: 'Papers and cards, in order.', text: 'One wide compartment with 6 card slots and a pocket.', promise: 'Your name engraved for free', icon: 'engraving'},
+          {moment: 'At work', title: 'Papers and cards, in order.', text: 'One wide compartment with 6 card slots and a pocket.', promise: 'Certificate of authenticity in every box', icon: 'certificate'},
           {moment: 'On the road', title: 'Flat under your arm.', text: 'Only 2.4 in deep, so it stays close to the body.', promise: '1-year usage warranty', icon: 'warranty'},
           {moment: 'In the evening', title: 'A clutch that dresses up.', text: 'The woven surface needs no other decoration.', promise: '30-day returns, unused and not engraved', icon: 'returns'},
         ],
@@ -375,7 +375,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Tiga momen, satu tas.',
         waysText: [
-          {moment: 'Saat bekerja', title: 'Dokumen dan kartu tertata.', text: 'Satu ruang lebar dengan 6 slot kartu dan satu ruang terpisah.', promise: 'Grafir nama gratis', icon: 'engraving'},
+          {moment: 'Saat bekerja', title: 'Dokumen dan kartu tertata.', text: 'Satu ruang lebar dengan 6 slot kartu dan satu ruang terpisah.', promise: 'Sertifikat keaslian di setiap box', icon: 'certificate'},
           {moment: 'Di perjalanan', title: 'Rata di bawah lengan.', text: 'Tebalnya hanya 6 cm, jadi tetap dekat ke badan.', promise: 'Garansi pemakaian 1 tahun', icon: 'warranty'},
           {moment: 'Malam hari', title: 'Clutch untuk acara rapi.', text: 'Tekstur woven-nya sudah cukup jadi pusat perhatian.', promise: 'Bisa dikembalikan 30 hari, belum dipakai dan tanpa grafir', icon: 'returns'},
         ],
@@ -418,7 +418,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Three ways to carry it.',
         waysText: [
-          {moment: 'At work', title: 'A place for each thing.', text: 'Three compartments, 6 card slots and a zip pocket.', promise: 'Your name engraved for free', icon: 'engraving'},
+          {moment: 'At work', title: 'A place for each thing.', text: 'Three compartments, 6 card slots and a zip pocket.', promise: 'Certificate of authenticity in every box', icon: 'certificate'},
           {moment: 'On the road', title: 'A grip that does not tire.', text: 'Your hand slides through the strap at the back.', promise: '1-year usage warranty', icon: 'warranty'},
           {moment: 'In the evening', title: 'Keys and cards, nothing loose.', text: 'A hidden pocket keeps small valuables out of sight.', promise: '30-day returns, unused and not engraved', icon: 'returns'},
         ],
@@ -455,7 +455,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Tiga momen, satu tas.',
         waysText: [
-          {moment: 'Saat bekerja', title: 'Semua ada tempatnya.', text: 'Tiga kompartemen, 6 slot kartu, dan ruang beresleting.', promise: 'Grafir nama gratis', icon: 'engraving'},
+          {moment: 'Saat bekerja', title: 'Semua ada tempatnya.', text: 'Tiga kompartemen, 6 slot kartu, dan ruang beresleting.', promise: 'Sertifikat keaslian di setiap box', icon: 'certificate'},
           {moment: 'Di perjalanan', title: 'Digenggam tanpa pegal.', text: 'Tangan masuk ke pegangan di bagian belakang.', promise: 'Garansi pemakaian 1 tahun', icon: 'warranty'},
           {moment: 'Malam hari', title: 'Kunci dan kartu tidak tercecer.', text: 'Ruang rahasianya untuk barang kecil yang berharga.', promise: 'Bisa dikembalikan 30 hari, belum dipakai dan tanpa grafir', icon: 'returns'},
         ],
@@ -499,7 +499,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Three ways to carry it.',
         waysText: [
-          {moment: 'At work', title: 'Small things, sorted.', text: 'Two divided main compartments keep chargers and papers apart.', promise: 'Your name engraved for free', icon: 'engraving'},
+          {moment: 'At work', title: 'Small things, sorted.', text: 'Two divided main compartments keep chargers and papers apart.', promise: 'Certificate of authenticity in every box', icon: 'certificate'},
           {moment: 'On the road', title: 'Both hands free.', text: 'The adjustable strap stays comfortable all day.', promise: '1-year usage warranty', icon: 'warranty'},
           {moment: 'In the evening', title: 'Take off the strap.', text: 'Carry it by the side handle as a compact pouch.', promise: '30-day returns, unused and not engraved', icon: 'returns'},
         ],
@@ -536,7 +536,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Tiga momen, satu tas.',
         waysText: [
-          {moment: 'Saat bekerja', title: 'Barang kecil tertata.', text: 'Dua ruang utama bersekat memisahkan charger dan catatan.', promise: 'Grafir nama gratis', icon: 'engraving'},
+          {moment: 'Saat bekerja', title: 'Barang kecil tertata.', text: 'Dua ruang utama bersekat memisahkan charger dan catatan.', promise: 'Sertifikat keaslian di setiap box', icon: 'certificate'},
           {moment: 'Di perjalanan', title: 'Dua tangan tetap bebas.', text: 'Tali adjustable-nya nyaman dipakai seharian.', promise: 'Garansi pemakaian 1 tahun', icon: 'warranty'},
           {moment: 'Malam hari', title: 'Lepas talinya.', text: 'Bawa dengan pegangan samping sebagai pouch.', promise: 'Bisa dikembalikan 30 hari, belum dipakai dan tanpa grafir', icon: 'returns'},
         ],
@@ -580,7 +580,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Three ways to carry it.',
         waysText: [
-          {moment: 'At work', title: 'Cards and receipts, separate.', text: 'Six slots, with a pocket behind and one in front.', promise: 'Your name engraved for free', icon: 'engraving'},
+          {moment: 'At work', title: 'Cards and receipts, separate.', text: 'Six slots, with a pocket behind and one in front.', promise: 'Certificate of authenticity in every box', icon: 'certificate'},
           {moment: 'On the road', title: 'Close to the body.', text: 'Only 1.8 in deep, with a strap you can adjust.', promise: '1-year usage warranty', icon: 'warranty'},
           {moment: 'In the evening', title: 'Everything you need, nothing else.', text: 'Phone, cards and keys in one slim bag.', promise: '30-day returns, unused and not engraved', icon: 'returns'},
         ],
@@ -617,7 +617,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Tiga momen, satu tas.',
         waysText: [
-          {moment: 'Saat bekerja', title: 'Kartu dan nota terpisah.', text: 'Enam slot, dengan ruang di belakang dan di depannya.', promise: 'Grafir nama gratis', icon: 'engraving'},
+          {moment: 'Saat bekerja', title: 'Kartu dan nota terpisah.', text: 'Enam slot, dengan ruang di belakang dan di depannya.', promise: 'Sertifikat keaslian di setiap box', icon: 'certificate'},
           {moment: 'Di perjalanan', title: 'Menempel di badan.', text: 'Tebalnya hanya 4,5 cm dan talinya bisa diatur.', promise: 'Garansi pemakaian 1 tahun', icon: 'warranty'},
           {moment: 'Malam hari', title: 'Bawa yang perlu saja.', text: 'HP, kartu, dan kunci dalam satu tas ramping.', promise: 'Bisa dikembalikan 30 hari, belum dipakai dan tanpa grafir', icon: 'returns'},
         ],
@@ -660,7 +660,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Three ways to carry it.',
         waysText: [
-          {moment: 'At work', title: 'Room for a small tablet.', text: 'A 7-inch tablet, cards and cables fit side by side.', promise: 'Your name engraved for free', icon: 'engraving'},
+          {moment: 'At work', title: 'Room for a small tablet.', text: 'A 7-inch tablet, cards and cables fit side by side.', promise: 'Certificate of authenticity in every box', icon: 'certificate'},
           {moment: 'On the road', title: 'A wide strap for long days.', text: 'It spreads the weight and adjusts to your height.', promise: '1-year usage warranty', icon: 'warranty'},
           {moment: 'In the evening', title: 'From sling bag to handbag.', text: 'Use the side handle when the strap feels too casual.', promise: '30-day returns, unused and not engraved', icon: 'returns'},
         ],
@@ -697,7 +697,7 @@ const LANDING_PAGES: Record<string, LandingEntry> = {
         ],
         waysTitle: 'Tiga momen, satu tas.',
         waysText: [
-          {moment: 'Saat bekerja', title: 'Muat tablet kecil.', text: 'Tablet 7 inci, kartu, dan kabel bisa berdampingan.', promise: 'Grafir nama gratis', icon: 'engraving'},
+          {moment: 'Saat bekerja', title: 'Muat tablet kecil.', text: 'Tablet 7 inci, kartu, dan kabel bisa berdampingan.', promise: 'Sertifikat keaslian di setiap box', icon: 'certificate'},
           {moment: 'Di perjalanan', title: 'Tali lebar untuk hari panjang.', text: 'Beban lebih merata dan panjangnya bisa diatur.', promise: 'Garansi pemakaian 1 tahun', icon: 'warranty'},
           {moment: 'Malam hari', title: 'Dari slingbag jadi handbag.', text: 'Pakai handle samping untuk tampilan lebih rapi.', promise: 'Bisa dikembalikan 30 hari, belum dipakai dan tanpa grafir', icon: 'returns'},
         ],

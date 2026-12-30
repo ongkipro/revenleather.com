@@ -1,3 +1,4 @@
+import {isCatalogProduct} from '~/lib/engraving';
 import {expandSearchQuery} from '~/lib/search-terms';
 import type {LoaderFunctionArgs} from 'react-router';
 
@@ -64,7 +65,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     });
 
     if (!data?.predictiveSearch) throw new Error(JSON.stringify(data?.errors));
-    let rawProducts = (data.predictiveSearch.products || []) as any[];
+    let rawProducts = ((data.predictiveSearch.products || []) as any[]).filter(isCatalogProduct);
     let collections = data.predictiveSearch.collections || [];
 
     // Fallback to EN catalog index if non-EN language returned 0 products (e.g. Arabic market)
@@ -80,7 +81,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
           },
         });
         if (fallbackData?.predictiveSearch?.products?.length) {
-          rawProducts = fallbackData.predictiveSearch.products;
+          rawProducts = fallbackData.predictiveSearch.products.filter(isCatalogProduct);
           collections = fallbackData.predictiveSearch.collections || [];
         }
       } catch {

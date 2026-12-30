@@ -9,6 +9,7 @@ import {
 } from '~/components/ui/Drawer';
 import {X, Plus} from 'lucide-react';
 import {Button} from '~/components/ui/Button';
+import {countPieces, engravingFor, isEngravingLine} from '~/lib/engraving';
 import {CartLineItem} from './CartLineItem';
 import {CartMilestoneBar} from './CartMilestoneBar';
 import {OrderNotes} from './OrderNotes';
@@ -66,7 +67,7 @@ export function CartDrawer({
   const tCart = getTranslations(currentLanguage).cart;
 
   const lines = cart?.lines?.nodes || [];
-  const totalQuantity = cart?.totalQuantity || 0;
+  const totalQuantity = countPieces(cart);
   const subtotalAmount = cart?.cost?.subtotalAmount?.amount
     ? parseFloat(cart.cost.subtotalAmount.amount)
     : 0;
@@ -143,10 +144,11 @@ export function CartDrawer({
               />
 
               <div className="divide-y divide-border-subtle border-y border-border-subtle">
-                {lines.map((line) => (
+                {lines.filter((line) => !isEngravingLine(line)).map((line) => (
                   <CartLineItem
                     key={line.id}
                     line={line}
+                    engraving={engravingFor(lines, line.id)}
                     onUpdateQuantity={cartActions.updateQuantity}
                     onRemove={cartActions.removeLine}
                     onClose={closeDrawer}

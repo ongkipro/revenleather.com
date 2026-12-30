@@ -28,6 +28,7 @@ import {acceptReplacementCart, cartClientAction, hasCartError} from '~/lib/cart-
 import {announceCart} from '~/lib/use-cart';
 import {CartError} from '~/components/cart/CartError';
 import {giftPackingNote} from '~/lib/packing';
+import {formatMoney} from '~/lib/currency';
 import {ProductCard} from '~/components/product/ProductCard';
 import {formatCheckoutUrl} from '~/lib/checkout-url';
 import {throwMissing, throwOutage} from '~/lib/storefront-errors';
@@ -37,6 +38,7 @@ import {getOptimizedShopifyImage, getShopifySrcSet, lacksOwnPhoto, leadWithVaria
 import {getTranslations} from '~/lib/translations';
 import {useUi} from '~/lib/ui-strings';
 import type {LanguageCode} from '~/lib/i18n';
+import type {CartLineInput} from '@shopify/hydrogen/storefront-api-types';
 import type {ProductCardFragment} from 'storefrontapi.generated';
 
 /** The variant named in ?variant=, by full or numeric ID. */
@@ -226,7 +228,19 @@ const PRODUCT_DETAIL_QUERY = `#graphql
         value
       }
     }
-    recommendedProducts: products(first: 8, sortKey: BEST_SELLING) {
+    engraving: product(handle: "grafir-nama") {
+      variants(first: 1) {
+        nodes {
+          id
+          availableForSale
+          price {
+            amount
+            currencyCode
+          }
+        }
+      }
+    }
+    recommendedProducts: products(first: 8, sortKey: BEST_SELLING, query: "tag_not:addon") {
       nodes {
         ...ProductCard
       }
@@ -263,6 +277,7 @@ export async function loader({params, context}: LoaderFunctionArgs) {
 
   return {
     product,
+    engraving: data.engraving?.variants.nodes.find((v) => v.availableForSale) ?? null,
     relatedProducts,
     locale: storefront.i18n,
   };
@@ -279,6 +294,18 @@ const ADD_CONTEXT_QUERY = `#graphql
           }
           freeEngraving: metafield(namespace: "reven", key: "free_engraving") {
             value
+          }
+        }
+      }
+    }
+    engraving: product(handle: "grafir-nama") {
+      variants(first: 1) {
+        nodes {
+          id
+          availableForSale
+          price {
+            amount
+            currencyCode
           }
         }
       }
@@ -303,9 +330,9 @@ export async function action({request, context}: ActionFunctionArgs) {
 
   // Gift and engraving eligibility come from the product metafields (server-side), so the
   // order tells the packing team exactly what to do whatever the client sent.
-  // Engraving is free and offered only on the 33 models with a validated engraving
+  // Engraving is a paid add-on, offered only on the 33 models with a validated engraving
   // position (reven.free_engraving, mirrors page.revenleather.com approved-grafir).
-  const {variant} = await storefront.query(ADD_CONTEXT_QUERY, {
+  const {variant, engraving: engravingProduct} = await storefront.query(ADD_CONTEXT_QUERY, {
     variables: {
       variantId: merchandiseId,
       country: storefront.i18n.country,
@@ -317,7 +344,10 @@ export async function action({request, context}: ActionFunctionArgs) {
   const giftNote = giftPackingNote(productRules?.freeGift?.value);
   const engravingAllowed = productRules?.freeEngraving?.value === 'true';
 
-  if (engraving && !engravingAllowed) {
+  // Resolved here, so the client cannot send another variant or skip the fee.
+  const engravingVariant = engravingProduct?.variants.nodes.find((v) => v.availableForSale);
+
+  if (engraving && (!engravingAllowed || !engravingVariant)) {
     return Response.json(
       {cart: null, success: false, userErrors: [{message: 'Engraving is not available for this product'}]},
       {status: 400},
@@ -326,18 +356,28 @@ export async function action({request, context}: ActionFunctionArgs) {
   const attributes: Array<{key: string; value: string}> = [];
   if (giftNote) attributes.push({key: '_bonus', value: giftNote});
   if (engraving) {
-    attributes.push({key: '_grafir_nama', value: engraving}, {key: '_grafir', value: 'Gratis'});
+    attributes.push({key: '_grafir_nama', value: engraving}, {key: '_grafir', value: 'Berbayar'});
+  }
+
+  const lines: CartLineInput[] = [{merchandiseId, quantity, attributes}];
+  if (engraving && engravingVariant) {
+    lines.push({
+      merchandiseId: engravingVariant.id,
+      quantity,
+      parent: {merchandiseId},
+      attributes: [{key: storefront.i18n.language === 'ID' ? 'Nama' : 'Name', value: engraving}],
+    });
   }
 
   // The buy sheet pays for this item alone: a cart of its own, no cookie, the shopper's bag stays as it is.
   if (intent === 'checkout_only') {
     const direct = await cart.create({
-      lines: [{merchandiseId, quantity, attributes}],
+      lines,
       buyerIdentity: {countryCode: storefront.i18n.country},
       attributes: getAttributionAttributes(request),
     });
-    const line = direct?.cart?.lines?.nodes?.[0];
-    if (!direct?.cart?.checkoutUrl || !line || line.quantity !== quantity || direct.userErrors?.length) {
+    const created = direct?.cart?.lines?.nodes ?? [];
+    if (!direct?.cart?.checkoutUrl || created.length !== lines.length || created.some((line) => line.quantity !== quantity) || direct.userErrors?.length) {
       console.error('Direct checkout cart failed:', JSON.stringify(direct?.userErrors));
       return Response.json({success: false, userErrors: direct?.userErrors ?? []}, {status: 400});
     }
@@ -348,7 +388,7 @@ export async function action({request, context}: ActionFunctionArgs) {
   }
 
   const result = acceptReplacementCart(
-    await cart.addLines([{merchandiseId, quantity, attributes}]),
+    await cart.addLines(lines),
   );
 
   if (!result?.cart?.id) {
@@ -480,8 +520,11 @@ export function resolveProductCollection(product: {
 }
 
 export default function ProductDetailRoute() {
-  const {product, relatedProducts = [], locale} = useLoaderData<typeof loader>();
-  const engravingAllowed = product.freeEngraving?.value === 'true';
+  const {product, engraving, relatedProducts = [], locale} = useLoaderData<typeof loader>();
+  const engravingFee =
+    engraving && product.freeEngraving?.value === 'true'
+      ? formatMoney(engraving.price.amount, engraving.price.currencyCode)
+      : null;
   const rawLang = locale?.language ? String(locale.language).toUpperCase() : 'EN';
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
@@ -808,9 +851,10 @@ export default function ProductDetailRoute() {
             />
 
             {/* Laser Name Engraving Customizer */}
-            {engravingAllowed && (
+            {engravingFee && (
               <div className="my-2">
                 <LaserEngravingCustomizer
+                  fee={engravingFee}
                   enabled={engravingEnabled}
                   onToggle={(next) => {
                     setEngravingEnabled(next);
@@ -996,17 +1040,17 @@ export default function ProductDetailRoute() {
                   ? ui.metaInStock
                   : ui.metaOutOfStock}
               </dd>
-              {engravingAllowed ? (
+              {engravingFee ? (
                 <>
                   <dt className="font-sans font-medium uppercase tracking-[0.12em] text-text-muted">
                     {ui.metaEngraving}
                   </dt>
                   <dd>
                     <Link
-                      to="/collections/gratis-grafir"
+                      to="/collections/name-engraving"
                       className="text-text-primary underline underline-offset-4 hover:text-accent-cognac"
                     >
-                      {ui.metaEngravingFree}
+                      {ui.metaEngravingPaid.replace('{fee}', engravingFee)}
                     </Link>
                   </dd>
                 </>

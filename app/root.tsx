@@ -21,6 +21,7 @@ import faviconIcoUrl from '~/assets/favicon.ico?url';
 import faviconPngUrl from '~/assets/favicon.png?url';
 import appleTouchIconUrl from '~/assets/apple-touch-icon.png?url';
 import {PageLayout} from '~/components/layout/PageLayout';
+import {countPieces} from '~/lib/engraving';
 import {isLandingPath} from '~/lib/landing-pages';
 import {AdSignals} from '~/components/AdSignals';
 import {META_PIXEL_ID} from '~/lib/analytics';
@@ -95,7 +96,7 @@ const ROOT_LOCALIZATION_QUERY = `#graphql
         }
       }
     }
-    recommendedProducts: products(first: 6, sortKey: BEST_SELLING) {
+    recommendedProducts: products(first: 6, sortKey: BEST_SELLING, query: "tag_not:addon") {
       nodes {
         id
         title
@@ -427,7 +428,7 @@ export default function App() {
     };
   }, []);
 
-  const cartQuantity = activeCart?.totalQuantity || 0;
+  const cartQuantity = countPieces(activeCart);
 
   return (
     <Analytics.Provider

@@ -89,8 +89,8 @@ Re-architect **Reven Leather** into Indonesia's flagship digital-native luxury l
 - **REQ-16** (Event-driven): When the buyer clicks a color swatch, the media gallery shall automatically switch to the image set corresponding to that selected variant.
 - **REQ-17** (State-driven): While a variant is in-stock, the buy box shall show real-time stock indicator (`Tersedia`), dual pricing (`Variant Price` + `Compare At Price` with discount badge), and an enabled Add-to-Cart button.
 - **REQ-18** (Unwanted): If a selected variant is sold out (`availableForSale: false`), then the system shall disable the CTA button, display *"Stok Habis"*, hide the laser engraving add-on, and reveal an *"Ingatkan Saat Tersedia"* notification trigger.
-- **REQ-19** (Event-driven): When the buyer checks *"Tambahkan Grafir Nama Laser (+Rp 15.000)"*, the system shall display an input field (max 15 characters, alphanumeric only) and render a live debossed text preview on a virtual leather patch.
-- **REQ-20** (Event-driven): When the buyer submits the PDP buy form with laser engraving enabled, the system shall inject the custom text into the cart line-item properties under the key `_grafir_nama`.
+- **REQ-19** (Event-driven): When the buyer checks the name engraving option, the system shall show its fee for the buyer's market (Rp 100.000 in Indonesia, see [PRICING.md](PRICING.md)), display an input field (max 15 characters, alphanumeric only) and render a live debossed text preview on a virtual leather patch.
+- **REQ-20** (Event-driven): When the buyer submits the PDP buy form with laser engraving enabled, the system shall inject the custom text into the cart line-item properties under the key `_grafir_nama` and add the engraving fee as a nested cart line under that piece, in the same quantity.
 - **REQ-21** (State-driven): While the buyer on mobile scrolls past the main buy box, the system shall render a sticky bottom floating CTA bar displaying product thumbnail, selected variant, price, and instant Add-to-Cart button.
 
 ### 4.5 Slide-Over Drawer Cart & Checkout Handoff

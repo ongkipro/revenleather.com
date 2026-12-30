@@ -130,7 +130,7 @@ const ALL_PRODUCTS_QUERY = `#graphql
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
-    products(first: 100, sortKey: BEST_SELLING) {
+    products(first: 100, sortKey: BEST_SELLING, query: "tag_not:addon") {
       nodes {
         ...ProductCard
       }

@@ -6,7 +6,7 @@
 **Shopify Core Store**: `euzdfv-ur.myshopify.com` (`gid://shopify/HydrogenStorefront/1000180487`)  
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
 **Last Updated**: 2026-12-30  
-**Next verified action**: TASK-65 — check the live store on a real iPhone, and have the Arabic copy read by a native speaker.  
+**Next verified action**: TASK-70 — place one real order with paid engraving; TASK-65 — check the live store on a real iPhone, and have the Arabic copy read by a native speaker.  
 **Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md) • [CODEMAP.md](CODEMAP.md)
 
 ---
@@ -34,6 +34,8 @@
 - **Root Navigation & Collections (`app/root.tsx`)**: Queries `collections(first: 20)` and `headerMenu: menu(handle: "main-menu")` directly from Shopify Storefront API with `@inContext(country: $country, language: $language)` and `storefront.CacheLong()`.
 - **Collections Routes (`app/routes/collections._index.tsx`, `app/routes/collections.$handle.tsx`)**: Fetches collection titles, descriptions, images, product counts, and SEO metadata (`collection.seo.title`, `collection.seo.description`) directly from Shopify Storefront API without length truncation filters.
 - **Product Detail Route (`app/routes/products.$handle.tsx`)**: Prioritizes `product.seo.title` and `product.seo.description` directly from Shopify Storefront API across `EN`, `ID`, and `AR`.
+- **Landing pages (`app/routes/lp.$handle.tsx`)**: 8 products at `/lp/<handle>`, English on `.com`, Indonesian on `.id`, none in Arabic; price, variants and engraving fee live from Shopify, then straight to Shopify checkout (TASK-69).
+- **Paid name engraving (`app/lib/engraving.ts`)**: add-on product `grafir-nama` as a nested cart line under its piece, priced per market in Shopify; prices in [PRICING.md](PRICING.md) (TASK-70).
 - **Institutional Pages (`app/routes/pages.$handle.tsx`)**: Renders `page.title`, `page.body`, and `page.seo` directly from Shopify Storefront API (`about-us`, `our-heritage`, `materials-craftsmanship`, `warranty`, `contact-us`, `leather-care`, `faq`, `bespoke-corporate`, `shipping`, `data-sharing-opt-out`) with legacy Indonesian slug redirects (`kisah-kami` -> `our-heritage`, etc.).
 - **Legal pages (`/pages/privacy`, `/pages/terms`, `/pages/returns`)**: text from Shopify Admin > Settings > Policies through `app/lib/legal-pages.ts`; shipping is the Shopify page `/pages/shipping`. `/policies/*` answers 301 to these pages, because checkout links there.
 - **Dynamic XML Sitemap (`app/routes/sitemap[.]xml.tsx`)**: Queries live `products(first: 250)`, `collections(first: 50)` and `pages(first: 50)`; answers 503 instead of a partial sitemap when the API fails. Journal URLs redirect to home and are not listed.

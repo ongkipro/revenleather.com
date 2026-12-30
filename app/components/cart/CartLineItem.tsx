@@ -1,5 +1,5 @@
 import React from 'react';
-import {Minus, Plus, Trash2} from 'lucide-react';
+import {Minus, Plus, Trash2, X} from 'lucide-react';
 import {Link} from '~/components/ui/LocaleLink';
 import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 import {formatMoney} from '~/lib/currency';
@@ -11,6 +11,8 @@ type CartLine = NonNullable<CartApiQueryFragment['lines']>['nodes'][number];
 
 interface CartLineItemProps {
   line: CartLine;
+  /** The paid add-on nested under this piece. */
+  engraving?: CartLine;
   onUpdateQuantity: (lineId: string, quantity: number) => void;
   onRemove: (lineId: string) => void;
   onClose?: () => void;
@@ -19,6 +21,7 @@ interface CartLineItemProps {
 
 export function CartLineItem({
   line,
+  engraving,
   onUpdateQuantity,
   onRemove,
   onClose,
@@ -36,6 +39,7 @@ export function CartLineItem({
   const engravingAttr = line.attributes?.find(
     (attr) => attr.key === '_grafir_nama' || attr.key === 'engraving',
   );
+  const isFreeEngraving = line.attributes?.some((attr) => attr.key === '_grafir' && attr.value === 'Gratis');
   const hasGift = line.attributes?.some((attr) => attr.key === '_bonus');
   const sanitizedTitle = (product.title || '').replace(/^Reven\s+/i, '');
   const variantShortId = merchandise.id?.split('/').pop();
@@ -107,8 +111,22 @@ export function CartLineItem({
               <span>
                 {t.engraving}:{' '}
                 <strong className="font-mono">{engravingAttr.value}</strong>
-                {` · ${t.engravingFree}`}
+                {/* Bags filled before engraving had a fee keep it free. */}
+                {engraving
+                  ? ` · ${formatMoney(engraving.cost.totalAmount.amount, currencyCode)}`
+                  : isFreeEngraving && ` · ${t.engravingFree}`}
               </span>
+              {engraving && (
+                <button
+                  type="button"
+                  disabled={isUpdating}
+                  onClick={() => onRemove(engraving.id)}
+                  aria-label={t.removeEngraving}
+                  className="-my-2 -me-2 w-9 h-9 flex items-center justify-center cursor-pointer disabled:opacity-40 hover:text-status-error transition-colors"
+                >
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
             </div>
           )}
 

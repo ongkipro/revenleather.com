@@ -60,7 +60,7 @@ export const TrustBento: React.FC = () => {
                 {t.laserDesc}
               </p>
               <Link
-                to="/collections/gratis-grafir"
+                to="/collections/name-engraving"
                 className="inline-flex items-center min-h-8 text-xs font-sans font-semibold uppercase tracking-[0.14em] text-accent-cognac hover:text-text-primary transition-colors pt-1"
               >
                 {t.laserLink}

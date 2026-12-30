@@ -29,7 +29,8 @@ const PAGES: Record<string, string> = {
 
 /** Retired or duplicate collections -> collection handle. */
 const COLLECTIONS: Record<string, string> = {
-  'layanan-kustom': 'gratis-grafir',
+  'layanan-kustom': 'name-engraving',
+  'gratis-grafir': 'name-engraving',
   'semua-produk': 'all',
   frontpage: 'all',
 };
@@ -60,6 +61,7 @@ export function currentPath(pathname: string): string {
   const [, first, handle, sub, product, extra] = path.split('/');
 
   if (first === 'collections' && sub === 'products' && product && !extra) return `${ar}/products/${product}`;
+  if (first === 'products' && handle === 'grafir-nama') return `${ar}/collections/name-engraving`;
   if (first === 'products' && !handle) return `${ar}/collections/all`;
   if (!sub) {
     if (first === 'pages' || first === 'policies') {

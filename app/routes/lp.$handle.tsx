@@ -80,6 +80,18 @@ const LANDING_PRODUCT_QUERY = `#graphql
         value
       }
     }
+    engraving: product(handle: "grafir-nama") {
+      variants(first: 1) {
+        nodes {
+          id
+          availableForSale
+          price {
+            amount
+            currencyCode
+          }
+        }
+      }
+    }
   }
 ` as const;
 
@@ -101,7 +113,9 @@ export async function loader({params, request, context}: LoaderFunctionArgs) {
     })
     .catch(throwOutage);
   if (!data?.product) throwMissing(data, 'Product not found');
-  return {page, now: Date.now(), product: data.product, country: storefront.i18n.country as string, language: storefront.i18n.language === 'ID' ? ('ID' as const) : ('EN' as const)};
+  const {product} = data;
+  const engraving = product.freeEngraving?.value === 'true' ? data.engraving?.variants.nodes.find((v) => v.availableForSale) ?? null : null;
+  return {page, now: Date.now(), product, engraving, country: storefront.i18n.country as string, language: storefront.i18n.language === 'ID' ? ('ID' as const) : ('EN' as const)};
 }
 
 const productUrl = ({product, country, language}: {product: {handle: string}; country: string; language: string}) =>
@@ -138,7 +152,7 @@ const caramel = 'text-[#E5A970]';
 const walnut = 'text-[#8A5A3B]';
 
 export default function LandingRoute() {
-  const {page, now, product, country, language} = useLoaderData<typeof loader>();
+  const {page, now, product, engraving: engravingVariant, country, language} = useLoaderData<typeof loader>();
   const t = LANDING_LABELS[language];
   const ui = useUi();
   const variants = product.variants.nodes;
@@ -156,7 +170,7 @@ export default function LandingRoute() {
   const giftKey = GIFT_KEYS[product.freeGift?.value as keyof typeof GIFT_KEYS];
   const gift = giftKey ? ui[giftKey] : undefined;
   const [lead, ...features] = page.features.items;
-  const engraving = product.freeEngraving?.value === 'true';
+  const engraving = engravingVariant && formatMoney(engravingVariant.price.amount, engravingVariant.price.currencyCode);
   // Known in USD and IDR only; elsewhere the page states the general rule.
   const shipping = getShippingRule(currencyCode);
   const freeShipping = Boolean(shipping && Number(shown.price.amount) >= shipping.freeFrom);
@@ -364,13 +378,22 @@ export default function LandingRoute() {
           </div>
           <h3 className="mt-9 text-sm font-bold">{t.included}</h3>
           <ul className="mt-4 space-y-4 text-[0.9375rem] leading-snug">
-            {[...page.box, ...(engraving ? [{icon: 'engraving' as const, title: t.engraving}] : []), ...(gift ? [{icon: 'gift' as const, title: product.freeGift?.value === 'leather_gift' ? `${gift}: ${t.giftNote}` : gift}] : [])].map((item) => (
+            {[...page.box, ...(gift ? [{icon: 'gift' as const, title: product.freeGift?.value === 'leather_gift' ? `${gift}: ${t.giftNote}` : gift}] : [])].map((item) => (
               <li key={item.title} className="flex items-center gap-3.5">
                 <LandingIcon name={item.icon} className={`w-7 h-7 ${caramel}`} />
                 {item.title}
               </li>
             ))}
           </ul>
+          {engraving && (
+            <>
+              <h3 className="mt-9 text-sm font-bold">{t.addOn}</h3>
+              <p className="mt-4 flex items-center gap-3.5 text-[0.9375rem] leading-snug tabular-nums">
+                <LandingIcon name="engraving" className={`w-7 h-7 ${caramel}`} />
+                {t.engraving.replace('{fee}', engraving)}
+              </p>
+            </>
+          )}
           <h3 className="mt-9 text-sm font-bold">{t.service}</h3>
           <ul className="mt-4 space-y-4 text-[0.9375rem] leading-snug">
             {help.service.map((item) => (
@@ -396,12 +419,10 @@ export default function LandingRoute() {
                   <p className="text-xs font-semibold text-[#7A4D31]">{way.moment}</p>
                   <h3 className="mt-1 text-base font-bold leading-snug">{way.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-text-secondary">{way.text}</p>
-                  {(way.icon !== 'engraving' || engraving) && (
-                    <p className="mt-3.5 flex items-center gap-2.5 text-[0.8125rem] font-semibold leading-snug">
-                      <LandingIcon name={way.icon} className="w-6 h-6 text-[#7A4D31]" />
-                      {way.promise}
-                    </p>
-                  )}
+                  <p className="mt-3.5 flex items-center gap-2.5 text-[0.8125rem] font-semibold leading-snug">
+                    <LandingIcon name={way.icon} className="w-6 h-6 text-[#7A4D31]" />
+                    {way.promise}
+                  </p>
                 </div>
               </li>
             ))}
@@ -477,7 +498,7 @@ export default function LandingRoute() {
         </Button>
       </div>
 
-      <BuySheet open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
+      <BuySheet engraving={engravingVariant} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
     </div>
   );
 }

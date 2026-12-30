@@ -37,7 +37,6 @@ export interface StorefrontTranslations {
     laserEngravingPlaceholder: string;
     laserEngravingNote: string;
     laserEngravingPreview: string;
-    laserEngravingFree: string;
     relatedCreationsTitle: string;
     relatedCreationsSubtitle: string;
     viewAllCreations: string;
@@ -105,6 +104,7 @@ export interface StorefrontTranslations {
     variant: string;
     engraving: string;
     engravingFree: string;
+    removeEngraving: string;
     giftIncluded: string;
     decreaseQty: string;
     increaseQty: string;
@@ -226,7 +226,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warranty: '1-Year Official Warranty',
       leatherCare: 'Leather Care & Maintenance',
       contact: 'Contact & Atelier Inquiries',
-      laserService: 'Free Name Engraving',
+      laserService: 'Name Engraving',
       search: 'Search artisanal pieces...',
       bag: 'Shopping Bag',
     },
@@ -245,15 +245,14 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warrantyBadge: '1-Year Master Craftsman Warranty',
       leatherBadge: '100% Full-Grain Natural Cowhide',
       handcraftedBadge: 'Handcrafted in Malang, East Java',
-      laserEngravingTitle: 'Free Laser Name Engraving',
+      laserEngravingTitle: 'Add Name Engraving',
       laserEngravingSubtitle:
-        'Add a name or initials, laser-engraved permanently in our Malang workshop at no extra cost.',
+        'Add a name or initials, laser-engraved permanently in our Malang workshop. Charged per piece.',
       laserEngravingInputLabel: 'Enter Initials / Name (Max 15 Characters):',
       laserEngravingPlaceholder: 'E.G. ALEXANDER W',
       laserEngravingNote:
         'Uppercase letters, numbers, and spaces. Permanently debossed by CNC laser into the hide.',
       laserEngravingPreview: 'Live monogram preview',
-      laserEngravingFree: 'Free',
       relatedCreationsTitle: 'Curated Recommendations',
       relatedCreationsSubtitle:
         'Complements handcrafted from identical hides and finishes by our artisans.',
@@ -330,6 +329,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       variant: 'Variant',
       engraving: 'Engraving',
       engravingFree: 'free',
+      removeEngraving: 'Remove engraving',
       giftIncluded: 'Complimentary leather gift included',
       decreaseQty: 'Decrease quantity',
       increaseQty: 'Increase quantity',
@@ -422,9 +422,9 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
         cowhideTitle: '100% Full-Grain Cowhide',
         cowhideDesc:
           'Guaranteed authentic natural steerhide. Never bonded, never faux, engineered to age without cracking or peeling.',
-        laserTitle: 'Free Laser Name Engraving',
+        laserTitle: 'Laser Name Engraving',
         laserDesc:
-          'Complimentary name or initial engraving on 33 selected models, each with an engraving position approved by our artisans.',
+          'Add a name or initials to 33 selected models for a fee, each with an engraving position approved by our artisans.',
         laserLink: 'See the 33 models →',
         unboxingTitle: 'Rigid Hardbox & Unboxing',
         unboxingDesc:
@@ -462,7 +462,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warranty: 'Garansi Resmi 1 Tahun',
       leatherCare: 'Panduan Perawatan Kulit Asli',
       contact: 'Kontak & Konsultasi Atelier',
-      laserService: 'Gratis Grafir Nama',
+      laserService: 'Grafir Nama',
       search: 'Cari karya kulit sapi asli...',
       bag: 'Keranjang Belanja',
     },
@@ -481,15 +481,14 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warrantyBadge: 'Garansi Resmi Pengrajin 1 Tahun',
       leatherBadge: '100% Kulit Sapi Asli Berkualitas',
       handcraftedBadge: 'Karya Asli Pengrajin Bululawang, Malang',
-      laserEngravingTitle: 'Gratis Grafir Laser Nama',
+      laserEngravingTitle: 'Tambah Grafir Nama',
       laserEngravingSubtitle:
-        'Tambahkan nama atau inisial, diukir laser permanen di workshop Malang tanpa biaya tambahan.',
+        'Tambahkan nama atau inisial, diukir laser permanen di workshop Malang. Biaya dihitung per produk.',
       laserEngravingInputLabel: 'Masukkan Nama / Inisial (Maksimal 15 Karakter):',
       laserEngravingPlaceholder: 'CONTOH: RADEN ONGKI',
       laserEngravingNote:
         'Huruf kapital, angka, dan spasi. Terukir permanen langsung di lapisan kulit sapi.',
       laserEngravingPreview: 'Pratinjau grafir',
-      laserEngravingFree: 'Gratis',
       relatedCreationsTitle: 'Rekomendasi Pilihan Master Craftsman',
       relatedCreationsSubtitle:
         'Koleksi pelengkap dari material kulit dan sentuhan finishing yang senada.',
@@ -566,6 +565,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       variant: 'Varian',
       engraving: 'Grafir',
       engravingFree: 'gratis',
+      removeEngraving: 'Hapus grafir',
       giftIncluded: 'Termasuk bonus kulit asli',
       decreaseQty: 'Kurangi jumlah',
       increaseQty: 'Tambah jumlah',
@@ -658,10 +658,10 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
         cowhideTitle: '100% Kulit Sapi Asli Berkualitas',
         cowhideDesc:
           'Jaminan kulit sapi asli murni. Tanpa kulit sintetis, tanpa lapisan imitasi, dirancang menua tanpa pecah atau terkelupas.',
-        laserTitle: 'Gratis Grafir Laser Nama',
+        laserTitle: 'Grafir Laser Nama',
         laserDesc:
-          'Grafir nama atau inisial gratis untuk 33 model pilihan, posisi grafir sudah divalidasi pengrajin kami.',
-        laserLink: 'Lihat 33 Produk Gratis Grafir →',
+          'Tambahkan nama atau inisial di 33 model pilihan dengan biaya tambahan, posisi grafir sudah divalidasi pengrajin kami.',
+        laserLink: 'Lihat 33 Produk yang Bisa Digrafir →',
         unboxingTitle: 'Kemasan Hardbox Eksklusif',
         unboxingDesc:
           'Setiap tas dikemas dalam hardbox kokoh nan mewah, lengkap dengan kartu garansi fisik resmi dan dustbag.',
@@ -698,7 +698,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warranty: 'ضمان رسمي لمدة عام كامل',
       leatherCare: 'دليل العناية بالجلد الطبيعي',
       contact: 'تواصل مع الورشة الحرفية',
-      laserService: 'نقش الاسم مجاناً',
+      laserService: 'نقش الاسم',
       search: 'ابحث عن القطع الجلدية المصنوعة يدوياً...',
       bag: 'حقيبة التسوق',
     },
@@ -717,15 +717,14 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       warrantyBadge: 'ضمان الحرفي المعتمد لمدة عام كامل',
       leatherBadge: '100% جلد بقري طبيعي فاخر',
       handcraftedBadge: 'صنع يدوي متقن في مالانج، جاوة الشرقية',
-      laserEngravingTitle: 'نقش الاسم بالليزر مجاناً',
+      laserEngravingTitle: 'إضافة نقش الاسم',
       laserEngravingSubtitle:
-        'أضف اسمك أو حروفك الأولى، تُنقش بالليزر في ورشتنا في مالانج دون أي تكلفة إضافية.',
+        'أضف اسمك أو حروفك الأولى، تُنقش بالليزر في ورشتنا في مالانج. تُحتسب الرسوم لكل قطعة.',
       laserEngravingInputLabel: 'أدخل الاسم أو الحروف الأولى (بحد أقصى 15 حرفاً):',
       laserEngravingPlaceholder: 'مثال: AHMED K',
       laserEngravingNote:
         'حروف كبيرة وأرقام ومسافات. حفر دائم بتقنية CNC ليزر داخل مسام الجلد.',
       laserEngravingPreview: 'معاينة النقش',
-      laserEngravingFree: 'مجاناً',
       relatedCreationsTitle: 'إبداعات مختارة وموصى بها',
       relatedCreationsSubtitle:
         'قطع تكميلية مصنوعة يدوياً من نفس الجلود الطبيعية وتشطيبات ورشتنا.',
@@ -802,6 +801,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       variant: 'الخيار',
       engraving: 'النقش',
       engravingFree: 'مجاناً',
+      removeEngraving: 'إزالة النقش',
       giftIncluded: 'تشمل هدية جلدية مجانية',
       decreaseQty: 'تقليل الكمية',
       increaseQty: 'زيادة الكمية',
@@ -894,9 +894,9 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
         cowhideTitle: 'جلد بقر طبيعي أصلي 100%',
         cowhideDesc:
           'جلد بقر طبيعي مضمون 100%. خالٍ تماماً من المواد الصناعية أو الجلد المقلد، لا يتشقق ولا يتقشر بمرور السنين.',
-        laserTitle: 'نقش الاسم بالليزر مجاناً',
+        laserTitle: 'نقش الاسم بالليزر',
         laserDesc:
-          'نقش مجاني للاسم أو الأحرف الأولى على 33 موديلاً مختاراً، بموضع نقش معتمد من حرفيينا.',
+          'أضف اسمك أو أحرفك الأولى إلى 33 موديلاً مختاراً مقابل رسوم إضافية، بموضع نقش معتمد من حرفيينا.',
         laserLink: 'شاهد الموديلات الـ33 ←',
         unboxingTitle: 'صندوق هدايا فاخر وبطاقة ضمان',
         unboxingDesc:

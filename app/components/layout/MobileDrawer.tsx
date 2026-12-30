@@ -35,7 +35,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   const localizedCollections = ((rootData?.collections || []) as Array<{
     handle: string;
     title: string;
-  }>).filter((c) => c.handle !== 'gratis-grafir');
+  }>).filter((c) => c.handle !== 'name-engraving');
 
   // Guard against closing immediately when MobileDrawer lazy-mounts on first open
   const prevLocationRef = useRef(`${location.pathname}${location.search}`);
@@ -125,7 +125,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               </Link>
 
               <Link
-                to="/collections/gratis-grafir"
+                to="/collections/name-engraving"
                 onClick={onClose}
                 className="group flex items-center justify-between py-3 text-text-primary hover:text-accent-cognac transition-colors"
               >

@@ -1009,6 +1009,7 @@
 ---
 
 ### TASK-56: Free engraving on approved models, packing notes, product translations
+- **Superseded in part** (owner, 2026-12-30): engraving is a paid add-on since TASK-70.
 - **Status**: `[x] Completed (2026-11-10)`
 - **Primary Requirement**: `REQ-15`, `REQ-36`, `REQ-37`
 - **Findings**:
@@ -1192,7 +1193,7 @@
 - **Done when**: merged; live, the old number is gone and `cmschk.cjs` passes on all three domains.
 
 ### TASK-69: Product landing pages with a buy sheet
-- **Status**: `[ ] Bilfold Wallet live 2026-12-30 (PR 9); Ardana, Ironhide, Jayatra, Lisbon, Nakula, Oslo and Sadewa built and tested, release approved by the owner 2026-12-30`
+- **Status**: `[x] Bilfold Wallet live 2026-12-30 (PR 9); Ardana, Ironhide, Jayatra, Lisbon, Nakula, Oslo and Sadewa live 2026-12-30 (PR 10)`
 - **Source**: owner, 2026-12-30: bring the page.revenleather.com landing pages to this storefront, pay through Shopify checkout, "Beli Sekarang" opens a sheet with a summary; compact, at most 480 px wide, responsive and iOS friendly; language English (US) for global.
 - **Page**: `/lp/<product handle>`, without the site header and footer. English on revenleather.com, Indonesian on revenleather.id; No Arabic version (owner, 2026-12-30): /ar/lp/ goes to the English page, products without a landing page go to the product page, and click IDs are kept. Indexable, with the product page as canonical, so search ranks one address while AI readers can use the text; Product and FAQ structured data.
 - **Look** (owner, 2026-12-30): follows page.revenleather.com (espresso and caramel hero, photo captions, icon tiles, offer panel, dark buy bar), refined after one agy screenshot review. Colours show leather textures (agy images made from crops of our own product photos, evened out so the grain reads at 52 px). Round colour dots are a deliberate exception to the square corners, on this page only.
@@ -1209,3 +1210,13 @@
 - **Per product**: free shipping replaces the third hero point when one piece passes the threshold (USD and IDR only); engraving, its return limit and the sold-out label follow Shopify; every piece ships with a certificate (owner, 2026-12-30); without a compare price the offer has no "special price" wording.
 - **Open**: the Shopify descriptions of Ardana and Jayatra do not list the certificate yet; AddToCart is not sent for direct checkout (same as Buy Now on the product page; Shopify sends InitiateCheckout); a real iPhone.
 - **Done when**: released; live, the sheet opens Shopify checkout with only the chosen item on both domains.
+
+### TASK-70: Name engraving as a paid add-on
+- **Status**: `[x] Shopify prices and listings updated, release approved by the owner 2026-12-30; merging the PR deploys production, live evidence in the PR comments`
+- **Source**: owner, 2026-12-30: engraving costs extra on top of the product price: Rp 100.000 in Indonesia, about Rp 200.000 in Malaysia (in RM), about Rp 500.000 elsewhere. Replaces the free engraving of TASK-56.
+- **Prices**: in Shopify, on the add-on product `grafir-nama`; table and how to change them in `PRICING.md`.
+- **Bag**: the fee is a nested cart line under its piece, one fee per piece. The server keeps both quantities equal; removing the piece removes the fee, and the fee can be removed alone. Rules in `app/lib/engraving.ts`.
+- **Listings**: 33 products, the FAQ, the bespoke page and the engraving collection say "for an extra fee" in EN, ID and AR. The add-on itself is hidden from listings, search, sitemap and the ad channels.
+- **`reven.free_engraving`**: the metafield keeps its name but now only marks models with an approved engraving position.
+- **Release step**: rename the collection handle `gratis-grafir` to `name-engraving` together with the production deploy; the old address answers 301.
+- **Done when**: merged; live, a bag with engraving reaches Shopify checkout with the fee in IDR, MYR and USD, and `/collections/name-engraving` answers 200.

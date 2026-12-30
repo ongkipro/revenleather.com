@@ -3,6 +3,23 @@
 Source of truth for prices across Shopify Markets. Applied to Shopify on 2026-11-09.
 Raw backups of the previous state: `~/Documents/work/notes/reven-shopify-backup-2026-11-09/`.
 
+## Name engraving, paid add-on (owner, 2026-12-30)
+
+Shopify product `grafir-nama` ("Name Engraving"), charged per piece on top of the product price.
+Offered on the 33 models with `reven.free_engraving = true` (the key predates the fee; it only means
+"has an approved engraving position").
+
+| Buyer | Owner's amount | Where it is set in Shopify | Shown |
+|---|--:|---|---|
+| Indonesia | Rp 100.000 | "Indonesia Local Pricing" list, IDR 100000 | Rp 100.000 |
+| Malaysia (and Singapore, same list) | Rp 200.000 | "Southeast Asia" list, USD 10.49 | MYR 45, SGD 14 |
+| United States | Rp 500.000 | "United States" list, USD 26.99, without the +25% | USD 26.99 |
+| All other markets | Rp 500.000 | variant base price, USD 26.99 | GBP 22, AUD 43, AED 102, SAR 104 |
+
+Converted at the rate of 2026-12-30 (USD 1 = Rp 18.519, MYR 1 = Rp 4.444); Shopify adds its own
+conversion and rounding, so local amounts move with the exchange rate. The product formulas below do
+not apply to this product: leave it out when prices are re-synced from reven.id.
+
 ## Audit 2026-11-10 — concept, breakdown, recommendation
 
 ### Concept (owner)
@@ -23,7 +40,7 @@ convert — it uses its own fixed IDR price list, so the USD base never reaches 
 - **Global USD (×3)**: 200 of 200 variants equal the formula. 0 differences.
 - **US (×3 ×1.25)**: 200 of 200 variants equal the formula. 0 differences.
 - `asgard-tas-laptop` (13" Rp 1.040.100 / 15" Rp 1.190.100) checked by hand: correct.
-- `grafir-nama` is not compared (unpublished service product).
+- `grafir-nama` is not compared (service product with its own prices, see above).
 
 Buyer view of the same product (Gio Handbag, reven.id Rp 490.100):
 

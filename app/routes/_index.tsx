@@ -82,7 +82,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 const HOME_QUERY = `#graphql
   query HomeData($country: CountryCode, $language: LanguageCode)
   @inContext(country: $country, language: $language) {
-    products(first: 4, sortKey: BEST_SELLING) {
+    products(first: 4, sortKey: BEST_SELLING, query: "tag_not:addon") {
       nodes {
         ...ProductCard
       }

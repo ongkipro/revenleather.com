@@ -6,6 +6,7 @@ import {Search} from 'lucide-react';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {ProductGrid} from '~/components/collection/ProductGrid';
 import {ZeroSearchResult} from '~/components/search/ZeroSearchResult';
+import {isCatalogProduct} from '~/lib/engraving';
 import {PRODUCT_CARD_FRAGMENT} from '~/lib/fragments';
 import {translateSearchQuery} from '~/lib/search-terms';
 import {useUi} from '~/lib/ui-strings';
@@ -94,7 +95,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
         },
       });
       if (!data?.search) throw new Error(`Search failed: ${JSON.stringify(data?.errors)}`);
-      return (data.search.nodes || []) as ProductCardFragment[];
+      return ((data.search.nodes || []) as ProductCardFragment[]).filter(isCatalogProduct);
     };
     try {
       const translated = translateSearchQuery(q);

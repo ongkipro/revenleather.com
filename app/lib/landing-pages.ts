@@ -102,7 +102,8 @@ export const LANDING_LABELS = {
     offerTitle: 'A refined choice at a special price.',
     offerTitlePlain: 'Everything it comes with.',
     freeShipping: 'Free shipping',
-    engraving: 'Free name engraving',
+    addOn: 'Optional add-on',
+    engraving: 'Name engraving +{fee}',
     engravingNote: 'Letters, numbers and spaces. An engraved piece can only be returned if it is defective.',
     soldOut: 'Sold out',
     included: 'Included in the price',
@@ -134,7 +135,8 @@ export const LANDING_LABELS = {
     offerTitle: 'Pilihan berkelas, harga spesial.',
     offerTitlePlain: 'Semua yang Anda dapatkan.',
     freeShipping: 'Gratis ongkir',
-    engraving: 'Grafir nama gratis',
+    addOn: 'Tambahan opsional',
+    engraving: 'Grafir nama +{fee}',
     engravingNote: 'Huruf, angka, dan spasi. Produk yang sudah digrafir hanya bisa dikembalikan bila cacat.',
     soldOut: 'Habis',
     included: 'Sudah termasuk',
@@ -155,12 +157,12 @@ export const LANDING_LABELS = {
 /**
  * Shipping, returns and payment, the same for every product. Facts from /pages/faq, /pages/shipping
  * and the refund policy: change them together. Only US prices include import duties.
- * `freeShipping` when one piece is already above the free shipping amount.
+ * `engraving` is the formatted fee, null when not offered; `freeShipping` when one piece is already above the free shipping amount.
  */
 export function getLandingHelp(
   language: 'EN' | 'ID',
   country: string,
-  {freeShipping, engraving}: {freeShipping: boolean; engraving: boolean},
+  {freeShipping, engraving}: {freeShipping: boolean; engraving: string | null},
 ): {service: {icon: LandingIconName; title: string; text: string}[]; faq: LandingQuestion[]} {
   if (language === 'ID') {
     return {
@@ -172,7 +174,7 @@ export function getLandingHelp(
       ],
       faq: [
         {q: 'Berapa ongkirnya?', a: `${freeShipping ? 'Gratis ke seluruh Indonesia, karena belanjanya di atas Rp 1.300.000.' : 'Rp 20.000 ke seluruh Indonesia, gratis mulai belanja Rp 1.300.000.'} Lama pengiriman tergantung tujuan dan kurir.`},
-        ...(engraving ? [{q: 'Bisa pakai grafir nama?', a: 'Bisa, gratis. Tulis nama maksimal 15 huruf atau angka setelah mengetuk Beli Sekarang.'}] : []),
+        ...(engraving ? [{q: 'Bisa pakai grafir nama?', a: `Bisa, dengan biaya tambahan ${engraving} per produk. Tulis nama maksimal 15 huruf atau angka setelah mengetuk Beli Sekarang.`}] : []),
         {q: 'Bisakah dikembalikan?', a: `Bisa, dalam 30 hari setelah pesanan diterima, selama belum dipakai dan lengkap dengan box, sertifikat, kartu garansi, dan bonusnya. ${engraving ? 'Produk yang sudah digrafir hanya bisa dikembalikan bila cacat. ' : ''}Hubungi kami dulu lewat WhatsApp. Bila kesalahan dari kami, biaya kirim balik kami tanggung.`},
         {q: 'Bagaimana cara membayar?', a: 'Lewat checkout Shopify yang aman: QRIS, Virtual Account, Visa, atau Mastercard. Kami tidak melayani bayar di tempat (COD).'},
         {q: 'Bagaimana klaim garansi?', a: `Garansi pemakaian berlaku 1 tahun. Kirim nomor pesanan dan foto bagian yang bermasalah ke WhatsApp ${PHONE_DISPLAY}.`},
@@ -197,7 +199,7 @@ export function getLandingHelp(
       us
         ? {q: 'How much is shipping, and will I pay import duties?', a: `${cost} US prices already include import duties, and orders ship duties-paid with DHL Express, so there is nothing more to pay on delivery. Delivery time depends on the destination.`}
         : {q: 'How much is shipping, and will I pay import duties?', a: `${cost} Import duties or taxes in your country, if any, are paid by you on delivery. Delivery time depends on the destination and courier.`},
-      ...(engraving ? [{q: 'Can I add a name?', a: 'Yes, engraving is free. Enter up to 15 letters or numbers after you tap Buy Now.'}] : []),
+      ...(engraving ? [{q: 'Can I add a name?', a: `Yes, for ${engraving} per piece. Enter up to 15 letters or numbers after you tap Buy Now.`}] : []),
       {q: 'Can I return it?', a: `Yes, within 30 days of receiving it, as long as it is unused and complete with its box, certificate, warranty card and gift. ${engraving ? 'An engraved piece can only be returned if it is defective. ' : ''}Message us on WhatsApp first. If the mistake is ours, we pay the return shipping.`},
       {q: 'How can I pay?', a: 'At our secure Shopify checkout: card, Apple Pay, Google Pay or Shop Pay. Cash on delivery is not available.'},
       {q: 'How does the warranty work?', a: `The usage warranty runs for 1 year. Send your order number and photos of the affected part on WhatsApp to ${PHONE_DISPLAY}.`},
