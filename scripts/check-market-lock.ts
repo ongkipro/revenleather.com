@@ -27,7 +27,7 @@ assert.equal(locale('https://revenleather.com/ar', 'SA'), 'SA/AR');
 assert.equal(locale('https://revenleather.com/ar/products/x', 'GB'), 'GB/AR');
 assert.equal(locale('https://revenleather.com/', 'DE'), 'US/EN', 'unsupported country browses International');
 assert.equal(locale('https://revenleather.com/ar', 'JP'), 'AE/AR', 'unsupported country on /ar browses Arabic market');
-assert.equal(locale('https://revenleather.com/?country=ID', 'US'), 'US/EN', 'query cannot override the lock');
+assert.equal(locale('https://revenleather.com/?country=ID', 'US'), 'US/EN', 'Indonesia is not previewed on .com');
 assert.equal(locale('https://revenleather.com/', 'ID'), 'US/EN', 'ID on .com only before the redirect runs');
 assert.equal(locale('https://revenleather.id/', 'US'), 'ID/ID', '.id is always the Indonesia market');
 assert.equal(locale('https://revenleather.com/', 'SA', GOOGLEBOT), 'US/EN', 'crawlers get the default market');
@@ -50,6 +50,40 @@ assert.equal(redirect('https://revenleather.com/', 'ID', GOOGLEBOT), null);
 assert.equal(redirect('https://revenleather.com/', 'ID', BROWSER, 'application/json'), null);
 assert.equal(redirect('https://revenleather.com/'), null, 'no geo header -> no redirect');
 assert.equal(redirect('http://localhost:3000/', 'ID'), null);
+
+// ?country=XX on revenleather.com previews another market and is remembered in the session.
+{
+  const store = new Map<string, unknown>();
+  const session = {
+    get: (key: string) => store.get(key),
+    set: (key: string, value: unknown) => void store.set(key, value),
+    unset: (key: string) => void store.delete(key),
+  } as any;
+  const see = (url: string, geo?: string, ua?: string, accept?: string) => {
+    const {country, language} = getLocaleFromRequest(req(url, geo, ua, accept), session);
+    return `${country}/${language}`;
+  };
+  const go = (url: string, geo?: string) =>
+    getMarketRedirect(req(url, geo), session)?.headers.get('location') ?? null;
+
+  assert.equal(go('https://revenleather.com/?country=My', 'ID'), null, 'a preview stays on .com');
+  assert.equal(see('https://revenleather.com/?country=My', 'ID'), 'MY/EN');
+  assert.equal(see('https://revenleather.com/cart', 'ID'), 'MY/EN', 'remembered');
+  assert.equal(go('https://revenleather.com/cart', 'ID'), null);
+  assert.equal(see('https://revenleather.com/ar?country=AE', 'ID'), 'AE/AR');
+  assert.equal(see('https://revenleather.com/', 'ID', GOOGLEBOT), 'US/EN', 'crawlers are never previewed');
+  assert.equal(see('https://revenleather.com/api/x?country=GB', 'ID', BROWSER, '*/*'), 'AE/EN', 'API query ignored');
+  assert.equal(go('https://revenleather.com/a?country=ID', 'ID'), 'https://revenleather.id/a', 'leaves the preview');
+  assert.equal(store.size, 0);
+  assert.equal(see('https://revenleather.com/?country=GB', 'MY'), 'GB/EN');
+  assert.equal(see('https://revenleather.com/?country=off', 'MY'), 'MY/EN');
+  assert.equal(see('https://revenleather.com/?country=DE', 'MY'), 'MY/EN', 'no market, no preview');
+  assert.equal(see('https://revenleather.com/?country=US&currency=USD', 'MY'), 'MY/EN', 'ad feed links keep the lock');
+  assert.equal(see('https://revenleather.com/?country=MY', 'MY'), 'MY/EN');
+  assert.equal(store.size, 0, 'own country is not a preview');
+  assert.equal(go('https://revenleather.id/lp/x?country=MY', 'ID'), 'https://revenleather.com/lp/x?country=MY');
+  assert.equal(go('https://revenleather.id/?country=ID', 'ID'), null);
+}
 
 // Thresholds mirror Shopify freeDeliveryMinimumValue (Rp 1.300.000 / USD 85), rounded up.
 assert.deepEqual(getMilestoneThresholds('IDR', 1), {tier2Shipping: 1300000});

@@ -18,6 +18,7 @@ Flagship headless e-commerce repository for **Reven Leather**, built with **Shop
 - **Styling Architecture**: Tailwind CSS v4 with bespoke Quiet Luxury Leather design tokens
 - **Data Layer**: 100% Live Shopify Storefront API GraphQL (`@inContext(country, language)`) with edge caching
 - **Markets**: Country-locked from Oxygen geolocation (`app/lib/i18n.ts` `SHOPIFY_MARKETS`): Indonesia → `revenleather.id`; International and Arabic markets → `revenleather.com` (`/ar` for Arabic). No manual country switcher.
+- **Check another country**: open `https://revenleather.com/?country=MY` (any country in `SHOPIFY_MARKETS`, any page). The choice is remembered, a small bar switches country or leaves (`?country=off`), and storefront ad events are not sent while it is active. For Indonesia use `revenleather.id`.
 - **Ad signals**: Storefront PageView/ViewContent/Search/AddToCart via `app/components/AdSignals.tsx` (consent-gated); checkout + purchase via the Shopify Facebook & Instagram and Google & YouTube apps.
 
 ---

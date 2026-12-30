@@ -20,7 +20,9 @@ import amiriArabicFontUrl from '~/assets/fonts/amiri-v30-400-arabic.woff2?url';
 import faviconIcoUrl from '~/assets/favicon.ico?url';
 import faviconPngUrl from '~/assets/favicon.png?url';
 import appleTouchIconUrl from '~/assets/apple-touch-icon.png?url';
+import {CountryPreview} from '~/components/layout/CountryPreview';
 import {PageLayout} from '~/components/layout/PageLayout';
+import {isDevHost} from '~/lib/i18n';
 import {countPieces} from '~/lib/engraving';
 import {isLandingPath} from '~/lib/landing-pages';
 import {AdSignals} from '~/components/AdSignals';
@@ -281,6 +283,9 @@ export async function loader({request, context}: {request: Request; context: any
     },
     cart: finalCart,
     country: storefront.i18n.country,
+    previewCountry:
+      (context.session.get(isDevHost(new URL(request.url).hostname) ? 'devCountry' : 'previewCountry') as string) ||
+      null,
     locale: storefront.i18n,
     localization: localizationData?.localization || null,
     usdRate,
@@ -436,12 +441,15 @@ export default function App() {
       shop={data?.shop}
       consent={data?.consent}
     >
-      <AdSignals
-        metaPixelId={data?.tracking?.metaPixelId || ''}
-        googleTagIds={data?.tracking?.googleTagIds || []}
-        googleAdsLabels={data?.tracking?.googleAdsLabels || {}}
-        country={data?.country || 'US'}
-      />
+      {/* A country preview is a check, not a visit from that country. */}
+      {!data?.previewCountry && (
+        <AdSignals
+          metaPixelId={data?.tracking?.metaPixelId || ''}
+          googleTagIds={data?.tracking?.googleTagIds || []}
+          googleAdsLabels={data?.tracking?.googleAdsLabels || {}}
+          country={data?.country || 'US'}
+        />
+      )}
       <PageLayout
         cartQuantity={cartQuantity}
         onOpenCart={openCart}
@@ -466,6 +474,12 @@ export default function App() {
           </React.Suspense>
         )}
       </PageLayout>
+      {data?.previewCountry && (
+        <CountryPreview
+          country={data.previewCountry}
+          currency={data.localization?.country?.currency?.isoCode}
+        />
+      )}
     </Analytics.Provider>
   );
 }

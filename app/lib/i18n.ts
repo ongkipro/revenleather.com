@@ -53,10 +53,41 @@ export function getGeoCountry(request: Request): string | null {
   return geo && /^[A-Z]{2}$/.test(geo) ? geo : null;
 }
 
+/** Countries offered in the preview bar; Indonesia has its own domain. */
+export const PREVIEW_COUNTRIES = Object.values(SHOPIFY_MARKETS)
+  .flat()
+  .filter((code) => code !== 'ID');
+
+/**
+ * `?country=MY` on revenleather.com shows the store as that country sees it, kept in the session
+ * cookie until `?country=off`, `?country=ID` or the visitor's own country. Ignored for crawlers, for
+ * loader and API calls (the search box sends its own `country`), and for ad feed links, which carry
+ * `currency` too and must not lock a real buyer to another market.
+ */
+export function getPreviewCountry(request: Request, session?: AppSession): string | null {
+  const url = new URL(request.url);
+  if (isDevHost(url.hostname) || isIndonesiaHost(url.hostname)) return null;
+  if (isbot(request.headers.get('user-agent'))) return null;
+
+  const saved = session?.get('previewCountry') as string | undefined;
+  const query = url.searchParams.get('country')?.toUpperCase();
+  const isDocument = request.headers.get('accept')?.includes('text/html');
+  if (!query || !isDocument || url.searchParams.has('currency')) {
+    return saved && MARKET_COUNTRIES.has(saved) ? saved : null;
+  }
+
+  const next =
+    MARKET_COUNTRIES.has(query) && query !== 'ID' && query !== getGeoCountry(request) ? query : null;
+  if (next && next !== saved) session?.set('previewCountry', next);
+  if (!next && saved) session?.unset('previewCountry');
+  return next;
+}
+
 /**
  * Storefront is locked to the buyer's country: Oxygen geo decides the market,
  * there is no manual country switcher. Crawlers get the domain's default market
- * so every URL stays indexable. Dev/preview hosts accept `?country=XX` for testing.
+ * so every URL stays indexable. `?country=XX` previews another market: see
+ * getPreviewCountry for revenleather.com; dev/preview hosts accept any country.
  *
  *   revenleather.id        -> Indonesia market (ID / IDR / Bahasa Indonesia)
  *   revenleather.com       -> buyer's International or Arabic market, English
@@ -73,7 +104,7 @@ export function getLocaleFromRequest(request: Request, session?: AppSession): I1
     if (devCountry && session?.get('devCountry') !== devCountry) session?.set('devCountry', devCountry);
     country = devCountry ?? (session?.get('devCountry') as string | undefined) ?? null;
   } else if (!isbot(request.headers.get('user-agent'))) {
-    country = getGeoCountry(request);
+    country = getPreviewCountry(request, session) ?? getGeoCountry(request);
   }
 
   if (isIndonesiaHost(url.hostname)) {
@@ -101,7 +132,7 @@ export function getLocaleFromRequest(request: Request, session?: AppSession): I1
  * Indonesian buyers -> revenleather.id, everyone else -> revenleather.com.
  * 302 + no-store because the target depends on the visitor's location.
  */
-export function getMarketRedirect(request: Request): Response | null {
+export function getMarketRedirect(request: Request, session?: AppSession): Response | null {
   if (request.method !== 'GET' && request.method !== 'HEAD') return null;
   if (!request.headers.get('accept')?.includes('text/html')) return null;
   if (isbot(request.headers.get('user-agent'))) return null;
@@ -110,17 +141,22 @@ export function getMarketRedirect(request: Request): Response | null {
   const host = url.hostname.replace(/^www\./, '');
   if (host !== 'revenleather.com' && host !== 'revenleather.id') return null;
 
-  const geo = getGeoCountry(request);
-  if (!geo) return null;
-
   const onIndonesia = host === 'revenleather.id';
+  const query = url.searchParams.get('country')?.toUpperCase() ?? '';
+  // A preview link opened on .id belongs on .com, which shows the other markets.
+  const previewOnId =
+    onIndonesia && query !== 'ID' && MARKET_COUNTRIES.has(query) && !url.searchParams.has('currency');
+  const geo = previewOnId ? query : getGeoCountry(request);
+  if (!geo) return null;
   if ((geo === 'ID') === onIndonesia) return null;
+  if (!onIndonesia && getPreviewCountry(request, session)) return null;
 
   const target = new URL(url);
   target.protocol = 'https:';
   target.port = '';
   if (geo === 'ID') {
     target.hostname = 'revenleather.id';
+    target.searchParams.delete('country');
     target.pathname = (target.pathname.replace(/^\/ar(?=\/|$)/, '') || '/').replace(/^\/+/, '/');
   } else {
     target.hostname = 'revenleather.com';

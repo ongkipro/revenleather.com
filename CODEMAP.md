@@ -37,7 +37,7 @@ scripts/*.ts
 | `app/lib/*.ts` | 28 |
 | `app/styles/*.css` | 3 |
 | `app/components/*.tsx` | 1 |
-| `app/components/*/*.tsx` | 58 |
+| `app/components/*/*.tsx` | 59 |
 | `design/*.md` | 1 |
 | `scripts/*.ts` | 3 |
 | `.github/workflows/*.yml` | 1 |
@@ -164,6 +164,7 @@ scripts/*.ts
 - [MegaMenu.tsx](app/components/layout/MegaMenu.tsx): desktop menu.
 - [MobileDrawer.tsx](app/components/layout/MobileDrawer.tsx): phone menu.
 - [AnnouncementBar.tsx](app/components/layout/AnnouncementBar.tsx): top bar.
+- [CountryPreview.tsx](app/components/layout/CountryPreview.tsx): bar shown while `?country=XX` previews another market.
 - [CountrySelector.tsx](app/components/layout/CountrySelector.tsx): market shown to the visitor.
 - [Footer.tsx](app/components/layout/Footer.tsx): footer.
 - [PageIntro.tsx](app/components/layout/PageIntro.tsx): title and lead of info and policy pages.

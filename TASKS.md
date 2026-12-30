@@ -1208,7 +1208,7 @@
 - **Data**: text in `app/lib/landing-content.server.ts` (server only, so another product adds nothing to the browser's download), photos in `app/assets/lp/<handle>/` under fixed names; price, variants, gift and engraving from the live product. The random countdown, remaining stock, sold count, ratings and testimonials of the old pages are left out: they were generated or templated.
 - **Sheet**: `BuySheet.tsx` sends intent `checkout_only`, which creates a cart for this item alone and leaves the shopper's bag and cookie untouched. No variant is preselected.
 - **Per product**: free shipping replaces the third hero point when one piece passes the threshold (USD and IDR only); engraving, its return limit and the sold-out label follow Shopify; every piece ships with a certificate (owner, 2026-12-30); without a compare price the offer has no "special price" wording.
-- **Open**: the Shopify descriptions of Ardana and Jayatra do not list the certificate yet; AddToCart is not sent for direct checkout (same as Buy Now on the product page; Shopify sends InitiateCheckout); a real iPhone.
+- **Open**: AddToCart is not sent for direct checkout (same as Buy Now on the product page; Shopify sends InitiateCheckout); a real iPhone.
 - **Done when**: released; live, the sheet opens Shopify checkout with only the chosen item on both domains.
 
 ### TASK-70: Name engraving as a paid add-on
@@ -1221,3 +1221,10 @@
 - **Release step**: rename the collection handle `gratis-grafir` to `name-engraving` together with the production deploy; the old address answers 301.
 - **Found at release**: the site kept a cached "not found" for the new collection address. Collection, page and product routes now ask Shopify again, uncached, before answering 404.
 - **Done when**: merged; live, a bag with engraving reaches Shopify checkout with the fee in IDR, MYR and USD, and `/collections/name-engraving` answers 200.
+
+### TASK-71: Listing scan and country preview
+- **Status**: `[x] Shopify listings updated and release approved by the owner 2026-12-30; live evidence in the PR comments`
+- **Source**: owner, 2026-12-30: scan and polish every listing; let `?country=MY` on the main domain show the store as another country sees it.
+- **Listings**: every leather product now lists "1x Leather authenticity certificate" in EN, ID and AR (12 added, 16 reworded to the same term). Leather Balm and the engraving fee have none. The scan of 83 listings found no outdated translation, missing SEO text or missing image text.
+- **Country preview**: rules in `getPreviewCountry` (`app/lib/i18n.ts`), tested in `check-market-lock.ts`. Crawlers, API calls and ad feed links (`country` with `currency`) keep the normal country lock, so search results and real buyers are unaffected.
+- **Done when**: live, `?country=MY` from Indonesia shows ringgit prices and `?country=off` returns to revenleather.id.

@@ -35,14 +35,21 @@ export default {
       if (/^(GET|HEAD)$/.test(request.method)) url.pathname = currentPath(url.pathname);
       if (url.href !== requested) return Response.redirect(url.href, 301);
 
-      // Country lock: buyers always land on their Shopify market domain.
-      const marketRedirect = getMarketRedirect(request);
-      if (marketRedirect) return marketRedirect;
       const hydrogenContext = await createHydrogenRouterContext(
         request,
         env,
         executionContext,
       );
+
+      // Country lock: buyers always land on their Shopify market domain.
+      const marketRedirect = getMarketRedirect(request, hydrogenContext.session);
+      if (marketRedirect) {
+        // Leaving a country preview clears it on the way out.
+        if (hydrogenContext.session.isPending) {
+          marketRedirect.headers.set('Set-Cookie', await hydrogenContext.session.commit());
+        }
+        return marketRedirect;
+      }
 
       /**
        * Create a Hydrogen request handler that internally
