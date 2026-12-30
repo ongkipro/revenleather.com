@@ -250,7 +250,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingSubtitle:
         'Add a name or initials, laser-engraved permanently in our Malang workshop. Takes 3–5 working days before your order ships.',
       laserEngravingPerPiece: 'Charged per piece.',
-      laserEngravingInputLabel: 'Enter Initials / Name (Max 15 Characters):',
+      laserEngravingInputLabel: 'Enter Initials / Name (Max 24 Characters):',
       laserEngravingPlaceholder: 'E.G. ALEXANDER W',
       laserEngravingNote:
         'Uppercase letters, numbers, and spaces. Permanently debossed by CNC laser into the hide.',
@@ -426,7 +426,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
           'Guaranteed authentic natural steerhide. Never bonded, never faux, engineered to age without cracking or peeling.',
         laserTitle: 'Laser Name Engraving',
         laserDesc:
-          'Add a name or initials to 33 selected models, free on some and for a fee on the others, each with an engraving position approved by our artisans.',
+          'Add a name or initials for free on 33 selected models, each with an engraving position approved by our artisans.',
         laserLink: 'See the 33 models →',
         unboxingTitle: 'Rigid Hardbox & Unboxing',
         unboxingDesc:
@@ -487,7 +487,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingSubtitle:
         'Tambahkan nama atau inisial, diukir laser permanen di workshop Malang. Butuh 3–5 hari kerja sebelum pesanan dikirim.',
       laserEngravingPerPiece: 'Biaya dihitung per produk.',
-      laserEngravingInputLabel: 'Masukkan Nama / Inisial (Maksimal 15 Karakter):',
+      laserEngravingInputLabel: 'Masukkan Nama / Inisial (Maksimal 24 Karakter):',
       laserEngravingPlaceholder: 'CONTOH: RADEN ONGKI',
       laserEngravingNote:
         'Huruf kapital, angka, dan spasi. Terukir permanen langsung di lapisan kulit sapi.',
@@ -663,7 +663,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
           'Jaminan kulit sapi asli murni. Tanpa kulit sintetis, tanpa lapisan imitasi, dirancang menua tanpa pecah atau terkelupas.',
         laserTitle: 'Grafir Laser Nama',
         laserDesc:
-          'Tambahkan nama atau inisial di 33 model pilihan, sebagian gratis dan sisanya dengan biaya tambahan. Posisi grafir sudah divalidasi pengrajin kami.',
+          'Tambahkan nama atau inisial di 33 model pilihan, gratis. Posisi grafir sudah divalidasi pengrajin kami.',
         laserLink: 'Lihat 33 Produk yang Bisa Digrafir →',
         unboxingTitle: 'Kemasan Hardbox Eksklusif',
         unboxingDesc:
@@ -724,7 +724,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingSubtitle:
         'أضف اسمك أو حروفك الأولى، تُنقش بالليزر في ورشتنا في مالانج. يستغرق النقش من 3 إلى 5 أيام عمل قبل شحن الطلب.',
       laserEngravingPerPiece: 'تُحتسب الرسوم لكل قطعة.',
-      laserEngravingInputLabel: 'أدخل الاسم أو الحروف الأولى (بحد أقصى 15 حرفاً):',
+      laserEngravingInputLabel: 'أدخل الاسم أو الحروف الأولى (بحد أقصى 24 حرفاً):',
       laserEngravingPlaceholder: 'مثال: AHMED K',
       laserEngravingNote:
         'حروف كبيرة وأرقام ومسافات. حفر دائم بتقنية CNC ليزر داخل مسام الجلد.',
@@ -900,7 +900,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
           'جلد بقر طبيعي مضمون 100%. خالٍ تماماً من المواد الصناعية أو الجلد المقلد، لا يتشقق ولا يتقشر بمرور السنين.',
         laserTitle: 'نقش الاسم بالليزر',
         laserDesc:
-          'أضف اسمك أو أحرفك الأولى إلى 33 موديلاً مختاراً، مجاناً لبعضها ومقابل رسوم إضافية للبقية، بموضع نقش معتمد من حرفيينا.',
+          'أضف اسمك أو أحرفك الأولى إلى 33 موديلاً مختاراً مجاناً، بموضع نقش معتمد من حرفيينا.',
         laserLink: 'شاهد الموديلات الـ33 ←',
         unboxingTitle: 'صندوق هدايا فاخر وبطاقة ضمان',
         unboxingDesc:

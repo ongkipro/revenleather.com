@@ -6,7 +6,7 @@ Raw backups of the previous state: `~/Documents/work/notes/reven-shopify-backup-
 ## Name engraving, paid add-on or included (owner, 2026-12-30)
 
 Shopify product `grafir-nama` ("Name Engraving"), charged per piece on top of the product price,
-except on the 7 bags below. Offered on the 33 models with `reven.free_engraving = true` (the key predates the fee; it only means
+except where it is free, see below. Offered on the 33 models with `reven.free_engraving = true` (the key predates the fee; it only means
 "has an approved engraving position").
 
 | Buyer | Owner's amount | Where it is set in Shopify | Shown |
@@ -18,10 +18,11 @@ except on the 7 bags below. Offered on the 33 models with `reven.free_engraving 
 
 Engraving takes 3–5 working days before the order ships (owner, 2026-12-30).
 
-**Free on 7 bags, covered by their price** (owner, 2026-12-30): Ardana, Ironhide, Jayatra, Lisbon, Nakula,
-Oslo and Sadewa carry the product tag `engraving-included`. Their price went up by the engraving fee in every
-market, on the product page and the landing page alike, and engraving adds no cart line. Without
-engraving the price is the same. The tag and the price belong together: change both or neither.
+**Free on all 33 models, covered by their price** (owner, 2026-12-30): every model that can be engraved
+carries the product tag `engraving-included`. Its price went up by the engraving fee in every market, on the
+product page and the landing page alike, and engraving adds no cart line. Without engraving the price is
+the same. The tag and the price belong together: change both or neither. The add-on above is no longer
+sold; it stays for bags that still hold it, and for a model without the tag.
 
 | Product | IDR | Base USD | US | Southeast Asia (USD) |
 |---|--:|--:|--:|--:|
@@ -32,9 +33,37 @@ engraving the price is the same. The tag and the price belong together: change b
 | Oslo Sling Bag | 670.100 | 122.99 | 146.99 | 74.49 |
 | Nakula Pouch Bag | 730.100 | 132.99 | 159.99 | 81.49 |
 | Sadewa Multibag | 790.100 | 142.99 | 171.99 | 87.49 |
+| Adam Clutch Bag | 610.100 | 112.99 | 134.99 | 67.49 |
+| Ammar Sling Bag | 950.100 | 168.99 | 204.99 | 105.49 |
+| Angkara Multibag | 920.100 | 163.99 | 198.99 | 102.49 |
+| Asgard Leather Laptop Bag (Tan / 13 Inch, Brown / 13 Inch, Dark Tan / 13 Inch) | 1.140.100 | 200.99 | 244.99 | 126.49 |
+| Asgard Leather Laptop Bag (Tan / 15 Inch, Brown / 15 Inch, Dark Tan / 15 Inch) | 1.290.100 | 225.99 | 275.99 | 143.49 |
+| Barry Sling Bag | 610.100 | 112.99 | 134.99 | 67.49 |
+| Benicio Handbag | 600.100 | 110.99 | 131.99 | 66.49 |
+| Bima Sling Bag | 890.100 | 158.99 | 191.99 | 98.49 |
+| Bonature Sling Bag | 850.100 | 152.99 | 184.99 | 94.49 |
+| Darius Clutch Bag | 520.100 | 97.99 | 115.99 | 57.49 |
+| Diamante Handbag | 570.100 | 105.99 | 125.99 | 63.49 |
+| Frontier Bag | 880.100 | 157.99 | 190.99 | 97.49 |
+| Futura Multibag | 660.100 | 120.99 | 144.99 | 73.49 |
+| Gio Handbag | 590.100 | 108.99 | 129.99 | 65.49 |
+| Greyson Handbag Clutch | 660.100 | 120.99 | 144.99 | 73.49 |
+| Hazar Waist Bag | 600.100 | 110.99 | 131.99 | 66.49 |
+| Helsinki Leather Laptop Bag | 1.370.000 | 238.99 | 291.99 | 152.49 |
+| Key Holder Sling Bag | 620.100 | 113.99 | 135.99 | 68.49 |
+| Khalid Clutch | 670.100 | 122.99 | 146.99 | 74.49 |
+| Khalid Pouch | 630.100 | 115.99 | 138.99 | 69.49 |
+| Magnus Multibag | 820.100 | 147.99 | 178.99 | 91.49 |
+| Mahameru Waist Bag | 530.100 | 98.99 | 116.99 | 58.49 |
+| Mahesa Multibag | 710.100 | 128.99 | 154.99 | 78.49 |
+| Marque Sling Bag | 990.100 | 175.99 | 213.99 | 109.49 |
+| Matthew Handbag | 630.100 | 115.99 | 138.99 | 69.49 |
+| Nayaka Pouch (Brown) | 610.100 | 112.99 | 134.99 | 67.49 |
+| Nayaka Pouch (Tan) | 600.100 | 110.99 | 131.99 | 66.49 |
+| Yudistira Sling Bag | 960.100 | 170.99 | 206.99 | 106.49 |
 
 The regular (struck) prices did not go up, so the discount shown is smaller; where the regular price was
-no longer above the new price it was removed. These 7 no longer follow the reven.id formulas: leave them
+no longer above the new price it was removed. These 33 no longer follow the reven.id formulas: leave them
 out of a price re-sync. The older tables below show their prices before this change.
 
 Converted at the rate of 2026-12-30 (USD 1 = Rp 18.519, MYR 1 = Rp 4.444); Shopify adds its own

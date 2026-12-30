@@ -1,6 +1,7 @@
 import React from 'react';
 import {Check, Info} from 'lucide-react';
 import {getTranslations} from '~/lib/translations';
+import {cleanEngraving, ENGRAVING_MAX} from '~/lib/engraving';
 import type {LanguageCode} from '~/lib/i18n';
 
 interface LaserEngravingCustomizerProps {
@@ -29,12 +30,7 @@ export function LaserEngravingCustomizer({
   const {product: t, cart} = getTranslations(language);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // Alphanumeric + spaces only, uppercase, max 15 characters
-    const cleanValue = e.target.value
-      .replace(/[^a-zA-Z0-9 ]/g, '')
-      .toUpperCase()
-      .slice(0, 15);
-    onNameChange(cleanValue);
+    onNameChange(cleanEngraving(e.target.value));
   };
 
   return (
@@ -88,7 +84,7 @@ export function LaserEngravingCustomizer({
                 {t.laserEngravingInputLabel}
               </label>
               <span className="text-text-muted font-mono tabular-nums text-xs">
-                {engravedName.length}/15
+                {engravedName.length}/{ENGRAVING_MAX}
               </span>
             </div>
 
@@ -100,7 +96,7 @@ export function LaserEngravingCustomizer({
                 value={engravedName}
                 onChange={handleInputChange}
                 placeholder={t.laserEngravingPlaceholder}
-                maxLength={15}
+                maxLength={ENGRAVING_MAX}
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? 'engraving-error' : undefined}
                 className={`w-full uppercase font-sans tracking-[0.16em] px-4 py-2.5 min-h-11 rounded-none bg-white border text-text-primary text-base focus:outline-none transition-colors placeholder:text-text-muted ${
@@ -137,7 +133,7 @@ export function LaserEngravingCustomizer({
               <div className="relative z-10 px-4 text-center">
                 <span
                   dir="ltr"
-                  className="font-serif tracking-[0.22em] text-base sm:text-lg font-semibold select-none text-[#E6C78B]"
+                  className="font-serif leading-tight wrap-anywhere tracking-[0.22em] text-base sm:text-lg font-semibold select-none text-[#E6C78B]"
                 >
                   {engravedName.trim() ? engravedName : 'REVEN ATELIER'}
                 </span>

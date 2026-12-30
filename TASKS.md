@@ -1258,3 +1258,11 @@
 - **Ads**: a bag with paid engraving sends one add-to-cart event with the fee in its value, not two events.
 - **Release step**: change the Shopify prices while the production deploy finishes: the old landing page code adds the fee to the product price.
 - **Done when**: merged; live, `/lp/oslo-multibag` and `/products/oslo-multibag` both show Rp 670.100, engraving adds nothing, and the Shopify cart has the same total.
+
+### TASK-75: Free engraving on all 33 models, up to 24 characters
+- **Status**: `[x] Prices, tags and texts live in Shopify 2026-12-30; the 24 characters ship with this PR`
+- **Source**: owner, 2026-12-30: names up to 24 characters, as on page.revenleather.com, and the price and free engraving of TASK-74 on every model that can be engraved.
+- **Price**: old price plus the engraving fee for the other 26 models; table in `PRICING.md`. The struck prices stay; where the new price passed one, it was removed.
+- **Limit**: `ENGRAVING_MAX` in `app/lib/engraving.ts`, for the input and for the server.
+- **Listings**: 26 products, the FAQ, the bespoke page and the engraving collection in EN, ID and AR.
+- **Done when**: merged; live, a 24 character name reaches the bag on `/products/gio-handbag`, marked free.

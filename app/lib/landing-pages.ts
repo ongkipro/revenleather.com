@@ -104,7 +104,7 @@ export const LANDING_LABELS = {
     freeShipping: 'Free shipping',
     engraving: 'Free name engraving',
     engravingHint: 'Enter the name when you order',
-    engravingItem: 'Free name engraving, up to 15 characters. Takes 3–5 working days before shipping',
+    engravingItem: 'Free name engraving, up to 24 characters. Takes 3–5 working days before shipping',
     offerTitleEngraving: 'Your name in real leather, free.',
     engravingFree: 'Free',
     engravingNote: 'Letters, numbers and spaces. Takes 3–5 working days before your order ships. An engraved piece can only be returned if it is defective.',
@@ -140,7 +140,7 @@ export const LANDING_LABELS = {
     freeShipping: 'Gratis ongkir',
     engraving: 'Gratis grafir nama',
     engravingHint: 'Tulis nama Anda saat memesan',
-    engravingItem: 'Gratis grafir nama, maksimal 15 karakter. Butuh 3–5 hari kerja sebelum dikirim',
+    engravingItem: 'Gratis grafir nama, maksimal 24 karakter. Butuh 3–5 hari kerja sebelum dikirim',
     offerTitleEngraving: 'Nama Anda di kulit asli, gratis.',
     engravingFree: 'Gratis',
     engravingNote: 'Huruf, angka, dan spasi. Butuh 3–5 hari kerja sebelum pesanan dikirim. Produk yang sudah digrafir hanya bisa dikembalikan bila cacat.',
@@ -180,7 +180,7 @@ export function getLandingHelp(
       ],
       faq: [
         {q: 'Berapa ongkirnya?', a: `${freeShipping ? 'Gratis ke seluruh Indonesia, karena belanjanya di atas Rp 1.300.000.' : 'Rp 20.000 ke seluruh Indonesia, gratis mulai belanja Rp 1.300.000.'} Pesanan dikirim dari Indonesia atau Malaysia. Lama pengiriman tergantung tujuan dan kurir.`},
-        ...(engraving ? [{q: 'Apakah grafir namanya gratis?', a: 'Ya, gratis untuk produk ini. Ketuk Beli Sekarang, centang Tambah Grafir Nama, lalu tulis maksimal 15 huruf atau angka. Grafir butuh 3–5 hari kerja sebelum pesanan dikirim.'}] : []),
+        ...(engraving ? [{q: 'Apakah grafir namanya gratis?', a: 'Ya, gratis untuk produk ini. Ketuk Beli Sekarang, centang Tambah Grafir Nama, lalu tulis maksimal 24 huruf atau angka. Grafir butuh 3–5 hari kerja sebelum pesanan dikirim.'}] : []),
         {q: 'Bisakah dikembalikan?', a: `Bisa, dalam 30 hari setelah pesanan diterima, selama belum dipakai dan lengkap dengan box, sertifikat, kartu garansi, dan bonusnya. ${engraving ? 'Produk yang sudah digrafir hanya bisa dikembalikan bila cacat. ' : ''}Hubungi kami dulu lewat WhatsApp. Bila kesalahan dari kami, biaya kirim balik kami tanggung.`},
         {q: 'Bagaimana cara membayar?', a: 'Lewat checkout Shopify yang aman: QRIS, Virtual Account, Visa, atau Mastercard. Kami tidak melayani bayar di tempat (COD).'},
         {q: 'Bagaimana klaim garansi?', a: `Garansi pemakaian berlaku 1 tahun. Kirim nomor pesanan dan foto bagian yang bermasalah ke WhatsApp ${PHONE_DISPLAY}.`},
@@ -205,7 +205,7 @@ export function getLandingHelp(
       us
         ? {q: 'How much is shipping, and will I pay import duties?', a: `${cost} US prices already include import duties, and orders ship duties-paid with DHL Express from Indonesia or Malaysia, so there is nothing more to pay on delivery. Delivery time depends on the destination.`}
         : {q: 'How much is shipping, and will I pay import duties?', a: `${cost} Orders ship from Indonesia or Malaysia. Import duties or taxes in your country, if any, are paid by you on delivery. Delivery time depends on the destination and courier.`},
-      ...(engraving ? [{q: 'Is name engraving free?', a: 'Yes, it is free for this product. Tap Buy Now, tick Add Name Engraving and enter up to 15 letters or numbers. Engraving takes 3–5 working days before your order ships.'}] : []),
+      ...(engraving ? [{q: 'Is name engraving free?', a: 'Yes, it is free for this product. Tap Buy Now, tick Add Name Engraving and enter up to 24 letters or numbers. Engraving takes 3–5 working days before your order ships.'}] : []),
       {q: 'Can I return it?', a: `Yes, within 30 days of receiving it, as long as it is unused and complete with its box, certificate, warranty card and gift. ${engraving ? 'An engraved piece can only be returned if it is defective. ' : ''}Message us on WhatsApp first. If the mistake is ours, we pay the return shipping.`},
       {q: 'How can I pay?', a: 'At our secure Shopify checkout: card, Apple Pay, Google Pay or Shop Pay. Cash on delivery is not available.'},
       {q: 'How does the warranty work?', a: `The usage warranty runs for 1 year. Send your order number and photos of the affected part on WhatsApp to ${PHONE_DISPLAY}.`},

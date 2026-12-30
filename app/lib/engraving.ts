@@ -7,6 +7,13 @@
  */
 export const ENGRAVING_HANDLE = 'grafir-nama';
 
+/** Longest name, as on page.revenleather.com. The texts that state it are in translations.ts and landing-pages.ts. */
+export const ENGRAVING_MAX = 24;
+
+/** Letters, numbers and spaces, in capitals. */
+export const cleanEngraving = (name: string) =>
+  name.toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, ENGRAVING_MAX);
+
 /** What this product offers. Free engraving adds no cart line, only the name on the piece. */
 export function engravingOffer(product?: {tags: string[]; freeEngraving?: {value: string} | null} | null) {
   if (product?.freeEngraving?.value !== 'true') return null;

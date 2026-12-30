@@ -27,7 +27,7 @@ import {getAttributionAttributes, withCheckoutClickId} from '~/lib/analytics';
 import {acceptReplacementCart, cartClientAction, hasCartError} from '~/lib/cart-result';
 import {announceCart} from '~/lib/use-cart';
 import {CartError} from '~/components/cart/CartError';
-import {engravingOffer} from '~/lib/engraving';
+import {cleanEngraving, engravingOffer} from '~/lib/engraving';
 import {giftPackingNote} from '~/lib/packing';
 import {formatMoney} from '~/lib/currency';
 import {ProductCard} from '~/components/product/ProductCard';
@@ -335,7 +335,7 @@ export async function action({request, context}: ActionFunctionArgs) {
     return Response.json({cart: null, success: false, userErrors: [{message: 'Invalid item'}]}, {status: 400});
   }
 
-  const engraving = engravingName?.trim().toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 15) || '';
+  const engraving = cleanEngraving(engravingName?.trim() ?? '').trim();
 
   // Gift and engraving eligibility come from the product metafields (server-side), so the
   // order tells the packing team exactly what to do whatever the client sent.
