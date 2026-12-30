@@ -95,7 +95,7 @@ export function LaserEngravingCustomizer({
                 maxLength={15}
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? 'engraving-error' : undefined}
-                className={`w-full uppercase font-sans tracking-[0.16em] px-4 py-2.5 min-h-11 rounded-none bg-white border text-text-primary text-base sm:text-sm focus:outline-none transition-colors placeholder:text-text-muted ${
+                className={`w-full uppercase font-sans tracking-[0.16em] px-4 py-2.5 min-h-11 rounded-none bg-white border text-text-primary text-base focus:outline-none transition-colors placeholder:text-text-muted ${
                   error
                     ? 'border-status-error focus:border-status-error'
                     : 'border-border-strong focus:border-accent-cognac'

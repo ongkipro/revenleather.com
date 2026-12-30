@@ -702,6 +702,53 @@ export type CollectionsIndexQuery = {
   };
 };
 
+export type LandingProductQueryVariables = StorefrontAPI.Exact<{
+  handle: StorefrontAPI.Scalars['String']['input'];
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type LandingProductQuery = {
+  product?: StorefrontAPI.Maybe<
+    Pick<
+      StorefrontAPI.Product,
+      'id' | 'title' | 'handle' | 'vendor' | 'descriptionHtml'
+    > & {
+      category?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.TaxonomyCategory, 'name'>
+      >;
+      seo: Pick<StorefrontAPI.Seo, 'title' | 'description'>;
+      images: {nodes: Array<Pick<StorefrontAPI.Image, 'url'>>};
+      featuredImage?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Image, 'id' | 'url'>
+      >;
+      variants: {
+        nodes: Array<
+          Pick<
+            StorefrontAPI.ProductVariant,
+            'id' | 'title' | 'sku' | 'availableForSale'
+          > & {
+            selectedOptions: Array<
+              Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
+            >;
+            price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+            compareAtPrice?: StorefrontAPI.Maybe<
+              Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>
+            >;
+            image?: StorefrontAPI.Maybe<
+              Pick<StorefrontAPI.Image, 'id' | 'url'>
+            >;
+          }
+        >;
+      };
+      freeGift?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Metafield, 'value'>>;
+      freeEngraving?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Metafield, 'value'>
+      >;
+    }
+  >;
+};
+
 export type PageQueryVariables = StorefrontAPI.Exact<{
   handle: StorefrontAPI.Scalars['String']['input'];
   country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
@@ -1017,6 +1064,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query CollectionsIndex(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n        coverProduct: products(first: 1) {\n          nodes {\n            featuredImage {\n              url\n            }\n          }\n        }\n        products(first: 100) {\n          nodes {\n            id\n          }\n        }\n      }\n    }\n  }\n': {
     return: CollectionsIndexQuery;
     variables: CollectionsIndexQueryVariables;
+  };
+  '#graphql\n  query LandingProduct($handle: String!, $country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id\n      title\n      handle\n      vendor\n      category {\n        name\n      }\n      seo {\n        title\n        description\n      }\n      descriptionHtml\n      images(first: 16) {\n        nodes {\n          url\n        }\n      }\n      featuredImage {\n        id\n        url\n      }\n      variants(first: 40) {\n        nodes {\n          id\n          title\n          sku\n          selectedOptions {\n            name\n            value\n          }\n          availableForSale\n          price {\n            amount\n            currencyCode\n          }\n          compareAtPrice {\n            amount\n            currencyCode\n          }\n          image {\n            id\n            url\n          }\n        }\n      }\n      freeGift: metafield(namespace: "reven", key: "free_gift") {\n        value\n      }\n      freeEngraving: metafield(namespace: "reven", key: "free_engraving") {\n        value\n      }\n    }\n  }\n': {
+    return: LandingProductQuery;
+    variables: LandingProductQueryVariables;
   };
   '#graphql\n  query Page(\n    $handle: String!\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    page(handle: $handle) {\n      id\n      title\n      body\n      seo {\n        title\n        description\n      }\n    }\n  }\n': {
     return: PageQuery;

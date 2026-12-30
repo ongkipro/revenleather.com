@@ -33,11 +33,11 @@ scripts/*.ts
 | `app/*.ts` | 1 |
 | `app/*.tsx` | 3 |
 | `app/routes/*.ts` | 2 |
-| `app/routes/*.tsx` | 20 |
-| `app/lib/*.ts` | 25 |
+| `app/routes/*.tsx` | 21 |
+| `app/lib/*.ts` | 26 |
 | `app/styles/*.css` | 3 |
 | `app/components/*.tsx` | 1 |
-| `app/components/*/*.tsx` | 53 |
+| `app/components/*/*.tsx` | 57 |
 | `design/*.md` | 1 |
 | `scripts/*.ts` | 3 |
 | `.github/workflows/*.yml` | 1 |
@@ -83,6 +83,7 @@ scripts/*.ts
 - [collections._index.tsx](app/routes/collections._index.tsx): all categories.
 - [collections.$handle.tsx](app/routes/collections.$handle.tsx): product listing, filter, sort.
 - [products.$handle.tsx](app/routes/products.$handle.tsx): product page: variant choice, gallery order, engraving, add to cart, buy now, JSON-LD.
+- [lp.$handle.tsx](app/routes/lp.$handle.tsx): ad landing page, 480 px column, English (US) and Indonesian, noindex.
 - [products._index.tsx](app/routes/products._index.tsx): redirect to the catalogue.
 - [search.tsx](app/routes/search.tsx): search results.
 - [cart.tsx](app/routes/cart.tsx): cart page and every cart action.
@@ -124,12 +125,17 @@ scripts/*.ts
 
 - [colors.ts](app/lib/colors.ts): colour names in EN, ID and AR, chip tones and grain, colour filter.
 - [images.ts](app/lib/images.ts): CDN sizes, variant photo first, list of variants without a photo (`lacksOwnPhoto`).
+- [landing-pages.ts](app/lib/landing-pages.ts): landing page text and photos per product handle.
 - [productDescriptionParser.ts](app/lib/productDescriptionParser.ts): Shopify description into spec sections.
 - [use-visible-count.ts](app/lib/use-visible-count.ts): "load more" count that survives Back.
 - [LeatherSwatch.tsx](app/components/product/LeatherSwatch.tsx): square colour chip and the "no separate photo" marker.
 - [ProductCard.tsx](app/components/product/ProductCard.tsx): product card with swatches.
 - [ProductGallery.tsx](app/components/product/ProductGallery.tsx): phone slider, desktop grid, zoom.
 - [VariantSelector.tsx](app/components/product/VariantSelector.tsx): colour buttons.
+- [BuySheet.tsx](app/components/landing/BuySheet.tsx): buy sheet: variant, quantity, engraving, summary, own cart to Shopify checkout.
+- [HeroGallery.tsx](app/components/landing/HeroGallery.tsx): landing page photos: swipe track with thumbnails.
+- [SaleCountdown.tsx](app/components/landing/SaleCountdown.tsx): time left until the real end of a sale.
+- [LandingIcon.tsx](app/components/landing/LandingIcon.tsx): the landing page's own icon set.
 - [StickyMobileBuyBar.tsx](app/components/product/StickyMobileBuyBar.tsx): phone buy bar.
 - [LaserEngravingCustomizer.tsx](app/components/product/LaserEngravingCustomizer.tsx): free name engraving.
 - [ProductAccordions.tsx](app/components/product/ProductAccordions.tsx): specs and care.

@@ -2,13 +2,18 @@ import React from 'react';
 import {leatherSwatchStyle} from '~/lib/colors';
 import {useUi} from '~/lib/ui-strings';
 
-/** Square leather chip: the variant's tone plus its grain (woven, croco, crazy horse). */
+/**
+ * Square leather chip: the variant's tone plus its grain (woven, croco, crazy horse), or a
+ * texture photo when there is one. The tone stays underneath while the photo loads.
+ */
 export function LeatherSwatch({
   title,
+  texture,
   className = '',
   children,
 }: {
   title?: string | null;
+  texture?: string;
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -16,7 +21,11 @@ export function LeatherSwatch({
     <span
       aria-hidden="true"
       className={`block rounded-none shrink-0 ${className}`}
-      style={leatherSwatchStyle(title)}
+      style={
+        texture
+          ? {...leatherSwatchStyle(title), backgroundImage: `url(${texture})`, backgroundSize: 'cover', backgroundPosition: 'center'}
+          : leatherSwatchStyle(title)
+      }
     >
       {children}
     </span>

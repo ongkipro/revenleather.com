@@ -13,6 +13,8 @@ export interface PageLayoutProps {
   onOpenCart?: () => void;
   onOpenSearch?: () => void;
   country?: string;
+  /** Landing pages: no site header, menu or footer. */
+  bare?: boolean;
 }
 
 export const PageLayout: React.FC<PageLayoutProps> = ({
@@ -21,6 +23,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   onOpenCart,
   onOpenSearch,
   country = 'US',
+  bare = false,
 }) => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [hasOpenedMobileNav, setHasOpenedMobileNav] = useState(false);
@@ -29,6 +32,10 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
     setHasOpenedMobileNav(true);
     setIsMobileNavOpen(true);
   };
+
+  if (bare) {
+    return <main className="min-h-[100dvh] flex flex-col text-text-primary">{children}</main>;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-text-primary">

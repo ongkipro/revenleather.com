@@ -329,6 +329,24 @@ export async function action({request, context}: ActionFunctionArgs) {
     attributes.push({key: '_grafir_nama', value: engraving}, {key: '_grafir', value: 'Gratis'});
   }
 
+  // The buy sheet pays for this item alone: a cart of its own, no cookie, the shopper's bag stays as it is.
+  if (intent === 'checkout_only') {
+    const direct = await cart.create({
+      lines: [{merchandiseId, quantity, attributes}],
+      buyerIdentity: {countryCode: storefront.i18n.country},
+      attributes: getAttributionAttributes(request),
+    });
+    const line = direct?.cart?.lines?.nodes?.[0];
+    if (!direct?.cart?.checkoutUrl || !line || line.quantity !== quantity || direct.userErrors?.length) {
+      console.error('Direct checkout cart failed:', JSON.stringify(direct?.userErrors));
+      return Response.json({success: false, userErrors: direct?.userErrors ?? []}, {status: 400});
+    }
+    return Response.json({
+      success: true,
+      redirectTo: withCheckoutClickId(formatCheckoutUrl(direct.cart.checkoutUrl), request.headers.get('cookie')),
+    });
+  }
+
   const result = acceptReplacementCart(
     await cart.addLines([{merchandiseId, quantity, attributes}]),
   );

@@ -1,0 +1,442 @@
+import {useState} from 'react';
+import {redirect, useLoaderData} from 'react-router';
+import type {LoaderFunctionArgs, MetaFunction} from 'react-router';
+import {Analytics} from '@shopify/hydrogen';
+import {ArrowRight, Plus} from 'lucide-react';
+import logoUrl from '~/assets/logo-header-white.webp?url';
+import {BuySheet, type BuyVariant} from '~/components/landing/BuySheet';
+import {ProductAccordions} from '~/components/product/ProductAccordions';
+import {GIFT_KEYS} from '~/components/product/ObjectionBadges';
+import {Button} from '~/components/ui/Button';
+import {Link} from '~/components/ui/LocaleLink';
+import {calculateDiscount, formatMoney} from '~/lib/currency';
+import {HeroGallery} from '~/components/landing/HeroGallery';
+import {LandingIcon} from '~/components/landing/LandingIcon';
+import {SaleCountdown} from '~/components/landing/SaleCountdown';
+import {LeatherSwatch} from '~/components/product/LeatherSwatch';
+import {getLandingHelp, getLandingPage, LANDING_LABELS, type LandingIconName} from '~/lib/landing-pages';
+import {getBaseUrl} from '~/lib/domain';
+import {generateFaqSchema, generateProductSchema} from '~/lib/seo';
+import {getShippingRule} from '~/lib/shipping';
+import {StructuredData} from '~/components/seo/StructuredData';
+import {throwMissing, throwOutage} from '~/lib/storefront-errors';
+import {useUi} from '~/lib/ui-strings';
+
+const LANDING_PRODUCT_QUERY = `#graphql
+  query LandingProduct($handle: String!, $country: CountryCode, $language: LanguageCode)
+  @inContext(country: $country, language: $language) {
+    product(handle: $handle) {
+      id
+      title
+      handle
+      vendor
+      category {
+        name
+      }
+      seo {
+        title
+        description
+      }
+      descriptionHtml
+      images(first: 16) {
+        nodes {
+          url
+        }
+      }
+      featuredImage {
+        id
+        url
+      }
+      variants(first: 40) {
+        nodes {
+          id
+          title
+          sku
+          selectedOptions {
+            name
+            value
+          }
+          availableForSale
+          price {
+            amount
+            currencyCode
+          }
+          compareAtPrice {
+            amount
+            currencyCode
+          }
+          image {
+            id
+            url
+          }
+        }
+      }
+      freeGift: metafield(namespace: "reven", key: "free_gift") {
+        value
+      }
+      freeEngraving: metafield(namespace: "reven", key: "free_engraving") {
+        value
+      }
+    }
+  }
+` as const;
+
+export async function loader({params, request, context}: LoaderFunctionArgs) {
+  const {storefront} = context;
+  const handle = params.handle || '';
+  const page = getLandingPage(handle, storefront.i18n.language);
+  // Arabic visitors, and products without a landing page, get the product page.
+  if (!page) {
+    const prefix = storefront.i18n.language === 'AR' ? '/ar' : '';
+    // Ad click IDs must survive the hop.
+    const {search} = new URL(request.url);
+    throw redirect(`${prefix}/products/${encodeURIComponent(handle)}${search}`);
+  }
+
+  const data = await storefront
+    .query(LANDING_PRODUCT_QUERY, {
+      variables: {handle, country: storefront.i18n.country, language: storefront.i18n.language},
+      cache: storefront.CacheLong(),
+    })
+    .catch(throwOutage);
+  if (!data?.product) throwMissing(data, 'Product not found');
+  return {page, now: Date.now(), product: data.product, country: storefront.i18n.country as string, language: storefront.i18n.language === 'ID' ? ('ID' as const) : ('EN' as const)};
+}
+
+const productUrl = ({product, country, language}: {product: {handle: string}; country: string; language: string}) =>
+  `${getBaseUrl(undefined, country, language)}/products/${product.handle}`;
+
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  if (!data) return [{title: 'Reven Leather'}, {name: 'robots', content: 'noindex'}];
+  const title = `${data.product.title.replace(/^Reven\s+/i, '')} - Reven Leather`;
+  const image = data.product.featuredImage?.url;
+  return [
+    {title},
+    {name: 'description', content: data.page.lead},
+    // Readable for search and AI, but the product page is the one to rank: same product, one address.
+    {tagName: 'link', rel: 'canonical', href: productUrl(data)},
+    {name: 'robots', content: 'index, follow, max-image-preview:large'},
+    {property: 'og:type', content: 'product'},
+    {property: 'og:locale', content: data.language === 'ID' ? 'id_ID' : 'en_US'},
+    {property: 'og:title', content: title},
+    {property: 'og:description', content: data.page.lead},
+    {property: 'og:site_name', content: 'Reven Leather'},
+    ...(image ? [{property: 'og:image', content: image}] : []),
+  ];
+};
+
+const POINT_ICONS: LandingIconName[] = ['hide', 'warranty', 'stitch'];
+
+// The palette of page.revenleather.com. Space and background separate the parts, not rules.
+// Sizes follow the column (cqw), not the screen.
+const pad = 'px-[clamp(1rem,5cqw,1.5rem)]';
+const kicker = 'text-xs font-bold uppercase tracking-[0.2em]';
+const heading = 'mt-3 font-serif font-medium text-[clamp(1.75rem,8.4cqw,2.5rem)] leading-[1.08] tracking-[-0.015em] text-balance';
+const espresso = 'bg-[#1A1411] text-[#F4EEE6]';
+const caramel = 'text-[#E5A970]';
+const walnut = 'text-[#8A5A3B]';
+
+export default function LandingRoute() {
+  const {page, now, product, country, language} = useLoaderData<typeof loader>();
+  const t = LANDING_LABELS[language];
+  const ui = useUi();
+  const variants = product.variants.nodes;
+  const [selected, setSelected] = useState<BuyVariant | null>(variants.length === 1 ? variants[0] : null);
+  const [open, setOpen] = useState(false);
+
+  // Shopify answers in the currency and at the price of the buyer's market, as on the product page.
+  const shown = selected ?? variants[0];
+  const {currencyCode} = shown.price;
+  const price = formatMoney(shown.price.amount, currencyCode);
+  const discount = calculateDiscount(shown.price.amount, shown.compareAtPrice?.amount);
+  const before = discount !== null && shown.compareAtPrice ? formatMoney(shown.compareAtPrice.amount, currencyCode) : null;
+  const save = t.save.replace('{n}', String(discount));
+  const title = product.title.replace(/^Reven\s+/i, '');
+  const giftKey = GIFT_KEYS[product.freeGift?.value as keyof typeof GIFT_KEYS];
+  const gift = giftKey ? ui[giftKey] : undefined;
+  const [lead, ...features] = page.features.items;
+  const help = getLandingHelp(language, country);
+  const questions = [...page.faq, ...help.faq];
+  // Our own first photo replaces Shopify's, which shows the same scene.
+  const photos = [page.hero, ...product.images.nodes.slice(1).map((image) => image.url)];
+
+  const bonus = gift && (
+    <p className="ms-auto flex items-center gap-2.5 text-end">
+      <span>
+        <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#E6DDD2]">{t.bonus}</span>
+        <span className="block mt-0.5 text-[0.8125rem] @min-[350px]:text-sm font-bold leading-tight text-balance">{gift}</span>
+      </span>
+      <LandingIcon name="gift" className={`hidden @min-[350px]:block w-8 h-8 ${caramel}`} />
+    </p>
+  );
+
+  const url = productUrl({product, country, language});
+  const schema = generateProductSchema({
+    title,
+    description: product.seo.description || page.lead,
+    url,
+    images: product.images.nodes.map((image) => image.url),
+    productGroupId: product.id.split('/').pop() || product.handle,
+    category: product.category?.name,
+    country,
+    shipping: getShippingRule(currencyCode),
+    variants: variants.map((variant) => ({
+      sku: variant.sku,
+      title: variant.title,
+      price: Number(variant.price.amount),
+      currency: variant.price.currencyCode,
+      availableForSale: variant.availableForSale,
+      url: `${url}?variant=${variant.id.split('/').pop()}`,
+      image: variant.image?.url,
+      color: variant.selectedOptions.find((option) => /^(colou?r|warna)$/i.test(option.name))?.value,
+    })),
+  });
+
+  return (
+    <div className="flex-1 bg-surface-elevated">
+      <StructuredData schema={[schema, generateFaqSchema(questions)]} />
+      <Analytics.ProductView
+        data={{
+          products: [
+            {
+              id: product.id,
+              title: product.title,
+              price: shown.price.amount,
+              vendor: product.vendor,
+              variantId: shown.id,
+              variantTitle: shown.title,
+              quantity: 1,
+            },
+          ],
+        }}
+      />
+
+      <div data-landing="" className="@container mx-auto w-full max-w-[480px] min-h-full bg-canvas text-[#1A1411] overflow-x-clip">
+        <header className={`relative ${espresso} pb-8`}>
+          {/* Over the photo, as on page.revenleather.com. */}
+          <Link to="/" className="absolute z-10 top-0 left-1/2 -translate-x-1/2 h-13 px-3 flex items-center gap-2.5 whitespace-nowrap">
+            {/* The lower part of the file repeats the name; only the mark is shown. */}
+            <img src={logoUrl} alt="" width={160} height={163} className="h-7 w-auto aspect-[160/163] object-cover object-top" />
+            <span className="text-sm font-bold tracking-[0.2em]">REVEN LEATHER</span>
+          </Link>
+          <div aria-hidden="true" className={`pointer-events-none absolute z-10 inset-x-5 top-13 flex items-center gap-2 ${caramel}`}>
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-current opacity-60" />
+            <span className="w-1.5 h-1.5 rotate-45 bg-current" />
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-current opacity-60" />
+          </div>
+
+          <HeroGallery photos={photos} alt={page.heroAlt}>
+            <div className={`${pad} pt-[4.25rem] flex items-start justify-between gap-3`}>
+              {before && (
+                <p>
+                  <span className="block text-xs font-semibold uppercase tracking-[0.1em] text-[#E6DDD2]">{t.discount}</span>
+                  <span className="mt-0.5 flex items-baseline gap-2 tabular-nums">
+                    <span className={`text-[clamp(1.75rem,8.8cqw,2.375rem)] leading-none font-extrabold tracking-[-0.03em] ${caramel}`}>{discount}%</span>
+                    <s className="text-[0.8125rem] font-semibold text-[#E6DDD2] whitespace-nowrap">{before}</s>
+                  </span>
+                </p>
+              )}
+              {page.sale && before ? <SaleCountdown sale={page.sale} now={now} label={t.sale} fallback={bonus} /> : bonus}
+            </div>
+          </HeroGallery>
+
+          <div className={`${pad} pt-4`}>
+            <h1 className={`${kicker} ${caramel}`}>{title}</h1>
+            <div className="mt-2 flex items-center justify-between gap-3">
+              <p className="font-serif font-medium text-[clamp(1.3125rem,6.6cqw,2rem)] leading-[1.1] tracking-[-0.015em]">
+                {page.headline[0]}
+                <br />
+                {page.headline[1]}
+                <br />
+                <em className={caramel}>{page.headline[2]}</em>
+              </p>
+              <p className="shrink-0 text-end tabular-nums">
+                <span className="block text-xs font-semibold text-[#D8CEC2]">{t.price}</span>
+                <span data-price="" className={`block mt-0.5 text-[clamp(1.1875rem,6.1cqw,1.75rem)] leading-tight font-extrabold tracking-[-0.02em] ${caramel}`}>
+                  {price}
+                </span>
+              </p>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-[#F4EEE6]/85">{page.lead}</p>
+            <ul className="mt-6 grid grid-cols-3 gap-2 text-center text-xs leading-snug">
+              {page.points.map((point, i) => (
+                <li key={point} className="flex flex-col items-center gap-2">
+                  <LandingIcon name={POINT_ICONS[i]} className={`w-7 h-7 ${caramel}`} />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </header>
+
+        <section className={`${pad} pt-12 pb-7`}>
+          <p className={`${kicker} ${walnut}`}>{t.details}</p>
+          <h2 className={heading}>{page.story.title}</h2>
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-text-secondary">{page.story.text}</p>
+        </section>
+        <div className="grid grid-cols-2 gap-0.5">
+          {page.details.map((src, i) => (
+            <figure key={src} className={`relative overflow-hidden ${espresso}`}>
+              <img src={src} alt="" width={900} height={900} loading="lazy" decoding="async" className="w-full aspect-square object-cover origin-bottom scale-[1.12]" />
+              <figcaption className="absolute inset-x-0 bottom-0 pt-12 px-3 pb-3 bg-gradient-to-t from-[#1A1411] via-[#1A1411]/75 to-transparent text-[0.8125rem] font-medium leading-snug">
+                {page.captions[i]}
+              </figcaption>
+            </figure>
+          ))}
+          {page.lifestyle.map((src, i) => (
+            <img key={src} src={src} alt={page.lifestyleAlts[i]} width={768} height={960} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" />
+          ))}
+        </div>
+
+        <section className={`${pad} pt-14 pb-12`}>
+          <p className={`${kicker} ${walnut}`}>{t.features}</p>
+          <h2 className={heading}>{page.features.title}</h2>
+          <div className={`${espresso} mt-7 p-5 flex items-start gap-4`}>
+            <LandingIcon name={lead.icon} className={`w-10 h-10 ${caramel}`} />
+            <div>
+              <h3 className="text-base font-bold leading-snug">{lead.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#F4EEE6]/80">{lead.text}</p>
+            </div>
+          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8">
+            {features.map((item) => (
+              <li key={item.title}>
+                <LandingIcon name={item.icon} className={`w-9 h-9 ${walnut}`} />
+                <h3 className="mt-3 text-base font-bold leading-snug tracking-[-0.01em]">{item.title}</h3>
+                <p className="mt-1 text-[0.8125rem] leading-relaxed text-text-secondary">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {variants.length > 1 && (
+          <section className={`${pad} pt-12 pb-12 bg-[#EAE2D3]`}>
+            <p className={`${kicker} text-[#7A4D31]`}>{t.colors}</p>
+            <h2 className={heading}>{t.colorsTitle.replace('{n}', String(variants.length))}</h2>
+            <p className="mt-2 text-sm text-text-secondary">{t.colorsNote}</p>
+            <div className="mt-7 grid grid-cols-3 gap-x-2 gap-y-6">
+              {variants.map((variant) => (
+                <button
+                  key={variant.id}
+                  type="button"
+                  disabled={!variant.availableForSale}
+                  onClick={() => {
+                    setSelected(variant);
+                    setOpen(true);
+                  }}
+                  className="flex flex-col items-center gap-2.5 text-center text-[0.8125rem] font-bold leading-tight touch-manipulation cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <LeatherSwatch
+                    title={variant.title}
+                    texture={page.leathers[variant.id.split('/').pop() || '']}
+                    className={`w-[clamp(4rem,21cqw,5.5rem)] aspect-square rounded-[50%]! shadow-[inset_0_0_0_1px_rgba(26,20,17,0.25),inset_0_-8px_14px_rgba(26,20,17,0.35),inset_0_5px_8px_rgba(255,255,255,0.18),0_6px_14px_rgba(26,20,17,0.18)] ${
+                      variant.id === selected?.id ? 'outline-2 outline-offset-3 outline-[#1A1411]' : ''
+                    }`}
+                  />
+                  {variant.title}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className={`${espresso} ${pad} pt-12 pb-12`}>
+          <p className={`${kicker} ${caramel}`}>{t.offer}</p>
+          <h2 className={heading}>{t.offerTitle}</h2>
+          <div className="mt-6 flex items-end justify-between gap-3 tabular-nums">
+            <p className="font-serif font-semibold text-[clamp(2.5rem,13cqw,3.5rem)] leading-none tracking-[-0.02em] lining-nums">{price}</p>
+            {before && (
+              <p className="text-end">
+                <span className={`block text-sm font-bold ${caramel}`}>{save}</span>
+                <s className="block text-base text-[#D8CEC2]">{before}</s>
+              </p>
+            )}
+          </div>
+          <h3 className="mt-9 text-sm font-bold">{t.included}</h3>
+          <ul className="mt-4 space-y-4 text-[0.9375rem] leading-snug">
+            {[...page.box, ...(gift ? [{icon: 'gift' as const, title: product.freeGift?.value === 'leather_gift' ? `${gift}: ${t.giftNote}` : gift}] : [])].map((item) => (
+              <li key={item.title} className="flex items-center gap-3.5">
+                <LandingIcon name={item.icon} className={`w-7 h-7 ${caramel}`} />
+                {item.title}
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-9 text-sm font-bold">{t.service}</h3>
+          <ul className="mt-4 space-y-4 text-[0.9375rem] leading-snug">
+            {help.service.map((item) => (
+              <li key={item.title} className="flex items-start gap-3.5">
+                <LandingIcon name={item.icon} className={`w-7 h-7 ${caramel}`} />
+                <span>
+                  <span className="block font-bold">{item.title}</span>
+                  <span className="block mt-0.5 text-sm text-[#F4EEE6]/80">{item.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={`${pad} pt-12 pb-8`}>
+          <p className={`${kicker} ${walnut}`}>{t.product}</p>
+          <h2 className={`${heading} mb-4`}>{t.productTitle}</h2>
+          <div className="[&_p]:text-sm!">
+            <ProductAccordions descriptionHtml={product.descriptionHtml} language={language} giftLabel={gift} />
+          </div>
+        </section>
+
+        <section className={`${pad} pt-6 pb-12`}>
+          <p className={`${kicker} ${walnut}`}>{t.faq}</p>
+          <h2 className={`${heading} mb-6`}>{t.faqTitle}</h2>
+          <div className="space-y-2">
+            {questions.map(({q, a}) => (
+              <details key={q} className="group bg-surface-warm">
+                <summary className="min-h-12 px-4 py-3 flex items-center justify-between gap-4 list-none [&::-webkit-details-marker]:hidden text-sm font-semibold leading-snug cursor-pointer touch-manipulation">
+                  <h3>{q}</h3>
+                  <Plus className="w-4 h-4 shrink-0 text-text-muted transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+                </summary>
+                <p className="px-4 pb-4 text-sm leading-relaxed text-text-secondary">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className={`${pad} py-12 bg-[#EAE2D3] text-center`}>
+          <h2 className="font-serif font-medium text-[clamp(1.75rem,8.4cqw,2.5rem)] leading-[1.08] tracking-[-0.015em] text-balance">
+            {page.closing[0]} <em className="block text-[#7A4D31]">{page.closing[1]}</em>
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-text-secondary">{t.payment}</p>
+        </section>
+
+        <footer className="px-4 pt-5 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] text-center text-xs text-text-secondary">
+          <p>© Reven Leather</p>
+        </footer>
+      </div>
+
+      {/* The only buy button on the page, so it is always there. Outside the column: a size
+          container can become the frame of fixed children in Safari. */}
+      <div
+        data-buy-bar=""
+        className={`fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[480px] flex items-center justify-between gap-3 ${espresso} shadow-[0_-8px_24px_rgba(26,20,17,0.28)] ps-4 pe-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom,0px))]`}
+      >
+        <p className="min-w-0 tabular-nums leading-tight">
+          {before && (
+            <span className="flex items-center gap-2 text-xs">
+              <span className={`font-bold whitespace-nowrap ${caramel}`}>{save}</span>
+              <s className="hidden min-[360px]:inline text-[#D8CEC2]">{before}</s>
+            </span>
+          )}
+          <span className="block mt-0.5 text-xl font-extrabold tracking-[-0.015em] text-white whitespace-nowrap">{price}</span>
+        </p>
+        <Button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="group w-[52%] shrink-0 h-13 px-3 bg-[linear-gradient(135deg,#9A6440_0%,#7C4E30_100%)] hover:bg-[linear-gradient(135deg,#8A5838_0%,#6C4228_100%)] text-white text-sm tracking-[0.08em] font-bold whitespace-nowrap touch-manipulation"
+        >
+          {t.buy}
+          <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+        </Button>
+      </div>
+
+      <BuySheet open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
+    </div>
+  );
+}

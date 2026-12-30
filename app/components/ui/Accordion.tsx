@@ -51,11 +51,13 @@ export const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
 >(({className, children, ...props}, ref) => (
+  // Closed panels stay in the HTML (hidden), so search engines and AI readers get the whole text.
   <AccordionPrimitive.Content
     ref={ref}
+    forceMount
     className={twMerge(
       clsx(
-        'overflow-hidden text-sm text-text-secondary leading-relaxed data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down pb-4 pt-1',
+        'overflow-hidden text-sm text-text-secondary leading-relaxed data-[state=closed]:hidden data-[state=open]:animate-accordion-down pb-4 pt-1',
         className,
       ),
     )}

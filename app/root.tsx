@@ -8,6 +8,7 @@ import {
   ScrollRestoration,
   useLoaderData,
   useRouteLoaderData,
+  useLocation,
 } from 'react-router';
 import {useNonce, getShopAnalytics, Analytics} from '@shopify/hydrogen';
 import appStyles from '~/styles/app.css?inline';
@@ -20,6 +21,7 @@ import faviconIcoUrl from '~/assets/favicon.ico?url';
 import faviconPngUrl from '~/assets/favicon.png?url';
 import appleTouchIconUrl from '~/assets/apple-touch-icon.png?url';
 import {PageLayout} from '~/components/layout/PageLayout';
+import {isLandingPath} from '~/lib/landing-pages';
 import {AdSignals} from '~/components/AdSignals';
 import {META_PIXEL_ID} from '~/lib/analytics';
 import {useLatestCart} from '~/lib/use-cart';
@@ -444,6 +446,7 @@ export default function App() {
         onOpenCart={openCart}
         onOpenSearch={openSearch}
         country={data?.country}
+        bare={isLandingPath(useLocation().pathname)}
       >
         <Outlet />
         {hasOpenedCart && (
