@@ -18,6 +18,7 @@ import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 import {getLandingPage} from '~/lib/landing-content.server';
 import {getLandingHelp, LANDING_LABELS, type LandingIconName} from '~/lib/landing-pages';
 import {getBaseUrl} from '~/lib/domain';
+import {engravingOffer} from '~/lib/engraving';
 import {generateFaqSchema, generateProductSchema} from '~/lib/seo';
 import {getShippingRule} from '~/lib/shipping';
 import {StructuredData} from '~/components/seo/StructuredData';
@@ -31,6 +32,7 @@ const LANDING_PRODUCT_QUERY = `#graphql
       id
       title
       handle
+      tags
       vendor
       category {
         name
@@ -80,18 +82,6 @@ const LANDING_PRODUCT_QUERY = `#graphql
         value
       }
     }
-    engraving: product(handle: "grafir-nama") {
-      variants(first: 1) {
-        nodes {
-          id
-          availableForSale
-          price {
-            amount
-            currencyCode
-          }
-        }
-      }
-    }
   }
 ` as const;
 
@@ -114,8 +104,8 @@ export async function loader({params, request, context}: LoaderFunctionArgs) {
     .catch(throwOutage);
   if (!data?.product) throwMissing(data, 'Product not found');
   const {product} = data;
-  // Where engraving is offered, this page sells it with the product at one price: the two Shopify prices added.
-  const engraving = product.freeEngraving?.value === 'true' ? data.engraving?.variants.nodes.find((v) => v.availableForSale) ?? null : null;
+  // Landing pages offer engraving only where it is free.
+  const engraving = engravingOffer(product) === 'free';
   return {page, now: Date.now(), product, engraving, country: storefront.i18n.country as string, language: storefront.i18n.language === 'ID' ? ('ID' as const) : ('EN' as const)};
 }
 
@@ -164,12 +154,9 @@ export default function LandingRoute() {
   // Shopify answers in the currency and at the price of the buyer's market, as on the product page.
   const shown = selected ?? variants[0];
   const {currencyCode} = shown.price;
-  const engravingFee = Number(engraving?.price.amount ?? 0);
-  const amount = Number(shown.price.amount) + engravingFee;
-  const regular = Number(shown.compareAtPrice?.amount ?? shown.price.amount) + engravingFee;
-  const price = formatMoney(amount, currencyCode);
-  const discount = calculateDiscount(amount, regular);
-  const before = discount !== null ? formatMoney(regular, currencyCode) : null;
+  const price = formatMoney(shown.price.amount, currencyCode);
+  const discount = calculateDiscount(shown.price.amount, shown.compareAtPrice?.amount);
+  const before = discount !== null && shown.compareAtPrice ? formatMoney(shown.compareAtPrice.amount, currencyCode) : null;
   const save = t.save.replace('{n}', String(discount));
   const title = product.title.replace(/^Reven\s+/i, '');
   const giftKey = GIFT_KEYS[product.freeGift?.value as keyof typeof GIFT_KEYS];
@@ -177,8 +164,8 @@ export default function LandingRoute() {
   const [lead, ...features] = page.features.items;
   // Known in USD and IDR only; elsewhere the page states the general rule.
   const shipping = getShippingRule(currencyCode);
-  const freeShipping = Boolean(shipping && amount >= shipping.freeFrom);
-  const help = getLandingHelp(language, country, {freeShipping, engraving: Boolean(engraving)});
+  const freeShipping = Boolean(shipping && Number(shown.price.amount) >= shipping.freeFrom);
+  const help = getLandingHelp(language, country, {freeShipping, engraving});
   const points = page.points.map((text, i) => ({icon: POINT_ICONS[i], text}));
   if (freeShipping) points[2] = {icon: 'shipping', text: t.freeShipping};
   const questions = [...page.faq, ...help.faq];
@@ -195,7 +182,6 @@ export default function LandingRoute() {
     </p>
   );
 
-  // Left out when the price here includes engraving: it describes the product page's price.
   const url = productUrl({product, country, language});
   const schema = generateProductSchema({
     title,
@@ -220,14 +206,14 @@ export default function LandingRoute() {
 
   return (
     <div className="flex-1 bg-surface-elevated touch-manipulation">
-      <StructuredData schema={[...(engraving ? [] : [schema]), generateFaqSchema(questions)]} />
+      <StructuredData schema={[schema, generateFaqSchema(questions)]} />
       <Analytics.ProductView
         data={{
           products: [
             {
               id: product.id,
               title: product.title,
-              price: String(amount),
+              price: shown.price.amount,
               vendor: product.vendor,
               variantId: shown.id,
               variantTitle: shown.title,
@@ -504,7 +490,7 @@ export default function LandingRoute() {
         </Button>
       </div>
 
-      <BuySheet engravingFee={engraving ? engravingFee : null} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
+      <BuySheet engraving={engraving} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
     </div>
   );
 }

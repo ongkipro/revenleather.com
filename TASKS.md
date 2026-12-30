@@ -1237,6 +1237,7 @@
 - **Done when**: merged; live, the engraving option states the lead time in EN, ID and AR.
 
 ### TASK-73: Landing pages sell the product with engraving at one price
+- **Superseded** (owner, 2026-12-30): same price on the product page and free engraving, see TASK-74.
 - **Status**: `[x] Release approved by the owner 2026-12-30; merging the PR deploys production, live evidence in the PR comments`
 - **Source**: owner, 2026-12-30: the landing page price goes up to include engraving; the product page keeps its price and charges engraving on top.
 - **Price**: product price plus engraving price, both live from Shopify, so every market follows. Compared with the regular price of the same two things.
@@ -1246,3 +1247,14 @@
 - **Structured data**: these pages carry no product offer of their own; the canonical product page has it with its own price.
 - **Bilfold**: cannot be engraved, unchanged.
 - **Done when**: merged; live, `/lp/oslo-multibag` shows Rp 670.100 and checkout has the same total, and the product page still shows Rp 570.100.
+
+### TASK-74: One price and free engraving on the 7 landing page bags
+- **Status**: `[x] Release approved by the owner 2026-12-30; merging the PR deploys production, live evidence in the PR comments`
+- **Source**: owner, 2026-12-30: product page and landing page get the same, raised price, and engraving is free.
+- **Products**: Ardana, Ironhide, Jayatra, Lisbon, Nakula, Oslo, Sadewa, marked with the tag `engraving-included`. The other 26 models that can be engraved keep the paid add-on.
+- **Price**: old price plus the engraving fee in every price list; table in `PRICING.md`. Landing pages show the Shopify price as it is and carry the product's structured data again.
+- **Bag**: free engraving is an attribute on the piece, no second line; the name also shows at checkout. `engravingOffer()` in `app/lib/engraving.ts` decides on the server.
+- **Returns**: engraving is a choice again, so pieces without it keep the 30-day return.
+- **Ads**: a bag with paid engraving sends one add-to-cart event with the fee in its value, not two events.
+- **Release step**: change the Shopify prices while the production deploy finishes: the old landing page code adds the fee to the product price.
+- **Done when**: merged; live, `/lp/oslo-multibag` and `/products/oslo-multibag` both show Rp 670.100, engraving adds nothing, and the Shopify cart has the same total.

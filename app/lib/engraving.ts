@@ -1,10 +1,17 @@
 /**
- * Name engraving is a paid add-on: the Shopify product below, priced per market (PRICING.md).
- * In the cart its line is nested under the piece it belongs to (`parentRelationship`), so Shopify
+ * Name engraving is free on products tagged `engraving-included` (their price covers it) and a paid
+ * add-on elsewhere: the Shopify product below, priced per market (PRICING.md).
+ * In the cart the add-on's line is nested under the piece it belongs to (`parentRelationship`), so Shopify
  * removes it together with that piece. The metafield `reven.free_engraving` predates the fee and
  * only marks the 33 models with an approved engraving position.
  */
 export const ENGRAVING_HANDLE = 'grafir-nama';
+
+/** What this product offers. Free engraving adds no cart line, only the name on the piece. */
+export function engravingOffer(product?: {tags: string[]; freeEngraving?: {value: string} | null} | null) {
+  if (product?.freeEngraving?.value !== 'true') return null;
+  return product.tags.includes('engraving-included') ? 'free' : 'paid';
+}
 
 /**
  * The add-on is sold with a piece only. Product lists leave it out with `tag_not:addon` (the tag is

@@ -3,10 +3,10 @@
 Source of truth for prices across Shopify Markets. Applied to Shopify on 2026-11-09.
 Raw backups of the previous state: `~/Documents/work/notes/reven-shopify-backup-2026-11-09/`.
 
-## Name engraving, paid add-on (owner, 2026-12-30)
+## Name engraving, paid add-on or included (owner, 2026-12-30)
 
-Shopify product `grafir-nama` ("Name Engraving"), charged per piece on top of the product price.
-Offered on the 33 models with `reven.free_engraving = true` (the key predates the fee; it only means
+Shopify product `grafir-nama` ("Name Engraving"), charged per piece on top of the product price,
+except on the 7 bags below. Offered on the 33 models with `reven.free_engraving = true` (the key predates the fee; it only means
 "has an approved engraving position").
 
 | Buyer | Owner's amount | Where it is set in Shopify | Shown |
@@ -18,10 +18,24 @@ Offered on the 33 models with `reven.free_engraving = true` (the key predates th
 
 Engraving takes 3–5 working days before the order ships (owner, 2026-12-30).
 
-**Included on landing pages** (owner, 2026-12-30): `/lp/<handle>` shows the product price plus the
-engraving price above as one price, "name engraving included", for models that can be engraved. The
-product page keeps the lower price with engraving as a paid option. Do not call the landing page's
-engraving "free": the same product costs less without it. Both prices are changed in Shopify as usual.
+**Free on 7 bags, covered by their price** (owner, 2026-12-30): Ardana, Ironhide, Jayatra, Lisbon, Nakula,
+Oslo and Sadewa carry the product tag `engraving-included`. Their price went up by the engraving fee in every
+market, on the product page and the landing page alike, and engraving adds no cart line. Without
+engraving the price is the same. The tag and the price belong together: change both or neither.
+
+| Product | IDR | Base USD | US | Southeast Asia (USD) |
+|---|--:|--:|--:|--:|
+| Ironhide Pouch | 550.100 | 102.99 | 121.99 | 61.49 |
+| Jayatra Handbag | 630.000 | 115.99 | 138.99 | 69.49 |
+| Lisbon Handbag | 630.100 | 115.99 | 138.99 | 69.49 |
+| Ardana Multibag | 640.100 | 117.99 | 140.99 | 71.49 |
+| Oslo Sling Bag | 670.100 | 122.99 | 146.99 | 74.49 |
+| Nakula Pouch Bag | 730.100 | 132.99 | 159.99 | 81.49 |
+| Sadewa Multibag | 790.100 | 142.99 | 171.99 | 87.49 |
+
+The regular (struck) prices did not go up, so the discount shown is smaller; where the regular price was
+no longer above the new price it was removed. These 7 no longer follow the reven.id formulas: leave them
+out of a price re-sync. The older tables below show their prices before this change.
 
 Converted at the rate of 2026-12-30 (USD 1 = Rp 18.519, MYR 1 = Rp 4.444); Shopify adds its own
 conversion and rounding, so local amounts move with the exchange rate. The product formulas below do

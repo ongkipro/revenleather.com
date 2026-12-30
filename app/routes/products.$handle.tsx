@@ -27,6 +27,7 @@ import {getAttributionAttributes, withCheckoutClickId} from '~/lib/analytics';
 import {acceptReplacementCart, cartClientAction, hasCartError} from '~/lib/cart-result';
 import {announceCart} from '~/lib/use-cart';
 import {CartError} from '~/components/cart/CartError';
+import {engravingOffer} from '~/lib/engraving';
 import {giftPackingNote} from '~/lib/packing';
 import {formatMoney} from '~/lib/currency';
 import {ProductCard} from '~/components/product/ProductCard';
@@ -148,6 +149,7 @@ const PRODUCT_DETAIL_QUERY = `#graphql
       id
       title
       handle
+      tags
       vendor
       productType
       category {
@@ -295,6 +297,7 @@ const ADD_CONTEXT_QUERY = `#graphql
     variant: node(id: $variantId) {
       ... on ProductVariant {
         product {
+          tags
           freeGift: metafield(namespace: "reven", key: "free_gift") {
             value
           }
@@ -336,8 +339,8 @@ export async function action({request, context}: ActionFunctionArgs) {
 
   // Gift and engraving eligibility come from the product metafields (server-side), so the
   // order tells the packing team exactly what to do whatever the client sent.
-  // Engraving is a paid add-on, offered only on the 33 models with a validated engraving
-  // position (reven.free_engraving, mirrors page.revenleather.com approved-grafir).
+  // Engraving is offered only on the 33 models with a validated engraving position; free or paid
+  // follows engravingOffer().
   const {variant, engraving: engravingProduct} = await storefront.query(ADD_CONTEXT_QUERY, {
     variables: {
       variantId: merchandiseId,
@@ -348,12 +351,13 @@ export async function action({request, context}: ActionFunctionArgs) {
   });
   const productRules = variant && 'product' in variant ? variant.product : null;
   const giftNote = giftPackingNote(productRules?.freeGift?.value);
-  const engravingAllowed = productRules?.freeEngraving?.value === 'true';
+  const offer = engravingOffer(productRules);
 
   // Resolved here, so the client cannot send another variant or skip the fee.
-  const engravingVariant = engravingProduct?.variants.nodes.find((v) => v.availableForSale);
+  const engravingVariant =
+    offer === 'paid' ? engravingProduct?.variants.nodes.find((v) => v.availableForSale) : undefined;
 
-  if (engraving && (!engravingAllowed || !engravingVariant)) {
+  if (engraving && offer !== 'free' && !engravingVariant) {
     return Response.json(
       {cart: null, success: false, userErrors: [{message: 'Engraving is not available for this product'}]},
       {status: 400},
@@ -362,7 +366,9 @@ export async function action({request, context}: ActionFunctionArgs) {
   const attributes: Array<{key: string; value: string}> = [];
   if (giftNote) attributes.push({key: '_bonus', value: giftNote});
   if (engraving) {
-    attributes.push({key: '_grafir_nama', value: engraving}, {key: '_grafir', value: 'Berbayar'});
+    attributes.push({key: '_grafir_nama', value: engraving}, {key: '_grafir', value: engravingVariant ? 'Berbayar' : 'Gratis'});
+    // Without a fee line, this is what shows the shopper the name at checkout.
+    if (!engravingVariant) attributes.push({key: storefront.i18n.language === 'ID' ? 'Gratis grafir nama' : 'Free name engraving', value: engraving});
   }
 
   const lines: CartLineInput[] = [{merchandiseId, quantity, attributes}];
@@ -527,10 +533,10 @@ export function resolveProductCollection(product: {
 
 export default function ProductDetailRoute() {
   const {product, engraving, relatedProducts = [], locale} = useLoaderData<typeof loader>();
+  const offer = engravingOffer(product);
   const engravingFee =
-    engraving && product.freeEngraving?.value === 'true'
-      ? formatMoney(engraving.price.amount, engraving.price.currencyCode)
-      : null;
+    offer === 'paid' && engraving ? formatMoney(engraving.price.amount, engraving.price.currencyCode) : null;
+  const canEngrave = offer === 'free' || engravingFee !== null;
   const rawLang = locale?.language ? String(locale.language).toUpperCase() : 'EN';
   const currentLanguage: LanguageCode =
     rawLang === 'ID' ? 'ID' : rawLang === 'AR' ? 'AR' : 'EN';
@@ -857,7 +863,7 @@ export default function ProductDetailRoute() {
             />
 
             {/* Laser Name Engraving Customizer */}
-            {engravingFee && (
+            {canEngrave && (
               <div className="my-2">
                 <LaserEngravingCustomizer
                   fee={engravingFee}
@@ -1046,7 +1052,7 @@ export default function ProductDetailRoute() {
                   ? ui.metaInStock
                   : ui.metaOutOfStock}
               </dd>
-              {engravingFee ? (
+              {canEngrave ? (
                 <>
                   <dt className="font-sans font-medium uppercase tracking-[0.12em] text-text-muted">
                     {ui.metaEngraving}
@@ -1056,7 +1062,7 @@ export default function ProductDetailRoute() {
                       to="/collections/name-engraving"
                       className="text-text-primary underline underline-offset-4 hover:text-accent-cognac"
                     >
-                      {ui.metaEngravingPaid.replace('{fee}', engravingFee)}
+                      {engravingFee ? ui.metaEngravingPaid.replace('{fee}', engravingFee) : ui.metaEngravingFree}
                     </Link>
                   </dd>
                 </>

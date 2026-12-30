@@ -1,5 +1,5 @@
 import {useEffect, useRef} from 'react';
-import {useAnalytics, type CartLineUpdatePayload} from '@shopify/hydrogen';
+import {flattenConnection, useAnalytics, type CartLineUpdatePayload} from '@shopify/hydrogen';
 import {
   CONTACT_LINK_SELECTOR,
   captureAttribution,
@@ -17,6 +17,7 @@ import {
   rememberLanding,
   updateAdConsent,
 } from '~/lib/analytics';
+import {engravingFor, isEngravingLine} from '~/lib/engraving';
 
 interface AdSignalsProps {
   metaPixelId: string;
@@ -126,10 +127,12 @@ export function AdSignals({metaPixelId, googleTagIds, googleAdsLabels, country}:
     subscribe('product_added_to_cart', (payload: CartLineUpdatePayload) => {
       const line = payload.currentLine as any;
       const merchandise = line?.merchandise;
-      if (!merchandise?.id) return;
+      // Paid engraving is a line of its own; its fee counts in the value of the piece it belongs to.
+      if (!merchandise?.id || isEngravingLine(line)) return;
       const added = (line.quantity || 0) - ((payload.prevLine as any)?.quantity || 0);
       if (added <= 0) return;
-      const price = Number(merchandise.price?.amount) || 0;
+      const engraving: any = engravingFor<any>(flattenConnection(payload.cart?.lines as any), line.id);
+      const price = (Number(merchandise.price?.amount) || 0) + (Number(engraving?.merchandise.price?.amount) || 0);
       const currency = merchandise.price?.currencyCode;
       const value = price * added;
 

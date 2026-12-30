@@ -126,7 +126,7 @@ scripts/*.ts
 - [colors.ts](app/lib/colors.ts): colour names in EN, ID and AR, chip tones and grain, colour filter.
 - [images.ts](app/lib/images.ts): CDN sizes, variant photo first, list of variants without a photo (`lacksOwnPhoto`).
 - [landing-content.server.ts](app/lib/landing-content.server.ts): landing page text and photos per product handle, server only.
-- [engraving.ts](app/lib/engraving.ts): paid name engraving: add-on lines, quantity sync, piece count.
+- [engraving.ts](app/lib/engraving.ts): name engraving: free or paid per product, add-on lines, quantity sync, piece count.
 - [landing-pages.ts](app/lib/landing-pages.ts): landing page types, shared labels, shipping and returns wording.
 - [productDescriptionParser.ts](app/lib/productDescriptionParser.ts): Shopify description into spec sections.
 - [use-visible-count.ts](app/lib/use-visible-count.ts): "load more" count that survives Back.
@@ -140,7 +140,7 @@ scripts/*.ts
 - [SaleCountdown.tsx](app/components/landing/SaleCountdown.tsx): time left until the real end of a sale.
 - [LandingIcon.tsx](app/components/landing/LandingIcon.tsx): the landing page's own icon set.
 - [StickyMobileBuyBar.tsx](app/components/product/StickyMobileBuyBar.tsx): phone buy bar.
-- [LaserEngravingCustomizer.tsx](app/components/product/LaserEngravingCustomizer.tsx): name engraving option with its fee.
+- [LaserEngravingCustomizer.tsx](app/components/product/LaserEngravingCustomizer.tsx): name engraving option with its fee or "free".
 - [ProductAccordions.tsx](app/components/product/ProductAccordions.tsx): specs and care.
 - [ObjectionBadges.tsx](app/components/product/ObjectionBadges.tsx): guarantee, gift and shipping facts.
 - [CategoryCard.tsx](app/components/collection/CategoryCard.tsx): category tile for home, `/collections` and the search panel.

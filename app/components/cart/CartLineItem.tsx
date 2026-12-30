@@ -111,7 +111,6 @@ export function CartLineItem({
               <span>
                 {t.engraving}:{' '}
                 <strong className="font-mono">{engravingAttr.value}</strong>
-                {/* Bags filled before engraving had a fee keep it free. */}
                 {engraving
                   ? ` · ${formatMoney(engraving.cost.totalAmount.amount, currencyCode)}`
                   : isFreeEngraving && ` · ${t.engravingFree}`}

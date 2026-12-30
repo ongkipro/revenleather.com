@@ -4,10 +4,10 @@ import {getTranslations} from '~/lib/translations';
 import type {LanguageCode} from '~/lib/i18n';
 
 interface LaserEngravingCustomizerProps {
-  /** Formatted price of the add-on, per piece. Without it only the name field shows: the choice was made elsewhere. */
-  fee?: string;
+  /** Formatted price of the add-on, per piece; null when engraving is free. */
+  fee: string | null;
   enabled: boolean;
-  onToggle?: (enabled: boolean) => void;
+  onToggle: (enabled: boolean) => void;
   engravedName: string;
   onNameChange: (name: string) => void;
   error?: string | null;
@@ -26,7 +26,7 @@ export function LaserEngravingCustomizer({
   language = 'EN',
   note,
 }: LaserEngravingCustomizerProps) {
-  const t = getTranslations(language).product;
+  const {product: t, cart} = getTranslations(language);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     // Alphanumeric + spaces only, uppercase, max 15 characters
@@ -39,45 +39,43 @@ export function LaserEngravingCustomizer({
 
   return (
     <div className={note ? 'bg-white px-3 py-2' : 'rounded-none bg-canvas border border-border-subtle p-4 sm:p-5 transition-colors duration-200'}>
-      {fee && (
-        <div className="flex items-start justify-between gap-3">
-          <label className={`flex ${note ? 'items-center min-h-11' : 'items-start min-h-7'} gap-3 cursor-pointer select-none flex-1`}>
-            <div className={`relative flex items-center justify-center ${note ? '' : 'mt-0.5'}`}>
-              <input
-                type="checkbox"
-                checked={enabled}
-                onChange={(e) => onToggle?.(e.target.checked)}
-                className="sr-only peer"
-              />
-              <div
-                className={`w-5 h-5 rounded-none border transition-colors duration-150 flex items-center justify-center peer-focus-visible:ring-1 peer-focus-visible:ring-accent-cognac peer-focus-visible:ring-offset-2 ${
-                  enabled
-                    ? 'bg-accent-cognac border-accent-cognac text-white'
-                    : 'bg-white border-text-muted hover:border-text-primary'
-                }`}
-              >
-                {enabled && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-              </div>
+      <div className="flex items-start justify-between gap-3">
+        <label className={`flex ${note ? 'items-center min-h-11' : 'items-start min-h-7'} gap-3 cursor-pointer select-none flex-1`}>
+          <div className={`relative flex items-center justify-center ${note ? '' : 'mt-0.5'}`}>
+            <input
+              type="checkbox"
+              checked={enabled}
+              onChange={(e) => onToggle(e.target.checked)}
+              className="sr-only peer"
+            />
+            <div
+              className={`w-5 h-5 rounded-none border transition-colors duration-150 flex items-center justify-center peer-focus-visible:ring-1 peer-focus-visible:ring-accent-cognac peer-focus-visible:ring-offset-2 ${
+                enabled
+                  ? 'bg-accent-cognac border-accent-cognac text-white'
+                  : 'bg-white border-text-muted hover:border-text-primary'
+              }`}
+            >
+              {enabled && <Check className="w-3.5 h-3.5 stroke-[3]" />}
             </div>
+          </div>
 
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-sans font-semibold text-text-primary">
-                  {t.laserEngravingTitle}
-                </span>
-                <span className="text-xs font-sans font-semibold tabular-nums whitespace-nowrap px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
-                  +{fee}
-                </span>
-              </div>
-              {!note && (
-                <span className="block text-xs font-sans text-text-secondary mt-0.5">
-                  {t.laserEngravingSubtitle}
-                </span>
-              )}
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-sm font-sans font-semibold text-text-primary">
+                {t.laserEngravingTitle}
+              </span>
+              <span className="text-xs font-sans font-semibold tabular-nums whitespace-nowrap first-letter:uppercase inline-block px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
+                {fee ? `+${fee}` : cart.engravingFree}
+              </span>
             </div>
-          </label>
-        </div>
-      )}
+            {!note && (
+              <span className="block text-xs font-sans text-text-secondary mt-0.5">
+                {t.laserEngravingSubtitle} {fee && t.laserEngravingPerPiece}
+              </span>
+            )}
+          </div>
+        </label>
+      </div>
 
       {enabled && (
         <div className={note ? 'pt-1 pb-2' : 'mt-4 pt-1 space-y-4'}>

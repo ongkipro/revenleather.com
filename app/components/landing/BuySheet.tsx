@@ -20,8 +20,8 @@ type Product = NonNullable<LandingProductQuery['product']>;
 export type BuyVariant = Product['variants']['nodes'][number];
 
 interface BuySheetProps {
-  /** Part of every price shown here; null when this product cannot be engraved. */
-  engravingFee: number | null;
+  /** Free name engraving is offered with this product. */
+  engraving: boolean;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   product: Product;
@@ -34,12 +34,12 @@ interface BuySheetProps {
 }
 
 /** Choose variant, quantity and engraving, read the summary, go to Shopify checkout. */
-export function BuySheet({engravingFee, open, onOpenChange, product, selected, onSelect, leathers = {}, language}: BuySheetProps) {
+export function BuySheet({engraving, open, onOpenChange, product, selected, onSelect, leathers = {}, language}: BuySheetProps) {
   const ui = useUi();
   const fetcher = useFetcher<{success?: boolean; redirectTo?: string; userErrors?: unknown[]}>();
   const [quantity, setQuantity] = useState(1);
   const t = LANDING_LABELS[language];
-  const engrave = engravingFee !== null;
+  const [engrave, setEngrave] = useState(false);
   const [name, setName] = useState('');
   const [missing, setMissing] = useState<'variant' | 'name' | null>(null);
   const variantsRef = useRef<HTMLDivElement>(null);
@@ -55,10 +55,8 @@ export function BuySheet({engravingFee, open, onOpenChange, product, selected, o
   const photo = shown?.image ?? product.featuredImage;
   const giftKey = GIFT_KEYS[product.freeGift?.value as keyof typeof GIFT_KEYS];
   const currency = shown?.price.currencyCode;
-  const price = Number(shown?.price.amount ?? 0) + (engravingFee ?? 0);
-  const regular = Number(shown?.compareAtPrice?.amount ?? shown?.price.amount ?? 0) + (engravingFee ?? 0);
-  const discount = calculateDiscount(price, regular);
-  const subtotal = price * quantity;
+  const discount = calculateDiscount(shown?.price.amount ?? 0, shown?.compareAtPrice?.amount);
+  const subtotal = Number(shown?.price.amount ?? 0) * quantity;
   const total = formatMoney(subtotal, currency);
   // Known for USD and IDR only; elsewhere checkout converts the rate.
   const shipping = getShippingRule(currency);
@@ -117,10 +115,10 @@ export function BuySheet({engravingFee, open, onOpenChange, product, selected, o
             <DrawerTitle className="text-lg leading-tight text-inherit">{title}</DrawerTitle>
             {shown && (
               <p className="mt-1 flex flex-wrap items-baseline gap-x-2 tabular-nums whitespace-nowrap">
-                <span className="text-xl leading-tight font-extrabold tracking-[-0.015em] text-[#E5A970]">{formatMoney(price, currency)}</span>
-                {discount !== null && (
+                <span className="text-xl leading-tight font-extrabold tracking-[-0.015em] text-[#E5A970]">{formatMoney(shown.price.amount, currency)}</span>
+                {discount !== null && shown.compareAtPrice && (
                   <>
-                    <s className="text-[0.8125rem] text-[#D8CEC2]">{formatMoney(regular, currency)}</s>
+                    <s className="text-[0.8125rem] text-[#D8CEC2]">{formatMoney(shown.compareAtPrice.amount, currency)}</s>
                     <span className="text-[0.8125rem] font-bold">-{discount}%</span>
                   </>
                 )}
@@ -191,15 +189,20 @@ export function BuySheet({engravingFee, open, onOpenChange, product, selected, o
             </div>
           )}
 
-          {engrave && (
+          {engraving && (
             <LaserEngravingCustomizer
-              enabled
+              fee={null}
+              enabled={engrave}
+              onToggle={(on) => {
+                setEngrave(on);
+                setMissing(null);
+              }}
               engravedName={name}
               onNameChange={(value) => {
                 setName(value);
                 setMissing(null);
               }}
-              error={missing === 'name' ? t.nameMissing : null}
+              error={missing === 'name' ? ui.engravingNameMissing : null}
               language={language}
               note={t.engravingNote}
             />
@@ -242,7 +245,7 @@ export function BuySheet({engravingFee, open, onOpenChange, product, selected, o
             {engrave && (
               <div className="flex justify-between gap-4">
                 <dt className="text-text-secondary">{ui.metaEngraving}</dt>
-                <dd className="text-text-primary text-end">{t.engravingIncluded}</dd>
+                <dd className="text-text-primary text-end">{t.engravingFree}</dd>
               </div>
             )}
             <div className="flex justify-between gap-4">
