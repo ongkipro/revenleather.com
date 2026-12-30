@@ -135,6 +135,7 @@ const EN = {
   atCheckout: 'Calculated at checkout',
   subtotal: 'Subtotal',
   toCheckout: 'Continue to checkout',
+  securePayment: 'Secure payment at Shopify checkout',
   engravingNameMissing: 'Enter the name to engrave, or untick engraving.',
   // Pages
   callUs: 'Call',
@@ -293,6 +294,7 @@ const ID: UiStrings = {
   atCheckout: 'Dihitung di checkout',
   subtotal: 'Subtotal',
   toCheckout: 'Lanjut ke Checkout',
+  securePayment: 'Pembayaran aman di checkout Shopify',
   engravingNameMissing: 'Isi nama untuk grafir, atau matikan opsi grafir.',
   callUs: 'Telepon',
   onThisPage: 'Isi halaman ini',
@@ -447,6 +449,7 @@ const AR: UiStrings = {
   atCheckout: 'يُحسب عند الدفع',
   subtotal: 'المجموع الفرعي',
   toCheckout: 'المتابعة إلى الدفع',
+  securePayment: 'دفع آمن عبر Shopify',
   engravingNameMissing: 'أدخل الاسم المراد نقشه، أو ألغِ خيار النقش.',
   callUs: 'اتصال',
   onThisPage: 'محتويات هذه الصفحة',

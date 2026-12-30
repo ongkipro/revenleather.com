@@ -193,7 +193,7 @@ export default function LandingRoute() {
   });
 
   return (
-    <div className="flex-1 bg-surface-elevated">
+    <div className="flex-1 bg-surface-elevated touch-manipulation">
       <StructuredData schema={[schema, generateFaqSchema(questions)]} />
       <Analytics.ProductView
         data={{

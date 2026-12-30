@@ -16,7 +16,7 @@ export const DrawerOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={twMerge(
-      clsx('atelier-overlay fixed inset-0 z-50 bg-[#120F0D]/60', className),
+      clsx('atelier-overlay fixed inset-0 z-50 bg-[#120F0D]/60 touch-none', className),
     )}
     {...props}
   />

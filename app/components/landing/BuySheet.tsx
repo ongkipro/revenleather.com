@@ -1,6 +1,6 @@
 import {useEffect, useId, useRef, useState} from 'react';
 import {useFetcher} from 'react-router';
-import {ArrowRight, Check, Minus, Plus, X} from 'lucide-react';
+import {ArrowRight, Check, Lock, Minus, Plus, X} from 'lucide-react';
 import {CartError} from '~/components/cart/CartError';
 import {LaserEngravingCustomizer} from '~/components/product/LaserEngravingCustomizer';
 import {LeatherSwatch} from '~/components/product/LeatherSwatch';
@@ -8,9 +8,8 @@ import {GIFT_KEYS} from '~/components/product/ObjectionBadges';
 import {Button} from '~/components/ui/Button';
 import {Drawer, DrawerClose, DrawerContent, DrawerTitle} from '~/components/ui/Drawer';
 import {localizePath} from '~/components/ui/LocaleLink';
-import {Price} from '~/components/ui/Price';
 import {hasCartError} from '~/lib/cart-result';
-import {formatMoney} from '~/lib/currency';
+import {calculateDiscount, formatMoney} from '~/lib/currency';
 import {getShippingRule} from '~/lib/shipping';
 import {getOptimizedShopifyImage, lacksOwnPhoto} from '~/lib/images';
 import {useUi} from '~/lib/ui-strings';
@@ -53,6 +52,7 @@ export function BuySheet({open, onOpenChange, product, selected, onSelect, leath
   const photo = shown?.image ?? product.featuredImage;
   const giftKey = GIFT_KEYS[product.freeGift?.value as keyof typeof GIFT_KEYS];
   const currency = shown?.price.currencyCode;
+  const discount = calculateDiscount(shown?.price.amount ?? 0, shown?.compareAtPrice?.amount);
   const subtotal = Number(shown?.price.amount ?? 0) * quantity;
   const total = formatMoney(subtotal, currency);
   // Known for USD and IDR only; elsewhere checkout converts the rate.
@@ -91,9 +91,10 @@ export function BuySheet({open, onOpenChange, product, selected, onSelect, leath
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent side="bottom" aria-describedby={undefined} className="mx-auto w-full max-w-[480px]">
-        <div className="flex items-start gap-3 p-4 pb-2 shrink-0">
-          <div className="relative w-20 h-20 shrink-0 bg-surface">
+      {/* touch-pan-y: the sheet scrolls, but a pinch or double tap does not zoom it. */}
+      <DrawerContent side="bottom" aria-describedby={undefined} className="mx-auto w-full max-w-[480px] max-h-[92dvh] border-t-0 touch-pan-y">
+        <div className="flex items-center gap-3 p-3 pe-1 shrink-0 bg-[#1A1411] text-[#F4EEE6]">
+          <div className="relative w-16 h-16 shrink-0">
             {noPhoto ? (
               <LeatherSwatch title={shown.title} texture={texture(shown)} className="w-full h-full" />
             ) : photo && (
@@ -101,44 +102,41 @@ export function BuySheet({open, onOpenChange, product, selected, onSelect, leath
                 key={photo.url}
                 src={getOptimizedShopifyImage(photo.url, 240)}
                 alt=""
-                width={80}
-                height={80}
+                width={64}
+                height={64}
                 className="w-full h-full object-cover"
               />
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <DrawerTitle className="text-lg leading-tight">{title}</DrawerTitle>
+            <DrawerTitle className="text-lg leading-tight text-inherit">{title}</DrawerTitle>
             {shown && (
-              <Price
-                amount={shown.price.amount}
-                compareAtAmount={shown.compareAtPrice?.amount}
-                currencyCode={shown.price.currencyCode}
-                size="lg"
-                className="gap-x-2 gap-y-0.5 mt-1"
-              />
-            )}
-            {!single && (
-              <p aria-live="polite" className="text-xs text-text-secondary mt-1">
-                {selected ? selected.title : ui.chooseVariantFirst}
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-2 tabular-nums whitespace-nowrap">
+                <span className="text-xl leading-tight font-extrabold tracking-[-0.015em] text-[#E5A970]">{formatMoney(shown.price.amount, currency)}</span>
+                {discount !== null && shown.compareAtPrice && (
+                  <>
+                    <s className="text-[0.8125rem] text-[#D8CEC2]">{formatMoney(shown.compareAtPrice.amount, currency)}</s>
+                    <span className="text-[0.8125rem] font-bold">-{discount}%</span>
+                  </>
+                )}
               </p>
             )}
           </div>
           <DrawerClose
             aria-label={ui.close}
-            className="w-11 h-11 -mt-2 -me-2 flex items-center justify-center shrink-0 text-text-primary touch-manipulation cursor-pointer"
+            className="w-11 h-11 self-start flex items-center justify-center shrink-0 touch-manipulation cursor-pointer"
           >
             <X className="w-5 h-5" />
           </DrawerClose>
         </div>
 
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-5">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-4">
           {!single && (
             <div ref={variantsRef}>
-              <h3 id={variantsLabel} className="text-sm font-semibold text-text-primary mb-2.5">
+              <h3 id={variantsLabel} className="mb-2.5 text-sm font-semibold text-text-primary">
                 {ui.variantCount.replace('{n}', String(variants.length))}
               </h3>
-              <div role="group" aria-labelledby={variantsLabel} className="grid grid-cols-3 gap-2">
+              <div role="group" aria-labelledby={variantsLabel} className="grid grid-cols-2 gap-2">
                 {variants.map((variant) => {
                   const active = variant.id === selected?.id;
                   const ownPhoto = variant.image && !lacksOwnPhoto(variant, product.featuredImage?.id);
@@ -152,26 +150,27 @@ export function BuySheet({open, onOpenChange, product, selected, onSelect, leath
                         onSelect(variant);
                         setMissing(null);
                       }}
-                      className={`relative flex flex-col bg-surface text-center touch-manipulation cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
-                        active ? 'outline-2 outline-text-primary' : ''
+                      className={`relative h-13 flex items-center bg-white text-start touch-manipulation cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                        active ? 'outline-2 outline-[#8A5A3B]' : ''
                       }`}
                     >
                       {ownPhoto ? (
                         <img
-                          src={getOptimizedShopifyImage(variant.image!.url, 300)}
+                          src={getOptimizedShopifyImage(variant.image!.url, 180)}
                           alt=""
-                          width={150}
-                          height={120}
-                          className="w-full aspect-[5/4] [@media(max-height:640px)]:aspect-[2/1] object-cover"
+                          width={52}
+                          height={52}
+                          className="w-13 h-13 shrink-0 object-cover"
                         />
                       ) : (
-                        <LeatherSwatch title={variant.title} texture={texture(variant)} className="w-full aspect-[5/4] [@media(max-height:640px)]:aspect-[2/1]" />
+                        <LeatherSwatch title={variant.title} texture={texture(variant)} className="w-13 h-13 shrink-0" />
                       )}
-                      <span className="flex-1 flex items-center justify-center w-full min-h-10 px-1 py-1.5 text-xs leading-tight text-text-primary">
+                      <span className="min-w-0 flex-1 px-2.5 text-[0.8125rem] font-medium leading-tight text-text-primary">
                         {variant.title}
                       </span>
                       {active && (
-                        <span className="absolute top-0 end-0 w-6 h-6 flex items-center justify-center bg-text-primary text-white border border-white">
+                        // On the photo, so the name keeps its width.
+                        <span className="absolute start-0 bottom-0 w-5 h-5 flex items-center justify-center bg-[#8A5A3B] text-white">
                           <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
                         </span>
                       )}
@@ -231,7 +230,7 @@ export function BuySheet({open, onOpenChange, product, selected, onSelect, leath
             </div>
           </div>
 
-          <dl className="bg-surface-warm p-4 space-y-2 text-sm">
+          <dl className="bg-surface-warm px-4 py-3 space-y-1.5 text-sm">
             {giftKey && (
               <div className="flex justify-between gap-4">
                 <dt className="text-text-secondary">{ui.bonus}</dt>
@@ -247,15 +246,15 @@ export function BuySheet({open, onOpenChange, product, selected, onSelect, leath
                   ui.shippingFree
                 ) : (
                   <>
-                    {formatMoney(shipping.rate, currency)}
-                    <span className="block text-xs text-text-secondary">
+                    <span className="text-xs text-text-secondary">
                       {ui.shippingFreeFrom.replace('{amount}', formatMoney(shipping.freeFrom, currency))}
-                    </span>
+                    </span>{' '}
+                    <span className="ms-1.5 whitespace-nowrap">{formatMoney(shipping.rate, currency)}</span>
                   </>
                 )}
               </dd>
             </div>
-            <div className="flex justify-between gap-4 font-semibold text-text-primary">
+            <div className="flex justify-between gap-4 font-bold text-text-primary">
               <dt>{ui.subtotal}</dt>
               <dd className="tabular-nums">{total}</dd>
             </div>
@@ -263,19 +262,23 @@ export function BuySheet({open, onOpenChange, product, selected, onSelect, leath
           <CartError show={!busy && hasCartError(fetcher.data)} />
         </div>
 
-        <div className="shrink-0 shadow-[0_-8px_20px_rgba(26,20,17,0.08)] p-4 pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
+        <div className="shrink-0 shadow-[0_-8px_20px_rgba(26,20,17,0.08)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
           <Button
             type="button"
             isLoading={busy}
             disabled={!shown?.availableForSale && single}
             onClick={checkout}
-            className="w-full h-13 px-3 bg-accent-cognac hover:bg-accent-cognac-hover text-white text-sm tracking-[0.02em] normal-case font-semibold touch-manipulation"
+            className="w-full h-13 px-3 bg-[linear-gradient(135deg,#9A6440_0%,#7C4E30_100%)] hover:bg-[linear-gradient(135deg,#8A5838_0%,#6C4228_100%)] text-white text-[0.8125rem] min-[360px]:text-[0.9375rem] whitespace-nowrap tracking-[0.01em] normal-case font-bold touch-manipulation"
           >
             <span className="tabular-nums">
               {ui.toCheckout} · {total}
             </span>
             <ArrowRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
           </Button>
+          <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-text-secondary">
+            <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+            {ui.securePayment}
+          </p>
         </div>
       </DrawerContent>
     </Drawer>
