@@ -1269,8 +1269,6 @@
 
 ### TASK-76: Landing pages for the other 26 engravable models
 - **Status**: `[ ] 15 released with the owner's approval 2026-12-31 (9, 5, then the Key Holder Sling Bag); the last 11 are built and wait for release approval`
-||||||| 46762a2
-- **Status**: `[ ] 14 released with the owner's approval 2026-12-31 (9, then 5); the other 12 wait for their scene images`
 - **Source**: owner, 2026-12-30: build landing pages for every model with engraving, with generated scene images.
 - **Pages**: 26 at `/lp/<handle>`, English on .com and Indonesian on .id, 34 landing pages in total. Text in `app/lib/landing-bags.server.ts`, facts from the Shopify descriptions only.
 - **First 9**: Adam, Asgard, Barry, Darius, Frontier, Futura, Gio, Magnus, Mahameru. A page exists only when all its photos do, so adding the images to `app/assets/lp/<handle>/` publishes the rest.
