@@ -1268,12 +1268,14 @@
 - **Done when**: merged; live, a 24 character name reaches the bag on `/products/gio-handbag`, marked free.
 
 ### TASK-76: Landing pages for the other 26 engravable models
-- **Status**: `[ ] 14 released with the owner's approval 2026-12-31 (9, then 5); 10 more built, waiting for release approval; KHS and Khalid Pouch each wait for one photo`
+- **Status**: `[ ] 15 released with the owner's approval 2026-12-31 (9, 5, then the Key Holder Sling Bag); the last 11 are built and wait for release approval`
+||||||| 46762a2
+- **Status**: `[ ] 14 released with the owner's approval 2026-12-31 (9, then 5); the other 12 wait for their scene images`
 - **Source**: owner, 2026-12-30: build landing pages for every model with engraving, with generated scene images.
 - **Pages**: 26 at `/lp/<handle>`, English on .com and Indonesian on .id, 34 landing pages in total. Text in `app/lib/landing-bags.server.ts`, facts from the Shopify descriptions only.
 - **First 9**: Adam, Asgard, Barry, Darius, Frontier, Futura, Gio, Magnus, Mahameru. A page exists only when all its photos do, so adding the images to `app/assets/lp/<handle>/` publishes the rest.
 - **Next 5**: Angkara, Bima, Helsinki, Mahesa, Marque.
-- **Then 10**: Greyson, Khalid Clutch, Matthew, Nayaka, Ammar, Benicio, Bonature, Diamante, Hazar, Yudistira.
+- **Last 11**: Greyson, Khalid Clutch, Khalid Pouch, Matthew, Nayaka, Ammar, Benicio, Bonature, Diamante, Hazar, Yudistira.
 - **Exceptions**: Bonature promises no 1-year warranty, because its listing does not; the Khalid Clutch and Pouch are lambskin; Asgard shows colours with sizes and a "From" price.
 - **Images**: hero, details and leather textures come from the product photos. The three everyday scenes, and the lifestyle photos of Greyson and the Khalids, are generated brand scenes, never shown as customer photos.
 - **Done when**: merged; live, each page answers 200, shows the product page's price, and hands a named piece to checkout.
