@@ -12,6 +12,7 @@ import {Link} from '~/components/ui/LocaleLink';
 import {calculateDiscount, formatMoney} from '~/lib/currency';
 import {HeroGallery} from '~/components/landing/HeroGallery';
 import {LandingIcon} from '~/components/landing/LandingIcon';
+import {Reviews} from '~/components/landing/Reviews';
 import {SaleCountdown} from '~/components/landing/SaleCountdown';
 import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 import {getLandingHelp, getLandingPage, LANDING_LABELS, type LandingIconName} from '~/lib/landing-pages';
@@ -374,6 +375,14 @@ export default function LandingRoute() {
             ))}
           </ul>
         </section>
+
+        {page.reviews?.length ? (
+          <section data-reviews="" className={`${pad} pt-12 pb-12 bg-[#EAE2D3]`}>
+            <p className={`${kicker} text-[#7A4D31]`}>{t.reviews}</p>
+            <h2 className={`${heading} mb-6`}>{t.reviewsTitle}</h2>
+            <Reviews reviews={page.reviews} language={language} variants={variants} leathers={page.leathers} starsLabel={t.stars} />
+          </section>
+        ) : null}
 
         <section className={`${pad} pt-12 pb-8`}>
           <p className={`${kicker} ${walnut}`}>{t.product}</p>

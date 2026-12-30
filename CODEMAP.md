@@ -37,7 +37,7 @@ scripts/*.ts
 | `app/lib/*.ts` | 26 |
 | `app/styles/*.css` | 3 |
 | `app/components/*.tsx` | 1 |
-| `app/components/*/*.tsx` | 57 |
+| `app/components/*/*.tsx` | 58 |
 | `design/*.md` | 1 |
 | `scripts/*.ts` | 3 |
 | `.github/workflows/*.yml` | 1 |
@@ -134,6 +134,7 @@ scripts/*.ts
 - [VariantSelector.tsx](app/components/product/VariantSelector.tsx): colour buttons.
 - [BuySheet.tsx](app/components/landing/BuySheet.tsx): buy sheet: variant, quantity, engraving, summary, own cart to Shopify checkout.
 - [HeroGallery.tsx](app/components/landing/HeroGallery.tsx): landing page photos: swipe track with thumbnails.
+- [Reviews.tsx](app/components/landing/Reviews.tsx): genuine customer reviews on the landing page; hidden without any.
 - [SaleCountdown.tsx](app/components/landing/SaleCountdown.tsx): time left until the real end of a sale.
 - [LandingIcon.tsx](app/components/landing/LandingIcon.tsx): the landing page's own icon set.
 - [StickyMobileBuyBar.tsx](app/components/product/StickyMobileBuyBar.tsx): phone buy bar.

@@ -59,6 +59,20 @@ export interface LandingQuestion {
   a: string;
 }
 
+export interface LandingReview {
+  name: string;
+  /** Whole stars, 1 to 5, as the customer gave them. */
+  rating: 1 | 2 | 3 | 4 | 5;
+  /** Where and when, such as "Shopee, November 2026". */
+  source: string;
+  /** Numeric variant ID, for the colour. */
+  variantId?: string;
+  /** The customer's own words, and a faithful translation. */
+  text: {EN: string; ID: string};
+  /** The customer's own photo, used with permission. */
+  photo?: string;
+}
+
 interface LandingEntry {
   hero: string;
   details: string[];
@@ -70,6 +84,8 @@ interface LandingEntry {
   leathers: Record<string, string>;
   /** The real sale period. The Shopify price must go back up at `end`; without a sale leave it out. */
   sale?: {start: string; end: string};
+  /** Genuine reviews only, never written or illustrated by us. Without them the section is not shown. */
+  reviews?: LandingReview[];
   text: {EN: LandingText; ID: LandingText};
 }
 
@@ -211,6 +227,9 @@ export const LANDING_LABELS = {
     productTitle: 'Everything to know before you order.',
     giftNote: 'card holder, pouch or document wallet',
     service: 'Shipping & returns',
+    reviews: 'Customer reviews',
+    reviewsTitle: 'From people who carry it.',
+    stars: '{n} out of 5 stars',
     faq: 'Questions',
     faqTitle: 'Good to know.',
     payment: 'Pay securely by card, Apple Pay, Google Pay or Shop Pay.',
@@ -234,6 +253,9 @@ export const LANDING_LABELS = {
     productTitle: 'Yang perlu Anda tahu sebelum memesan.',
     giftNote: 'dompet STNK, card holder, atau pouch',
     service: 'Pengiriman & pengembalian',
+    reviews: 'Ulasan pembeli',
+    reviewsTitle: 'Kata mereka yang memakainya.',
+    stars: '{n} dari 5 bintang',
     faq: 'Pertanyaan',
     faqTitle: 'Yang sering ditanyakan.',
     payment: 'Bayar aman dengan QRIS, Virtual Account, Visa, atau Mastercard.',
