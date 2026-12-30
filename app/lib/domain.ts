@@ -103,10 +103,10 @@ export function getHreflangLinks(pathname: string) {
 
 
 
-/** Official customer-service number for WhatsApp and calls (confirmed by the owner 2026-11-10). */
-export const WHATSAPP_NUMBER = '62895342749924';
-export const PHONE_DISPLAY = '+62 895-3427-49924';
-export const PHONE_TEL = 'tel:+62895342749924';
+/** Official customer-service number for WhatsApp and calls (confirmed by the owner 2026-12-30). */
+export const WHATSAPP_NUMBER = '6285188577674';
+export const PHONE_DISPLAY = '+62 851-8857-7674';
+export const PHONE_TEL = 'tel:+6285188577674';
 
 /** Official return / workshop address (Mengantar "Utama" pickup point). */
 export const RETURN_ADDRESS = {

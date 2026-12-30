@@ -1,6 +1,7 @@
 import * as serverBuild from 'virtual:react-router/server-build';
 import {createRequestHandler, storefrontRedirect} from '@shopify/hydrogen';
 import {createHydrogenRouterContext} from '~/lib/context';
+import {currentPath} from '~/lib/redirects';
 import {getMarketRedirect, isDevHost, isIndonesiaHost} from '~/lib/i18n';
 
 /**
@@ -20,14 +21,19 @@ export default {
       const prefix =
         url.pathname.match(/^\/(id|en)(?=\/|$)/i) ||
         (isIndonesiaHost(url.hostname) ? url.pathname.match(/^\/(ar)(?=\/|$)/i) : null);
+      const requested = url.href;
       if (prefix) {
         // Collapse leading slashes so "/en//evil.com" can never become "//evil.com".
         url.pathname = (url.pathname.slice(prefix[0].length) || '/').replace(/^\/+/, '/');
         if (prefix[1].toLowerCase() === 'id' && !isDevHost(url.hostname)) {
           url.hostname = 'revenleather.id';
         }
-        return Response.redirect(url.toString(), 301);
       }
+      // Shopify already redirects www.revenleather.com; www.revenleather.id reaches us.
+      url.hostname = url.hostname.replace(/^www\./, '');
+      // Moved addresses and trailing slashes, so an old link takes one hop.
+      if (/^(GET|HEAD)$/.test(request.method)) url.pathname = currentPath(url.pathname);
+      if (url.href !== requested) return Response.redirect(url.href, 301);
 
       // Country lock: buyers always land on their Shopify market domain.
       const marketRedirect = getMarketRedirect(request);

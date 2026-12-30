@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./fonts.css";
+@import "./cms.css";
 
 @theme {
   /* Surfaces & Backgrounds - Modern Vintage Parchment & Antique Noir */
@@ -189,7 +190,7 @@
 }
 
 /* Luxury Atelier Editorial Callout / Marginalia */
-.prose .bg-neutral-50.border.border-neutral-200 {
+.prose:not(.cms .prose) .bg-neutral-50.border.border-neutral-200 {
   background-color: transparent !important;
   border-width: 0 !important;
   border-inline-start-width: 2px !important;
@@ -202,7 +203,7 @@
   margin-bottom: 2rem !important;
 }
 
-.prose .bg-neutral-50.border.border-neutral-200 h3 {
+.prose:not(.cms .prose) .bg-neutral-50.border.border-neutral-200 h3 {
   font-family: var(--font-sans) !important;
   font-size: 0.75rem !important;
   font-weight: 600 !important;
@@ -213,7 +214,7 @@
   margin-bottom: 0.375rem !important;
 }
 
-.prose .bg-neutral-50.border.border-neutral-200 p {
+.prose:not(.cms .prose) .bg-neutral-50.border.border-neutral-200 p {
   font-family: var(--font-serif) !important;
   font-style: italic !important;
   font-size: 1.0625rem !important;

@@ -34,10 +34,10 @@ scripts/*.ts
 | `app/*.tsx` | 3 |
 | `app/routes/*.ts` | 2 |
 | `app/routes/*.tsx` | 20 |
-| `app/lib/*.ts` | 23 |
-| `app/styles/*.css` | 2 |
+| `app/lib/*.ts` | 25 |
+| `app/styles/*.css` | 3 |
 | `app/components/*.tsx` | 1 |
-| `app/components/*/*.tsx` | 50 |
+| `app/components/*/*.tsx` | 53 |
 | `design/*.md` | 1 |
 | `scripts/*.ts` | 3 |
 | `.github/workflows/*.yml` | 1 |
@@ -87,7 +87,7 @@ scripts/*.ts
 - [search.tsx](app/routes/search.tsx): search results.
 - [cart.tsx](app/routes/cart.tsx): cart page and every cart action.
 - [pages.$handle.tsx](app/routes/pages.$handle.tsx): CMS pages from Shopify.
-- [policies.$handle.tsx](app/routes/policies.$handle.tsx): shop policies and the data-sale opt-out.
+- [policies.$handle.tsx](app/routes/policies.$handle.tsx): 301 from old policy addresses to `/pages`.
 - [blogs._index.tsx](app/routes/blogs._index.tsx): redirect, no blog yet.
 - [blogs.$.tsx](app/routes/blogs.$.tsx): redirect, no blog yet.
 - [account._index.tsx](app/routes/account._index.tsx): hand-off to Shopify customer accounts.
@@ -157,10 +157,14 @@ scripts/*.ts
 - [AnnouncementBar.tsx](app/components/layout/AnnouncementBar.tsx): top bar.
 - [CountrySelector.tsx](app/components/layout/CountrySelector.tsx): market shown to the visitor.
 - [Footer.tsx](app/components/layout/Footer.tsx): footer.
+- [PageIntro.tsx](app/components/layout/PageIntro.tsx): title and lead of info and policy pages.
+- [InfoLinks.tsx](app/components/layout/InfoLinks.tsx): links between related info and policy pages.
+- [LegalText.tsx](app/components/layout/LegalText.tsx): legal text with a contents list.
 - [SearchModal.tsx](app/components/search/SearchModal.tsx): search panel.
 - [ZeroSearchResult.tsx](app/components/search/ZeroSearchResult.tsx): no result.
 - [search-terms.ts](app/lib/search-terms.ts): Indonesian search words into English.
-- [app.css](app/styles/app.css): design tokens, hidden scrollbars, panel motion, RTL, CMS styles.
+- [app.css](app/styles/app.css): design tokens, hidden scrollbars, panel motion, RTL.
+- [cms.css](app/styles/cms.css): look of the Shopify page and policy HTML.
 - [fonts.css](app/styles/fonts.css): font faces.
 
 ## Shared UI
@@ -184,7 +188,9 @@ scripts/*.ts
 - [currency.ts](app/lib/currency.ts): money format.
 - [translations.ts](app/lib/translations.ts): page texts in EN, ID and AR.
 - [ui-strings.ts](app/lib/ui-strings.ts): short interface texts in EN, ID and AR.
-- [cms-html.ts](app/lib/cms-html.ts): cleans CMS HTML and keeps `/ar` links.
+- [cms-html.ts](app/lib/cms-html.ts): cleans CMS HTML, keeps `/ar` links, lifts the page intro, structures legal text.
+- [legal-pages.ts](app/lib/legal-pages.ts): privacy, terms and returns text from Shopify policies.
+- [redirects.ts](app/lib/redirects.ts): every moved address, one 301 hop.
 - [seo.ts](app/lib/seo.ts): JSON-LD schemas.
 - [StructuredData.tsx](app/components/seo/StructuredData.tsx): prints JSON-LD.
 

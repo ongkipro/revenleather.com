@@ -53,10 +53,9 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     {path: ''},
     {path: '/collections'},
     {path: '/collections/all'},
-    {path: '/policies/privacy-policy'},
-    {path: '/policies/terms-of-service'},
-    {path: '/policies/refund-policy'},
-    {path: '/policies/shipping-policy'},
+    {path: '/pages/privacy'},
+    {path: '/pages/terms'},
+    {path: '/pages/returns'},
   ];
 
   let collectionUrls: SitemapEntry[] = [];

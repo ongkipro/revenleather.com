@@ -1,0 +1,137 @@
+/*
+ * Info and policy pages (contact, about, shipping, legal...).
+ * The HTML comes from Shopify pages. Its utility classes (bg-neutral-50, border-neutral-200...)
+ * are not in our Tailwind build, so their look is defined here by the shapes the pages use.
+ */
+.cms {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.cms > .prose > * + * { margin-block: 3rem 0; }
+.cms :is(h2, h3, h4) {
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+/* The old-style 1 of the serif reads as an I. */
+.cms .font-serif, .cms h2 { font-variant-numeric: lining-nums; }
+.cms .text-2xl { font-size: 1.75rem; }
+.cms :is(h3, h4):is(.text-xl, .text-lg) { font-size: 1.5rem; }
+.cms h4:not([class*="font-serif"]) { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; }
+.cms strong { color: var(--color-text-primary); font-weight: 600; }
+.cms p:is(.text-sm, .text-xs) { font-size: 1rem; line-height: 1.65; color: var(--color-text-secondary); max-width: 65ch; }
+.cms .space-y-4 > p { max-width: 68ch; }
+.cms > p + p { margin-top: 1rem; }
+
+/* Links */
+.cms a:not(.bg-\[\#8F4820\], .bg-\[\#C29B4A\]) {
+  color: var(--color-accent-cognac);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 150ms ease-out;
+}
+.cms a:not(.bg-\[\#8F4820\], .bg-\[\#C29B4A\]):hover { color: var(--color-accent-cognac-hover); }
+.cms a.inline-flex.text-xs:not(.uppercase) { display: inline-block; padding-block: 0.625rem; font-size: 1rem; }
+.cms a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Buttons */
+.cms a:is(.bg-\[\#8F4820\], .bg-\[\#C29B4A\]) {
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--color-accent-cognac);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  box-shadow: none;
+}
+.cms a:is(.bg-\[\#8F4820\], .bg-\[\#C29B4A\]):hover { background: var(--color-accent-cognac-hover); }
+
+/* Cards: open columns under a hairline */
+.cms .grid { gap: 2.5rem 2rem; margin-block-end: 0; }
+.cms :is(.bg-neutral-50, .bg-white).border {
+  padding: 1.25rem 0 0;
+  border: 0 solid var(--color-border-strong);
+  border-block-start-width: 1px;
+  background: transparent;
+  box-shadow: none;
+}
+.cms .border > * + * { margin-block-start: 0.5rem; }
+.cms .w-8.h-8 { display: none; }
+.cms .w-10.h-10 {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0 0 0.75rem;
+  background: none;
+  color: var(--color-accent-cognac);
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.cms .inline-block[class*="rounded-full"] {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  background: none;
+  color: var(--color-accent-cognac);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+.cms .border > .font-serif.font-bold.text-lg:not(.w-10) { font-size: 1.5rem; font-weight: 500; line-height: 1.25; color: var(--color-text-primary); }
+.cms .border > div.text-xs.uppercase { font-family: var(--font-sans); font-size: 0.8125rem; letter-spacing: 0.06em; color: var(--color-text-muted); }
+.cms .border > span.text-xs { display: block; font-size: 0.875rem; color: var(--color-text-muted); }
+.cms .border > p.text-neutral-500.mb-3 { font-weight: 500; color: var(--color-text-primary); }
+.cms ul.text-xs { font-size: 1rem; border: 0; padding-top: 0.5rem; }
+.cms ul.text-xs li { display: block; padding-inline-start: 0.875rem; text-indent: -0.875rem; line-height: 1.6; }
+
+/* Milestones and questions: one hairline list */
+.cms .space-y-4 > .border { margin-block: 0; padding-block: 1.5rem; }
+.cms .flex.border:has(> .w-16) { flex-direction: column; gap: 0.5rem; }
+.cms .flex.border > .w-16 { width: 6rem; font-size: 1.75rem; font-weight: 500; line-height: 1; }
+.cms .flex.border > * { margin-block: 0; }
+
+/* Shipping rates */
+.cms .bg-white.border:has(> .grid) { padding: 1.5rem; border: 0; background: var(--color-surface-warm); }
+.cms .bg-white.border:has(> .grid) .grid { margin-block-start: 1.25rem; }
+.cms .text-xs > .border > p.text-base { font-size: 1.5rem; font-weight: 600; color: var(--color-accent-cognac); font-variant-numeric: tabular-nums; }
+.cms .text-xs > .border > p.text-base span { display: inline-block; font-size: 0.875rem; color: var(--color-text-secondary); }
+.cms .text-xs > .border > p:not(.text-base) { font-size: 1rem; }
+
+/* Indonesian pages show the domestic rate first. */
+html[lang|="id"] .cms .text-xs > .border:last-child { order: -1; }
+
+/* Closing action and dark blocks */
+.cms :is(.bg-white, .bg-neutral-900).flex.flex-col { padding: 1.75rem 1.5rem; border: 0; align-items: flex-start; }
+.cms :is(.bg-white, .bg-neutral-900).flex.flex-col { background: var(--color-surface-warm); }
+.cms .flex.flex-col > div { text-align: start; }
+.cms .bg-neutral-900.grid { background: var(--color-surface-dark); }
+.cms .bg-neutral-900.flex h3 { color: var(--color-text-primary); }
+.cms .bg-neutral-900.grid .font-serif { color: #E5BA82; unicode-bidi: plaintext; }
+.cms .bg-neutral-900.grid .text-neutral-400 { color: #D6CFC4; }
+.cms .bg-neutral-900.grid { padding: 2rem 1rem; gap: 1.5rem 0.5rem; }
+.cms .bg-neutral-900.grid > div { border: 0; padding: 0.5rem; }
+.cms .bg-neutral-900.grid .font-serif { font-size: 2.25rem; font-weight: 500; line-height: 1.1; }
+.cms .bg-neutral-900.grid .text-xs { font-size: 0.8125rem; letter-spacing: 0.02em; text-transform: none; }
+
+@media (min-width: 40rem) {
+  .cms :is(.bg-white, .bg-neutral-900).flex.flex-col { padding: 2.25rem 2.5rem; align-items: center; }
+  .cms .bg-white.border:has(> .grid) { padding: 2.25rem 2.5rem; }
+  .cms .flex.border:has(> .w-16) { flex-direction: row; gap: 1rem; }
+}
+
+/* Legal text */
+.cms-legal { max-width: 68ch; line-height: 1.75; }
+.cms-legal :is(p, ul) + :is(p, ul) { margin-block-start: 1rem; }
+.cms-legal h2 {
+  margin-block: 2.75rem 0.75rem;
+  font-size: 1.625rem;
+  scroll-margin-top: calc(var(--header-sticky-h) + 1.5rem);
+}
+.cms-legal > h2:first-child { margin-block-start: 0; }
+.cms-legal ul { padding-inline-start: 1.25rem; list-style: disc; }
+.cms-legal li + li { margin-block-start: 0.5rem; }
+.cms-legal li::marker { color: var(--color-accent-cognac); }

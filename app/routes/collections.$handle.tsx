@@ -15,6 +15,7 @@ import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo'
 import {formatMoney} from '~/lib/currency';
 import {matchesCanonicalColor, variantHasColor} from '~/lib/colors';
 import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
+import {movedTo} from '~/lib/redirects';
 import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 import {useVisibleCount} from '~/lib/use-visible-count';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
@@ -138,11 +139,6 @@ const ALL_PRODUCTS_QUERY = `#graphql
   ${PRODUCT_CARD_FRAGMENT}
 ` as const;
 
-/** Retired collections and their replacements (old URLs keep their link equity). */
-const RETIRED_COLLECTIONS: Record<string, string> = {
-  'layanan-kustom': 'gratis-grafir',
-};
-
 const LEATHER_SYNONYMS: Record<string, string[]> = {
   'Crazy Horse': ['crazy horse', 'crazy-horse', 'كريزي هورس'],
   'Full Grain': ['full grain', 'full-grain', 'فول غرين', 'كامل الحبيبات'],
@@ -154,10 +150,8 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
   const {handle} = params;
   const {storefront} = context;
 
-  if (handle && RETIRED_COLLECTIONS[handle]) {
-    const {pathname} = new URL(request.url);
-    return redirect(pathname.replace(/[^/]+\/?$/, RETIRED_COLLECTIONS[handle]), 301);
-  }
+  const moved = movedTo(request.url);
+  if (moved) return redirect(moved, 301);
 
   if (!handle) {
     throw new Response('Collection handle required', {status: 400});
@@ -167,7 +161,7 @@ export async function loader({params, context, request}: LoaderFunctionArgs) {
   let products: ProductCardFragment[] = [];
   let isAllProducts = false;
 
-  if (handle === 'all' || handle === 'semua-produk') {
+  if (handle === 'all') {
     isAllProducts = true;
     const allData = await storefront.query(ALL_PRODUCTS_QUERY, {
       variables: {

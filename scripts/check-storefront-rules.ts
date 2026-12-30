@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import {acceptReplacementCart, cartClientAction, hasCartError, lastCartChange} from '../app/lib/cart-result.ts';
 import {translateSearchQuery} from '../app/lib/search-terms.ts';
-import {normalizeCmsHtml} from '../app/lib/cms-html.ts';
+import {currentLink, currentPath, movedTo} from '../app/lib/redirects.ts';
+import {normalizeCmsHtml, splitCmsIntro, structureLegalHtml} from '../app/lib/cms-html.ts';
 import {formatCheckoutUrl} from '../app/lib/checkout-url.ts';
 import {leatherSwatchStyle, matchesCanonicalColor, resolveLeatherColorHex, variantHasColor, variantLabel} from '../app/lib/colors.ts';
 import {throwMissing} from '../app/lib/storefront-errors.ts';
@@ -66,6 +67,47 @@ assert.equal(translateSearchQuery('Bifold Wallet'), 'Bifold Wallet');
 const html = '<a class="x" href="/pages/contact-us">a</a><a href="https://wa.me/1">b</a><a href=\'#top\'>c</a><a href="//cdn.shopify.com/a.pdf">d</a>';
 assert.equal(normalizeCmsHtml(html, (p) => `/ar${p}`), html.replace('"/pages', '"/ar/pages'));
 assert.equal(normalizeCmsHtml(html), html);
+
+// CMS phone numbers: one line, left to right, first one linked when the page has no contact link.
+const phone = '<span dir="ltr" class="whitespace-nowrap">+62 851-0000-1111</span>';
+assert.equal(normalizeCmsHtml('<p>+62 851-0000-1111, +62 851-0000-1111</p>'), `<p><a href="https://wa.me/6285100001111">${phone}</a>, ${phone}</p>`);
+const twoLinks = '<a href="https://wa.me/1">a</a><a href="https://wa.me/2">b</a>';
+assert.equal(normalizeCmsHtml(twoLinks).match(/<a /g)?.length, 1);
+assert.equal(normalizeCmsHtml(twoLinks, undefined, {keepContactLinks: true}), twoLinks);
+
+// Moved addresses: one hop to the final page, /ar kept, current pages untouched.
+for (const [from, to] of [
+  ['/policies/refund-policy', '/pages/returns'],
+  ['/ar/policies/kebijakan-privasi/', '/ar/pages/privacy'],
+  ['/pages/hubungi-kami', '/pages/contact-us'],
+  ['/privacy', '/pages/privacy'],
+  ['/ar/contact-us', '/ar/pages/contact-us'],
+  ['/collections/semua-produk', '/collections/all'],
+  ['/collections/dompet-wallet/products/gavin', '/products/gavin'],
+  ['/ar/products/', '/ar/collections/all'],
+  ['/pages/faq/', '/pages/faq'],
+  ['/ar/', '/ar'],
+]) {
+  assert.equal(currentPath(from), to);
+  assert.equal(currentPath(to), to, `${to} must not redirect again`);
+}
+for (const same of ['/', '/ar', '/arcen', '/cart', '/pages/faq', '/pages/constructor', '/policies/unknown', '/collections/sling-bag', '/products/gavin', '/policies/refund-policy.data']) {
+  assert.equal(currentPath(same), same);
+}
+assert.equal(currentLink('/policies/privacy-policy#x'), '/pages/privacy#x');
+assert.equal(movedTo('https://x.test/ar/policies/refund-policy.data?a=1&_routes=r'), '/ar/pages/returns?a=1');
+assert.equal(movedTo('https://x.test/pages/faq.data'), null);
+
+// CMS intro moves to the page header; pages without one stay as they are.
+assert.deepEqual(splitCmsIntro('<div class="text-center max-w-2xl mx-auto"><span>K</span><h2>H</h2><p>L</p></div><p>x</p>'), {intro: {kicker: 'K', heading: 'H', lead: 'L'}, html: '<p>x</p>'});
+assert.deepEqual(splitCmsIntro('<p>x</p>'), {intro: null, html: '<p>x</p>'});
+
+// Legal text: bold titles become headings, long lines paragraphs, an address stays together.
+const longLine = 'word '.repeat(20).trim();
+assert.deepEqual(structureLegalHtml(`<p><strong>SECTION 9 - RELATIONSHIP WITH SHOPIFY</strong> <br>${longLine}<br>${longLine}<br><br><strong>Return address</strong><br>Street 1<br>City</p>`), {
+  html: `<h2 id="section-1">Section 9 - Relationship with Shopify</h2><p>${longLine}</p><p>${longLine}</p><h2 id="section-2">Return address</h2><p>Street 1<br>City</p>`,
+  headings: [{id: 'section-1', label: 'Section 9 - Relationship with Shopify'}, {id: 'section-2', label: 'Return address'}],
+});
 
 // Ads: marketing consent AND no sale-of-data opt-out (GPC or the opt-out page).
 const allowed = (state: object = {}, gpc = false) => {

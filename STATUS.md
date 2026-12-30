@@ -35,7 +35,7 @@
 - **Collections Routes (`app/routes/collections._index.tsx`, `app/routes/collections.$handle.tsx`)**: Fetches collection titles, descriptions, images, product counts, and SEO metadata (`collection.seo.title`, `collection.seo.description`) directly from Shopify Storefront API without length truncation filters.
 - **Product Detail Route (`app/routes/products.$handle.tsx`)**: Prioritizes `product.seo.title` and `product.seo.description` directly from Shopify Storefront API across `EN`, `ID`, and `AR`.
 - **Institutional Pages (`app/routes/pages.$handle.tsx`)**: Renders `page.title`, `page.body`, and `page.seo` directly from Shopify Storefront API (`about-us`, `our-heritage`, `materials-craftsmanship`, `warranty`, `contact-us`, `leather-care`, `faq`, `bespoke-corporate`, `shipping`, `data-sharing-opt-out`) with legacy Indonesian slug redirects (`kisah-kami` -> `our-heritage`, etc.).
-- **Store Policies (`app/routes/policies.$handle.tsx`)**: Renders `shop.privacyPolicy`, `shop.termsOfService`, `shop.refundPolicy`, and `shop.shippingPolicy` directly from Shopify Storefront API.
+- **Legal pages (`/pages/privacy`, `/pages/terms`, `/pages/returns`)**: text from Shopify Admin > Settings > Policies through `app/lib/legal-pages.ts`; shipping is the Shopify page `/pages/shipping`. `/policies/*` answers 301 to these pages, because checkout links there.
 - **Dynamic XML Sitemap (`app/routes/sitemap[.]xml.tsx`)**: Queries live `products(first: 250)`, `collections(first: 50)` and `pages(first: 50)`; answers 503 instead of a partial sitemap when the API fails. Journal URLs redirect to home and are not listed.
 
 ---

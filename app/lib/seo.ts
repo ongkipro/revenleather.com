@@ -1,4 +1,4 @@
-import {getBrandLogoUrl} from '~/lib/domain';
+import {WHATSAPP_NUMBER, getBrandLogoUrl} from '~/lib/domain';
 
 export interface OrganizationSchema {
   '@context': string;
@@ -53,7 +53,7 @@ export function generateOrganizationSchema(
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+62-895-3427-49924',
+      telephone: `+${WHATSAPP_NUMBER}`,
       contactType: 'customer service',
       areaServed: 'Worldwide',
       availableLanguage: ['English', 'Indonesian', 'Arabic'],
@@ -133,7 +133,7 @@ const BRAND = {'@type': 'Brand', name: 'Reven Leather'} as const;
  * Merchant-listing Product markup (Google: name, image, offers required; brand, sku,
  * shipping and return policy recommended). One Product per variant inside a
  * ProductGroup when the product has several variants. Prices and availability come
- * from Shopify, the return policy mirrors /policies/refund-policy (30 days).
+ * from Shopify, the return policy mirrors /pages/returns (30 days).
  */
 export function generateProductSchema({
   title,

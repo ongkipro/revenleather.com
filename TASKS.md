@@ -1179,3 +1179,14 @@
 - **Polish**: one full announcement on phones, breadcrumbs end in an ellipsis, add-to-bag on one line at 390 px, search suggestions are bordered buttons on phones, larger tap areas, darker chapter numbers and engraving checkbox, "Filter" no longer also says "Sort", units stay with their number, no double cart heading.
 - **Review**: one screenshot review by agy, 15 findings: 8 taken, the rest checked and declined. Measured in the browser, no text is under 12 px and text on flat backgrounds meets WCAG AA.
 - **Done when**: merged; live, panels open with 0 px sideways movement and the new category tiles show in EN, ID and AR.
+
+### TASK-68: New contact number, info and legal pages redesigned
+- **Status**: `[x] Owner approved the release 2026-12-30; merging the PR deploys production, live evidence in the PR comments`
+- **Source**: owner, 2026-12-30: change the contact number to +62 851-8857-7674 and polish contact, about, legal and the other info pages.
+- **Number**: `app/lib/domain.ts` is the only place in code (footer, WhatsApp links, Organization JSON-LD). Shopify was updated the same day in EN, ID and AR: contact and warranty pages, contact, refund and terms policies (15 texts; the other 83 compared equal). State before and script: `~/Documents/work/notes/reven-contact-pages-2026-12-30/`.
+- **Cause of the old look**: the Shopify page HTML uses Tailwind classes that are not in our build, so borders turned black and dark blocks lost their background, leaving gold text on a light page. `app/styles/cms.css` now defines the look for the shapes these pages use.
+- **Pages**: one header (`PageIntro`) instead of two stacked titles; links to related pages (`InfoLinks`); on the contact page every WhatsApp link works. The trust block and catalogue invitation stay on brand pages only.
+- **Legal**: `structureLegalHtml()` turns bold titles and line breaks into headings and paragraphs without changing the wording, with a contents list (folded on phones).
+- **Addresses** (owner, 2026-12-30): legal pages follow the Shopify page pattern without "policy": `/pages/privacy`, `/pages/terms`, `/pages/returns`, `/pages/shipping`. The text stays in Shopify's policy settings, which checkout needs. Old `/policies/*` addresses answer 301; the shipping policy, a copy of the shipping page, is gone.
+- **Redirects** (owner, 2026-12-30): `app/lib/redirects.ts` holds every moved address. `server.ts` answers with one 301 hop: old page and policy handles, info pages typed without `/pages`, duplicate collections (`semua-produk`, `frontpage`), `/collections/x/products/y`, trailing slashes and `www.revenleather.id`. The 8 redirects in Shopify Admin point to the same pages and stay.
+- **Done when**: merged; live, the old number is gone and `cmschk.cjs` passes on all three domains.

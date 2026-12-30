@@ -3,30 +3,22 @@ import type {MetaFunction, LoaderFunctionArgs} from 'react-router';
 import {useLoaderData, redirect} from 'react-router';
 import {Link, localizePath} from '~/components/ui/LocaleLink';
 import {DataSaleOptOut} from '~/components/privacy/DataSaleOptOut';
-import {ArrowRight} from 'lucide-react';
+import {ArrowRight, MessageCircle, Phone} from 'lucide-react';
 
 import {StructuredData} from '~/components/seo/StructuredData';
 import {Breadcrumb} from '~/components/ui/Breadcrumb';
 import {generateBreadcrumbSchema, generateWebPageSchema} from '~/lib/seo';
-import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
+import {PHONE_TEL, getBaseUrl, getBrandLogoUrl, getHreflangLinks, whatsappUrl} from '~/lib/domain';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
 import {useFreeShippingLabel} from '~/components/cart/CartMilestoneBar';
 import {throwMissing, throwOutage} from '~/lib/storefront-errors';
-import {normalizeCmsHtml} from '~/lib/cms-html';
-
-const LEGACY_PAGE_REDIRECTS: Record<string, string> = {
-  'tentang-kami': 'about-us',
-  'kisah-kami': 'our-heritage',
-  'keahlian-dan-material': 'materials-craftsmanship',
-  'garansi-resmi': 'warranty',
-  'hubungi-kami': 'contact-us',
-  'perawatan-kulit': 'leather-care',
-  'layanan-kustom': 'bespoke-corporate',
-  'pesanan-custom-b2b': 'bespoke-corporate',
-  pengiriman: 'shipping',
-  'informasi-pengiriman': 'shipping',
-};
+import {normalizeCmsHtml, splitCmsIntro, structureLegalHtml} from '~/lib/cms-html';
+import {isLegalSlug, loadLegalPage} from '~/lib/legal-pages';
+import {currentLink, movedTo} from '~/lib/redirects';
+import {LegalText} from '~/components/layout/LegalText';
+import {PageIntro} from '~/components/layout/PageIntro';
+import {InfoLinks, infoGroup} from '~/components/layout/InfoLinks';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.handle) {
@@ -127,11 +119,13 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
     throw new Response('Page handle required', {status: 400});
   }
 
-  if (LEGACY_PAGE_REDIRECTS[handle]) {
-    const pathname = new URL(request.url).pathname;
-    const prefix =
-      pathname === '/ar' || pathname.startsWith('/ar/') ? '/ar' : '';
-    return redirect(`${prefix}/pages/${LEGACY_PAGE_REDIRECTS[handle]}`, 301);
+  const moved = movedTo(request.url);
+  if (moved) return redirect(moved, 301);
+  const localize = (path: string) => localizePath(currentLink(path), new URL(request.url).pathname);
+
+  if (isLegalSlug(handle)) {
+    const {title, body, seo} = await loadLegalPage(storefront, handle);
+    return {title, seo, handle, intro: null, ...structureLegalHtml(normalizeCmsHtml(body, localize)), locale: storefront.i18n};
   }
 
   const data = await storefront.query(PAGE_QUERY, {
@@ -147,10 +141,14 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
   return {
     title: data.page.title,
-    body: normalizeCmsHtml(
-      handle === OPT_OUT_HANDLE ? stripOptOutEmbed(data.page.body) : data.page.body,
-      (path) => localizePath(path, new URL(request.url).pathname),
+    ...splitCmsIntro(
+      normalizeCmsHtml(
+        handle === OPT_OUT_HANDLE ? stripOptOutEmbed(data.page.body) : data.page.body,
+        localize,
+        {keepContactLinks: handle === 'contact-us'},
+      ),
     ),
+    headings: [],
     handle,
     seo: data.page.seo,
     locale: storefront.i18n,
@@ -158,11 +156,12 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 }
 
 export default function PageRoute() {
-  const {title, body, handle, seo, locale} = useLoaderData<typeof loader>();
+  const {title, html, headings, intro, handle, seo, locale} = useLoaderData<typeof loader>();
   const ui = useUi();
   const shippingThreshold = useFreeShippingLabel();
   const baseUrl = getBaseUrl(undefined, locale?.country, locale?.language);
 
+  const isBrandPage = infoGroup(handle) === 'brand';
   const isID = locale?.language === 'ID';
   const isAR = locale?.language === 'AR';
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -178,28 +177,45 @@ export default function PageRoute() {
   return (
     <div className="min-h-screen bg-canvas text-text-primary py-8 sm:py-14">
       <StructuredData schema={[pageSchema as any, breadcrumbSchema as any]} />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb className="mb-6 sm:mb-8" items={[{label: title}]} />
 
-        <header className="mb-10 sm:mb-14 text-center sm:text-start">
-          <div className="text-xs font-sans font-semibold tracking-[0.16em] text-accent-cognac uppercase mb-3">
-            {ui.pagesKicker}
-          </div>
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-text-primary font-normal tracking-[-0.015em] leading-[1.08]">
-            {title}
-          </h1>
-        </header>
+        <PageIntro title={title} kicker={intro?.kicker ?? (infoGroup(handle) === 'legal' ? ui.legalPolicies : ui.pagesKicker)} intro={intro}>
+          {handle === 'contact-us' && (
+            <div className="flex gap-3 pt-3">
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-12 px-6 bg-accent-cognac hover:bg-accent-cognac-hover text-white text-sm font-semibold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a
+                href={PHONE_TEL}
+                className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 min-h-12 px-6 border border-accent-cognac text-accent-cognac hover:bg-surface-warm text-sm font-semibold transition-colors"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                {ui.callUs}
+              </a>
+            </div>
+          )}
+        </PageIntro>
 
-        <article
-          className="prose prose-neutral max-w-none leading-relaxed prose-headings:font-serif prose-headings:font-normal prose-headings:tracking-[-0.015em] prose-h2:text-2xl prose-h3:text-xl prose-p:text-base prose-p:text-text-secondary"
-          dangerouslySetInnerHTML={{__html: body}}
-        />
+        {isLegalSlug(handle) ? (
+          <LegalText html={html} headings={headings} />
+        ) : (
+          <article className="cms" dangerouslySetInnerHTML={{__html: html}} />
+        )}
 
         {handle === OPT_OUT_HANDLE && <DataSaleOptOut />}
 
+        <InfoLinks current={handle} />
+
         {/* Editorial Trust Hallmarks */}
-        <section className="mt-14 sm:mt-18 p-6 sm:p-10 bg-surface-warm">
-          <ul className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center sm:text-start">
+        {isBrandPage && <section className="mt-14 sm:mt-18 p-6 sm:p-10 bg-surface-warm">
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
             {[
               [ui.pillarAuthKicker, ui.pillarAuthTitle, ui.pillarAuthBody],
               [
@@ -227,11 +243,11 @@ export default function PageRoute() {
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
 
         {/* Bottom Catalog Invitation */}
-        <section className="mt-12 sm:mt-14 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="text-center sm:text-start space-y-1">
+        {isBrandPage && <section className="mt-12 sm:mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-1">
             <div className="font-serif italic text-xl sm:text-2xl text-text-primary font-normal">
               {ui.pagesClosingTitle}
             </div>
@@ -249,7 +265,7 @@ export default function PageRoute() {
               aria-hidden="true"
             />
           </Link>
-        </section>
+        </section>}
       </div>
     </div>
   );

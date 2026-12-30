@@ -395,25 +395,25 @@ export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
             className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-neutral-300"
           >
             <Link
-              to="/policies/privacy-policy"
+              to="/pages/privacy"
               className="inline-flex items-center min-h-7 py-1 hover:text-white transition-colors"
             >
               {t.footer.privacyPolicy}
             </Link>
             <Link
-              to="/policies/terms-of-service"
+              to="/pages/terms"
               className="inline-flex items-center min-h-7 py-1 hover:text-white transition-colors"
             >
               {t.footer.termsOfService}
             </Link>
             <Link
-              to="/policies/refund-policy"
+              to="/pages/returns"
               className="inline-flex items-center min-h-7 py-1 hover:text-white transition-colors"
             >
               {t.footer.warrantyPolicy}
             </Link>
             <Link
-              to="/policies/shipping-policy"
+              to="/pages/shipping"
               className="inline-flex items-center min-h-7 py-1 hover:text-white transition-colors"
             >
               {t.footer.shippingPolicy}

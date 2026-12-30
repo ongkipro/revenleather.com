@@ -56,6 +56,7 @@ Sections on `/` (6 sections, each with one job):
 - Fast UI color/border/opacity transitions: `150ms–200ms ease-out` (`transition-colors`, `transition-opacity`).
 - Editorial image hover scale & drawer slides: `300ms–500ms cubic-bezier(0.16, 1, 0.3, 1)` (`transition-transform`).
 - Scrollbars are hidden everywhere (owner, 2026-12-30), so opening a panel never moves the page sideways.
+- Info and policy pages (`cms.css`): title at the start with the lead beside it, open columns and lists under hairlines instead of boxes, one warm or espresso block per action, body text 16px and at most 68 characters wide, contents list on legal pages.
 - Never use `transition-all` or `backdrop-blur`. Under `prefers-reduced-motion: reduce`, animations and smooth scroll disable cleanly and hero video pauses.
 
 ## Allow
