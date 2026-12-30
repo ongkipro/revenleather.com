@@ -376,6 +376,27 @@ export default function LandingRoute() {
           </ul>
         </section>
 
+        <section data-ways="" className={`${pad} pt-12 pb-12 bg-[#EAE2D3]`}>
+          <p className={`${kicker} text-[#7A4D31]`}>{t.ways}</p>
+          <h2 className={`${heading} mb-6`}>{page.waysTitle}</h2>
+          <ul className="space-y-3">
+            {page.waysText.map((way, i) => (
+              <li key={way.moment} className="bg-white shadow-[0_6px_18px_rgba(26,20,17,0.06)]">
+                <img src={page.ways[i]} alt="" width={640} height={480} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
+                <div className="p-4">
+                  <p className="text-xs font-semibold text-[#7A4D31]">{way.moment}</p>
+                  <h3 className="mt-1 text-base font-bold leading-snug">{way.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-text-secondary">{way.text}</p>
+                  <p className="mt-3.5 flex items-center gap-2.5 text-[0.8125rem] font-semibold leading-snug">
+                    <LandingIcon name={way.icon} className="w-6 h-6 text-[#7A4D31]" />
+                    {way.promise}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {page.reviews?.length ? (
           <section data-reviews="" className={`${pad} pt-12 pb-12 bg-[#EAE2D3]`}>
             <p className={`${kicker} text-[#7A4D31]`}>{t.reviews}</p>
