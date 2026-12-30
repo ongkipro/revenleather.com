@@ -279,9 +279,6 @@ export default function CartRoute() {
         <header className="mb-8 sm:mb-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="block text-xs font-sans font-semibold tracking-[0.16em] text-accent-cognac uppercase mb-3">
-                {t.pageKicker}
-              </span>
               <h1 className="font-serif text-3xl sm:text-5xl text-text-primary font-normal tracking-[-0.015em] leading-tight flex items-baseline gap-3">
                 <span>{t.pageTitle}</span>
                 {totalQuantity > 0 && (

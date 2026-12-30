@@ -12,7 +12,7 @@ import {useMilestoneThresholds} from '~/components/cart/CartMilestoneBar';
 
 import {StructuredData} from '~/components/seo/StructuredData';
 import {generateCollectionPageSchema, generateBreadcrumbSchema} from '~/lib/seo';
-import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
+import {CategoryCard} from '~/components/collection/CategoryCard';
 import {getBaseUrl, getBrandLogoUrl, getHreflangLinks} from '~/lib/domain';
 import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 
@@ -211,7 +211,7 @@ export default function CollectionsIndexRoute() {
               type="button"
               onClick={() => setActiveTab('all')}
               aria-pressed={activeTab === 'all'}
-              className={`min-h-10 px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+              className={`min-h-11 px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
                 activeTab === 'all'
                   ? 'bg-[#1C1917] text-white border-[#1C1917]'
                   : 'bg-surface text-text-secondary border-border-strong hover:text-text-primary'
@@ -223,7 +223,7 @@ export default function CollectionsIndexRoute() {
               type="button"
               onClick={() => setActiveTab('bags')}
               aria-pressed={activeTab === 'bags'}
-              className={`min-h-10 px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+              className={`min-h-11 px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
                 activeTab === 'bags'
                   ? 'bg-[#1C1917] text-white border-[#1C1917]'
                   : 'bg-surface text-text-secondary border-border-strong hover:text-text-primary'
@@ -235,7 +235,7 @@ export default function CollectionsIndexRoute() {
               type="button"
               onClick={() => setActiveTab('accessories')}
               aria-pressed={activeTab === 'accessories'}
-              className={`min-h-10 px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
+              className={`min-h-11 px-4 py-2 text-xs font-sans font-medium uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
                 activeTab === 'accessories'
                   ? 'bg-[#1C1917] text-white border-[#1C1917]'
                   : 'bg-surface text-text-secondary border-border-strong hover:text-text-primary'
@@ -248,59 +248,16 @@ export default function CollectionsIndexRoute() {
       </section>
 
       {/* 2. Collections Card Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex-1 w-full">
-        <h2 className="font-serif text-xl sm:text-2xl text-text-primary font-normal tracking-[-0.015em] mb-6">
-          {ui.collections}
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full">
+        <h2 className="sr-only">{ui.collections}</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12">
           {filteredCollections.map((col, idx) => (
-            <Link
+            <CategoryCard
               key={col.handle}
-              to={`/collections/${col.handle}`}
-              className="group flex flex-col bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cognac"
-            >
-              <div className="relative aspect-[4/3] w-full rounded-none overflow-hidden bg-surface-elevated border border-border-subtle">
-                {col.image ? (
-                  <img
-                    src={getOptimizedShopifyImage(col.image, 600)}
-                    srcSet={getShopifySrcSet(col.image, [360, 540, 720])}
-                    sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
-                    alt={col.title}
-                    width={600}
-                    height={450}
-                    loading={idx < 3 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300 ease-out"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[#120F0D]" aria-hidden="true" />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-200 group-hover:from-black/90" />
-
-                <div className="absolute top-4 end-4 z-10">
-                  <span className="text-xs font-sans tracking-[0.12em] text-[#F8F5F0] bg-[#120F0D]/90 border border-white/15 px-2.5 py-1 rounded-none uppercase font-medium">
-                    {fill(ui.itemsCount, {count: String(col.count)})}
-                  </span>
-                </div>
-
-                <div className="absolute bottom-5 inset-x-5 z-10 flex items-end justify-between gap-3">
-                  <div className="space-y-1 min-w-0">
-                    <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white tracking-[-0.015em] group-hover:text-[#E5BA82] transition-colors line-clamp-1">
-                      {col.title}
-                    </h3>
-                    {col.description && (
-                      <span className="text-xs text-neutral-200 line-clamp-2 leading-relaxed block">
-                        {col.description}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center text-white/80 group-hover:text-[#E5BA82] transition-colors duration-200 shrink-0 mb-1">
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200 ease-out rtl:-scale-x-100" />
-                  </div>
-                </div>
-              </div>
-            </Link>
+              category={col}
+              meta={fill(ui.itemsCount, {count: String(col.count)})}
+              loading={idx < 3 ? 'eager' : 'lazy'}
+            />
           ))}
         </div>
 

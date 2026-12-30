@@ -65,6 +65,16 @@
     }
   }
 
+  /* No visible scrollbars: opening a panel locks the page, and a bar that comes and goes moves
+     everything sideways. Wheel, touch and keyboard scrolling are unchanged. */
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
   body {
     background-color: var(--color-canvas);
     color: var(--color-text-primary);

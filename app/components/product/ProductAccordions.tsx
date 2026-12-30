@@ -60,7 +60,8 @@ export function ProductAccordions({
                         {item.label}
                       </span>
                       <span className="text-text-primary font-sans font-medium text-end">
-                        {item.value}
+                        {/* A number and its unit stay on one line. */}
+                        {item.value.replace(/(\d) (cm|mm|kg|g)\b/g, '$1\u00a0$2')}
                       </span>
                     </div>
                   ))}

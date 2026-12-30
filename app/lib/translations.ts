@@ -74,7 +74,6 @@ export interface StorefrontTranslations {
     freeShippingQualified: string;
     orderNotesLabel: string;
     orderNotesPlaceholder: string;
-    pageKicker: string;
     pageTitle: string;
     continueShopping: string;
     returnToCatalog: string;
@@ -300,7 +299,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       orderNotesLabel: 'Order Notes & Gift Inscriptions (Optional)',
       orderNotesPlaceholder:
         'Special requests, delivery instructions, or gift messages...',
-      pageKicker: 'Atelier Shopping Bag',
       pageTitle: 'Your Shopping Bag',
       continueShopping: 'Continue Shopping',
       returnToCatalog: 'Return to Catalog',
@@ -537,7 +535,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       orderNotesLabel: 'Catatan Pesanan & Permintaan Khusus (Opsional)',
       orderNotesPlaceholder:
         'Pesan pengiriman khusus, ucapan kartu hadiah, dll...',
-      pageKicker: 'Keranjang Belanja Atelier',
       pageTitle: 'Keranjang Belanja',
       continueShopping: 'Lanjut Belanja',
       returnToCatalog: 'Kembali ke Katalog',
@@ -774,7 +771,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       orderNotesLabel: 'ملاحظات الطلب أو الإهداء (اختياري)',
       orderNotesPlaceholder:
         'أي تعليمات خاصة للتوصيل أو رسالة هدية مخصصة...',
-      pageKicker: 'حقيبة التسوق',
       pageTitle: 'حقيبة التسوق',
       continueShopping: 'متابعة التسوق',
       returnToCatalog: 'العودة إلى المتجر',

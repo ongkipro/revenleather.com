@@ -1170,3 +1170,12 @@
 - **Marker**: the other 29 variants show the leather chip, the colour name and a trilingual note on the PDP photo, the chip and name on cards, and the note in the zoom view. `lacksOwnPhoto()` in `app/lib/images.ts` holds their IDs, because the Storefront API returns the first product photo for a variant without one and does not say so. The marker goes away by itself once a variant gets another photo; a new variant published without a photo must be added to the list.
 - **Chips**: Dark Tan, Grey, Walnut and Woxy have their own tones, and woven, croco and crazy horse a grain, the same in EN, ID and AR. The tones are chosen by eye, not measured from hides.
 - **Done when**: merged; live, the marker shows on exactly the 29 variants and the 187 others show none.
+
+### TASK-67: No scrollbar shift, clearer category tiles, polish across pages
+- **Status**: `[x] Owner approved the release 2026-12-30; merging the PR deploys production, live evidence in the PR comments`
+- **Source**: owner, 2026-12-30: remove the scrollbar on the right, stop the sideways jump when search opens, review every page, improve the home categories.
+- **Scrollbar**: hidden on the page and in panels. On the scrolled home page the fixed header moved 7.5 px when search or the cart opened; now 0 px on home, listing and product pages, and wheel and keyboard scrolling still work.
+- **Categories**: one `CategoryCard` for home, `/collections` and the search panel. Photo clear, name below, whole first sentence of the description instead of a cut one. Phones get a two-column grid with all six categories in the desktop order instead of a swipe track.
+- **Polish**: one full announcement on phones, breadcrumbs end in an ellipsis, add-to-bag on one line at 390 px, search suggestions are bordered buttons on phones, larger tap areas, darker chapter numbers and engraving checkbox, "Filter" no longer also says "Sort", units stay with their number, no double cart heading.
+- **Review**: one screenshot review by agy, 15 findings: 8 taken, the rest checked and declined. Measured in the browser, no text is under 12 px and text on flat backgrounds meets WCAG AA.
+- **Done when**: merged; live, panels open with 0 px sideways movement and the new category tiles show in EN, ID and AR.

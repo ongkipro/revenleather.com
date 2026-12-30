@@ -46,7 +46,7 @@ export function LaserEngravingCustomizer({
               className={`w-5 h-5 rounded-none border transition-colors duration-150 flex items-center justify-center peer-focus-visible:ring-1 peer-focus-visible:ring-accent-cognac peer-focus-visible:ring-offset-2 ${
                 enabled
                   ? 'bg-accent-cognac border-accent-cognac text-white'
-                  : 'bg-white border-border-strong hover:border-text-primary'
+                  : 'bg-white border-text-muted hover:border-text-primary'
               }`}
             >
               {enabled && <Check className="w-3.5 h-3.5 stroke-[3]" />}

@@ -55,9 +55,9 @@ export function Breadcrumb({items, className}: BreadcrumbProps) {
             {!isLast && item.to ? (
               <Link
                 to={item.to}
-                className="relative min-h-7 inline-flex items-center hover:text-[#8F4820] transition-colors duration-150 shrink-0 max-w-[120px] sm:max-w-[200px] md:max-w-none truncate font-medium"
+                className="relative min-h-7 inline-flex items-center hover:text-[#8F4820] transition-colors duration-150 shrink-0 max-w-[140px] sm:max-w-[200px] md:max-w-none font-medium"
               >
-                {item.label}
+                <span className="truncate">{item.label}</span>
               </Link>
             ) : (
               <span

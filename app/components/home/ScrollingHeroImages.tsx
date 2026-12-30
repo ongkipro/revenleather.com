@@ -423,13 +423,13 @@ export const ScrollingHeroImages: React.FC = () => {
                   type="button"
                   onClick={() => scrollToChapter(idx)}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`inline-flex items-center gap-2 min-h-11 px-2 text-start cursor-pointer transition-colors duration-200 outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A] group ${
-                    isActive ? 'text-[#E5BA82]' : 'text-white/50 hover:text-white/85'
+                  className={`inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-2 text-start cursor-pointer transition-colors duration-200 outline-none focus-visible:ring-1 focus-visible:ring-[#C29B4A] group ${
+                    isActive ? 'text-[#E5BA82]' : 'text-white/80 hover:text-white'
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rotate-45 transition-colors duration-200 ${
-                      isActive ? 'bg-[#C29B4A]' : 'bg-white/25 group-hover:bg-white/55'
+                      isActive ? 'bg-[#C29B4A]' : 'bg-white/50 group-hover:bg-white/80'
                     }`}
                     aria-hidden="true"
                   />

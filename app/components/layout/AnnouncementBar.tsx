@@ -51,17 +51,20 @@ export const AnnouncementBar: React.FC = () => {
     <aside
       role="region"
       aria-label={c.region}
-      className="bg-[#120F0D] text-[#E5BA82] text-xs font-sans font-medium tracking-[0.14em] uppercase px-4 select-none relative z-50 h-9 flex items-center justify-center"
+      className="bg-[#120F0D] text-[#E5BA82] text-xs font-sans font-medium tracking-[0.06em] sm:tracking-[0.14em] uppercase px-4 select-none relative z-50 h-9 flex items-center justify-center"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center truncate">
         <span className="truncate">
-          {c.leather}
-          <span className="text-white/25 mx-2" aria-hidden="true">•</span>
-          {c.warranty}
-          <span className="text-white/25 mx-2 hidden sm:inline" aria-hidden="true">•</span>
-          <span className="hidden sm:inline">{c.laser}</span>
-          <span className="text-white/25 mx-2 hidden lg:inline" aria-hidden="true">•</span>
-          <span className="hidden lg:inline">
+          {/* Phones have room for one full message, so they get the one with a number in it. */}
+          <span className="hidden sm:inline">
+            {c.leather}
+            <span className="text-white/25 mx-2" aria-hidden="true">•</span>
+            {c.warranty}
+            <span className="text-white/25 mx-2" aria-hidden="true">•</span>
+            {c.laser}
+            <span className="text-white/25 mx-2 hidden lg:inline" aria-hidden="true">•</span>
+          </span>
+          <span className="sm:hidden lg:inline">
             {c.shipping}{' '}
             <span className="font-sans tabular-nums">{formattedThreshold}</span>
           </span>

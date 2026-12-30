@@ -729,7 +729,7 @@ export default function ProductDetailRoute() {
 
       {/* Main PDP Grid: Gallery (Left) & Buy Box (Right) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-12 items-start relative">
           {/* Left Column: Gallery (7 cols on lg) */}
           <div className="lg:col-span-7 flex flex-col relative">
             <ProductGallery
@@ -751,13 +751,13 @@ export default function ProductDetailRoute() {
           <div className="lg:col-span-5 flex flex-col space-y-5 pt-1 lg:pt-0 lg:sticky lg:top-24 lg:self-start">
             {/* Brand Heritage Kicker */}
             <div className="flex items-center gap-2 mb-1 whitespace-nowrap overflow-hidden">
-              <span className="text-xs font-sans tracking-[0.14em] uppercase text-accent-cognac font-semibold shrink-0">
+              <span className="hidden sm:inline text-xs font-sans tracking-[0.14em] uppercase text-accent-cognac font-semibold shrink-0">
                 {ui.pdpKicker}
               </span>
-              <span className="text-border-strong shrink-0" aria-hidden="true">
+              <span className="hidden sm:inline text-border-strong shrink-0" aria-hidden="true">
                 •
               </span>
-              <span className="text-xs font-sans tracking-[0.12em] uppercase text-text-muted shrink-0 truncate">
+              <span className="text-xs font-sans tracking-[0.12em] uppercase font-semibold sm:font-normal text-accent-cognac sm:text-text-muted shrink-0 truncate">
                 {ui.pdpOrigin}
               </span>
             </div>
@@ -845,9 +845,9 @@ export default function ProductDetailRoute() {
                   onClick={handleAddToCart}
                   variant="outline"
                   size="lg"
-                  className="group flex-1 h-12 sm:h-13 rounded-none border border-[#1A1614] bg-transparent text-[#1A1614] hover:bg-[#1A1614] hover:text-canvas font-sans font-medium tracking-[0.12em] text-xs uppercase flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="group flex-1 h-12 sm:h-13 px-2 sm:px-8 rounded-none border border-[#1A1614] bg-transparent text-[#1A1614] hover:bg-[#1A1614] hover:text-canvas font-sans font-medium tracking-[0.06em] sm:tracking-[0.12em] text-xs uppercase flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <AtelierBagIcon className="w-4 h-4" />
+                  <AtelierBagIcon className="w-4 h-4 hidden sm:block" />
                   <span>
                     {isAdding
                       ? t.product.addingToBag

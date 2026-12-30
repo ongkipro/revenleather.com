@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
       {/* Ambient Luxury Background Watermark */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0 flex flex-col items-center justify-start text-center w-full overflow-hidden pt-1 sm:pt-2"
+        className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none select-none z-0 hidden sm:flex flex-col items-center justify-start text-center w-full overflow-hidden pt-1 sm:pt-2"
       >
         <svg
           aria-hidden="true"

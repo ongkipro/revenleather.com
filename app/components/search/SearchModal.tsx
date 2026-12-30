@@ -4,7 +4,8 @@ import {Link, localizePath} from '~/components/ui/LocaleLink';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {useUi} from '~/lib/ui-strings';
 import {fill} from '~/lib/translations';
-import {Search, X, ArrowRight, Loader2, ShieldCheck, ArrowUpRight} from 'lucide-react';
+import {CategoryCard} from '~/components/collection/CategoryCard';
+import {Search, X, ArrowRight, Loader2, ShieldCheck} from 'lucide-react';
 import {Dialog, DialogPortal, DialogOverlay, useReturnFocus} from '~/components/ui/Dialog';
 import {ZeroSearchResult} from './ZeroSearchResult';
 import {formatMoney} from '~/lib/currency';
@@ -198,8 +199,8 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
               </div>
 
               {/* 2. Trending Keyphrase Bar */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3 pb-2 text-xs">
-                <span className="text-xs font-sans uppercase tracking-[0.16em] font-semibold text-text-muted">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-x-3 sm:gap-y-1.5 pt-3 pb-2 text-xs">
+                <span className="w-full sm:w-auto text-xs font-sans uppercase tracking-[0.16em] font-semibold text-text-muted">
                   {ui.trending}
                 </span>
                 {TRENDING_KEYWORDS.map((kw, i) => (
@@ -207,12 +208,12 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                     <button
                       type="button"
                       onClick={() => setQuery(kw)}
-                      className="min-h-7 py-1 font-medium text-text-secondary hover:text-accent-cognac transition-colors duration-150 cursor-pointer"
+                      className="min-h-10 px-3 border border-border-strong sm:min-h-7 sm:px-0 sm:py-1 sm:border-0 font-medium text-text-secondary hover:text-accent-cognac transition-colors duration-150 cursor-pointer"
                     >
                       {kw}
                     </button>
                     {i < TRENDING_KEYWORDS.length - 1 && (
-                      <span className="text-border-strong select-none" aria-hidden="true">
+                      <span className="hidden sm:inline text-border-strong select-none" aria-hidden="true">
                         •
                       </span>
                     )}
@@ -221,7 +222,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
               </div>
 
               {/* 3. Scrollable Results & Featured Collections */}
-              <div className="flex-1 overflow-y-auto pt-4 pb-2 pe-1">
+              <div className="flex-1 overflow-y-auto pt-4 pb-2">
                 {/* State 1: Empty query — Featured Collection Banners */}
                 {!query.trim() && (
                   <div className="py-2 sm:py-3 space-y-4">
@@ -242,40 +243,14 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
                       </Link>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6">
                       {featuredCollections.map((col) => (
-                        <button
+                        <CategoryCard
                           key={col.handle}
-                          type="button"
-                          onClick={() => handleSelectLink(`/collections/${col.handle}`)}
-                          className="group relative aspect-[16/10] sm:aspect-[4/3] rounded-none overflow-hidden text-start border border-border-subtle hover:border-accent-cognac cursor-pointer transition-colors duration-150"
-                        >
-                          <img
-                            src={getOptimizedShopifyImage(col.image, 400)}
-                            alt={col.title}
-                            width={400}
-                            height={300}
-                            className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
-
-                          <div className="relative h-full p-4 flex flex-col justify-between z-10">
-                            <div className="flex items-center justify-end">
-                              <ArrowUpRight className="w-4 h-4 text-white/70 group-hover:text-white transition-colors rtl:-scale-x-100" />
-                            </div>
-
-                            <div className="space-y-0.5">
-                              <h4 className="font-serif text-lg font-normal text-white group-hover:text-[#E5BA82] transition-colors leading-tight">
-                                {col.title}
-                              </h4>
-                              <span className="text-xs text-neutral-200 line-clamp-1 block">
-                                {ui.genuineCowhide}
-                              </span>
-                            </div>
-                          </div>
-                        </button>
+                          category={{handle: col.handle, title: col.title, image: col.image}}
+                          sizes="(min-width: 1024px) 260px, 46vw"
+                          onClick={() => onOpenChange(false)}
+                        />
                       ))}
                     </div>
                   </div>
