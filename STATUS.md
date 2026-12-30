@@ -7,7 +7,7 @@
 **Hosting / Runtime**: Shopify Oxygen Edge Runtime (Global V8 Isolates)  
 **Last Updated**: 2026-12-30  
 **Next verified action**: TASK-65 — check the live store on a real iPhone, and have the Arabic copy read by a native speaker.  
-**Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md)
+**Canonical Spec Authority**: [PRD.md](PRD.md) • [DESIGN.md](DESIGN.md) • [TASKS.md](TASKS.md) • [CODEMAP.md](CODEMAP.md)
 
 ---
 
@@ -57,7 +57,7 @@
 
 ## 4. Codebase Hygiene & Repository Cleanup
 
-- Removed obsolete local migration dumps (`images/`, `data/`, `content/`, `scripts/`, `docs/`, `SYSTEM-MAP.md`), eliminating ~260 MB (2,120+ unused files) from repository tracking.
+- Removed obsolete local migration dumps (`images/`, `data/`, `content/`, `scripts/`, `docs/`, `SYSTEM-MAP.md`, since replaced by [CODEMAP.md](CODEMAP.md)), eliminating ~260 MB (2,120+ unused files) from repository tracking.
 - Removed hardcoded `app/lib/navigation.ts` and over 1,100 lines of hardcoded page/policy fallback HTML in `app/routes/pages.$handle.tsx` and `app/routes/policies.$handle.tsx`.
 - Removed dead components (`AccountDashboard.tsx`, `CraftsmanshipSection.tsx`, `BottomNav.tsx`, `Heading.tsx`, `Image.tsx`, `Text.tsx`), duplicate assets in `public/`, and unused npm dependencies (`@radix-ui/react-tabs`, `graphql-tag`, `react-router-dom`).
 - Flattened `/home/ongki/Documents/Shopify/Reven Leather` so the Hydrogen codebase sits directly at the project root and is linked via `.shopify/project.json` to `euzdfv-ur.myshopify.com` (`ongki.pro ENGINE`).
