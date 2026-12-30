@@ -4,7 +4,7 @@ import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import {useUi} from '~/lib/ui-strings';
 
 /** Swipeable photos with small thumbnails below. `children` lies over the first photo only. */
-export function HeroGallery({photos, alt, children}: {photos: string[]; alt: string; children: ReactNode}) {
+export function HeroGallery({photos, heroSrcSet, alt, children}: {photos: string[]; heroSrcSet?: string; alt: string; children: ReactNode}) {
   const ui = useUi();
   const track = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ export function HeroGallery({photos, alt, children}: {photos: string[]; alt: str
             <img
               key={src}
               src={getOptimizedShopifyImage(src, 960)}
-              srcSet={getShopifySrcSet(src, [480, 720, 960, 1200]) || undefined}
+              srcSet={i === 0 && heroSrcSet ? heroSrcSet : getShopifySrcSet(src, [480, 720, 960, 1200]) || undefined}
               sizes="(min-width: 480px) 480px, 100vw"
               alt={i === 0 ? alt : ui.viewPhoto.replace('{n}', String(i + 1))}
               width={900}
@@ -85,7 +85,7 @@ export function HeroGallery({photos, alt, children}: {photos: string[]; alt: str
               i === active ? 'outline-2 outline-offset-1 outline-[#E5A970]' : 'opacity-65'
             }`}
           >
-            <img src={getOptimizedShopifyImage(src, 120)} alt="" width={48} height={48} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+            <img src={getOptimizedShopifyImage(src, 120)} alt="" width={48} height={48} loading="lazy" fetchPriority="low" decoding="async" className="w-full h-full object-cover" />
           </button>
         ))}
       </div>

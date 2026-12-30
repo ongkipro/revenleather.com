@@ -245,6 +245,31 @@ export function googleItemId(country: string, productGid: string, variantGid: st
   return `shopify_${country}_${numericId(productGid)}_${numericId(variantGid)}`;
 }
 
+let calm: Promise<void> | null = null;
+
+/**
+ * The ad tags block a phone for seconds, so their files wait: until just after the first touch, or
+ * 4 seconds after the page has loaded. Nothing else waits: events queue up here in order, and the
+ * Conversions API copy of a Meta event leaves at once.
+ */
+function whenCalm(): Promise<void> {
+  return (calm ??= new Promise((resolve) => {
+    const wait = (ms: number) => () => void setTimeout(resolve, ms);
+    for (const type of ['pointerdown', 'keydown', 'scroll']) {
+      window.addEventListener(type, wait(1000), {once: true, passive: true, capture: true});
+    }
+    if (document.readyState === 'complete') wait(4000)();
+    else window.addEventListener('load', wait(4000), {once: true});
+  }));
+}
+
+function loadScript(src: string) {
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = src;
+  document.head.appendChild(script);
+}
+
 let metaReady: Promise<boolean> | null = null;
 let googleLoaded = false;
 
@@ -301,10 +326,7 @@ async function initMetaPixel(pixelId: string): Promise<boolean> {
     fbq.queue = [];
     w.fbq = fbq;
     w._fbq = fbq;
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.appendChild(script);
+    void whenCalm().then(() => loadScript('https://connect.facebook.net/en_US/fbevents.js'));
   }
   // Events are sent explicitly from the Hydrogen analytics bus; skip Meta's automatic
   // button/microdata scanning, which only adds main-thread work.
@@ -339,10 +361,12 @@ export function ensureGoogleTag(tagIds: string[]): boolean {
   w.gtag('js', new Date());
   // send_page_view false: page views are sent from the Hydrogen page_viewed event.
   for (const id of tagIds) w.gtag('config', id, {send_page_view: false});
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tagId)}`;
-  document.head.appendChild(script);
+  const src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tagId)}`;
+  // gtag reads the Google click ID from the address. A landing page keeps its address until
+  // checkout; elsewhere the shopper may move on within seconds, so the tag cannot wait.
+  const {pathname, search} = window.location;
+  if (/[?&](gclid|gbraid|wbraid)=/.test(search) && !pathname.startsWith('/lp/')) loadScript(src);
+  else void whenCalm().then(() => loadScript(src));
   googleLoaded = true;
   return true;
 }

@@ -234,7 +234,7 @@ export default function LandingRoute() {
           {/* Over the photo, as on page.revenleather.com. */}
           <Link to="/" className="absolute z-10 top-0 left-1/2 -translate-x-1/2 h-13 px-3 flex items-center gap-2.5 whitespace-nowrap">
             {/* The lower part of the file repeats the name; only the mark is shown. */}
-            <img src={logoUrl} alt="" width={160} height={163} className="h-7 w-auto aspect-[160/163] object-cover object-top" />
+            <img src={logoUrl} alt="" width={160} height={163} fetchPriority="low" className="h-7 w-auto aspect-[160/163] object-cover object-top" />
             <span className="text-sm font-bold tracking-[0.2em]">REVEN LEATHER</span>
           </Link>
           <div aria-hidden="true" className={`pointer-events-none absolute z-10 inset-x-5 top-13 flex items-center gap-2 ${caramel}`}>
@@ -243,7 +243,7 @@ export default function LandingRoute() {
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-current opacity-60" />
           </div>
 
-          <HeroGallery photos={photos} alt={page.heroAlt}>
+          <HeroGallery photos={photos} heroSrcSet={page.srcSets[page.hero]} alt={page.heroAlt}>
             <div className={`${pad} pt-[4.25rem] flex items-start justify-between gap-3`}>
               {before && (
                 <p>
@@ -317,14 +317,14 @@ export default function LandingRoute() {
         <div className="grid grid-cols-2 gap-0.5">
           {page.details.map((src, i) => (
             <figure key={src} className={`relative overflow-hidden ${espresso}`}>
-              <img src={src} alt="" width={900} height={900} loading="lazy" decoding="async" className="w-full aspect-square object-cover origin-bottom scale-[1.12]" />
+              <img src={src} srcSet={page.srcSets[src]} sizes="(min-width: 480px) 240px, 50vw" alt="" width={900} height={900} loading="lazy" decoding="async" className="w-full aspect-square object-cover origin-bottom scale-[1.12]" />
               <figcaption className="absolute inset-x-0 bottom-0 pt-12 px-3 pb-3 bg-gradient-to-t from-[#1A1411] via-[#1A1411]/75 to-transparent text-[0.8125rem] font-medium leading-snug">
                 {page.captions[i]}
               </figcaption>
             </figure>
           ))}
           {page.lifestyle.map((src, i) => (
-            <img key={src} src={src} alt={page.lifestyleAlts[i]} width={768} height={960} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" />
+            <img key={src} src={src} srcSet={page.srcSets[src]} sizes="(min-width: 480px) 240px, 50vw" alt={page.lifestyleAlts[i]} width={768} height={960} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" />
           ))}
         </div>
 
@@ -424,7 +424,7 @@ export default function LandingRoute() {
           <ul className="space-y-3">
             {page.waysText.map((way, i) => (
               <li key={way.moment} className="bg-white shadow-[0_6px_18px_rgba(26,20,17,0.06)]">
-                <img src={page.ways[i]} alt="" width={640} height={480} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
+                <img src={page.ways[i]} srcSet={page.srcSets[page.ways[i]]} sizes="(min-width: 480px) 432px, 90vw" alt="" width={640} height={480} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
                 <div className="p-4">
                   <p className="text-xs font-semibold text-[#7A4D31]">{way.moment}</p>
                   <h3 className="mt-1 text-base font-bold leading-snug">{way.title}</h3>

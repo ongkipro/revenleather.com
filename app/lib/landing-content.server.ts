@@ -8,12 +8,26 @@ import type {LandingEntry, LandingPage} from '~/lib/landing-pages';
  * Facts come from the product description in Shopify; price, variants, gift and engraving are read
  * live and never written here.
  */
-const FILES = import.meta.glob<string>('/app/assets/lp/*/*.webp', {eager: true, query: '?url', import: 'default'});
+const FILES = import.meta.glob<string>(['/app/assets/lp/*/*.webp', '/app/assets/lp/*/small/*.webp'], {eager: true, query: '?url', import: 'default'});
 
 const file = (handle: string, name: string) => FILES[`/app/assets/lp/${handle}/${name}.webp`];
 
+/** Widths of the copy in `small/` and of the full photo. */
+const WIDTHS = {hero: [720, 900], detail: [400, 640], life: [400, 640], way: [640, 960]};
+
+const srcSets = (handle: string) =>
+  Object.fromEntries(
+    ['hero', 'detail-1', 'detail-2', 'detail-3', 'detail-4', 'life-1', 'life-2', 'way-work', 'way-road', 'way-evening']
+      .filter((name) => file(handle, name) && file(handle, `small/${name}`))
+      .map((name) => {
+        const [small, full] = WIDTHS[name.split('-')[0] as keyof typeof WIDTHS];
+        return [file(handle, name), `${file(handle, `small/${name}`)} ${small}w, ${file(handle, name)} ${full}w`];
+      }),
+  );
+
 /** Every product folder has the same set of names. */
 const photos = (handle: string) => ({
+  srcSets: srcSets(handle),
   hero: file(handle, 'hero'),
   details: [1, 2, 3, 4].map((n) => file(handle, `detail-${n}`)),
   lifestyle: [1, 2].map((n) => file(handle, `life-${n}`)),

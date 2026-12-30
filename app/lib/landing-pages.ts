@@ -68,6 +68,8 @@ export interface LandingEntry {
   heroIndex?: number;
   details: string[];
   lifestyle: string[];
+  /** A smaller copy per photo, for phones: photo address -> `srcset`. */
+  srcSets: Record<string, string>;
   /** Three brand scenes, one per `waysText`. Never presented as customer photos. */
   ways: string[];
   /**

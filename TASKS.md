@@ -1268,7 +1268,7 @@
 - **Done when**: merged; live, a 24 character name reaches the bag on `/products/gio-handbag`, marked free.
 
 ### TASK-76: Landing pages for the other 26 engravable models
-- **Status**: `[ ] First 9 built and tested, release needs the owner's approval; the other 17 wait for their scene images`
+- **Status**: `[ ] First 9 released with the owner's approval 2026-12-31; the other 17 wait for their scene images`
 - **Source**: owner, 2026-12-30: build landing pages for every model with engraving, with generated scene images.
 - **Pages**: 26 at `/lp/<handle>`, English on .com and Indonesian on .id, 34 landing pages in total. Text in `app/lib/landing-bags.server.ts`, facts from the Shopify descriptions only.
 - **First 9**: Adam, Asgard, Barry, Darius, Frontier, Futura, Gio, Magnus, Mahameru. A page exists only when all its photos do, so adding the images to `app/assets/lp/<handle>/` publishes the rest.
@@ -1283,3 +1283,12 @@
 - **Honest preview**: labelled as an example on tan leather; position and size depend on the bag. No "worth Rp ..." claim, because the price includes engraving.
 - **Not shown** where engraving is not free (Bilfold).
 - **Done when**: merged; live, a name typed on `/lp/oslo-multibag` reaches Shopify checkout.
+
+### TASK-78: Faster landing pages
+- **Status**: `[x] Release approved by the owner 2026-12-31; live numbers in the PR comments`
+- **Source**: owner, 2026-12-31: get the most out of PageSpeed Insights, with WebP images.
+- **Cause**: before, the Google and Meta tags blocked the page for about 2.6 s on a simulated phone (Lighthouse, live); without them 0.2 s.
+- **Ad tags**: their files load 1 s after the first touch or scroll, or 4 s after the page has loaded. Events queue in order and the Conversions API copy of a Meta event still leaves at once. A visit with a Google click ID outside `/lp/` loads the Google tag at once, because the tag reads the ID from the address.
+- **Trade-off**: a visitor who leaves within 4 s without touching the page is not counted by Google, and reaches Meta through the server copy only.
+- **Images**: all WebP; `small/` holds a phone size of every landing page photo, picked by `srcset`.
+- **Done when**: merged; live, Lighthouse shows less blocking time on `/lp/oslo-multibag`, and page and product views still reach Meta.
