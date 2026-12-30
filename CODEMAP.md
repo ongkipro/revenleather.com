@@ -37,7 +37,7 @@ scripts/*.ts
 | `app/lib/*.ts` | 29 |
 | `app/styles/*.css` | 3 |
 | `app/components/*.tsx` | 1 |
-| `app/components/*/*.tsx` | 60 |
+| `app/components/*/*.tsx` | 61 |
 | `design/*.md` | 1 |
 | `scripts/*.ts` | 3 |
 | `.github/workflows/*.yml` | 1 |
@@ -136,12 +136,13 @@ scripts/*.ts
 - [ProductGallery.tsx](app/components/product/ProductGallery.tsx): phone slider, desktop grid, zoom.
 - [VariantSelector.tsx](app/components/product/VariantSelector.tsx): colour buttons.
 - [BuySheet.tsx](app/components/landing/BuySheet.tsx): buy sheet: variant, quantity, engraving, summary, own cart to Shopify checkout.
-- [EngravingPreview.tsx](app/components/landing/EngravingPreview.tsx): type a name and see it on leather; shared with the buy sheet.
 - [HeroGallery.tsx](app/components/landing/HeroGallery.tsx): landing page photos: swipe track with thumbnails.
 - [Reviews.tsx](app/components/landing/Reviews.tsx): genuine customer reviews on the landing page; hidden without any.
 - [SaleCountdown.tsx](app/components/landing/SaleCountdown.tsx): time left until the real end of a sale.
 - [LandingIcon.tsx](app/components/landing/LandingIcon.tsx): the landing page's own icon set.
 - [StickyMobileBuyBar.tsx](app/components/product/StickyMobileBuyBar.tsx): phone buy bar.
+- [EngravedLeather.tsx](app/components/product/EngravedLeather.tsx): a name drawn on tan leather, for the engraving section and option.
+- [EngravingShowcase.tsx](app/components/product/EngravingShowcase.tsx): free engraving section of the landing and product pages: type a name, real result and laser photos.
 - [LaserEngravingCustomizer.tsx](app/components/product/LaserEngravingCustomizer.tsx): name engraving option with its fee or "free".
 - [ProductAccordions.tsx](app/components/product/ProductAccordions.tsx): specs and care.
 - [ObjectionBadges.tsx](app/components/product/ObjectionBadges.tsx): guarantee, gift and shipping facts.

@@ -10,7 +10,7 @@ import {GIFT_KEYS} from '~/components/product/ObjectionBadges';
 import {Button} from '~/components/ui/Button';
 import {Link} from '~/components/ui/LocaleLink';
 import {calculateDiscount, formatMoney} from '~/lib/currency';
-import {ENGRAVING_SECTION, EngravingPreview} from '~/components/landing/EngravingPreview';
+import {ENGRAVING_SECTION, EngravingShowcase} from '~/components/product/EngravingShowcase';
 import {HeroGallery} from '~/components/landing/HeroGallery';
 import {LandingIcon} from '~/components/landing/LandingIcon';
 import {Reviews} from '~/components/landing/Reviews';
@@ -299,13 +299,12 @@ export default function LandingRoute() {
         </header>
 
         {engraving && (
-          <EngravingPreview
+          <EngravingShowcase
             name={name}
             onNameChange={(value) => {
               setName(value);
               setEngrave(Boolean(value.trim()));
             }}
-            language={language}
           />
         )}
 

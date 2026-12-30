@@ -1292,3 +1292,11 @@
 - **Trade-off**: a visitor who leaves within 4 s without touching the page is not counted by Google, and reaches Meta through the server copy only.
 - **Images**: all WebP; `small/` holds a phone size of every landing page photo, picked by `srcset`.
 - **Done when**: merged; live, Lighthouse shows less blocking time on `/lp/oslo-multibag`, and page and product views still reach Meta.
+
+### TASK-79: Engraving example on the product page and the landing pages
+- **Status**: `[ ] Built and checked; waits for the owner's release approval`
+- **Source**: owner, 2026-12-31: show an engraving example in its own section on both pages, and polish it.
+- **Section**: `EngravingShowcase`, one component for both. The visitor types a name and sees it on leather, then two photos from the Shopify engraving listing: a finished wallet and the laser at work. On the product page it sits below the buy box, in EN, ID and AR, and fills in the engraving option.
+- **Buy box**: the preview shows dark engraving on tan leather instead of gold letters, which the laser does not produce. A link leads to the section.
+- **Not shown** where engraving is not free.
+- **Done when**: merged; live, a name typed in the section on `/products/gio-handbag` reaches the bag.

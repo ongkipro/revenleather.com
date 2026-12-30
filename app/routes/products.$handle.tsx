@@ -6,6 +6,7 @@ import {Link} from '~/components/ui/LocaleLink';
 import {ProductGallery} from '~/components/product/ProductGallery';
 import {VariantSelector} from '~/components/product/VariantSelector';
 import {LaserEngravingCustomizer} from '~/components/product/LaserEngravingCustomizer';
+import {ENGRAVING_SECTION, EngravingShowcase} from '~/components/product/EngravingShowcase';
 import {ObjectionBadges, GIFT_KEYS} from '~/components/product/ObjectionBadges';
 import {ProductAccordions} from '~/components/product/ProductAccordions';
 import {Price} from '~/components/ui/Price';
@@ -864,7 +865,7 @@ export default function ProductDetailRoute() {
 
             {/* Laser Name Engraving Customizer */}
             {canEngrave && (
-              <div className="my-2">
+              <div id="engraving-option" className="my-2 scroll-mt-24">
                 <LaserEngravingCustomizer
                   fee={engravingFee}
                   enabled={engravingEnabled}
@@ -879,6 +880,11 @@ export default function ProductDetailRoute() {
                   }}
                   error={engravingError}
                   language={currentLanguage}
+                  onSeeExample={
+                    offer === 'free'
+                      ? () => document.getElementById(ENGRAVING_SECTION)?.scrollIntoView()
+                      : undefined
+                  }
                 />
               </div>
             )}
@@ -1071,6 +1077,19 @@ export default function ProductDetailRoute() {
           </div>
         </div>
       </div>
+
+      {offer === 'free' && (
+        <EngravingShowcase
+          name={engravedName}
+          onNameChange={(value) => {
+            setEngravedName(value);
+            setEngravingEnabled(Boolean(value.trim()));
+            setEngravingError(null);
+          }}
+          onContinue={() => document.getElementById('engraving-option')?.scrollIntoView()}
+          className="scroll-mt-16 md:scroll-mt-18"
+        />
+      )}
 
       {/* Related Products Section */}
       {relatedProducts.length > 0 && (

@@ -1,6 +1,8 @@
 import React from 'react';
 import {Check, Info} from 'lucide-react';
 import {getTranslations} from '~/lib/translations';
+import {EngravedLeather} from '~/components/product/EngravedLeather';
+import {useUi} from '~/lib/ui-strings';
 import {cleanEngraving, ENGRAVING_MAX} from '~/lib/engraving';
 import type {LanguageCode} from '~/lib/i18n';
 
@@ -15,6 +17,8 @@ interface LaserEngravingCustomizerProps {
   language?: LanguageCode;
   /** Short form for the landing page sheet: no frame, description or preview, with this note instead. */
   note?: string;
+  /** Leads to the engraving section further down the page. */
+  onSeeExample?: () => void;
 }
 
 export function LaserEngravingCustomizer({
@@ -26,8 +30,10 @@ export function LaserEngravingCustomizer({
   error,
   language = 'EN',
   note,
+  onSeeExample,
 }: LaserEngravingCustomizerProps) {
   const {product: t, cart} = getTranslations(language);
+  const ui = useUi();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onNameChange(cleanEngraving(e.target.value));
@@ -73,15 +79,25 @@ export function LaserEngravingCustomizer({
         </label>
       </div>
 
+      {onSeeExample && (
+        <button
+          type="button"
+          onClick={onSeeExample}
+          className="ms-8 mt-1 min-h-8 text-xs font-medium text-accent-cognac underline underline-offset-4 hover:text-accent-cognac-hover cursor-pointer"
+        >
+          {ui.engravingSeeExample}
+        </button>
+      )}
+
       {enabled && (
         <div className={note ? 'pt-1 pb-2' : 'mt-4 pt-1 space-y-4'}>
           <div>
             <div className="flex items-center justify-between text-xs mb-1.5">
               <label
                 htmlFor="engraving-name"
-                className={`font-sans text-xs font-medium text-text-secondary ${note ? '' : 'uppercase tracking-[0.12em]'}`}
+                className={`font-sans text-xs font-medium text-text-secondary ${note ? '' : 'uppercase tracking-[0.12em] rtl:tracking-normal'}`}
               >
-                {t.laserEngravingInputLabel}
+                {ui.engravingLabel}
               </label>
               <span className="text-text-muted font-mono tabular-nums text-xs">
                 {engravedName.length}/{ENGRAVING_MAX}
@@ -123,23 +139,14 @@ export function LaserEngravingCustomizer({
             </span>
           </div>
 
-          {/* Real-time Embossed Leather Surface Preview (8.42:1 AAA foil contrast on saddle hide) */}
-          {!note && <div className="pt-2">
-            <span className="text-xs uppercase font-sans font-medium tracking-[0.12em] text-text-muted block mb-2">
-              {t.laserEngravingPreview}
-            </span>
-
-            <div className="relative h-16 sm:h-20 rounded-none overflow-hidden flex items-center justify-center bg-gradient-to-r from-[#3A1F0D] via-[#4A2810] to-[#3A1F0D] border border-[#2A1508]">
-              <div className="relative z-10 px-4 text-center">
-                <span
-                  dir="ltr"
-                  className="font-serif leading-tight wrap-anywhere tracking-[0.22em] text-base sm:text-lg font-semibold select-none text-[#E6C78B]"
-                >
-                  {engravedName.trim() ? engravedName : 'REVEN ATELIER'}
-                </span>
-              </div>
+          {!note && (
+            <div className="pt-2">
+              <span className="text-xs uppercase font-sans font-medium tracking-[0.12em] rtl:tracking-normal text-text-muted block mb-2">
+                {t.laserEngravingPreview}
+              </span>
+              <EngravedLeather name={engravedName} sample={ui.engravingSample} className="h-20 sm:h-24" />
             </div>
-          </div>}
+          )}
         </div>
       )}
     </div>

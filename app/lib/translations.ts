@@ -34,7 +34,6 @@ export interface StorefrontTranslations {
     laserEngravingTitle: string;
     laserEngravingSubtitle: string;
     laserEngravingPerPiece: string;
-    laserEngravingInputLabel: string;
     laserEngravingPlaceholder: string;
     laserEngravingNote: string;
     laserEngravingPreview: string;
@@ -250,7 +249,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingSubtitle:
         'Add a name or initials, laser-engraved permanently in our Malang workshop. Takes 3–5 working days before your order ships.',
       laserEngravingPerPiece: 'Charged per piece.',
-      laserEngravingInputLabel: 'Enter Initials / Name (Max 24 Characters):',
       laserEngravingPlaceholder: 'E.G. ALEXANDER W',
       laserEngravingNote:
         'Uppercase letters, numbers, and spaces. Permanently debossed by CNC laser into the hide.',
@@ -487,7 +485,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingSubtitle:
         'Tambahkan nama atau inisial, diukir laser permanen di workshop Malang. Butuh 3–5 hari kerja sebelum pesanan dikirim.',
       laserEngravingPerPiece: 'Biaya dihitung per produk.',
-      laserEngravingInputLabel: 'Masukkan Nama / Inisial (Maksimal 24 Karakter):',
       laserEngravingPlaceholder: 'CONTOH: RADEN ONGKI',
       laserEngravingNote:
         'Huruf kapital, angka, dan spasi. Terukir permanen langsung di lapisan kulit sapi.',
@@ -724,7 +721,6 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
       laserEngravingSubtitle:
         'أضف اسمك أو حروفك الأولى، تُنقش بالليزر في ورشتنا في مالانج. يستغرق النقش من 3 إلى 5 أيام عمل قبل شحن الطلب.',
       laserEngravingPerPiece: 'تُحتسب الرسوم لكل قطعة.',
-      laserEngravingInputLabel: 'أدخل الاسم أو الحروف الأولى (بحد أقصى 24 حرفاً):',
       laserEngravingPlaceholder: 'مثال: AHMED K',
       laserEngravingNote:
         'حروف كبيرة وأرقام ومسافات. حفر دائم بتقنية CNC ليزر داخل مسام الجلد.',
