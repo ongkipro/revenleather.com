@@ -265,7 +265,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
     accordions: {
       specsTitle: 'Material & Specifications',
       featuresTitle: 'Key Features',
-      packagingTitle: 'Packaging & 1-Year Warranty',
+      packagingTitle: 'Packaging & Warranty',
       warrantyTitle: '1-Year Official Warranty Coverage',
       careTitle: 'Leather Care & Preservation Guide',
       unboxingLabel: 'Unboxing Inclusions:',
@@ -502,7 +502,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
     accordions: {
       specsTitle: 'Material & Spesifikasi Produk',
       featuresTitle: 'Fitur & Keunggulan Utama',
-      packagingTitle: 'Kelengkapan Paket & Garansi 1 Tahun',
+      packagingTitle: 'Kelengkapan Paket & Garansi',
       warrantyTitle: 'Cakupan Garansi Resmi 1 Tahun',
       careTitle: 'Panduan Perawatan Kulit Sapi Asli',
       unboxingLabel: 'Isi Paket Pembelian:',
@@ -739,7 +739,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
     accordions: {
       specsTitle: 'المواصفات الفنية والمواد',
       featuresTitle: 'أبرز المميزات والتصميم',
-      packagingTitle: 'التغليف والضمان لمدة عام',
+      packagingTitle: 'التغليف والضمان',
       warrantyTitle: 'تفاصيل الضمان الرسمي لمدة عام',
       careTitle: 'دليل العناية بالجلد والحفاظ عليه',
       unboxingLabel: 'محتويات الصندوق الفاخر:',

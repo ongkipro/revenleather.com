@@ -34,10 +34,10 @@ scripts/*.ts
 | `app/*.tsx` | 3 |
 | `app/routes/*.ts` | 2 |
 | `app/routes/*.tsx` | 21 |
-| `app/lib/*.ts` | 28 |
+| `app/lib/*.ts` | 29 |
 | `app/styles/*.css` | 3 |
 | `app/components/*.tsx` | 1 |
-| `app/components/*/*.tsx` | 59 |
+| `app/components/*/*.tsx` | 60 |
 | `design/*.md` | 1 |
 | `scripts/*.ts` | 3 |
 | `.github/workflows/*.yml` | 1 |
@@ -135,6 +135,7 @@ scripts/*.ts
 - [ProductGallery.tsx](app/components/product/ProductGallery.tsx): phone slider, desktop grid, zoom.
 - [VariantSelector.tsx](app/components/product/VariantSelector.tsx): colour buttons.
 - [BuySheet.tsx](app/components/landing/BuySheet.tsx): buy sheet: variant, quantity, engraving, summary, own cart to Shopify checkout.
+- [EngravingPreview.tsx](app/components/landing/EngravingPreview.tsx): type a name and see it on leather; shared with the buy sheet.
 - [HeroGallery.tsx](app/components/landing/HeroGallery.tsx): landing page photos: swipe track with thumbnails.
 - [Reviews.tsx](app/components/landing/Reviews.tsx): genuine customer reviews on the landing page; hidden without any.
 - [SaleCountdown.tsx](app/components/landing/SaleCountdown.tsx): time left until the real end of a sale.

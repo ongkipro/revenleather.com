@@ -1266,3 +1266,11 @@
 - **Limit**: `ENGRAVING_MAX` in `app/lib/engraving.ts`, for the input and for the server.
 - **Listings**: 26 products, the FAQ, the bespoke page and the engraving collection in EN, ID and AR.
 - **Done when**: merged; live, a 24 character name reaches the bag on `/products/gio-handbag`, marked free.
+
+### TASK-77: Free engraving as the main selling point of the landing pages
+- **Status**: `[ ] Built and tested; release needs the owner's approval`
+- **Source**: owner, 2026-12-30: engraving comes first as the selling point.
+- **Page**: right below the hero, the buyer types a name and sees it on leather; the hero banner leads there. The buy sheet opens with that name filled in.
+- **Honest preview**: labelled as an example on tan leather; position and size depend on the bag. No "worth Rp ..." claim, because the price includes engraving.
+- **Not shown** where engraving is not free (Bilfold).
+- **Done when**: merged; live, a name typed on `/lp/oslo-multibag` reaches Shopify checkout.

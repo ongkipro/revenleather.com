@@ -22,6 +22,11 @@ export type BuyVariant = Product['variants']['nodes'][number];
 interface BuySheetProps {
   /** Free name engraving is offered with this product. */
   engraving: boolean;
+  /** Shared with the preview on the page, so a name typed there is already filled in. */
+  engrave: boolean;
+  onEngraveChange: (on: boolean) => void;
+  name: string;
+  onNameChange: (name: string) => void;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   product: Product;
@@ -34,13 +39,11 @@ interface BuySheetProps {
 }
 
 /** Choose variant, quantity and engraving, read the summary, go to Shopify checkout. */
-export function BuySheet({engraving, open, onOpenChange, product, selected, onSelect, leathers = {}, language}: BuySheetProps) {
+export function BuySheet({engraving, engrave, onEngraveChange, name, onNameChange, open, onOpenChange, product, selected, onSelect, leathers = {}, language}: BuySheetProps) {
   const ui = useUi();
   const fetcher = useFetcher<{success?: boolean; redirectTo?: string; userErrors?: unknown[]}>();
   const [quantity, setQuantity] = useState(1);
   const t = LANDING_LABELS[language];
-  const [engrave, setEngrave] = useState(false);
-  const [name, setName] = useState('');
   const [missing, setMissing] = useState<'variant' | 'name' | null>(null);
   const variantsRef = useRef<HTMLDivElement>(null);
   const variantsLabel = useId();
@@ -194,12 +197,12 @@ export function BuySheet({engraving, open, onOpenChange, product, selected, onSe
               fee={null}
               enabled={engrave}
               onToggle={(on) => {
-                setEngrave(on);
+                onEngraveChange(on);
                 setMissing(null);
               }}
               engravedName={name}
               onNameChange={(value) => {
-                setName(value);
+                onNameChange(value);
                 setMissing(null);
               }}
               error={missing === 'name' ? ui.engravingNameMissing : null}

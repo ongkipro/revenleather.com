@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {redirect, useLoaderData} from 'react-router';
 import type {LoaderFunctionArgs, MetaFunction} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
-import {ArrowRight, Plus} from 'lucide-react';
+import {ArrowDown, ArrowRight, Plus} from 'lucide-react';
 import logoUrl from '~/assets/logo-header-white.webp?url';
 import {BuySheet, type BuyVariant} from '~/components/landing/BuySheet';
 import {ProductAccordions} from '~/components/product/ProductAccordions';
@@ -10,6 +10,7 @@ import {GIFT_KEYS} from '~/components/product/ObjectionBadges';
 import {Button} from '~/components/ui/Button';
 import {Link} from '~/components/ui/LocaleLink';
 import {calculateDiscount, formatMoney} from '~/lib/currency';
+import {ENGRAVING_SECTION, EngravingPreview} from '~/components/landing/EngravingPreview';
 import {HeroGallery} from '~/components/landing/HeroGallery';
 import {LandingIcon} from '~/components/landing/LandingIcon';
 import {Reviews} from '~/components/landing/Reviews';
@@ -132,8 +133,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   ];
 };
 
-const POINT_ICONS: LandingIconName[] = ['hide', 'warranty', 'stitch'];
-
 // The palette of page.revenleather.com. Space and background separate the parts, not rules.
 // Sizes follow the column (cqw), not the screen.
 const pad = 'px-[clamp(1rem,5cqw,1.5rem)]';
@@ -150,6 +149,8 @@ export default function LandingRoute() {
   const variants = product.variants.nodes;
   const [selected, setSelected] = useState<BuyVariant | null>(variants.length === 1 ? variants[0] : null);
   const [open, setOpen] = useState(false);
+  const [engrave, setEngrave] = useState(false);
+  const [name, setName] = useState('');
 
   // Shopify answers in the currency and at the price of the buyer's market, as on the product page.
   const shown = selected ?? variants[0];
@@ -165,8 +166,13 @@ export default function LandingRoute() {
   // Known in USD and IDR only; elsewhere the page states the general rule.
   const shipping = getShippingRule(currencyCode);
   const freeShipping = Boolean(shipping && Number(shown.price.amount) >= shipping.freeFrom);
-  const help = getLandingHelp(language, country, {freeShipping, engraving});
-  const points = page.points.map((text, i) => ({icon: POINT_ICONS[i], text}));
+  const warranty = page.box.some((item) => item.icon === 'warranty');
+  const help = getLandingHelp(language, country, {freeShipping, engraving, warranty});
+  const pointIcons: LandingIconName[] = ['hide', warranty ? 'warranty' : 'certificate', 'stitch'];
+  const points = page.points.map((text, i) => ({icon: pointIcons[i], text}));
+  // Colour and size together: "6 colors" would be wrong, and the sizes differ in price.
+  const sized = shown.selectedOptions.length > 1;
+  const priceVaries = !selected && variants.some((variant) => variant.price.amount !== shown.price.amount);
   if (freeShipping) points[2] = {icon: 'shipping', text: t.freeShipping};
   const questions = [...page.faq, ...help.faq];
   // Our own first photo replaces Shopify's, which shows the same scene.
@@ -253,13 +259,14 @@ export default function LandingRoute() {
           </HeroGallery>
 
           {engraving && (
-            <p data-engraving="" className="mx-[clamp(1rem,5cqw,1.5rem)] mt-4 px-4 py-3 flex items-center gap-3 bg-[#E5A970] text-[#1A1411]">
+            <a data-engraving="" href={`#${ENGRAVING_SECTION}`} className="mx-[clamp(1rem,5cqw,1.5rem)] mt-4 px-4 py-3 flex items-center gap-3 bg-[#E5A970] text-[#1A1411]">
               <LandingIcon name="engraving" className="w-8 h-8 shrink-0" />
               <span className="leading-tight">
                 <span className="block text-[1.0625rem] font-extrabold tracking-[-0.01em]">{t.engraving}</span>
                 <span className="block mt-0.5 text-[0.8125rem] font-semibold">{t.engravingHint}</span>
               </span>
-            </p>
+              <ArrowDown className="w-5 h-5 ms-auto shrink-0" aria-hidden="true" />
+            </a>
           )}
 
           <div className={`${pad} pt-4`}>
@@ -273,7 +280,7 @@ export default function LandingRoute() {
                 <em className={caramel}>{page.headline[2]}</em>
               </p>
               <p className="shrink-0 text-end tabular-nums">
-                <span className="block text-xs font-semibold text-[#D8CEC2]">{t.price}</span>
+                <span className="block text-xs font-semibold text-[#D8CEC2]">{priceVaries ? t.priceFrom : t.price}</span>
                 <span data-price="" className={`block mt-0.5 text-[clamp(1.1875rem,6.1cqw,1.75rem)] leading-tight font-extrabold tracking-[-0.02em] ${caramel}`}>
                   {price}
                 </span>
@@ -290,6 +297,17 @@ export default function LandingRoute() {
             </ul>
           </div>
         </header>
+
+        {engraving && (
+          <EngravingPreview
+            name={name}
+            onNameChange={(value) => {
+              setName(value);
+              setEngrave(Boolean(value.trim()));
+            }}
+            language={language}
+          />
+        )}
 
         <section className={`${pad} pt-12 pb-7`}>
           <p className={`${kicker} ${walnut}`}>{t.details}</p>
@@ -333,9 +351,9 @@ export default function LandingRoute() {
 
         {variants.length > 1 && (
           <section className={`${pad} pt-12 pb-12 bg-[#EAE2D3]`}>
-            <p className={`${kicker} text-[#7A4D31]`}>{t.colors}</p>
-            <h2 className={heading}>{t.colorsTitle.replace('{n}', String(variants.length))}</h2>
-            <p className="mt-2 text-sm text-text-secondary">{t.colorsNote}</p>
+            <p className={`${kicker} text-[#7A4D31]`}>{sized ? t.options : t.colors}</p>
+            <h2 className={heading}>{(sized ? t.optionsTitle : t.colorsTitle).replace('{n}', String(variants.length))}</h2>
+            <p className="mt-2 text-sm text-text-secondary">{sized ? t.optionsNote : t.colorsNote}</p>
             <div className={`mt-7 grid ${variants.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-x-2 gap-y-6`}>
               {variants.map((variant) => (
                 <button
@@ -490,7 +508,7 @@ export default function LandingRoute() {
         </Button>
       </div>
 
-      <BuySheet engraving={engraving} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
+      <BuySheet engraving={engraving} engrave={engrave} onEngraveChange={setEngrave} name={name} onNameChange={setName} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
     </div>
   );
 }
