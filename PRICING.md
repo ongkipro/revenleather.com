@@ -16,6 +16,13 @@ Offered on the 33 models with `reven.free_engraving = true` (the key predates th
 | United States | Rp 500.000 | "United States" list, USD 26.99, without the +25% | USD 26.99 |
 | All other markets | Rp 500.000 | variant base price, USD 26.99 | GBP 22, AUD 43, AED 102, SAR 104 |
 
+Engraving takes 3–5 working days before the order ships (owner, 2026-12-30).
+
+**Included on landing pages** (owner, 2026-12-30): `/lp/<handle>` shows the product price plus the
+engraving price above as one price, "name engraving included", for models that can be engraved. The
+product page keeps the lower price with engraving as a paid option. Do not call the landing page's
+engraving "free": the same product costs less without it. Both prices are changed in Shopify as usual.
+
 Converted at the rate of 2026-12-30 (USD 1 = Rp 18.519, MYR 1 = Rp 4.444); Shopify adds its own
 conversion and rounding, so local amounts move with the exchange rate. The product formulas below do
 not apply to this product: leave it out when prices are re-synced from reven.id.

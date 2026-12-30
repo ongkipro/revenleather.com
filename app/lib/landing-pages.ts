@@ -102,9 +102,13 @@ export const LANDING_LABELS = {
     offerTitle: 'A refined choice at a special price.',
     offerTitlePlain: 'Everything it comes with.',
     freeShipping: 'Free shipping',
-    addOn: 'Optional add-on',
-    engraving: 'Name engraving +{fee}',
-    engravingNote: 'Letters, numbers and spaces. An engraved piece can only be returned if it is defective.',
+    engraving: 'Name engraving included',
+    engravingHint: 'Enter the name when you order',
+    engravingItem: 'Name engraving, up to 15 characters. Takes 3–5 working days before shipping',
+    offerTitleEngraving: 'Your name in real leather, one price.',
+    engravingIncluded: 'Included',
+    nameMissing: 'Enter the name to engrave.',
+    engravingNote: 'Letters, numbers and spaces. Takes 3–5 working days before your order ships. An engraved piece can only be returned if it is defective.',
     soldOut: 'Sold out',
     included: 'Included in the price',
     product: 'Product details',
@@ -135,9 +139,13 @@ export const LANDING_LABELS = {
     offerTitle: 'Pilihan berkelas, harga spesial.',
     offerTitlePlain: 'Semua yang Anda dapatkan.',
     freeShipping: 'Gratis ongkir',
-    addOn: 'Tambahan opsional',
-    engraving: 'Grafir nama +{fee}',
-    engravingNote: 'Huruf, angka, dan spasi. Produk yang sudah digrafir hanya bisa dikembalikan bila cacat.',
+    engraving: 'Sudah termasuk grafir nama',
+    engravingHint: 'Tulis nama Anda saat memesan',
+    engravingItem: 'Grafir nama, maksimal 15 karakter. Butuh 3–5 hari kerja sebelum dikirim',
+    offerTitleEngraving: 'Nama Anda di kulit asli, satu harga.',
+    engravingIncluded: 'Sudah termasuk',
+    nameMissing: 'Isi nama yang akan digrafir.',
+    engravingNote: 'Huruf, angka, dan spasi. Butuh 3–5 hari kerja sebelum pesanan dikirim. Produk yang sudah digrafir hanya bisa dikembalikan bila cacat.',
     soldOut: 'Habis',
     included: 'Sudah termasuk',
     product: 'Detail produk',
@@ -157,12 +165,12 @@ export const LANDING_LABELS = {
 /**
  * Shipping, returns and payment, the same for every product. Facts from /pages/faq, /pages/shipping
  * and the refund policy: change them together. Only US prices include import duties.
- * `engraving` is the formatted fee, null when not offered; `freeShipping` when one piece is already above the free shipping amount.
+ * `engraving`: the page price includes a name, so every order is engraved; `freeShipping` when one piece is already above the free shipping amount.
  */
 export function getLandingHelp(
   language: 'EN' | 'ID',
   country: string,
-  {freeShipping, engraving}: {freeShipping: boolean; engraving: string | null},
+  {freeShipping, engraving}: {freeShipping: boolean; engraving: boolean},
 ): {service: {icon: LandingIconName; title: string; text: string}[]; faq: LandingQuestion[]} {
   if (language === 'ID') {
     return {
@@ -170,12 +178,14 @@ export function getLandingHelp(
         freeShipping
           ? {icon: 'shipping', title: 'Gratis ongkir', text: 'Ke seluruh Indonesia, dengan nomor resi.'}
           : {icon: 'shipping', title: 'Ongkir Rp 20.000', text: 'Ke seluruh Indonesia, gratis mulai belanja Rp 1.300.000. Ada nomor resi.'},
-        {icon: 'returns', title: 'Bisa dikembalikan 30 hari', text: `Sejak pesanan diterima, selama belum dipakai${engraving ? ', tanpa grafir,' : ''} dan lengkap.`},
+        engraving
+          ? {icon: 'returns', title: 'Cacat? Bisa dikembalikan', text: 'Dalam 30 hari sejak pesanan diterima. Produk yang sudah digrafir tidak bisa dikembalikan karena alasan lain.'}
+          : {icon: 'returns', title: 'Bisa dikembalikan 30 hari', text: 'Sejak pesanan diterima, selama belum dipakai dan lengkap.'},
       ],
       faq: [
-        {q: 'Berapa ongkirnya?', a: `${freeShipping ? 'Gratis ke seluruh Indonesia, karena belanjanya di atas Rp 1.300.000.' : 'Rp 20.000 ke seluruh Indonesia, gratis mulai belanja Rp 1.300.000.'} Lama pengiriman tergantung tujuan dan kurir.`},
-        ...(engraving ? [{q: 'Bisa pakai grafir nama?', a: `Bisa, dengan biaya tambahan ${engraving} per produk. Tulis nama maksimal 15 huruf atau angka setelah mengetuk Beli Sekarang.`}] : []),
-        {q: 'Bisakah dikembalikan?', a: `Bisa, dalam 30 hari setelah pesanan diterima, selama belum dipakai dan lengkap dengan box, sertifikat, kartu garansi, dan bonusnya. ${engraving ? 'Produk yang sudah digrafir hanya bisa dikembalikan bila cacat. ' : ''}Hubungi kami dulu lewat WhatsApp. Bila kesalahan dari kami, biaya kirim balik kami tanggung.`},
+        {q: 'Berapa ongkirnya?', a: `${freeShipping ? 'Gratis ke seluruh Indonesia, karena belanjanya di atas Rp 1.300.000.' : 'Rp 20.000 ke seluruh Indonesia, gratis mulai belanja Rp 1.300.000.'} Pesanan dikirim dari Indonesia atau Malaysia. Lama pengiriman tergantung tujuan dan kurir.`},
+        ...(engraving ? [{q: 'Apakah harganya sudah termasuk grafir nama?', a: 'Sudah. Tulis nama maksimal 15 huruf atau angka setelah mengetuk Beli Sekarang. Grafir butuh 3–5 hari kerja sebelum pesanan dikirim. Tidak perlu grafir? Produk ini juga dijual tanpa grafir di halaman produk toko kami.'}] : []),
+        {q: 'Bisakah dikembalikan?', a: `${engraving ? 'Karena digrafir khusus untuk Anda, produk ini hanya bisa dikembalikan bila cacat, dalam 30 hari setelah pesanan diterima.' : 'Bisa, dalam 30 hari setelah pesanan diterima, selama belum dipakai dan lengkap dengan box, sertifikat, kartu garansi, dan bonusnya.'} Hubungi kami dulu lewat WhatsApp. Bila kesalahan dari kami, biaya kirim balik kami tanggung.`},
         {q: 'Bagaimana cara membayar?', a: 'Lewat checkout Shopify yang aman: QRIS, Virtual Account, Visa, atau Mastercard. Kami tidak melayani bayar di tempat (COD).'},
         {q: 'Bagaimana klaim garansi?', a: `Garansi pemakaian berlaku 1 tahun. Kirim nomor pesanan dan foto bagian yang bermasalah ke WhatsApp ${PHONE_DISPLAY}.`},
       ],
@@ -193,14 +203,16 @@ export function getLandingHelp(
         text: freeShipping ? 'Tracked to your door.' : `Tracked, and free from ${from}.${us ? '' : ' Shown in your currency at checkout where available.'}`,
       },
       ...(us ? [{icon: 'box' as const, title: 'Import duties included', text: 'Nothing more to pay on delivery.'}] : []),
-      {icon: 'returns', title: '30-day returns', text: `From the day you receive it, unused${engraving ? ', not engraved' : ''} and complete.`},
+      engraving
+        ? {icon: 'returns', title: 'Returns for defects', text: 'Within 30 days of receiving it. An engraved piece cannot be returned for other reasons.'}
+        : {icon: 'returns', title: '30-day returns', text: 'From the day you receive it, unused and complete.'},
     ],
     faq: [
       us
-        ? {q: 'How much is shipping, and will I pay import duties?', a: `${cost} US prices already include import duties, and orders ship duties-paid with DHL Express, so there is nothing more to pay on delivery. Delivery time depends on the destination.`}
-        : {q: 'How much is shipping, and will I pay import duties?', a: `${cost} Import duties or taxes in your country, if any, are paid by you on delivery. Delivery time depends on the destination and courier.`},
-      ...(engraving ? [{q: 'Can I add a name?', a: `Yes, for ${engraving} per piece. Enter up to 15 letters or numbers after you tap Buy Now.`}] : []),
-      {q: 'Can I return it?', a: `Yes, within 30 days of receiving it, as long as it is unused and complete with its box, certificate, warranty card and gift. ${engraving ? 'An engraved piece can only be returned if it is defective. ' : ''}Message us on WhatsApp first. If the mistake is ours, we pay the return shipping.`},
+        ? {q: 'How much is shipping, and will I pay import duties?', a: `${cost} US prices already include import duties, and orders ship duties-paid with DHL Express from Indonesia or Malaysia, so there is nothing more to pay on delivery. Delivery time depends on the destination.`}
+        : {q: 'How much is shipping, and will I pay import duties?', a: `${cost} Orders ship from Indonesia or Malaysia. Import duties or taxes in your country, if any, are paid by you on delivery. Delivery time depends on the destination and courier.`},
+      ...(engraving ? [{q: 'Is name engraving included in the price?', a: 'Yes. Enter up to 15 letters or numbers after you tap Buy Now. Engraving takes 3–5 working days before your order ships. No engraving needed? The same product is sold without it on its product page in our store.'}] : []),
+      {q: 'Can I return it?', a: `${engraving ? 'It is engraved for you, so it can only be returned if it is defective, within 30 days of receiving it.' : 'Yes, within 30 days of receiving it, as long as it is unused and complete with its box, certificate, warranty card and gift.'} Message us on WhatsApp first. If the mistake is ours, we pay the return shipping.`},
       {q: 'How can I pay?', a: 'At our secure Shopify checkout: card, Apple Pay, Google Pay or Shop Pay. Cash on delivery is not available.'},
       {q: 'How does the warranty work?', a: `The usage warranty runs for 1 year. Send your order number and photos of the affected part on WhatsApp to ${PHONE_DISPLAY}.`},
     ],

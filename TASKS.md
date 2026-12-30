@@ -1228,3 +1228,21 @@
 - **Listings**: every leather product now lists "1x Leather authenticity certificate" in EN, ID and AR (12 added, 16 reworded to the same term). Leather Balm and the engraving fee have none. The scan of 83 listings found no outdated translation, missing SEO text or missing image text.
 - **Country preview**: rules in `getPreviewCountry` (`app/lib/i18n.ts`), tested in `check-market-lock.ts`. Crawlers, API calls and ad feed links (`country` with `currency`) keep the normal country lock, so search results and real buyers are unaffected.
 - **Done when**: live, `?country=MY` from Indonesia shows ringgit prices and `?country=off` returns to revenleather.id.
+
+### TASK-72: Engraving lead time and shipping origin
+- **Status**: `[x] Release approved by the owner 2026-12-30; merging the PR deploys production, live evidence in the PR comments`
+- **Source**: owner, 2026-12-30: engraving takes 3–5 working days before shipping; orders ship from Indonesia and Malaysia; products stay for sale at zero stock because the workshop makes them.
+- **Shopify**: 33 products, the engraving collection, and the FAQ, bespoke and shipping pages, in EN, ID and AR.
+- **Website**: product page option, landing page offer, sheet and FAQ, and the bag. The Indonesian stock line no longer promises shipping today.
+- **Done when**: merged; live, the engraving option states the lead time in EN, ID and AR.
+
+### TASK-73: Landing pages sell the product with engraving at one price
+- **Status**: `[x] Release approved by the owner 2026-12-30; merging the PR deploys production, live evidence in the PR comments`
+- **Source**: owner, 2026-12-30: the landing page price goes up to include engraving; the product page keeps its price and charges engraving on top.
+- **Price**: product price plus engraving price, both live from Shopify, so every market follows. Compared with the regular price of the same two things.
+- **Wording**: "Name engraving included", never "free", because the product page sells the same product for less.
+- **Sheet**: the name is required; there is no option without engraving. Checkout lists the product and the engraving as two lines with the same total.
+- **Returns**: every order from these pages is engraved, so the pages promise returns for defects only.
+- **Structured data**: these pages carry no product offer of their own; the canonical product page has it with its own price.
+- **Bilfold**: cannot be engraved, unchanged.
+- **Done when**: merged; live, `/lp/oslo-multibag` shows Rp 670.100 and checkout has the same total, and the product page still shows Rp 570.100.

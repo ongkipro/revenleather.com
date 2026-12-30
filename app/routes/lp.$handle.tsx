@@ -114,6 +114,7 @@ export async function loader({params, request, context}: LoaderFunctionArgs) {
     .catch(throwOutage);
   if (!data?.product) throwMissing(data, 'Product not found');
   const {product} = data;
+  // Where engraving is offered, this page sells it with the product at one price: the two Shopify prices added.
   const engraving = product.freeEngraving?.value === 'true' ? data.engraving?.variants.nodes.find((v) => v.availableForSale) ?? null : null;
   return {page, now: Date.now(), product, engraving, country: storefront.i18n.country as string, language: storefront.i18n.language === 'ID' ? ('ID' as const) : ('EN' as const)};
 }
@@ -125,16 +126,17 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data) return [{title: 'Reven Leather'}, {name: 'robots', content: 'noindex'}];
   const title = `${data.product.title.replace(/^Reven\s+/i, '')} - Reven Leather`;
   const image = data.product.featuredImage?.url;
+  const description = `${data.engraving ? `${LANDING_LABELS[data.language].engraving}. ` : ''}${data.page.lead}`;
   return [
     {title},
-    {name: 'description', content: data.page.lead},
+    {name: 'description', content: description},
     // Readable for search and AI, but the product page is the one to rank: same product, one address.
     {tagName: 'link', rel: 'canonical', href: productUrl(data)},
     {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:type', content: 'product'},
     {property: 'og:locale', content: data.language === 'ID' ? 'id_ID' : 'en_US'},
     {property: 'og:title', content: title},
-    {property: 'og:description', content: data.page.lead},
+    {property: 'og:description', content: description},
     {property: 'og:site_name', content: 'Reven Leather'},
     ...(image ? [{property: 'og:image', content: image}] : []),
   ];
@@ -152,7 +154,7 @@ const caramel = 'text-[#E5A970]';
 const walnut = 'text-[#8A5A3B]';
 
 export default function LandingRoute() {
-  const {page, now, product, engraving: engravingVariant, country, language} = useLoaderData<typeof loader>();
+  const {page, now, product, engraving, country, language} = useLoaderData<typeof loader>();
   const t = LANDING_LABELS[language];
   const ui = useUi();
   const variants = product.variants.nodes;
@@ -162,19 +164,21 @@ export default function LandingRoute() {
   // Shopify answers in the currency and at the price of the buyer's market, as on the product page.
   const shown = selected ?? variants[0];
   const {currencyCode} = shown.price;
-  const price = formatMoney(shown.price.amount, currencyCode);
-  const discount = calculateDiscount(shown.price.amount, shown.compareAtPrice?.amount);
-  const before = discount !== null && shown.compareAtPrice ? formatMoney(shown.compareAtPrice.amount, currencyCode) : null;
+  const engravingFee = Number(engraving?.price.amount ?? 0);
+  const amount = Number(shown.price.amount) + engravingFee;
+  const regular = Number(shown.compareAtPrice?.amount ?? shown.price.amount) + engravingFee;
+  const price = formatMoney(amount, currencyCode);
+  const discount = calculateDiscount(amount, regular);
+  const before = discount !== null ? formatMoney(regular, currencyCode) : null;
   const save = t.save.replace('{n}', String(discount));
   const title = product.title.replace(/^Reven\s+/i, '');
   const giftKey = GIFT_KEYS[product.freeGift?.value as keyof typeof GIFT_KEYS];
   const gift = giftKey ? ui[giftKey] : undefined;
   const [lead, ...features] = page.features.items;
-  const engraving = engravingVariant && formatMoney(engravingVariant.price.amount, engravingVariant.price.currencyCode);
   // Known in USD and IDR only; elsewhere the page states the general rule.
   const shipping = getShippingRule(currencyCode);
-  const freeShipping = Boolean(shipping && Number(shown.price.amount) >= shipping.freeFrom);
-  const help = getLandingHelp(language, country, {freeShipping, engraving});
+  const freeShipping = Boolean(shipping && amount >= shipping.freeFrom);
+  const help = getLandingHelp(language, country, {freeShipping, engraving: Boolean(engraving)});
   const points = page.points.map((text, i) => ({icon: POINT_ICONS[i], text}));
   if (freeShipping) points[2] = {icon: 'shipping', text: t.freeShipping};
   const questions = [...page.faq, ...help.faq];
@@ -191,6 +195,7 @@ export default function LandingRoute() {
     </p>
   );
 
+  // Left out when the price here includes engraving: it describes the product page's price.
   const url = productUrl({product, country, language});
   const schema = generateProductSchema({
     title,
@@ -215,14 +220,14 @@ export default function LandingRoute() {
 
   return (
     <div className="flex-1 bg-surface-elevated touch-manipulation">
-      <StructuredData schema={[schema, generateFaqSchema(questions)]} />
+      <StructuredData schema={[...(engraving ? [] : [schema]), generateFaqSchema(questions)]} />
       <Analytics.ProductView
         data={{
           products: [
             {
               id: product.id,
               title: product.title,
-              price: shown.price.amount,
+              price: String(amount),
               vendor: product.vendor,
               variantId: shown.id,
               variantTitle: shown.title,
@@ -260,6 +265,16 @@ export default function LandingRoute() {
               {page.sale && before ? <SaleCountdown sale={page.sale} now={now} label={t.sale} fallback={bonus} /> : bonus}
             </div>
           </HeroGallery>
+
+          {engraving && (
+            <p data-engraving="" className="mx-[clamp(1rem,5cqw,1.5rem)] mt-4 px-4 py-3 flex items-center gap-3 bg-[#E5A970] text-[#1A1411]">
+              <LandingIcon name="engraving" className="w-8 h-8 shrink-0" />
+              <span className="leading-tight">
+                <span className="block text-[1.0625rem] font-extrabold tracking-[-0.01em]">{t.engraving}</span>
+                <span className="block mt-0.5 text-[0.8125rem] font-semibold">{t.engravingHint}</span>
+              </span>
+            </p>
+          )}
 
           <div className={`${pad} pt-4`}>
             <h1 className={`${kicker} ${caramel}`}>{title}</h1>
@@ -366,7 +381,7 @@ export default function LandingRoute() {
 
         <section className={`${espresso} ${pad} pt-12 pb-12`}>
           <p className={`${kicker} ${caramel}`}>{t.offer}</p>
-          <h2 className={heading}>{before ? t.offerTitle : t.offerTitlePlain}</h2>
+          <h2 className={heading}>{engraving ? t.offerTitleEngraving : before ? t.offerTitle : t.offerTitlePlain}</h2>
           <div className="mt-6 flex items-end justify-between gap-3 tabular-nums">
             <p className="font-serif font-semibold text-[clamp(2.5rem,13cqw,3.5rem)] leading-none tracking-[-0.02em] lining-nums">{price}</p>
             {before && (
@@ -378,22 +393,13 @@ export default function LandingRoute() {
           </div>
           <h3 className="mt-9 text-sm font-bold">{t.included}</h3>
           <ul className="mt-4 space-y-4 text-[0.9375rem] leading-snug">
-            {[...page.box, ...(gift ? [{icon: 'gift' as const, title: product.freeGift?.value === 'leather_gift' ? `${gift}: ${t.giftNote}` : gift}] : [])].map((item) => (
+            {[...(engraving ? [{icon: 'engraving' as const, title: t.engravingItem}] : []), ...page.box, ...(gift ? [{icon: 'gift' as const, title: product.freeGift?.value === 'leather_gift' ? `${gift}: ${t.giftNote}` : gift}] : [])].map((item) => (
               <li key={item.title} className="flex items-center gap-3.5">
                 <LandingIcon name={item.icon} className={`w-7 h-7 ${caramel}`} />
                 {item.title}
               </li>
             ))}
           </ul>
-          {engraving && (
-            <>
-              <h3 className="mt-9 text-sm font-bold">{t.addOn}</h3>
-              <p className="mt-4 flex items-center gap-3.5 text-[0.9375rem] leading-snug tabular-nums">
-                <LandingIcon name="engraving" className={`w-7 h-7 ${caramel}`} />
-                {t.engraving.replace('{fee}', engraving)}
-              </p>
-            </>
-          )}
           <h3 className="mt-9 text-sm font-bold">{t.service}</h3>
           <ul className="mt-4 space-y-4 text-[0.9375rem] leading-snug">
             {help.service.map((item) => (
@@ -498,7 +504,7 @@ export default function LandingRoute() {
         </Button>
       </div>
 
-      <BuySheet engraving={engravingVariant} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
+      <BuySheet engravingFee={engraving ? engravingFee : null} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
     </div>
   );
 }

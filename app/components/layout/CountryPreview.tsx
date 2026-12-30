@@ -27,9 +27,10 @@ export function CountryPreview({country, currency}: {country: string; currency?:
           onChange={(event) => openAs(event.target.value)}
           className="h-11 max-w-40 bg-neutral-950 text-white text-base font-semibold"
         >
-          {!countries.includes(country) && <option value={country}>{names.of(country)}</option>}
+          {!countries.includes(country) && <option value={country} suppressHydrationWarning>{names.of(country)}</option>}
           {countries.map((code) => (
-            <option key={code} value={code}>
+            // Safari spells some country names differently from the server.
+            <option key={code} value={code} suppressHydrationWarning>
               {names.of(code)}
             </option>
           ))}
