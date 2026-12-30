@@ -15,7 +15,8 @@ import {LandingIcon} from '~/components/landing/LandingIcon';
 import {Reviews} from '~/components/landing/Reviews';
 import {SaleCountdown} from '~/components/landing/SaleCountdown';
 import {LeatherSwatch} from '~/components/product/LeatherSwatch';
-import {getLandingHelp, getLandingPage, LANDING_LABELS, type LandingIconName} from '~/lib/landing-pages';
+import {getLandingPage} from '~/lib/landing-content.server';
+import {getLandingHelp, LANDING_LABELS, type LandingIconName} from '~/lib/landing-pages';
 import {getBaseUrl} from '~/lib/domain';
 import {generateFaqSchema, generateProductSchema} from '~/lib/seo';
 import {getShippingRule} from '~/lib/shipping';
@@ -85,14 +86,13 @@ const LANDING_PRODUCT_QUERY = `#graphql
 export async function loader({params, request, context}: LoaderFunctionArgs) {
   const {storefront} = context;
   const handle = params.handle || '';
-  const page = getLandingPage(handle, storefront.i18n.language);
-  // Arabic visitors, and products without a landing page, get the product page.
-  if (!page) {
-    const prefix = storefront.i18n.language === 'AR' ? '/ar' : '';
-    // Ad click IDs must survive the hop.
-    const {search} = new URL(request.url);
-    throw redirect(`${prefix}/products/${encodeURIComponent(handle)}${search}`);
-  }
+  // Ad click IDs must survive a redirect.
+  const {search} = new URL(request.url);
+  const isArabic = storefront.i18n.language === 'AR';
+  const page = getLandingPage(handle, isArabic ? 'EN' : storefront.i18n.language);
+  if (!page) throw redirect(`${isArabic ? '/ar' : ''}/products/${encodeURIComponent(handle)}${search}`);
+  // Indonesian on .id, English on .com; there is no Arabic landing page.
+  if (isArabic) throw redirect(`/lp/${handle}${search}`);
 
   const data = await storefront
     .query(LANDING_PRODUCT_QUERY, {
@@ -156,10 +156,16 @@ export default function LandingRoute() {
   const giftKey = GIFT_KEYS[product.freeGift?.value as keyof typeof GIFT_KEYS];
   const gift = giftKey ? ui[giftKey] : undefined;
   const [lead, ...features] = page.features.items;
-  const help = getLandingHelp(language, country);
+  const engraving = product.freeEngraving?.value === 'true';
+  // Known in USD and IDR only; elsewhere the page states the general rule.
+  const shipping = getShippingRule(currencyCode);
+  const freeShipping = Boolean(shipping && Number(shown.price.amount) >= shipping.freeFrom);
+  const help = getLandingHelp(language, country, {freeShipping, engraving});
+  const points = page.points.map((text, i) => ({icon: POINT_ICONS[i], text}));
+  if (freeShipping) points[2] = {icon: 'shipping', text: t.freeShipping};
   const questions = [...page.faq, ...help.faq];
   // Our own first photo replaces Shopify's, which shows the same scene.
-  const photos = [page.hero, ...product.images.nodes.slice(1).map((image) => image.url)];
+  const photos = [page.hero, ...product.images.nodes.filter((_, i) => i !== (page.heroIndex ?? 0)).map((image) => image.url)];
 
   const bonus = gift && (
     <p className="ms-auto flex items-center gap-2.5 text-end">
@@ -180,7 +186,7 @@ export default function LandingRoute() {
     productGroupId: product.id.split('/').pop() || product.handle,
     category: product.category?.name,
     country,
-    shipping: getShippingRule(currencyCode),
+    shipping,
     variants: variants.map((variant) => ({
       sku: variant.sku,
       title: variant.title,
@@ -260,10 +266,10 @@ export default function LandingRoute() {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#F4EEE6]/85">{page.lead}</p>
             <ul className="mt-6 grid grid-cols-3 gap-2 text-center text-xs leading-snug">
-              {page.points.map((point, i) => (
-                <li key={point} className="flex flex-col items-center gap-2">
-                  <LandingIcon name={POINT_ICONS[i]} className={`w-7 h-7 ${caramel}`} />
-                  {point}
+              {points.map((point) => (
+                <li key={point.text} className="flex flex-col items-center gap-2">
+                  <LandingIcon name={point.icon} className={`w-7 h-7 ${caramel}`} />
+                  {point.text}
                 </li>
               ))}
             </ul>
@@ -315,7 +321,7 @@ export default function LandingRoute() {
             <p className={`${kicker} text-[#7A4D31]`}>{t.colors}</p>
             <h2 className={heading}>{t.colorsTitle.replace('{n}', String(variants.length))}</h2>
             <p className="mt-2 text-sm text-text-secondary">{t.colorsNote}</p>
-            <div className="mt-7 grid grid-cols-3 gap-x-2 gap-y-6">
+            <div className={`mt-7 grid ${variants.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-x-2 gap-y-6`}>
               {variants.map((variant) => (
                 <button
                   key={variant.id}
@@ -334,7 +340,10 @@ export default function LandingRoute() {
                       variant.id === selected?.id ? 'outline-2 outline-offset-3 outline-[#1A1411]' : ''
                     }`}
                   />
-                  {variant.title}
+                  <span>
+                    {variant.title}
+                    {!variant.availableForSale && <span className="block mt-1 font-medium">{t.soldOut}</span>}
+                  </span>
                 </button>
               ))}
             </div>
@@ -343,7 +352,7 @@ export default function LandingRoute() {
 
         <section className={`${espresso} ${pad} pt-12 pb-12`}>
           <p className={`${kicker} ${caramel}`}>{t.offer}</p>
-          <h2 className={heading}>{t.offerTitle}</h2>
+          <h2 className={heading}>{before ? t.offerTitle : t.offerTitlePlain}</h2>
           <div className="mt-6 flex items-end justify-between gap-3 tabular-nums">
             <p className="font-serif font-semibold text-[clamp(2.5rem,13cqw,3.5rem)] leading-none tracking-[-0.02em] lining-nums">{price}</p>
             {before && (
@@ -355,7 +364,7 @@ export default function LandingRoute() {
           </div>
           <h3 className="mt-9 text-sm font-bold">{t.included}</h3>
           <ul className="mt-4 space-y-4 text-[0.9375rem] leading-snug">
-            {[...page.box, ...(gift ? [{icon: 'gift' as const, title: product.freeGift?.value === 'leather_gift' ? `${gift}: ${t.giftNote}` : gift}] : [])].map((item) => (
+            {[...page.box, ...(engraving ? [{icon: 'engraving' as const, title: t.engraving}] : []), ...(gift ? [{icon: 'gift' as const, title: product.freeGift?.value === 'leather_gift' ? `${gift}: ${t.giftNote}` : gift}] : [])].map((item) => (
               <li key={item.title} className="flex items-center gap-3.5">
                 <LandingIcon name={item.icon} className={`w-7 h-7 ${caramel}`} />
                 {item.title}
@@ -387,10 +396,12 @@ export default function LandingRoute() {
                   <p className="text-xs font-semibold text-[#7A4D31]">{way.moment}</p>
                   <h3 className="mt-1 text-base font-bold leading-snug">{way.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-text-secondary">{way.text}</p>
-                  <p className="mt-3.5 flex items-center gap-2.5 text-[0.8125rem] font-semibold leading-snug">
-                    <LandingIcon name={way.icon} className="w-6 h-6 text-[#7A4D31]" />
-                    {way.promise}
-                  </p>
+                  {(way.icon !== 'engraving' || engraving) && (
+                    <p className="mt-3.5 flex items-center gap-2.5 text-[0.8125rem] font-semibold leading-snug">
+                      <LandingIcon name={way.icon} className="w-6 h-6 text-[#7A4D31]" />
+                      {way.promise}
+                    </p>
+                  )}
                 </div>
               </li>
             ))}

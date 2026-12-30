@@ -34,7 +34,7 @@ scripts/*.ts
 | `app/*.tsx` | 3 |
 | `app/routes/*.ts` | 2 |
 | `app/routes/*.tsx` | 21 |
-| `app/lib/*.ts` | 26 |
+| `app/lib/*.ts` | 27 |
 | `app/styles/*.css` | 3 |
 | `app/components/*.tsx` | 1 |
 | `app/components/*/*.tsx` | 58 |
@@ -83,7 +83,7 @@ scripts/*.ts
 - [collections._index.tsx](app/routes/collections._index.tsx): all categories.
 - [collections.$handle.tsx](app/routes/collections.$handle.tsx): product listing, filter, sort.
 - [products.$handle.tsx](app/routes/products.$handle.tsx): product page: variant choice, gallery order, engraving, add to cart, buy now, JSON-LD.
-- [lp.$handle.tsx](app/routes/lp.$handle.tsx): ad landing page, 480 px column, English (US) and Indonesian, noindex.
+- [lp.$handle.tsx](app/routes/lp.$handle.tsx): ad landing page, 480 px column, English (US) and Indonesian, canonical to the product page.
 - [products._index.tsx](app/routes/products._index.tsx): redirect to the catalogue.
 - [search.tsx](app/routes/search.tsx): search results.
 - [cart.tsx](app/routes/cart.tsx): cart page and every cart action.
@@ -125,7 +125,8 @@ scripts/*.ts
 
 - [colors.ts](app/lib/colors.ts): colour names in EN, ID and AR, chip tones and grain, colour filter.
 - [images.ts](app/lib/images.ts): CDN sizes, variant photo first, list of variants without a photo (`lacksOwnPhoto`).
-- [landing-pages.ts](app/lib/landing-pages.ts): landing page text and photos per product handle.
+- [landing-content.server.ts](app/lib/landing-content.server.ts): landing page text and photos per product handle, server only.
+- [landing-pages.ts](app/lib/landing-pages.ts): landing page types, shared labels, shipping and returns wording.
 - [productDescriptionParser.ts](app/lib/productDescriptionParser.ts): Shopify description into spec sections.
 - [use-visible-count.ts](app/lib/use-visible-count.ts): "load more" count that survives Back.
 - [LeatherSwatch.tsx](app/components/product/LeatherSwatch.tsx): square colour chip and the "no separate photo" marker.

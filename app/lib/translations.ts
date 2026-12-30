@@ -263,7 +263,7 @@ export const TRANSLATIONS: Record<LanguageCode, StorefrontTranslations> = {
     },
     accordions: {
       specsTitle: 'Material & Specifications',
-      featuresTitle: 'Key Architectural Features',
+      featuresTitle: 'Key Features',
       packagingTitle: 'Packaging & 1-Year Warranty',
       warrantyTitle: '1-Year Official Warranty Coverage',
       careTitle: 'Leather Care & Preservation Guide',

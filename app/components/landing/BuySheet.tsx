@@ -13,7 +13,7 @@ import {calculateDiscount, formatMoney} from '~/lib/currency';
 import {getShippingRule} from '~/lib/shipping';
 import {getOptimizedShopifyImage, lacksOwnPhoto} from '~/lib/images';
 import {useUi} from '~/lib/ui-strings';
-import type {LanguageCode} from '~/lib/i18n';
+import {LANDING_LABELS} from '~/lib/landing-pages';
 import type {LandingProductQuery} from 'storefrontapi.generated';
 
 type Product = NonNullable<LandingProductQuery['product']>;
@@ -28,7 +28,7 @@ interface BuySheetProps {
   onSelect: (variant: BuyVariant) => void;
   /** Leather texture per numeric variant ID, for colours without a photo. */
   leathers?: Record<string, string>;
-  language: LanguageCode;
+  language: 'EN' | 'ID';
 }
 
 /** Choose variant, quantity and engraving, read the summary, go to Shopify checkout. */
@@ -200,6 +200,7 @@ export function BuySheet({open, onOpenChange, product, selected, onSelect, leath
               }}
               error={missing === 'name' ? ui.engravingNameMissing : null}
               language={language}
+              note={LANDING_LABELS[language].engravingNote}
             />
           )}
 

@@ -10,6 +10,8 @@ interface LaserEngravingCustomizerProps {
   onNameChange: (name: string) => void;
   error?: string | null;
   language?: LanguageCode;
+  /** Short form for the landing page sheet: no frame, description or preview, with this note instead. */
+  note?: string;
 }
 
 export function LaserEngravingCustomizer({
@@ -19,6 +21,7 @@ export function LaserEngravingCustomizer({
   onNameChange,
   error,
   language = 'EN',
+  note,
 }: LaserEngravingCustomizerProps) {
   const t = getTranslations(language).product;
 
@@ -32,10 +35,10 @@ export function LaserEngravingCustomizer({
   };
 
   return (
-    <div className="rounded-none bg-canvas border border-border-subtle p-4 sm:p-5 transition-colors duration-200">
+    <div className={note ? 'bg-white px-3 py-2' : 'rounded-none bg-canvas border border-border-subtle p-4 sm:p-5 transition-colors duration-200'}>
       <div className="flex items-start justify-between gap-3">
-        <label className="flex items-start gap-3 cursor-pointer select-none flex-1 min-h-7">
-          <div className="relative flex items-center justify-center mt-0.5">
+        <label className={`flex ${note ? 'items-center min-h-11' : 'items-start min-h-7'} gap-3 cursor-pointer select-none flex-1`}>
+          <div className={`relative flex items-center justify-center ${note ? '' : 'mt-0.5'}`}>
             <input
               type="checkbox"
               checked={enabled}
@@ -58,24 +61,28 @@ export function LaserEngravingCustomizer({
               <span className="text-sm font-sans font-semibold text-text-primary">
                 {t.laserEngravingTitle}
               </span>
-              <span className="text-xs font-sans uppercase tracking-[0.12em] font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
-                {t.laserEngravingFree}
-              </span>
+              {!note && (
+                <span className="text-xs font-sans uppercase tracking-[0.12em] font-semibold px-2 py-0.5 rounded-none bg-accent-cognac/10 text-accent-cognac">
+                  {t.laserEngravingFree}
+                </span>
+              )}
             </div>
-            <span className="block text-xs font-sans text-text-secondary mt-0.5">
-              {t.laserEngravingSubtitle}
-            </span>
+            {!note && (
+              <span className="block text-xs font-sans text-text-secondary mt-0.5">
+                {t.laserEngravingSubtitle}
+              </span>
+            )}
           </div>
         </label>
       </div>
 
       {enabled && (
-        <div className="mt-4 pt-1 space-y-4">
+        <div className={note ? 'pt-1 pb-2' : 'mt-4 pt-1 space-y-4'}>
           <div>
             <div className="flex items-center justify-between text-xs mb-1.5">
               <label
                 htmlFor="engraving-name"
-                className="font-sans text-xs font-medium uppercase tracking-[0.12em] text-text-secondary"
+                className={`font-sans text-xs font-medium text-text-secondary ${note ? '' : 'uppercase tracking-[0.12em]'}`}
               >
                 {t.laserEngravingInputLabel}
               </label>
@@ -115,12 +122,12 @@ export function LaserEngravingCustomizer({
 
             <span className="text-xs font-sans text-text-muted mt-1.5 flex items-start gap-1.5 leading-relaxed">
               <Info className="w-3.5 h-3.5 text-accent-cognac shrink-0 mt-0.5" />
-              <span>{t.laserEngravingNote}</span>
+              <span>{note ?? t.laserEngravingNote}</span>
             </span>
           </div>
 
           {/* Real-time Embossed Leather Surface Preview (8.42:1 AAA foil contrast on saddle hide) */}
-          <div className="pt-2">
+          {!note && <div className="pt-2">
             <span className="text-xs uppercase font-sans font-medium tracking-[0.12em] text-text-muted block mb-2">
               {t.laserEngravingPreview}
             </span>
@@ -135,7 +142,7 @@ export function LaserEngravingCustomizer({
                 </span>
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       )}
     </div>
