@@ -112,7 +112,7 @@ const EN = {
   decreaseQty: 'Decrease quantity',
   increaseQty: 'Increase quantity',
   giftLeather: 'Free leather gift',
-  giftStnk: 'Free STNK wallet',
+  giftStnk: 'Free document wallet',
   metaSku: 'SKU',
   metaCategory: 'Category',
   metaBrand: 'Brand',
