@@ -1268,7 +1268,7 @@
 - **Done when**: merged; live, a 24 character name reaches the bag on `/products/gio-handbag`, marked free.
 
 ### TASK-76: Landing pages for the other 26 engravable models
-- **Status**: `[ ] 15 released with the owner's approval 2026-12-31 (9, 5, then the Key Holder Sling Bag); the last 11 are built and wait for release approval`
+- **Status**: `[x] All 26 released with the owner's approval 2026-12-31; live checks in the PR comments`
 - **Source**: owner, 2026-12-30: build landing pages for every model with engraving, with generated scene images.
 - **Pages**: 26 at `/lp/<handle>`, English on .com and Indonesian on .id, 34 landing pages in total. Text in `app/lib/landing-bags.server.ts`, facts from the Shopify descriptions only.
 - **First 9**: Adam, Asgard, Barry, Darius, Frontier, Futura, Gio, Magnus, Mahameru. A page exists only when all its photos do, so adding the images to `app/assets/lp/<handle>/` publishes the rest.
@@ -1296,7 +1296,7 @@
 - **Done when**: merged; live, Lighthouse shows less blocking time on `/lp/oslo-multibag`, and page and product views still reach Meta.
 
 ### TASK-79: Engraving example on the product page and the landing pages
-- **Status**: `[ ] Built and checked; waits for the owner's release approval`
+- **Status**: `[x] Released with the owner's approval 2026-12-31; live check in the PR comments`
 - **Source**: owner, 2026-12-31: show an engraving example in its own section on both pages, and polish it.
 - **Section**: `EngravingShowcase`, one component for both. The visitor types a name and sees it on leather, then two photos from the Shopify engraving listing: a finished wallet and the laser at work. On the product page it sits below the buy box, in EN, ID and AR, and fills in the engraving option.
 - **Buy box**: the preview shows dark engraving on tan leather instead of gold letters, which the laser does not produce. A link leads to the section.
