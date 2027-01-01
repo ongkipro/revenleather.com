@@ -708,6 +708,52 @@ export type CollectionsIndexQuery = {
   };
 };
 
+export type MetaMalaysiaFeedQueryVariables = StorefrontAPI.Exact<{
+  cursor?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
+}>;
+
+export type MetaMalaysiaFeedQuery = {
+  products: {
+    pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage' | 'endCursor'>;
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Product,
+        | 'id'
+        | 'handle'
+        | 'title'
+        | 'description'
+        | 'vendor'
+        | 'productType'
+        | 'tags'
+      > & {
+        seo: Pick<StorefrontAPI.Seo, 'description'>;
+        featuredImage?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Image, 'url'>>;
+        images: {nodes: Array<Pick<StorefrontAPI.Image, 'url'>>};
+        collections: {
+          nodes: Array<Pick<StorefrontAPI.Collection, 'handle' | 'title'>>;
+        };
+        variants: {
+          nodes: Array<
+            Pick<
+              StorefrontAPI.ProductVariant,
+              'id' | 'title' | 'availableForSale'
+            > & {
+              price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+              compareAtPrice?: StorefrontAPI.Maybe<
+                Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>
+              >;
+              image?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Image, 'url'>>;
+              selectedOptions: Array<
+                Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
+              >;
+            }
+          >;
+        };
+      }
+    >;
+  };
+};
+
 export type LandingProductQueryVariables = StorefrontAPI.Exact<{
   handle: StorefrontAPI.Scalars['String']['input'];
   country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
@@ -1089,6 +1135,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query CollectionsIndex(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n        coverProduct: products(first: 1) {\n          nodes {\n            featuredImage {\n              url\n            }\n          }\n        }\n        products(first: 100) {\n          nodes {\n            id\n          }\n        }\n      }\n    }\n  }\n': {
     return: CollectionsIndexQuery;
     variables: CollectionsIndexQueryVariables;
+  };
+  '#graphql\n  query MetaMalaysiaFeed($cursor: String)\n  @inContext(country: MY, language: EN) {\n    products(first: 250, after: $cursor, query: "tag_not:addon") {\n      pageInfo {\n        hasNextPage\n        endCursor\n      }\n      nodes {\n        id\n        handle\n        title\n        description\n        vendor\n        productType\n        tags\n        seo {\n          description\n        }\n        featuredImage {\n          url\n        }\n        images(first: 10) {\n          nodes {\n            url\n          }\n        }\n        collections(first: 5) {\n          nodes {\n            handle\n            title\n          }\n        }\n        variants(first: 50) {\n          nodes {\n            id\n            title\n            availableForSale\n            price {\n              amount\n              currencyCode\n            }\n            compareAtPrice {\n              amount\n              currencyCode\n            }\n            image {\n              url\n            }\n            selectedOptions {\n              name\n              value\n            }\n          }\n        }\n      }\n    }\n  }\n': {
+    return: MetaMalaysiaFeedQuery;
+    variables: MetaMalaysiaFeedQueryVariables;
   };
   '#graphql\n  query LandingProduct($handle: String!, $country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id\n      title\n      handle\n      tags\n      vendor\n      category {\n        name\n      }\n      seo {\n        title\n        description\n      }\n      descriptionHtml\n      images(first: 16) {\n        nodes {\n          url\n        }\n      }\n      featuredImage {\n        id\n        url\n      }\n      variants(first: 40) {\n        nodes {\n          id\n          title\n          sku\n          selectedOptions {\n            name\n            value\n          }\n          availableForSale\n          price {\n            amount\n            currencyCode\n          }\n          compareAtPrice {\n            amount\n            currencyCode\n          }\n          image {\n            id\n            url\n          }\n        }\n      }\n      freeGift: metafield(namespace: "reven", key: "free_gift") {\n        value\n      }\n      freeEngraving: metafield(namespace: "reven", key: "free_engraving") {\n        value\n      }\n    }\n  }\n': {
     return: LandingProductQuery;
