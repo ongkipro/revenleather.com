@@ -3,6 +3,7 @@ import resultUrl from '~/assets/lp/engraving-result.webp?url';
 import {LandingIcon} from '~/components/landing/LandingIcon';
 import {EngravedLeather} from '~/components/product/EngravedLeather';
 import {cleanEngraving, ENGRAVING_MAX} from '~/lib/engraving';
+import {getOptimizedShopifyImage, getShopifySrcSet} from '~/lib/images';
 import type {LandingIconName} from '~/lib/landing-pages';
 import {useUi} from '~/lib/ui-strings';
 
@@ -88,7 +89,18 @@ export function EngravingShowcase({name, onNameChange, onContinue, className = '
             {photos.map((photo) => (
               <li key={photo.src}>
                 <figure>
-                  <img src={photo.src} alt={photo.alt} width={600} height={600} loading="lazy" decoding="async" className="w-full aspect-square object-cover" />
+                  <img
+                    src={getOptimizedShopifyImage(photo.src, 480)}
+                    srcSet={getShopifySrcSet(photo.src, [240, 360, 480, 600]) || undefined}
+                    sizes="(min-width: 896px) 280px, 45vw"
+                    alt={photo.alt}
+                    width={600}
+                    height={600}
+                    loading="lazy"
+                    fetchPriority="low"
+                    decoding="async"
+                    className="w-full aspect-square object-cover"
+                  />
                   <figcaption className="mt-2.5 text-[0.8125rem] font-semibold leading-snug">{photo.caption}</figcaption>
                 </figure>
               </li>

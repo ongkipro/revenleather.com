@@ -241,6 +241,19 @@ export type GiftLookupQuery = {
   >;
 };
 
+export type RootLandingLocalizationQueryVariables = StorefrontAPI.Exact<{
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type RootLandingLocalizationQuery = {
+  localization: {
+    country: Pick<StorefrontAPI.Country, 'isoCode' | 'name'> & {
+      currency: Pick<StorefrontAPI.Currency, 'isoCode' | 'name' | 'symbol'>;
+    };
+  };
+};
+
 export type RootLocalizationQueryVariables = StorefrontAPI.Exact<{
   country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
   language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
@@ -764,7 +777,13 @@ export type LandingProductQuery = {
   product?: StorefrontAPI.Maybe<
     Pick<
       StorefrontAPI.Product,
-      'id' | 'title' | 'handle' | 'tags' | 'vendor' | 'descriptionHtml'
+      | 'id'
+      | 'title'
+      | 'handle'
+      | 'tags'
+      | 'vendor'
+      | 'availableForSale'
+      | 'descriptionHtml'
     > & {
       category?: StorefrontAPI.Maybe<
         Pick<StorefrontAPI.TaxonomyCategory, 'name'>
@@ -772,7 +791,7 @@ export type LandingProductQuery = {
       seo: Pick<StorefrontAPI.Seo, 'title' | 'description'>;
       images: {nodes: Array<Pick<StorefrontAPI.Image, 'url'>>};
       featuredImage?: StorefrontAPI.Maybe<
-        Pick<StorefrontAPI.Image, 'id' | 'url'>
+        Pick<StorefrontAPI.Image, 'id' | 'url' | 'altText'>
       >;
       variants: {
         nodes: Array<
@@ -1100,6 +1119,10 @@ interface GeneratedQueryTypes {
     return: GiftLookupQuery;
     variables: GiftLookupQueryVariables;
   };
+  '#graphql\n  query RootLandingLocalization(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    localization {\n      country {\n        isoCode\n        name\n        currency {\n          isoCode\n          name\n          symbol\n        }\n      }\n    }\n  }\n': {
+    return: RootLandingLocalizationQuery;
+    variables: RootLandingLocalizationQueryVariables;
+  };
   '#graphql\n  query RootLocalization(\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    localization {\n      country {\n        isoCode\n        name\n        currency {\n          isoCode\n          name\n          symbol\n        }\n      }\n    }\n    headerMenu: menu(handle: "main-menu") {\n      items {\n        id\n        title\n        url\n      }\n    }\n    collections(first: 20) {\n      nodes {\n        id\n        handle\n        title\n        description\n        image {\n          url\n          altText\n        }\n      }\n    }\n    recommendedProducts: products(first: 6, sortKey: BEST_SELLING, query: "tag_not:addon") {\n      nodes {\n        id\n        title\n        handle\n        vendor\n        productType\n        availableForSale\n        priceRange {\n          minVariantPrice {\n            amount\n            currencyCode\n          }\n        }\n        featuredImage {\n          id\n          url\n          altText\n          width\n          height\n        }\n        variants(first: 1) {\n          nodes {\n            id\n            title\n            availableForSale\n            price {\n              amount\n              currencyCode\n            }\n            image {\n              url\n            }\n          }\n        }\n      }\n    }\n    spotlightProduct: product(handle: "osiris-backpack") {\n      id\n      title\n      handle\n      featuredImage {\n        url\n        altText\n      }\n      priceRange {\n        minVariantPrice {\n          amount\n          currencyCode\n        }\n      }\n    }\n  }\n': {
     return: RootLocalizationQuery;
     variables: RootLocalizationQueryVariables;
@@ -1140,7 +1163,7 @@ interface GeneratedQueryTypes {
     return: MetaMalaysiaFeedQuery;
     variables: MetaMalaysiaFeedQueryVariables;
   };
-  '#graphql\n  query LandingProduct($handle: String!, $country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id\n      title\n      handle\n      tags\n      vendor\n      category {\n        name\n      }\n      seo {\n        title\n        description\n      }\n      descriptionHtml\n      images(first: 16) {\n        nodes {\n          url\n        }\n      }\n      featuredImage {\n        id\n        url\n      }\n      variants(first: 40) {\n        nodes {\n          id\n          title\n          sku\n          selectedOptions {\n            name\n            value\n          }\n          availableForSale\n          price {\n            amount\n            currencyCode\n          }\n          compareAtPrice {\n            amount\n            currencyCode\n          }\n          image {\n            id\n            url\n          }\n        }\n      }\n      freeGift: metafield(namespace: "reven", key: "free_gift") {\n        value\n      }\n      freeEngraving: metafield(namespace: "reven", key: "free_engraving") {\n        value\n      }\n    }\n  }\n': {
+  '#graphql\n  query LandingProduct($handle: String!, $country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id\n      title\n      handle\n      tags\n      vendor\n      availableForSale\n      category {\n        name\n      }\n      seo {\n        title\n        description\n      }\n      descriptionHtml\n      images(first: 16) {\n        nodes {\n          url\n        }\n      }\n      featuredImage {\n        id\n        url\n        altText\n      }\n      variants(first: 40) {\n        nodes {\n          id\n          title\n          sku\n          selectedOptions {\n            name\n            value\n          }\n          availableForSale\n          price {\n            amount\n            currencyCode\n          }\n          compareAtPrice {\n            amount\n            currencyCode\n          }\n          image {\n            id\n            url\n          }\n        }\n      }\n      freeGift: metafield(namespace: "reven", key: "free_gift") {\n        value\n      }\n      freeEngraving: metafield(namespace: "reven", key: "free_engraving") {\n        value\n      }\n    }\n  }\n': {
     return: LandingProductQuery;
     variables: LandingProductQueryVariables;
   };

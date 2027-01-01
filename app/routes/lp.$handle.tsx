@@ -1,10 +1,10 @@
-import {useEffect, useState} from 'react';
+import {lazy, Suspense, useEffect, useState} from 'react';
 import {redirect, useLoaderData} from 'react-router';
 import type {LoaderFunctionArgs, MetaFunction} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
 import {ArrowDown, ArrowRight, Plus} from 'lucide-react';
 import logoUrl from '~/assets/logo-header-white.webp?url';
-import {BuySheet, type BuyVariant} from '~/components/landing/BuySheet';
+import type {BuyVariant} from '~/components/landing/BuySheet';
 import {ProductAccordions} from '~/components/product/ProductAccordions';
 import {GIFT_KEYS} from '~/components/product/ObjectionBadges';
 import {Button} from '~/components/ui/Button';
@@ -17,14 +17,25 @@ import {Reviews} from '~/components/landing/Reviews';
 import {SaleCountdown} from '~/components/landing/SaleCountdown';
 import {LeatherSwatch} from '~/components/product/LeatherSwatch';
 import {getLandingPage} from '~/lib/landing-content.server';
-import {getLandingHelp, LANDING_LABELS, type LandingIconName} from '~/lib/landing-pages';
-import {getBaseUrl} from '~/lib/domain';
+import {
+  buildLandingDescription,
+  buildLandingTitle,
+  getLandingHelp,
+  LANDING_LABELS,
+  type LandingIconName,
+} from '~/lib/landing-pages';
+import {getBaseUrl, getBrandLogoUrl} from '~/lib/domain';
 import {engravingOffer} from '~/lib/engraving';
+import {getOgImageUrl} from '~/lib/images';
 import {generateFaqSchema, generateProductSchema} from '~/lib/seo';
 import {getShippingRule} from '~/lib/shipping';
 import {StructuredData} from '~/components/seo/StructuredData';
 import {throwMissing, throwOutage} from '~/lib/storefront-errors';
 import {useUi} from '~/lib/ui-strings';
+
+const BuySheet = lazy(() =>
+  import('~/components/landing/BuySheet').then((m) => ({default: m.BuySheet})),
+);
 
 const LANDING_PRODUCT_QUERY = `#graphql
   query LandingProduct($handle: String!, $country: CountryCode, $language: LanguageCode)
@@ -35,6 +46,7 @@ const LANDING_PRODUCT_QUERY = `#graphql
       handle
       tags
       vendor
+      availableForSale
       category {
         name
       }
@@ -51,6 +63,7 @@ const LANDING_PRODUCT_QUERY = `#graphql
       featuredImage {
         id
         url
+        altText
       }
       variants(first: 40) {
         nodes {
@@ -115,21 +128,82 @@ const productUrl = ({product, country, language}: {product: {handle: string}; co
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data) return [{title: 'Reven Leather'}, {name: 'robots', content: 'noindex'}];
-  const title = `${data.product.title.replace(/^Reven\s+/i, '')} - Reven Leather`;
-  const image = data.product.featuredImage?.url;
-  const description = `${data.engraving ? `${LANDING_LABELS[data.language].engraving}. ` : ''}${data.page.lead}`;
+  const baseUrl = getBaseUrl(undefined, data.country, data.language);
+  const canonicalUrl = productUrl(data);
+  const rawTitle = data.product.title.replace(/^Reven\s+/i, '').trim();
+  const warranty = data.page.box.some((item) => item.icon === 'warranty');
+  const shown = data.product.variants.nodes[0];
+  const shipping = shown ? getShippingRule(shown.price.currencyCode) : undefined;
+  const freeShipping = Boolean(shipping && shown && Number(shown.price.amount) >= shipping.freeFrom);
+  const title = buildLandingTitle({
+    productTitle: rawTitle,
+    leather: data.page.points[0],
+    warranty,
+    language: data.language,
+  });
+  const description = buildLandingDescription({
+    lead: data.page.lead,
+    engraving: data.engraving,
+    warranty,
+    freeShipping,
+    language: data.language,
+  });
+  const rawOgImage =
+    (/^https?:\/\//i.test(data.page.hero) ? data.page.hero : null) ||
+    data.product.featuredImage?.url ||
+    data.product.images.nodes[0]?.url ||
+    getBrandLogoUrl(baseUrl);
+  const ogImage = getOgImageUrl(rawOgImage);
+  const ogImageAlt = (data.page.heroAlt || data.product.featuredImage?.altText || rawTitle).slice(0, 125);
+  const isShopifyOg = ogImage.includes('cdn.shopify.com');
+  const variantNumericId = shown?.id.split('/').pop();
+
   return [
     {title},
     {name: 'description', content: description},
     // Readable for search and AI, but the product page is the one to rank: same product, one address.
-    {tagName: 'link', rel: 'canonical', href: productUrl(data)},
+    {tagName: 'link', rel: 'canonical', href: canonicalUrl},
     {name: 'robots', content: 'index, follow, max-image-preview:large'},
     {property: 'og:type', content: 'product'},
+    {property: 'og:url', content: canonicalUrl},
     {property: 'og:locale', content: data.language === 'ID' ? 'id_ID' : 'en_US'},
+    {property: 'og:locale:alternate', content: data.language === 'ID' ? 'en_US' : 'id_ID'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
     {property: 'og:site_name', content: 'Reven Leather'},
-    ...(image ? [{property: 'og:image', content: image}] : []),
+    ...(ogImage
+      ? [
+          {property: 'og:image', content: ogImage},
+          {property: 'og:image:secure_url', content: ogImage},
+          ...(isShopifyOg
+            ? [
+                {property: 'og:image:type', content: 'image/jpeg'},
+                {property: 'og:image:width', content: '1200'},
+                {property: 'og:image:height', content: '630'},
+              ]
+            : []),
+          {property: 'og:image:alt', content: ogImageAlt},
+        ]
+      : []),
+    {property: 'product:brand', content: 'Reven Leather'},
+    ...(shown
+      ? [
+          {property: 'product:price:amount', content: shown.price.amount},
+          {property: 'product:price:currency', content: shown.price.currencyCode},
+        ]
+      : []),
+    {property: 'product:availability', content: data.product.availableForSale ? 'in stock' : 'out of stock'},
+    {property: 'product:condition', content: 'new'},
+    ...(variantNumericId ? [{property: 'product:retailer_item_id', content: variantNumericId}] : []),
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: title},
+    {name: 'twitter:description', content: description},
+    ...(ogImage
+      ? [
+          {name: 'twitter:image', content: ogImage},
+          {name: 'twitter:image:alt', content: ogImageAlt},
+        ]
+      : []),
   ];
 };
 
@@ -149,6 +223,11 @@ export default function LandingRoute() {
   const variants = product.variants.nodes;
   const [selected, setSelected] = useState<BuyVariant | null>(variants.length === 1 ? variants[0] : null);
   const [open, setOpen] = useState(false);
+  const [hasOpenedSheet, setHasOpenedSheet] = useState(false);
+  const openSheet = () => {
+    setHasOpenedSheet(true);
+    setOpen(true);
+  };
   const [engrave, setEngrave] = useState(false);
   const [name, setName] = useState('');
   const [isInputFocused, setIsInputFocused] = useState(false);
@@ -211,13 +290,18 @@ export default function LandingRoute() {
   );
 
   const url = productUrl({product, country, language});
+  const schemaImages = [
+    ...(/^https?:\/\//i.test(page.hero) ? [page.hero] : []),
+    ...product.images.nodes.map((image) => image.url),
+  ];
   const schema = generateProductSchema({
     title,
     description: product.seo.description || page.lead,
     url,
-    images: product.images.nodes.map((image) => image.url),
+    images: schemaImages,
     productGroupId: product.id.split('/').pop() || product.handle,
     category: product.category?.name,
+    material: page.points[0],
     country,
     shipping,
     variants: variants.map((variant) => ({
@@ -338,14 +422,14 @@ export default function LandingRoute() {
         <div className="grid grid-cols-2 gap-0.5">
           {page.details.map((src, i) => (
             <figure key={src} className={`relative overflow-hidden ${espresso}`}>
-              <img src={src} srcSet={page.srcSets[src]} sizes="(min-width: 480px) 240px, 50vw" alt="" width={900} height={900} loading="lazy" decoding="async" className="w-full aspect-square object-cover origin-bottom scale-[1.12]" />
+              <img src={src} srcSet={page.srcSets[src]} sizes="(min-width: 480px) 240px, 50vw" alt="" width={900} height={900} loading="lazy" fetchPriority="low" decoding="async" className="w-full aspect-square object-cover origin-bottom scale-[1.12]" />
               <figcaption className="absolute inset-x-0 bottom-0 pt-12 px-3 pb-3 bg-gradient-to-t from-[#1A1411] via-[#1A1411]/75 to-transparent text-[0.8125rem] font-medium leading-snug">
                 {page.captions[i]}
               </figcaption>
             </figure>
           ))}
           {page.lifestyle.map((src, i) => (
-            <img key={src} src={src} srcSet={page.srcSets[src]} sizes="(min-width: 480px) 240px, 50vw" alt={page.lifestyleAlts[i]} width={768} height={960} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" />
+            <img key={src} src={src} srcSet={page.srcSets[src]} sizes="(min-width: 480px) 240px, 50vw" alt={page.lifestyleAlts[i]} width={768} height={960} loading="lazy" fetchPriority="low" decoding="async" className="w-full aspect-[4/5] object-cover" />
           ))}
         </div>
 
@@ -383,17 +467,22 @@ export default function LandingRoute() {
                   disabled={!variant.availableForSale}
                   onClick={() => {
                     setSelected(variant);
-                    setOpen(true);
+                    openSheet();
                   }}
                   className="flex flex-col items-center gap-2.5 text-center text-[0.8125rem] font-bold leading-tight touch-manipulation cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <LeatherSwatch
                     title={variant.title}
                     texture={page.leathers[variant.id.split('/').pop() || '']}
-                    className={`w-[clamp(4rem,21cqw,5.5rem)] aspect-square rounded-[50%]! shadow-[inset_0_0_0_1px_rgba(26,20,17,0.25),inset_0_-8px_14px_rgba(26,20,17,0.35),inset_0_5px_8px_rgba(255,255,255,0.18),0_6px_14px_rgba(26,20,17,0.18)] ${
+                    className={`w-[clamp(4rem,21cqw,5.5rem)] aspect-square rounded-[50%]! shadow-[0_6px_14px_rgba(26,20,17,0.18)] ${
                       variant.id === selected?.id ? 'outline-2 outline-offset-3 outline-[#1A1411]' : ''
                     }`}
-                  />
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(26,20,17,0.25),inset_0_-8px_14px_rgba(26,20,17,0.35),inset_0_5px_8px_rgba(255,255,255,0.18)]"
+                    />
+                  </LeatherSwatch>
                   <span>
                     {variant.title}
                     {!variant.availableForSale && <span className="block mt-1 font-medium">{t.soldOut}</span>}
@@ -439,13 +528,13 @@ export default function LandingRoute() {
           </ul>
         </section>
 
-        <section data-ways="" className={`${pad} pt-12 pb-12 bg-[#EAE2D3]`}>
+        <section data-ways="" className={`${pad} pt-12 pb-12 bg-[#EAE2D3] [content-visibility:auto] [contain-intrinsic-size:auto_600px]`}>
           <p className={`${kicker} text-[#7A4D31]`}>{t.ways}</p>
           <h2 className={`${heading} mb-6`}>{page.waysTitle}</h2>
           <ul className="space-y-3">
             {page.waysText.map((way, i) => (
               <li key={way.moment} className="bg-white shadow-[0_6px_18px_rgba(26,20,17,0.06)]">
-                <img src={page.ways[i]} srcSet={page.srcSets[page.ways[i]]} sizes="(min-width: 480px) 432px, 90vw" alt="" width={640} height={480} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
+                <img src={page.ways[i]} srcSet={page.srcSets[page.ways[i]]} sizes="(min-width: 480px) 432px, 90vw" alt={`${title} - ${way.moment}: ${way.title}`.slice(0, 125)} width={640} height={480} loading="lazy" fetchPriority="low" decoding="async" className="w-full aspect-[4/3] object-cover" />
                 <div className="p-4">
                   <p className="text-xs font-semibold text-[#7A4D31]">{way.moment}</p>
                   <h3 className="mt-1 text-base font-bold leading-snug">{way.title}</h3>
@@ -461,14 +550,14 @@ export default function LandingRoute() {
         </section>
 
         {page.reviews?.length ? (
-          <section data-reviews="" className={`${pad} pt-12 pb-12 bg-[#EAE2D3]`}>
+          <section data-reviews="" className={`${pad} pt-12 pb-12 bg-[#EAE2D3] [content-visibility:auto] [contain-intrinsic-size:auto_600px]`}>
             <p className={`${kicker} text-[#7A4D31]`}>{t.reviews}</p>
             <h2 className={`${heading} mb-6`}>{t.reviewsTitle}</h2>
             <Reviews reviews={page.reviews} language={language} variants={variants} leathers={page.leathers} starsLabel={t.stars} />
           </section>
         ) : null}
 
-        <section className={`${pad} pt-12 pb-8`}>
+        <section className={`${pad} pt-12 pb-8 [content-visibility:auto] [contain-intrinsic-size:auto_600px]`}>
           <p className={`${kicker} ${walnut}`}>{t.product}</p>
           <h2 className={`${heading} mb-4`}>{t.productTitle}</h2>
           <div className="[&_p]:text-sm!">
@@ -476,7 +565,7 @@ export default function LandingRoute() {
           </div>
         </section>
 
-        <section className={`${pad} pt-6 pb-12`}>
+        <section className={`${pad} pt-6 pb-12 [content-visibility:auto] [contain-intrinsic-size:auto_600px]`}>
           <p className={`${kicker} ${walnut}`}>{t.faq}</p>
           <h2 className={`${heading} mb-6`}>{t.faqTitle}</h2>
           <div className="space-y-2">
@@ -523,7 +612,7 @@ export default function LandingRoute() {
         </p>
         <Button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={openSheet}
           className="group w-[52%] shrink-0 h-13 px-3 bg-[linear-gradient(135deg,#9A6440_0%,#7C4E30_100%)] hover:bg-[linear-gradient(135deg,#8A5838_0%,#6C4228_100%)] text-white text-sm tracking-[0.08em] font-bold whitespace-nowrap touch-manipulation"
         >
           {t.buy}
@@ -531,7 +620,11 @@ export default function LandingRoute() {
         </Button>
       </div>
 
-      <BuySheet engraving={engraving} engrave={engrave} onEngraveChange={setEngrave} name={name} onNameChange={setName} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
+      {hasOpenedSheet && (
+        <Suspense fallback={null}>
+          <BuySheet engraving={engraving} engrave={engrave} onEngraveChange={setEngrave} name={name} onNameChange={setName} open={open} onOpenChange={setOpen} product={product} selected={selected} onSelect={setSelected} leathers={page.leathers} language={language} />
+        </Suspense>
+      )}
     </div>
   );
 }

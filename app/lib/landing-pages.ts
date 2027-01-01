@@ -225,3 +225,113 @@ export function getLandingHelp(
 
 /** Landing pages bring their own small header and footer. */
 export const isLandingPath = (pathname: string) => /^\/lp\/[^/]/.test(pathname);
+
+/**
+ * Builds an owner-compliant landing page <title> (55–70 chars, " - " separator, ends with " - Reven Leather").
+ * Avoids "|" / "—", hype CTAs, and third-party brand names.
+ */
+export function buildLandingTitle({
+  productTitle,
+  leather,
+  warranty,
+  language,
+}: {
+  productTitle: string;
+  leather: string;
+  warranty: boolean;
+  language: 'EN' | 'ID';
+}): string {
+  const clean = (s: string) => s.replace(/\s*[|—]\s*/g, ' - ').replace(/\s+/g, ' ').trim();
+  const rawTitle = clean(productTitle.replace(/^Reven\s+/i, ''));
+  const cleanLeather = clean(leather);
+  const suffix = ' - Reven Leather';
+
+  const candidates: string[] =
+    language === 'ID'
+      ? [
+          `${rawTitle} - ${cleanLeather} Buatan Tangan${suffix}`,
+          `${rawTitle} - ${cleanLeather} Premium${suffix}`,
+          `${rawTitle} - ${cleanLeather}${suffix}`,
+          `${rawTitle} - ${cleanLeather} Buatan Tangan Malang${suffix}`,
+          ...(warranty ? [`${rawTitle} - ${cleanLeather}, Garansi 1 Tahun${suffix}`] : []),
+          `${rawTitle} - ${cleanLeather} Asli Indonesia${suffix}`,
+        ]
+      : [
+          `${rawTitle} - Handcrafted ${cleanLeather}${suffix}`,
+          ...(!/leather/i.test(cleanLeather) ? [`${rawTitle} - ${cleanLeather} Leather${suffix}`] : []),
+          `${rawTitle} - ${cleanLeather}${suffix}`,
+          `${rawTitle} - Handcrafted ${cleanLeather}${warranty ? ', 1-Year Warranty' : ''}${suffix}`,
+          ...(!/leather/i.test(cleanLeather)
+            ? [`${rawTitle} - Handcrafted ${cleanLeather} Leather${suffix}`]
+            : []),
+          `${rawTitle} - Handcrafted ${cleanLeather}, Made in Indonesia${suffix}`,
+        ];
+
+  const inRange = candidates.find((c) => c.length >= 55 && c.length <= 70);
+  if (inRange) return inRange;
+
+  const fitting = candidates.filter((c) => c.length <= 70).sort((a, b) => b.length - a.length);
+  return fitting[0] ?? `${rawTitle}${suffix}`;
+}
+
+/**
+ * Builds an owner-compliant landing page meta description (120–155 chars, ends with ".", no CTA).
+ * Every appended fact mirrors visible page copy.
+ */
+export function buildLandingDescription({
+  lead,
+  engraving,
+  warranty,
+  freeShipping,
+  language,
+}: {
+  lead: string;
+  engraving: boolean;
+  warranty: boolean;
+  freeShipping: boolean;
+  language: 'EN' | 'ID';
+}): string {
+  const normalize = (s: string) => s.replace(/\s+/g, ' ').trim();
+  const trimToMax = (s: string, max: number) => {
+    const clean = normalize(s).replace(/[.!?,;:]+$/, '');
+    if (clean.length + 1 <= max) return `${clean}.`;
+    const slice = clean.slice(0, max - 1);
+    const lastSpace = slice.lastIndexOf(' ');
+    const cut = lastSpace > 40 ? slice.slice(0, lastSpace) : slice;
+    return `${cut.replace(/[,;:\-–—]+$/, '').trim()}.`;
+  };
+
+  let result = normalize(lead);
+  if (result && !/[.!?]$/.test(result)) result += '.';
+  if (result.length > 155) return trimToMax(result, 155);
+
+  const chunks = (
+    language === 'ID'
+      ? [
+          engraving ? 'Termasuk gratis grafir nama.' : null,
+          warranty
+            ? 'Dilengkapi garansi 1 tahun, sertifikat, dan box Reven.'
+            : 'Dilengkapi sertifikat keaslian dan box Reven.',
+          freeShipping ? 'Gratis ongkir seluruh Indonesia.' : 'Bisa dikembalikan dalam 30 hari.',
+          warranty ? 'Garansi 1 tahun dan box Reven.' : 'Sertifikat dan box Reven.',
+          'Reven Leather Indonesia.',
+        ]
+      : [
+          engraving ? 'Free custom name engraving included.' : null,
+          warranty
+            ? 'Includes 1-year warranty, certificate and Reven box.'
+            : 'Includes authenticity certificate and Reven box.',
+          freeShipping ? 'Free tracked shipping.' : '30-day returns available.',
+          warranty ? '1-year warranty and Reven box.' : 'Certificate and Reven box.',
+          'Reven Leather Indonesia.',
+        ]
+  ).filter((c): c is string => Boolean(c));
+
+  for (const chunk of chunks) {
+    if (result.length >= 120) break;
+    const candidate = result ? `${result} ${chunk}` : chunk;
+    if (candidate.length <= 155) result = candidate;
+  }
+
+  return result;
+}

@@ -1,6 +1,7 @@
 // Run: node scripts/check-storefront-rules.ts
 // Expired carts, search terms, Arabic CMS links and the ad-sharing gate.
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {acceptReplacementCart, cartClientAction, hasCartError, lastCartChange} from '../app/lib/cart-result.ts';
 import {translateSearchQuery} from '../app/lib/search-terms.ts';
 import {currentLink, currentPath, movedTo} from '../app/lib/redirects.ts';
@@ -10,7 +11,7 @@ import {leatherSwatchStyle, matchesCanonicalColor, resolveLeatherColorHex, varia
 import {throwMissing} from '../app/lib/storefront-errors.ts';
 import {countPieces, engravingFor, isCatalogProduct, withEngravingQuantities} from '../app/lib/engraving.ts';
 import {META_PIXEL_ID, clearAdCookies, marketingAllowed, shouldLoadMetaImmediately} from '../app/lib/analytics.ts';
-import {lacksOwnPhoto, leadWithVariantPhoto} from '../app/lib/images.ts';
+import {getOgImageUrl, lacksOwnPhoto, leadWithVariantPhoto} from '../app/lib/images.ts';
 
 // Cart: response shapes recorded from cartLinesAdd with an expired cart ID.
 const gone = {message: 'The specified cart does not exist.', field: ['cartId']};
@@ -239,5 +240,109 @@ assert.deepEqual(withEngravingQuantities(bag, [{id: 'a-fee', quantity: 1}]), [])
 assert.equal(isCatalogProduct({handle: 'grafir-nama'}), false);
 assert.equal(currentPath('/products/grafir-nama'), '/collections/name-engraving');
 assert.equal(currentPath('/ar/collections/gratis-grafir'), '/ar/collections/name-engraving');
+
+// OG image: Shopify CDN URLs (s/files and oxygen-v2) get 1200x630 center-cropped JPEG; others stay untouched.
+assert.equal(
+  getOgImageUrl('https://cdn.shopify.com/s/files/1/0779/4281/6822/files/sample.jpg?v=123'),
+  'https://cdn.shopify.com/s/files/1/0779/4281/6822/files/sample.jpg?v=123&width=1200&height=630&crop=center&format=jpg',
+);
+assert.equal(
+  getOgImageUrl('https://cdn.shopify.com/oxygen-v2/61285/178768/365309/5585598/assets/hero.webp'),
+  'https://cdn.shopify.com/oxygen-v2/61285/178768/365309/5585598/assets/hero.webp?width=1200&height=630&crop=center&format=jpg',
+);
+assert.equal(getOgImageUrl('https://example.com/photo.png'), 'https://example.com/photo.png');
+assert.equal(getOgImageUrl(''), '');
+
+// Landing page SEO: check every entry in landing-bags.server.ts and landing-content.server.ts (EN + ID).
+// app/lib/landing-pages.ts imports ~/lib/domain (which imports logo.webp?url); register a test-only hook in Node.
+const {registerHooks} = await import('node:module');
+const domainStub = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === '~/lib/domain') {
+      return {url: 'data:text/javascript,export const PHONE_DISPLAY="+62 851-8857-7674";', shortCircuit: true};
+    }
+    return nextResolve(specifier, context);
+  },
+});
+const {buildLandingDescription, buildLandingTitle} = await import('../app/lib/landing-pages.ts');
+domainStub.deregister();
+
+const checkLpSeo = (
+  label: string,
+  title: string,
+  desc: string,
+) => {
+  assert.ok(title.length >= 55 && title.length <= 70, `${label} title len=${title.length}: "${title}"`);
+  assert.ok(title.endsWith(' - Reven Leather'), `${label} title suffix: "${title}"`);
+  assert.ok(!/[|—]/.test(title), `${label} title forbidden separator: "${title}"`);
+  assert.ok(!/\b(buy now|shop now)\b/i.test(title), `${label} title CTA: "${title}"`);
+  assert.ok(desc.length >= 120 && desc.length <= 155, `${label} desc len=${desc.length}: "${desc}"`);
+  assert.ok(desc.endsWith('.'), `${label} desc must end with period: "${desc}"`);
+  assert.ok(!/\b(buy now|shop now)\b/i.test(desc), `${label} desc CTA: "${desc}"`);
+};
+const unescapeJs = (s: string) => s.replace(/\\'/g, "'");
+{
+  const bagsSrc = readFileSync(new URL('../app/lib/landing-bags.server.ts', import.meta.url), 'utf8');
+  const bagBlocks = bagsSrc.split(/^  '?[a-z0-9-]+'?:\s*\{/m).slice(1);
+  assert.equal(bagBlocks.length, 26, 'expected 26 bag landing pages');
+  const bagHandles = [...bagsSrc.matchAll(/^  '?([a-z0-9-]+)'?:\s*\{/gm)].map((m) => m[1]);
+  bagBlocks.forEach((block, i) => {
+    const handle = bagHandles[i];
+    const name = unescapeJs(block.match(/name:\s*'((?:\\'|[^'])+)'/)![1]);
+    const warranty = !/noWarranty:\s*true/.test(block);
+    const isLamb = /leather:\s*'lambskin'/.test(block);
+    const leads = [...block.matchAll(/lead:\s*'((?:\\'|[^'])+)'/g)].map((m) => unescapeJs(m[1]));
+    assert.equal(leads.length, 2, `${handle} must have EN and ID leads`);
+    (['EN', 'ID'] as const).forEach((language, idx) => {
+      const leather =
+        language === 'ID'
+          ? isLamb ? 'Kulit domba asli' : 'Kulit sapi asli'
+          : isLamb ? 'Genuine lambskin' : 'Genuine cowhide';
+      for (const engraving of [false, true]) {
+        for (const freeShipping of [false, true]) {
+          checkLpSeo(
+            `${handle}/${language}/eng=${engraving}/fs=${freeShipping}`,
+            buildLandingTitle({productTitle: name, leather, warranty, language}),
+            buildLandingDescription({lead: leads[idx], engraving, warranty, freeShipping, language}),
+          );
+        }
+      }
+    });
+  });
+
+  const contentSrc = readFileSync(new URL('../app/lib/landing-content.server.ts', import.meta.url), 'utf8');
+  const directHandles = [...contentSrc.matchAll(/^  '([a-z0-9-]+)':\s*\{/gm)].map((m) => m[1]);
+  assert.equal(directHandles.length, 8, 'expected 8 direct landing pages');
+  const directTitles: Record<string, string> = {
+    'bilfold-wallet': 'Reven Bifold Wallet',
+    'ardana-multibag': 'Reven Ardana Multibag',
+    'ironhide-pouch': 'Reven Ironhide Pouch',
+    'jayatra-handbag': 'Reven Jayatra Handbag',
+    'lisbon-handbag': 'Reven Lisbon Handbag',
+    'nakula-pouch-bag': 'Reven Nakula Pouch Bag',
+    'oslo-multibag': 'Reven Oslo Multibag',
+    'sadewa-multibag': 'Reven Sadewa Multibag',
+  };
+  directHandles.forEach((handle, i) => {
+    const start = contentSrc.indexOf(`  '${handle}': {`);
+    const end = i + 1 < directHandles.length ? contentSrc.indexOf(`  '${directHandles[i + 1]}': {`) : contentSrc.length;
+    const block = contentSrc.slice(start, end);
+    const leads = [...block.matchAll(/lead:\s*'((?:\\'|[^'])+)'/g)].map((m) => unescapeJs(m[1]));
+    const points = [...block.matchAll(/points:\s*\['((?:\\'|[^'])+)'/g)].map((m) => unescapeJs(m[1]));
+    assert.equal(leads.length, 2, `${handle} must have EN and ID leads`);
+    assert.equal(points.length, 2, `${handle} must have EN and ID points`);
+    (['EN', 'ID'] as const).forEach((language, idx) => {
+      for (const engraving of [false, true]) {
+        for (const freeShipping of [false, true]) {
+          checkLpSeo(
+            `${handle}/${language}/eng=${engraving}/fs=${freeShipping}`,
+            buildLandingTitle({productTitle: directTitles[handle], leather: points[idx], warranty: true, language}),
+            buildLandingDescription({lead: leads[idx], engraving, warranty: true, freeShipping, language}),
+          );
+        }
+      }
+    });
+  });
+}
 
 console.log('storefront rules: all checks passed');

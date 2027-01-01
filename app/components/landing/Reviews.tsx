@@ -24,7 +24,7 @@ export function Reviews({reviews, language, variants, leathers, starsLabel}: Rev
           <li key={review.name + review.source} className="bg-white p-4 shadow-[0_6px_18px_rgba(26,20,17,0.06)]">
             <div className="flex items-center gap-3.5">
               {review.photo && (
-                <img src={review.photo} alt="" width={176} height={176} loading="lazy" decoding="async" className="w-22 h-22 shrink-0 object-cover" />
+                <img src={review.photo} alt="" width={176} height={176} loading="lazy" fetchPriority="low" decoding="async" className="w-22 h-22 shrink-0 object-cover" />
               )}
               <div className="min-w-0">
                 <p role="img" aria-label={starsLabel.replace('{n}', String(review.rating))} className="flex gap-0.5">

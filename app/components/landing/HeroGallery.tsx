@@ -38,18 +38,16 @@ export function HeroGallery({photos, heroSrcSet, alt, children}: {photos: string
           {photos.map((src, i) => (
             <img
               key={src}
-              src={getOptimizedShopifyImage(src, 960)}
+              src={i === 0 && heroSrcSet ? src : getOptimizedShopifyImage(src, 960)}
               srcSet={i === 0 && heroSrcSet ? heroSrcSet : getShopifySrcSet(src, [480, 720, 960, 1200]) || undefined}
               sizes="(min-width: 480px) 480px, 100vw"
               alt={i === 0 ? alt : ui.viewPhoto.replace('{n}', String(i + 1))}
               width={900}
               height={900}
-              fetchPriority={i === 0 ? 'high' : undefined}
+              fetchPriority={i === 0 ? 'high' : 'low'}
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding="async"
-              // The thumbnail is already loaded and stands in until the large photo arrives.
-              style={i === 0 ? undefined : {backgroundImage: `url("${getOptimizedShopifyImage(src, 120)}")`}}
-              className={`bg-cover bg-center w-full h-full shrink-0 snap-center snap-always object-cover ${i === 0 ? 'object-[50%_72%]' : ''}`}
+              className={`bg-[#1A1411] w-full h-full shrink-0 snap-center snap-always object-cover ${i === 0 ? 'object-[50%_72%]' : ''}`}
             />
           ))}
         </div>
@@ -85,7 +83,7 @@ export function HeroGallery({photos, heroSrcSet, alt, children}: {photos: string
               i === active ? 'outline-2 outline-offset-1 outline-[#E5A970]' : 'opacity-65'
             }`}
           >
-            <img src={getOptimizedShopifyImage(src, 120)} alt="" width={48} height={48} loading="lazy" fetchPriority="low" decoding="async" className="w-full h-full object-cover" />
+            <img src={getOptimizedShopifyImage(src, 96)} alt="" width={48} height={48} loading="lazy" fetchPriority="low" decoding="async" className="w-full h-full object-cover" />
           </button>
         ))}
       </div>

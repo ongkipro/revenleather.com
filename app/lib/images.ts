@@ -31,6 +31,27 @@ export function getShopifySrcSet(
     .join(', ');
 }
 
+/**
+ * Generates a 1200x630 JPEG Open Graph image URL on Shopify CDN
+ * (works on both cdn.shopify.com/s/files/ and cdn.shopify.com/oxygen-v2/).
+ */
+export function getOgImageUrl(url?: string | null): string {
+  if (!url) return '';
+  if (!url.includes('cdn.shopify.com')) return url;
+
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set('width', '1200');
+    parsed.searchParams.set('height', '630');
+    parsed.searchParams.set('crop', 'center');
+    parsed.searchParams.set('format', 'jpg');
+    return parsed.toString();
+  } catch {
+    const sep = url.includes('?') ? '&' : '?';
+    return `${url}${sep}width=1200&height=630&crop=center&format=jpg`;
+  }
+}
+
 /** Product photos with the chosen variant's own photo first, the rest in their Admin order (REQ-16). */
 export function leadWithVariantPhoto<T extends {id?: string | null}>(
   photos: T[],

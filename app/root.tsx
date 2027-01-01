@@ -20,7 +20,6 @@ import amiriArabicFontUrl from '~/assets/fonts/amiri-v30-400-arabic.woff2?url';
 import faviconIcoUrl from '~/assets/favicon.ico?url';
 import faviconPngUrl from '~/assets/favicon.png?url';
 import appleTouchIconUrl from '~/assets/apple-touch-icon.png?url';
-import {CountryPreview} from '~/components/layout/CountryPreview';
 import {PageLayout} from '~/components/layout/PageLayout';
 import {isDevHost} from '~/lib/i18n';
 import {countPieces} from '~/lib/engraving';
@@ -50,6 +49,7 @@ export const shouldRevalidate: ShouldRevalidateFunction = ({
   if (actionStatus && actionStatus >= 500) return false;
   if (formMethod && formMethod !== 'GET') return true;
   if (currentUrl.toString() === nextUrl.toString()) return true;
+  if (isLandingPath(currentUrl.pathname) !== isLandingPath(nextUrl.pathname)) return true;
   return false;
 };
 
@@ -62,6 +62,25 @@ export function links() {
     {rel: 'apple-touch-icon', sizes: '180x180', href: appleTouchIconUrl},
   ];
 }
+
+const ROOT_LANDING_LOCALIZATION_QUERY = `#graphql
+  query RootLandingLocalization(
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    localization {
+      country {
+        isoCode
+        name
+        currency {
+          isoCode
+          name
+          symbol
+        }
+      }
+    }
+  }
+` as const;
 
 const ROOT_LOCALIZATION_QUERY = `#graphql
   query RootLocalization(
@@ -186,6 +205,7 @@ const IDR_REFERENCE_QUERY = `#graphql
 
 export async function loader({request, context}: {request: Request; context: any}) {
   const {storefront, env, cart} = context;
+  const landing = isLandingPath(new URL(request.url).pathname);
 
   const [cartData, localizationData, baseUsdData] = await Promise.all([
     // A failed cart read must not take the whole site down; the cookie keeps the cart for the next load.
@@ -194,7 +214,7 @@ export async function loader({request, context}: {request: Request; context: any
       return undefined;
     }),
     storefront
-      .query(ROOT_LOCALIZATION_QUERY, {
+      .query(landing ? ROOT_LANDING_LOCALIZATION_QUERY : ROOT_LOCALIZATION_QUERY, {
         variables: {
           country: storefront.i18n.country,
           language: storefront.i18n.language,
@@ -205,12 +225,14 @@ export async function loader({request, context}: {request: Request; context: any
         console.error('Failed to load root localization:', e);
         return null;
       }),
-    storefront
-      .query(
-        HALF_MARKUP_COUNTRIES.has(storefront.i18n.country) ? IDR_REFERENCE_QUERY : BASE_USD_REFERENCE_QUERY,
-        {cache: storefront.CacheLong()},
-      )
-      .catch(() => null),
+    landing
+      ? Promise.resolve(null)
+      : storefront
+          .query(
+            HALF_MARKUP_COUNTRIES.has(storefront.i18n.country) ? IDR_REFERENCE_QUERY : BASE_USD_REFERENCE_QUERY,
+            {cache: storefront.CacheLong()},
+          )
+          .catch(() => null),
   ]);
 
   const refPrice = baseUsdData?.product?.priceRange?.minVariantPrice;
@@ -218,9 +240,10 @@ export async function loader({request, context}: {request: Request; context: any
     refPrice?.currencyCode === 'IDR'
       ? {amount: String(seaUsdPrice(Number(refPrice.amount))), currencyCode: 'USD'}
       : refPrice;
-  const localRef = localizationData?.spotlightProduct?.priceRange?.minVariantPrice;
+  const localRef = (localizationData as any)?.spotlightProduct?.priceRange?.minVariantPrice;
   // USD markets need no conversion (the US price list markup must not scale the threshold).
   const usdRate =
+    !landing &&
     localRef?.currencyCode !== 'USD' &&
     baseUsd?.currencyCode === 'USD' &&
     localRef &&
@@ -254,9 +277,9 @@ export async function loader({request, context}: {request: Request; context: any
     }
   }
 
-  const rawRecommended = (localizationData?.recommendedProducts?.nodes || []) as any[];
-  const rawSpotlight = localizationData?.spotlightProduct || null;
-  const rawCollections = (localizationData?.collections?.nodes || []) as any[];
+  const rawRecommended = landing ? [] : (((localizationData as any)?.recommendedProducts?.nodes || []) as any[]);
+  const rawSpotlight = landing ? null : ((localizationData as any)?.spotlightProduct || null);
+  const rawCollections = landing ? [] : (((localizationData as any)?.collections?.nodes || []) as any[]);
   const collections = rawCollections
     .filter((c) => c.handle && c.handle !== 'frontpage')
     .map((c) => ({
@@ -292,7 +315,7 @@ export async function loader({request, context}: {request: Request; context: any
     collections,
     recommendedProducts: rawRecommended,
     spotlightProduct: rawSpotlight,
-    headerMenu: localizationData?.headerMenu?.items || null,
+    headerMenu: landing ? null : ((localizationData as any)?.headerMenu?.items || null),
     // Public IDs already configured by the Shopify sales-channel apps (read from the
     // checkout webPixelConfigurations on 2026-11-09). Storefront events reuse the Google
     // & YouTube app's own conversion labels so Ads counts them like the app would.
@@ -474,12 +497,6 @@ export default function App() {
           </React.Suspense>
         )}
       </PageLayout>
-      {data?.previewCountry && (
-        <CountryPreview
-          country={data.previewCountry}
-          currency={data.localization?.country?.currency?.isoCode}
-        />
-      )}
     </Analytics.Provider>
   );
 }

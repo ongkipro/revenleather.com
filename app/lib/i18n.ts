@@ -53,11 +53,6 @@ export function getGeoCountry(request: Request): string | null {
   return geo && /^[A-Z]{2}$/.test(geo) ? geo : null;
 }
 
-/** Countries offered in the preview bar; Indonesia has its own domain. */
-export const PREVIEW_COUNTRIES = Object.values(SHOPIFY_MARKETS)
-  .flat()
-  .filter((code) => code !== 'ID');
-
 /**
  * `?country=MY` on revenleather.com shows the store as that country sees it, kept in the session
  * cookie until `?country=off`, `?country=ID` or the visitor's own country. Ignored for crawlers, for

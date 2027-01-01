@@ -20,14 +20,20 @@ export function LeatherSwatch({
   return (
     <span
       aria-hidden="true"
-      className={`block rounded-none shrink-0 ${className}`}
-      style={
-        texture
-          ? {...leatherSwatchStyle(title), backgroundImage: `url(${texture})`, backgroundSize: 'cover', backgroundPosition: 'center'}
-          : leatherSwatchStyle(title)
-      }
+      className={`relative overflow-hidden block rounded-none shrink-0 ${className}`}
+      style={leatherSwatchStyle(title)}
     >
-      {children}
+      {texture && (
+        <img
+          src={texture}
+          alt=""
+          loading="lazy"
+          fetchPriority="low"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover rounded-[inherit]"
+        />
+      )}
+      {children ? <span className="relative z-10 flex items-center justify-center w-full h-full rounded-[inherit]">{children}</span> : null}
     </span>
   );
 }
