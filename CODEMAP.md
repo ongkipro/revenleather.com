@@ -33,13 +33,13 @@ scripts/*.ts
 | `app/*.ts` | 1 |
 | `app/*.tsx` | 3 |
 | `app/routes/*.ts` | 2 |
-| `app/routes/*.tsx` | 21 |
-| `app/lib/*.ts` | 29 |
+| `app/routes/*.tsx` | 22 |
+| `app/lib/*.ts` | 30 |
 | `app/styles/*.css` | 3 |
 | `app/components/*.tsx` | 1 |
-| `app/components/*/*.tsx` | 61 |
+| `app/components/*/*.tsx` | 60 |
 | `design/*.md` | 1 |
-| `scripts/*.ts` | 3 |
+| `scripts/*.ts` | 4 |
 | `.github/workflows/*.yml` | 1 |
 
 <!-- codemap:inventory:end -->
@@ -101,6 +101,7 @@ scripts/*.ts
 ## Endpoints
 
 - [api.meta-events.ts](app/routes/api.meta-events.ts): server leg of the Meta events.
+- [feeds.meta-my.csv.tsx](app/routes/feeds.meta-my%5B.%5Dcsv.tsx): scheduled Meta Malaysia (MYR) product catalog CSV feed.
 - [api.predictive-search.ts](app/routes/api.predictive-search.ts): suggestions for the search panel.
 - [sitemap.xml.tsx](app/routes/sitemap%5B.%5Dxml.tsx): sitemap with hreflang.
 - [robots.txt.tsx](app/routes/robots%5B.%5Dtxt.tsx): robots.
@@ -167,7 +168,6 @@ scripts/*.ts
 - [MegaMenu.tsx](app/components/layout/MegaMenu.tsx): desktop menu.
 - [MobileDrawer.tsx](app/components/layout/MobileDrawer.tsx): phone menu.
 - [AnnouncementBar.tsx](app/components/layout/AnnouncementBar.tsx): top bar.
-- [CountryPreview.tsx](app/components/layout/CountryPreview.tsx): bar shown while `?country=XX` previews another market.
 - [CountrySelector.tsx](app/components/layout/CountrySelector.tsx): market shown to the visitor.
 - [Footer.tsx](app/components/layout/Footer.tsx): footer.
 - [PageIntro.tsx](app/components/layout/PageIntro.tsx): title and lead of info and policy pages.
@@ -215,6 +215,7 @@ scripts/*.ts
 - [storefront-errors.ts](app/lib/storefront-errors.ts): 503 for an outage, 404 for missing.
 - [analytics.ts](app/lib/analytics.ts): consent, opt-out, attribution, visitor ID.
 - [meta-capi.ts](app/lib/meta-capi.ts): Meta Conversions API events.
+- [meta-catalog-feed.ts](app/lib/meta-catalog-feed.ts): Meta catalog CSV formatter with `?variant=` deep links.
 - [AdSignals.tsx](app/components/AdSignals.tsx): Pixel and Google events after consent.
 - [DataSaleOptOut.tsx](app/components/privacy/DataSaleOptOut.tsx): opt-out form.
 
@@ -223,3 +224,4 @@ scripts/*.ts
 - [check-storefront-rules.ts](scripts/check-storefront-rules.ts): cart, search, CMS links, ad gate, photos and colours.
 - [check-market-lock.ts](scripts/check-market-lock.ts): market redirects.
 - [check-meta-capi.ts](scripts/check-meta-capi.ts): Meta events.
+- [check-meta-feed.ts](scripts/check-meta-feed.ts): Meta Malaysia (MYR) catalog CSV feed invariants.
