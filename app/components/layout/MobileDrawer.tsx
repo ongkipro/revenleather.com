@@ -58,7 +58,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
         <DrawerTitle className="sr-only">{ui.openMenu}</DrawerTitle>
 
         {/* 1. Drawer Header */}
-        <div className="flex items-center justify-between px-5 h-16 border-b border-border-subtle bg-canvas sticky top-0 z-20 shrink-0">
+        <div className="flex items-center justify-between px-5 h-16 border-b border-border-subtle bg-canvas z-20 shrink-0">
           <Link
             to="/"
             onClick={onClose}
@@ -89,7 +89,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
         </div>
 
         {/* 2. Scrollable Editorial Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-6 space-y-7">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-6 space-y-7">
           {/* Shop by Category */}
           <div>
             <div className="flex items-center justify-between mb-3">
@@ -187,7 +187,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
         </div>
 
         {/* 3. Sticky Utility Footer: Market Switcher + Customer Account (Always Above the Fold) */}
-        <div className="sticky bottom-0 inset-x-0 px-5 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] border-t border-border-subtle bg-surface z-20 shrink-0 space-y-2.5">
+        <div className="px-5 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] border-t border-border-subtle bg-surface z-20 shrink-0 space-y-2.5">
           <div className="flex items-center justify-between min-h-9">
             <span className="text-xs font-sans uppercase tracking-[0.14em] text-text-muted font-medium">
               {ui.market}

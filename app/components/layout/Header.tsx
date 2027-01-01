@@ -52,7 +52,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      // Match AnnouncementBar height (h-9 = 36px) so fixed header never ducks under it.
+      setIsScrolled(window.scrollY >= 36);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, {passive: true});

@@ -106,10 +106,13 @@ export async function buildCapiEvents(
     request.headers.get('x-forwarded-for')?.split(',')[0];
   const fbp = readCookie(cookieHeader, '_fbp');
   const fbc = readCookie(cookieHeader, '_fbc');
+  const country = text(request.headers.get('oxygen-buyer-country'), 16);
   if (text(ip)) userData.client_ip_address = text(ip)!;
   if (text(ua)) userData.client_user_agent = text(ua)!;
   if (fbp) userData.fbp = fbp;
   if (fbc) userData.fbc = fbc;
+  // Meta asks for lowercase ISO 3166-1 alpha-2, SHA-256 hashed, on every server event.
+  if (country && /^[A-Za-z]{2}$/.test(country)) userData.country = [await sha256Hex(country.toLowerCase())];
   // Same cookie the Pixel hashed at init (~/lib/analytics ensureMetaPixel).
   const visitorId = readCookie(cookieHeader, VISITOR_COOKIE);
   if (visitorId && VISITOR_ID_PATTERN.test(visitorId)) userData.external_id = [await sha256Hex(visitorId)];

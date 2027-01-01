@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {redirect, useLoaderData} from 'react-router';
 import type {LoaderFunctionArgs, MetaFunction} from 'react-router';
 import {Analytics} from '@shopify/hydrogen';
@@ -151,6 +151,28 @@ export default function LandingRoute() {
   const [open, setOpen] = useState(false);
   const [engrave, setEngrave] = useState(false);
   const [name, setName] = useState('');
+  const [isInputFocused, setIsInputFocused] = useState(false);
+
+  // Hide the fixed buy bar while a text input has focus (iOS virtual keyboard).
+  useEffect(() => {
+    const isTextEntry = (el: EventTarget | null) =>
+      el instanceof HTMLTextAreaElement ||
+      (el instanceof HTMLInputElement &&
+        !['checkbox', 'radio', 'button', 'submit', 'reset', 'range'].includes(el.type));
+    const onFocusIn = (e: FocusEvent) => {
+      if (isTextEntry(e.target)) setIsInputFocused(true);
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      if (!isTextEntry(e.target)) return;
+      queueMicrotask(() => setIsInputFocused(isTextEntry(document.activeElement)));
+    };
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', onFocusOut);
+    return () => {
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
+    };
+  }, []);
 
   // Shopify answers in the currency and at the price of the buyer's market, as on the product page.
   const shown = selected ?? variants[0];
@@ -486,7 +508,9 @@ export default function LandingRoute() {
           container can become the frame of fixed children in Safari. */}
       <div
         data-buy-bar=""
-        className={`fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[480px] flex items-center justify-between gap-3 ${espresso} shadow-[0_-8px_24px_rgba(26,20,17,0.28)] ps-4 pe-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom,0px))]`}
+        className={`fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[480px] ${
+          isInputFocused ? 'hidden' : 'flex'
+        } items-center justify-between gap-3 ${espresso} shadow-[0_-8px_24px_rgba(26,20,17,0.28)] ps-4 pe-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom,0px))]`}
       >
         <p className="min-w-0 tabular-nums leading-tight">
           {before && (

@@ -85,6 +85,11 @@ assert.equal(badEscape.user_data.fbc, undefined, 'malformed cookie is skipped');
 assert.equal(badEscape.user_data.fbp, 'fb.1.1.2', 'and the event still goes out');
 const [badVid] = await buildCapiEvents(req('https://revenleather.id', {cookie: '_rl_vid=../../etc'}), {events: [event()]});
 assert.equal(badVid.user_data.external_id, undefined);
+// Country header is hashed as lowercase ISO-2 when valid, omitted otherwise.
+const [withCountry] = await buildCapiEvents(req('https://revenleather.com', {'oxygen-buyer-country': 'MY'}), {events: [event()]});
+assert.deepEqual(withCountry.user_data.country, [createHash('sha256').update('my').digest('hex')]);
+const [badCountry] = await buildCapiEvents(req('https://revenleather.com', {'oxygen-buyer-country': 'INVALID'}), {events: [event()]});
+assert.equal(badCountry.user_data.country, undefined);
 // Contact is a storefront event.
 assert.equal((await buildCapiEvents(req('https://revenleather.id'), {events: [event({event_name: 'Contact', custom_data: undefined})]})).length, 1);
 // Retry policy.

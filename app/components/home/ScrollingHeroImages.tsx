@@ -192,7 +192,7 @@ export const ScrollingHeroImages: React.FC = () => {
       className="relative w-full h-[330svh] bg-[#0E0C0A] text-[#F8F5F0] select-none"
     >
       {/* Pinned Viewport Container */}
-      <div className="sticky top-0 h-svh w-full overflow-hidden flex items-center justify-center">
+      <div className="sticky top-0 h-dvh w-full overflow-hidden flex items-center justify-center">
         {/* Full-Width Background Visuals with Soft Zoom & Opacity Crossfade */}
         {leatherScenes.map((scene, idx) => {
           const slotSize = 1 / totalScenes;

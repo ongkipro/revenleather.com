@@ -148,7 +148,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
               {ui.searchLabel}
             </DialogPrimitive.Title>
 
-            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-7 pb-4 sm:pb-8 flex flex-col h-full sm:max-h-[92vh]">
+            <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-[max(1rem,env(safe-area-inset-top,0px))] sm:pt-7 pb-[max(1rem,env(safe-area-inset-bottom,0px))] sm:pb-8 flex flex-col h-full sm:max-h-[92dvh]">
               {/* 1. Header Search Input Bar */}
               <div className="relative flex items-center pb-3.5 sm:pb-5 border-b border-border-subtle">
                 <Search className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 me-3.5 text-accent-cognac" />
@@ -222,7 +222,7 @@ export function SearchModal({isOpen, onOpenChange}: SearchModalProps) {
               </div>
 
               {/* 3. Scrollable Results & Featured Collections */}
-              <div className="flex-1 overflow-y-auto pt-4 pb-2">
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pt-4 pb-2">
                 {/* State 1: Empty query — Featured Collection Banners */}
                 {!query.trim() && (
                   <div className="py-2 sm:py-3 space-y-4">

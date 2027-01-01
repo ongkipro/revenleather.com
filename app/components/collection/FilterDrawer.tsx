@@ -212,7 +212,7 @@ export function FilterDrawer({
         </DrawerHeader>
 
         {/* Scrollable Filter Options */}
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 bg-canvas">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-5 space-y-6 bg-canvas">
           {/* 1. Sort By */}
           <div>
             <h4 className="text-xs uppercase font-sans tracking-[0.16em] font-semibold text-text-muted mb-3">

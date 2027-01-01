@@ -12,8 +12,8 @@ export function HeroGallery({photos, heroSrcSet, alt, children}: {photos: string
 
   const onScroll = () => {
     const el = track.current;
-    if (!el) return;
-    const next = Math.round(el.scrollLeft / el.clientWidth);
+    if (!el || !el.clientWidth) return;
+    const next = Math.max(0, Math.min(photos.length - 1, Math.round(el.scrollLeft / el.clientWidth)));
     if (next === active) return;
     setActive(next);
     const thumb = strip.current?.children[next] as HTMLElement | undefined;

@@ -9,7 +9,7 @@ import {formatCheckoutUrl} from '../app/lib/checkout-url.ts';
 import {leatherSwatchStyle, matchesCanonicalColor, resolveLeatherColorHex, variantHasColor, variantLabel} from '../app/lib/colors.ts';
 import {throwMissing} from '../app/lib/storefront-errors.ts';
 import {countPieces, engravingFor, isCatalogProduct, withEngravingQuantities} from '../app/lib/engraving.ts';
-import {clearAdCookies, marketingAllowed} from '../app/lib/analytics.ts';
+import {META_PIXEL_ID, clearAdCookies, marketingAllowed, shouldLoadMetaImmediately} from '../app/lib/analytics.ts';
 import {lacksOwnPhoto, leadWithVariantPhoto} from '../app/lib/images.ts';
 
 // Cart: response shapes recorded from cartLinesAdd with an expired cart ID.
@@ -149,6 +149,11 @@ const cleared = new Set<string>();
 };
 clearAdCookies();
 assert.deepEqual([...cleared], ['_fbp', '_fbc', '_gcl_au', '_gcl_gb', '_rl_vid']);
+
+assert.equal(META_PIXEL_ID, '29650993914561503');
+assert.equal(shouldLoadMetaImmediately('?fbclid=IwAR123'), true);
+assert.equal(shouldLoadMetaImmediately('?utm_source=meta&fbclid=abc'), true);
+assert.equal(shouldLoadMetaImmediately('?utm_source=meta'), false);
 
 // Checkout: only the checkout subdomain reaches Shopify; path and cart key must survive.
 for (const host of ['revenleather.com', 'revenleather.id', 'checkout.revenleather.com']) {

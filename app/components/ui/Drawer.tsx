@@ -73,7 +73,7 @@ export const DrawerHeader = ({
   <div
     className={twMerge(
       clsx(
-        'flex items-center justify-between px-5 sm:px-6 h-16 border-b border-border-subtle bg-canvas sticky top-0 z-10 shrink-0',
+        'flex items-center justify-between px-5 sm:px-6 h-16 border-b border-border-subtle bg-canvas z-10 shrink-0',
         className,
       ),
     )}

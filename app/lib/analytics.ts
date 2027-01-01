@@ -15,11 +15,15 @@
  */
 
 /**
- * Dataset "Shopify REVEN GLOBAL" (business Numa Skin), the one the Facebook &
- * Instagram app sends checkout events to since its 2026-12-05 re-setup. Storefront and
- * checkout must share it, or Meta sees two half funnels.
+ * Dataset "Reven Global" under BM CV Teknologi Memakmurkan Negeri (CV Teman),
+ * replacing Numa Skin's 981684074759670 (updated 2027-01-02). Storefront and
+ * Shopify checkout must share it, or Meta sees two half funnels.
+ *
+ * Associated catalogs (CV Teman):
+ * - Global (Shopify sync): 1566493355290296
+ * - Reven Leather Malaysia (MYR scheduled feed /feeds/meta-my.csv): 2220988508528245
  */
-export const META_PIXEL_ID = '981684074759670';
+export const META_PIXEL_ID = '29650993914561503';
 
 /** Contact links in CMS pages and buttons: WhatsApp and phone. */
 export const CONTACT_LINK_SELECTOR =
@@ -270,6 +274,11 @@ function loadScript(src: string) {
   document.head.appendChild(script);
 }
 
+/** Ad-click visits load Meta Pixel immediately so _fbp and browser events are not lost on fast taps. */
+export function shouldLoadMetaImmediately(search: string): boolean {
+  return /[?&]fbclid=/.test(search);
+}
+
 let metaReady: Promise<boolean> | null = null;
 let googleLoaded = false;
 
@@ -326,7 +335,9 @@ async function initMetaPixel(pixelId: string): Promise<boolean> {
     fbq.queue = [];
     w.fbq = fbq;
     w._fbq = fbq;
-    void whenCalm().then(() => loadScript('https://connect.facebook.net/en_US/fbevents.js'));
+    const pixelSrc = 'https://connect.facebook.net/en_US/fbevents.js';
+    if (shouldLoadMetaImmediately(window.location.search)) loadScript(pixelSrc);
+    else void whenCalm().then(() => loadScript(pixelSrc));
   }
   // Events are sent explicitly from the Hydrogen analytics bus; skip Meta's automatic
   // button/microdata scanning, which only adds main-thread work.

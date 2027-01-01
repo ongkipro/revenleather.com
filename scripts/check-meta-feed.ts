@@ -123,6 +123,23 @@ const sampleProducts: MetaFeedProduct[] = [
       ],
     },
   },
+  // Single-variant valid MYR product keeps a clean URL without ?variant=.
+  {
+    id: 'gid://shopify/Product/111111',
+    handle: 'single-variant-bag',
+    title: 'Single Variant Bag',
+    featuredImage: {url: 'https://cdn.shopify.com/single.jpg'},
+    variants: {
+      nodes: [
+        {
+          id: 'gid://shopify/ProductVariant/222222',
+          title: 'Default Title',
+          availableForSale: true,
+          price: {amount: '210.0', currencyCode: 'MYR'},
+        },
+      ],
+    },
+  },
 ];
 
 const result = buildMetaCatalogCsv(sampleProducts, {
@@ -130,22 +147,26 @@ const result = buildMetaCatalogCsv(sampleProducts, {
   expectedCurrency: 'MYR',
 });
 
-assert.equal(result.rowCount, 2, 'only valid MYR non-addon variants with images are emitted');
+assert.equal(result.rowCount, 3, 'only valid MYR non-addon variants with images are emitted');
 assert.equal(result.skippedCount, 3, 'addon, USD, and no-image variants are skipped');
 
 const lines = result.csv.trim().split('\n');
-assert.equal(lines.length, 3, 'header + 2 variant rows');
+assert.equal(lines.length, 4, 'header + 3 variant rows');
 assert.equal(lines[0], META_CATALOG_HEADERS.join(','));
 
-// Row 1: compareAtPrice > price -> regular price = 286.00 MYR, sale_price = 175.00 MYR
+// Row 1: compareAtPrice > price -> regular price = 286.00 MYR, sale_price = 175.00 MYR, variant deep link
 assert.ok(lines[1].startsWith('47810893217846,9379530801206,Abimana Mini Pouch,'));
-assert.ok(lines[1].includes(',in stock,new,286.00 MYR,175.00 MYR,https://revenleather.com/products/abimana-mini-pouch,https://cdn.shopify.com/abimana-tan.jpg,'));
+assert.ok(lines[1].includes(',in stock,new,286.00 MYR,175.00 MYR,https://revenleather.com/products/abimana-mini-pouch?variant=47810893217846,https://cdn.shopify.com/abimana-tan.jpg,'));
 assert.ok(lines[1].includes(',Reven Leather,Tan,,Clutch,Clutches & Daily Pouches'));
 assert.ok(!lines[1].includes('https://cdn.shopify.com/abimana-tan.jpg,https://cdn.shopify.com/abimana-tan.jpg'), 'primary image excluded from additional_image_link');
 
-// Row 2: compareAtPrice === price -> no sale_price; out of stock; falls back to featuredImage
+// Row 2: compareAtPrice === price -> no sale_price; out of stock; falls back to featuredImage; variant deep link
 assert.ok(lines[2].startsWith('47810893250614,9379530801206,Abimana Mini Pouch,'));
-assert.ok(lines[2].includes(',out of stock,new,175.00 MYR,,https://revenleather.com/products/abimana-mini-pouch,https://cdn.shopify.com/abimana-main.jpg,'));
+assert.ok(lines[2].includes(',out of stock,new,175.00 MYR,,https://revenleather.com/products/abimana-mini-pouch?variant=47810893250614,https://cdn.shopify.com/abimana-main.jpg,'));
+
+// Row 3: single-variant product keeps clean URL without ?variant=
+assert.ok(lines[3].startsWith('222222,111111,Single Variant Bag,'));
+assert.ok(lines[3].includes(',in stock,new,210.00 MYR,,https://revenleather.com/products/single-variant-bag,https://cdn.shopify.com/single.jpg,'));
 
 // Zero-leak guard: USD and addon must not appear anywhere in CSV
 assert.ok(!result.csv.includes('USD'));

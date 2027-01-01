@@ -106,7 +106,7 @@ export function CartDrawer({
         className="w-full h-[100dvh] sm:h-full sm:max-w-md flex flex-col shadow-2xl select-none border-s border-border-subtle outline-none bg-canvas text-text-primary"
       >
         {/* 1. Header */}
-        <div className="flex items-center justify-between px-5 sm:px-6 h-16 bg-canvas border-b border-border-subtle sticky top-0 z-20 shrink-0">
+        <div className="flex items-center justify-between px-5 sm:px-6 h-16 bg-canvas border-b border-border-subtle z-20 shrink-0">
           <DrawerTitle className="font-serif text-xl font-normal flex items-baseline gap-2 text-text-primary">
             <span>{tCart.bagTitle}</span>
             <span className="text-sm font-sans tabular-nums font-normal text-text-muted">
@@ -126,7 +126,7 @@ export function CartDrawer({
         </div>
 
         {/* 2. Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 sm:px-6 py-4 space-y-4">
           <CartError show={hasError} />
           {lines.length === 0 ? (
             <EmptyCartRecovery
@@ -255,7 +255,7 @@ export function CartDrawer({
 
         {/* 3. Drawer Footer */}
         {lines.length > 0 && (
-          <div className="sticky bottom-0 inset-x-0 bg-canvas border-t border-border-subtle p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] space-y-2.5 shrink-0">
+          <div className="bg-canvas border-t border-border-subtle p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] space-y-2.5 shrink-0">
             <div className="flex items-center justify-between text-sm">
               <span className="text-xs uppercase font-sans font-medium tracking-[0.12em] text-text-secondary">
                 {tCart.subtotal}

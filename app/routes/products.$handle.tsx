@@ -594,6 +594,7 @@ export default function ProductDetailRoute() {
   // Sticky Mobile Buy Bar: show only after main buy box scrolls above top of viewport
   const buyBoxRef = useRef<HTMLDivElement>(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
+  const [isInputFocused, setIsInputFocused] = useState(false);
 
   // Reset product-specific state on client-side navigation while respecting ?variant=
   useEffect(() => {
@@ -624,17 +625,33 @@ export default function ProductDetailRoute() {
     const el = buyBoxRef.current;
     if (!el) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setShowStickyBar(!entry.isIntersecting);
-      },
-      // Everything below the screen counts as visible, so the box is out only once it is above.
-      // Otherwise a jump past it (Back to a scrolled page) goes unnoticed and the bar stays away.
-      {rootMargin: '0px 0px 100000px 0px'},
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowStickyBar(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
     observer.observe(el);
     return () => observer.disconnect();
   }, [product.id]);
+
+  // Hide the sticky bottom bar while a text input has focus (iOS virtual keyboard).
+  useEffect(() => {
+    const isTextEntry = (el: EventTarget | null) =>
+      el instanceof HTMLTextAreaElement ||
+      (el instanceof HTMLInputElement &&
+        !['checkbox', 'radio', 'button', 'submit', 'reset', 'range'].includes(el.type));
+    const onFocusIn = (e: FocusEvent) => {
+      if (isTextEntry(e.target)) setIsInputFocused(true);
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      if (!isTextEntry(e.target)) return;
+      queueMicrotask(() => setIsInputFocused(isTextEntry(document.activeElement)));
+    };
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', onFocusOut);
+    return () => {
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
+    };
+  }, []);
 
   // Variant switching: update active photo & ?variant= query parameter cleanly
   const handleSelectVariant = (variant: typeof selectedVariant) => {
@@ -1117,7 +1134,7 @@ export default function ProductDetailRoute() {
       <StickyMobileBuyBar
         product={product}
         selectedVariant={selectedVariant}
-        isVisible={showStickyBar}
+        isVisible={showStickyBar && !isInputFocused}
         onAddToCart={handleAddToCart}
         isLoading={isAdding}
         language={currentLanguage}

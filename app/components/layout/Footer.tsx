@@ -149,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({country = 'US'}) => {
   };
 
   return (
-    <footer className="relative bg-[#0E0C0A] text-neutral-300 pt-16 sm:pt-20 pb-12 mt-auto select-none overflow-hidden">
+    <footer className="relative bg-[#0E0C0A] text-neutral-300 pt-16 sm:pt-20 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-12 mt-auto select-none overflow-hidden">
       {/* Ambient Luxury Background Watermark */}
       <div
         aria-hidden="true"

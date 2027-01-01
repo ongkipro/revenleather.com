@@ -155,7 +155,8 @@ export function buildMetaCatalogCsv(
       cleanFeedText(product.description, 5000) ||
       cleanFeedText(product.seo?.description, 5000) ||
       title;
-    const link = `${origin}/products/${encodeURIComponent(product.handle)}`;
+    const baseLink = `${origin}/products/${encodeURIComponent(product.handle)}`;
+    const hasMultipleVariants = (product.variants?.nodes?.length ?? 0) > 1;
     const brand = cleanFeedText(product.vendor, 100) || defaultBrand;
     const productType = cleanFeedText(product.productType, 200);
     const customLabel0 = cleanFeedText(primaryCollectionLabel(product.collections?.nodes), 100);
@@ -211,6 +212,7 @@ export function buildMetaCatalogCsv(
       const color = pickOption(variant.selectedOptions, /^(color|colour|warna)$/i);
       const size = pickOption(variant.selectedOptions, /^(size|ukuran)$/i);
 
+      const link = hasMultipleVariants ? `${baseLink}?variant=${variantId}` : baseLink;
       const row = [
         variantId,
         itemGroupId,
